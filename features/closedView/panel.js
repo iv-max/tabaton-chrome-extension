@@ -1,0 +1,46 @@
+// Closed lists as Tab view (Settings › Closed lists): one block with four tabs instead of four blocks
+
+// one block, four tabs: "Windows (3)  Groups (5)  Tabs (12)  Sessions (2)"; the picked one
+// gets a grey background, not bold letters, so its width never changes
+function renderClosedTabs() {
+  const cur = CLOSED_KINDS.find((k) => k.key === ui.closedTab) || CLOSED_KINDS[0];
+  const box = el('div', 'wbox secbox closedtabs open');
+  const strip = el('div', 'row whead ctstrip');
+  for (const k of CLOSED_KINDS) {
+    const n = k.count();
+    const b = el('button', 'cttab' + (k === cur ? ' on' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(k === cur));
+    // the full name shows on hover when the strip had to shorten it
+    b.title = 'Closed ' + k.name.toLowerCase() + ' (' + n + ')';
+    b.append(el('span', 'ctname', k.name), el('span', 'ctcount', '\u00a0(' + n + ')'));
+    b.onclick = (e) => { e.stopPropagation(); ui.closedTab = k.key; render(); };
+    strip.append(b);
+  }
+  // ⋯ is always there, so the tabs never change size when another one is picked
+  strip.append(textBtn('more ctmore', '⋯', 'Closed lists menu', (e) => openMenu(e, cur.menu())));
+  strip.oncontextmenu = (e) => openMenu(e, cur.menu());
+  box.append(strip);
+  if (cur.count()) {
+    const inner = el('div', 'inner');
+    inner.append(...cur.list());
+    box.append(inner);
+  }
+  return box;
+}
+
+// when the tabs do not fit: first they move closer together, then the text gets smaller in small
+// steps, so names and numbers both stay and no big gap is left; only past the smallest size do
+// the numbers go, then the names fade at their ends
+const SQUEEZE = ['p1', 'p2', 'z1', 'z2', 'z3', 'z4', 'z5', 'z6', 'sq2', 'sq3'];
+function squeezeStrip(strip) {
+  strip.classList.remove(...SQUEEZE);
+  for (const step of SQUEEZE) {
+    if (strip.scrollWidth <= strip.clientWidth + 1) return;
+    strip.classList.add(step);
+  }
+}
+new ResizeObserver(() => { for (const s of document.querySelectorAll('.ctstrip')) squeezeStrip(s); }).observe($('list'));
+
+hook('closedArea', () => (settings.closedView === 'tabs' ? renderClosedTabs() : null));
+hook('rendered', () => { for (const strip of document.querySelectorAll('.ctstrip')) squeezeStrip(strip); });

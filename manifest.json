@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabaton",
-  "version": "1.35",
+  "version": "1.36",
   "description": "Windows, tab groups, nested groups and tabs in one side panel: drag between windows, rename tabs, reopen closed windows.",
   "minimum_chrome_version": "137",
   "icons": {
@@ -61,7 +61,7 @@
         "<all_urls>"
       ],
       "js": [
-        "content/media-hooks.js"
+        "features/sound/media-hooks.js"
       ],
       "run_at": "document_start",
       "all_frames": true,

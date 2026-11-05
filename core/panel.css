@@ -1,0 +1,319 @@
+/* ---------- theme ---------- */
+:root {
+  --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
+  --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
+  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
+  font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: var(--lh, 1.45);
+}
+/* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
+   same place: the inner box is wider by as much as it is then squeezed */
+body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% / var(--lw, 1));
+  transform: scale(var(--lw, 1), var(--lhs, 1)); transform-origin: left center; overflow: hidden; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent); }
+/* the names' lines follow the letter height: lower letters, lower rows */
+.tname, .name { line-height: calc(var(--lh, 1.45) * var(--lhs, 1)); }
+@media (prefers-color-scheme: dark) {
+  :root { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
+          --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
+          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; }
+}
+/* hidden always wins, even over display: flex */
+[hidden] { display: none !important; }
+/* the panel tint from Settings lies over the theme background, the sticky header included */
+body, header { background: linear-gradient(var(--panel-tint, transparent), var(--panel-tint, transparent)), var(--bg); }
+body { margin: 0; color: var(--fg); }
+input, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+select { padding: 0.25em 0.3em; }
+button { font: inherit; border: 0; border-radius: 6px; padding: 0.3em 0.7em; background: var(--btn); color: var(--fg); cursor: pointer; }
+button:hover { filter: brightness(0.95); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- top bar ---------- */
+header { position: sticky; top: 0; padding: 0.8em; border-bottom: 1px solid var(--line); z-index: 2; }
+.searchrow { display: flex; align-items: center; gap: 0.4em; padding: 0 0.4em 0 0.6em; border: 1px solid var(--line); border-radius: 6px; }
+.searchrow:focus-within { border-color: var(--accent); }
+.sicon { width: 1.05em; height: 1.05em; flex: none; color: var(--muted); }
+input[type=search] { flex: 1; min-width: 0; border: 0; padding: 0.45em 0; background: none; }
+input[type=search]:focus { outline: none; }
+.content { display: flex; align-items: center; gap: 0.3em; flex: none; padding: 0.2em 0.5em; background: transparent; color: var(--muted); font-size: .92em; }
+.content svg { width: 1em; height: 1em; }
+.content[aria-pressed=true] { background: var(--sel); color: var(--accent); }
+/* at a big text size in a narrow panel the buttons wrap onto a second line instead of being cut off */
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.5em; align-items: center; }
+/* the buttons up top grow with the text only while they still fit on one line across the panel
+   (about 21.6 of their own em: seven buttons and "Everywhere" at its 5em); past that they stay put
+   and only the list's text keeps growing */
+header .toolbar, header .sndtools { font-size: min(1em, calc((100vw - 1.6em - 2px) / 21.6)); }
+.toolbar select { flex: 1 1 5em; min-width: 0; }
+.ico { flex: none; min-width: 2em; padding: 0.3em 0.4em; display: inline-flex; align-items: center; justify-content: center; }
+/* the buttons next to search take their colour from Settings */
+header .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.ico svg { width: 1.1em; height: 1.1em; }
+
+
+/* ---------- list ---------- */
+main { padding: 0.5em 0.8em 6.5em; }
+.empty { color: var(--muted); padding: 0.3em 0.5em; }
+/* the counts, at the very bottom of the panel, with the speedometer at their end */
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 0.4em;
+  padding: 0.25em 0.5em 0.25em 0.8em; border-top: 1px solid var(--line); color: var(--muted); font-size: .9em;
+  background: linear-gradient(var(--panel-tint, transparent), var(--panel-tint, transparent)), var(--bg); }
+.stats { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.sechead { display: flex; align-items: baseline; gap: 0.5em; margin: 1.1em 0 0.3em; font-weight: 600; }
+/* open windows above the line, the closed lists below it, under their own heading */
+.secsep { border: 0; border-top: 1px solid var(--wline); margin: 1em 0 0.2em; }
+.closedhead { margin: 0.5em 0.2em 0.3em; color: var(--muted); font-size: .85em; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+
+/* ---------- rows: window, group and section headers ---------- */
+.row { position: relative; display: flex; align-items: center; gap: 0.4em; padding: 0.35em 0.4em; border-radius: 6px; cursor: pointer; }
+.row:hover { background: var(--hover); }
+.chev { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: calc(var(--lh, 1.45) * 1em);
+  flex: none; align-self: flex-start; color: var(--muted); }
+.chev svg { display: block; width: 0.95em; height: 0.95em; }
+.chev.open svg { transform: rotate(90deg); }
+.chev.none { visibility: hidden; }
+/* old content of a list that is folding shut: it only slides away */
+.folding { pointer-events: none; }
+.name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.text { flex: 1; min-width: 0; }
+.path { display: block; color: var(--muted); font-size: .85em; overflow: hidden; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.6em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.6em), transparent); }
+.meta { color: var(--muted); font-size: .92em; white-space: nowrap; }
+.spacer { flex: 1; min-width: 0.3em; }
+.rowcount { flex: none; color: inherit; opacity: .75; font-size: .85em; white-space: nowrap; margin-left: 0.3em; }
+.dot { width: 0.8em; height: 0.8em; border-radius: 50%; flex: none; box-sizing: border-box; }
+.closed { opacity: .8; }
+.closed .dot { background: transparent !important; border: 2px solid currentColor; }
+.badge { flex: none; font-size: .85em; padding: 1px 0.5em; border-radius: 10px; background: rgba(255,255,255,.25); color: inherit; }
+
+/* header buttons take no space until hovered */
+.actions { display: none; align-items: center; flex: none; }
+.row:hover .actions, .row:focus-within .actions { display: inline-flex; }
+.more, .act { padding: 0 0.25em; background: transparent; color: inherit; flex: none; }
+.act.ico { min-width: auto; padding: 0 0.2em; }
+.act.ico svg { width: 1.1em; height: 1.1em; }
+.actions .act, .actions .more, .tab .act { line-height: 1; }
+.dotbtn { font-size: .9em; line-height: 1; }
+
+/* window header: the name may take up to three lines; counters, preview and buttons
+   follow it, and move to their own line when the name leaves no room */
+/* the header colour and its text colour can be set in Settings; hovering only darkens it a touch */
+.row.whead, .row.whead:hover { background: var(--head-bg, var(--hover)); color: var(--head-fg, inherit); }
+.whead { padding: 0.65em 0.4em; align-items: flex-start; }
+.whead:hover { filter: brightness(0.97); }
+.whead .chev { color: var(--head-fg, var(--muted)); }
+/* the arrow box is exactly as tall as the name's first line (line, padding and border) */
+.whead > .chev { height: calc((var(--lh, 1.45) + 0.1) * 1em + 2px); }
+.wmain { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4em; row-gap: 0.2em; }
+.wmain > .name { flex: 0 1 auto; max-width: 100%; padding: 0.05em 0.15em; border: 1px solid transparent; border-radius: 5px;
+  white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+/* a fixed basis, so the buttons showing on hover never push the line around */
+.wtail { flex: 1 1 10em; min-width: 0; display: flex; align-items: center; gap: 0.4em; }
+.wtail .rowcount { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: 0; }
+.whead.current .name { color: var(--head-accent, var(--accent)); border-color: var(--head-accent, var(--accent)); padding: 0.05em 0.45em; }
+.whead.closed .name { color: var(--muted); font-weight: 500; }
+.whead:hover .preview, .whead:focus-within .preview { display: none; }
+.preview { display: flex; align-items: center; gap: 0.25em; flex: none; max-width: 50%; overflow: hidden; }
+.preview img { width: 1.1em; height: 1.1em; border-radius: 2px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.2em;
+  padding: 0 0.25em; border-radius: 10px; color: #fff; font-size: .78em; font-weight: 600; }
+.chip.dark { color: #202124; }
+
+/* boxes: windows keep a frame on every side, the header sits inside it */
+.wbox { margin-bottom: 0.5em; border: 2px solid transparent; border-radius: 8px; }
+.wbox > .whead { margin: -2px -2px 0; border-radius: 6px; }
+.wbox.open > .whead { border-radius: 6px 6px 0 0; }
+.wbox.open { border-color: var(--line); }
+.winbox, .winbox.open { border-color: var(--win-frame, var(--wline)); background: var(--win-bg, transparent); }
+.winbox > .whead { margin: 0; }
+.closedwin { opacity: .85; }
+.secbox { margin-top: 0.6em; }
+.inner { padding: 0.2em 0.2em 0.2em 0.25em; }
+
+/* group header: the colour fills it; a long name wraps to three lines,
+   the counter and buttons stay on the last line */
+.gbox { position: relative; margin: 0.2em 0; border: 2px solid transparent; border-radius: 8px; }
+.gbox.open { border-color: var(--gc); }
+.gbox > .ghead { margin: -2px -2px 0; border-radius: 6px; }
+.gbox.open > .ghead { border-radius: 6px 6px 0 0; }
+.gbox > .inner { border-radius: 0 0 6px 6px; }
+.ghead { color: #fff; align-items: flex-end; }
+.ghead > .dot { align-self: flex-start; margin-top: 0.325em; }
+.ghead:hover { background: none; filter: brightness(1.06); }
+.ghead.dark { color: #202124; }
+.ghead .name { color: inherit; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.ghead .chev, .ghead .meta, .ghead .path, .ghead .more { color: inherit; opacity: .85; }
+/* an empty closed section: only its header, nothing to open */
+.secbox.empty0 > .whead { cursor: default; }
+.ghead .dot { display: none; }
+.ghead.closed { background: var(--hover) !important; color: var(--muted); }
+.ghead.closed .dot { display: block; }
+/* the buttons appear over the end of the last line instead of squeezing the name:
+   the header keeps its height on hover, so nothing below it jumps */
+.ghead > .actions { position: absolute; right: 0.3em; bottom: 0.3em; background: inherit;
+  border-radius: 5px; padding-left: 0.3em; }
+
+/* ---------- tabs ---------- */
+.tab { position: relative; display: flex; align-items: center; gap: 0.5em; padding: 0.25em 0.3em 0.25em 1.25em; border-radius: 4px; cursor: pointer; }
+.tab:hover { background: var(--hover); }
+.tab.selected { background: var(--sel); }
+.tab.active .tname { font-weight: 600; }
+.tab[draggable=true] { cursor: grab; }
+.tab.locked { cursor: default; color: var(--muted); }
+.tab img { width: 1.1em; height: 1.1em; flex: none; }
+.tab.locked img, .tab.discarded img { filter: grayscale(1); opacity: .6; }
+.tab.discarded .tname { opacity: .6; }
+/* a long name fades out at its end instead of breaking off with "…"; on hover the buttons
+   take the memory's place and the name, now shorter, fades out just before them */
+.tname { overflow: hidden; white-space: nowrap; flex: 1; min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent); }
+.pin { position: absolute; left: 0.15em; top: 50%; transform: translateY(-50%); font-size: .55em; line-height: 1; }
+.renamed { color: var(--accent); flex: none; font-size: .85em; }
+.state { flex: none; font-size: .8em; opacity: .85; }
+/* a tab shows its memory at rest and its buttons on hover, in the same spot */
+.perfval { flex: none; margin-left: 0.4em; font-size: .82em; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabacts { display: none; align-items: center; flex: none; margin-left: 0.2em; }
+.tab:hover .tabacts, .tab:focus-within .tabacts { display: inline-flex; }
+.tab:hover > .perfval, .tab:focus-within > .perfval { display: none; }
+.tab .act { padding: 0 0.2em; color: var(--muted); }
+.tab .act:hover { color: var(--fg); }
+.tab .act.ico svg { width: 1.16em; height: 1.16em; display: block; }
+/* the sleep button stays visible on tabs that cannot sleep, just faded */
+.tab .act.off { opacity: .3; cursor: default; }
+.tab .act.off:hover { color: var(--muted); }
+
+/* something is playing: the speaker steps small, medium, full size */
+.sound { display: inline-block; flex: none; font-size: .9em; line-height: 1; transform-origin: center; animation: speaker 1.2s infinite; }
+@keyframes speaker {
+  0% { transform: scale(.7); animation-timing-function: step-end; }
+  33.3% { transform: scale(.85); animation-timing-function: step-end; }
+  66.6% { transform: scale(1); animation-timing-function: step-end; }
+  100% { transform: scale(.7); }
+}
+@media (prefers-reduced-motion: reduce) { .sound { animation: none; } }
+/* a tab playing sound: the pulsing speaker sits left of its icon, where a pin would be */
+.tabsound { position: absolute; left: 0.1em; top: calc(50% - 0.5em); width: 1.1em; height: 1em; display: flex; align-items: center;
+  justify-content: center; font-size: .78em; line-height: 1; transform-origin: center; animation: speaker 1.2s infinite; }
+.tab.playing > .pin { display: none; }
+@media (prefers-reduced-motion: reduce) { .tabsound { animation: none; } }
+
+/* ---------- drag and drop ---------- */
+.dropstrip { height: 0.55em; }
+.z-into { outline: 2px solid var(--dropline); outline-offset: -2px; border-radius: 5px; }
+/* one dashed line, placed in the gap between two rows */
+.dropline { position: fixed; z-index: 20; height: 0; border-top: 3px dashed var(--dropline); pointer-events: none; }
+/* windows and groups are dragged with a soft green hint, tabs with the blue one */
+body.dragsoft .dropline { border-top-color: var(--soft); }
+body.dragsoft .z-into { outline-color: var(--soft); }
+/* a window about to merge into a window or a group: the target fades and a label says what happens */
+.z-merge { opacity: .45; }
+/* held over a folded header while dragging: an outline draws itself around it, then it opens */
+.springing { position: relative; }
+@property --spring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.springing::after { content: ''; position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; z-index: 1;
+  border: 2px solid var(--dropline); --spring: 0deg;
+  -webkit-mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
+  mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
+  animation: springdraw var(--spring-ms, 2s) linear var(--spring-delay, 0ms) forwards; }
+body.dragsoft .springing::after { border-color: var(--soft); }
+@keyframes springdraw { to { --spring: 360deg; } }
+.mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
+  white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
+  font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+
+/* ---------- menus ---------- */
+/* an invisible cover under an open menu: clicks outside only close the menu */
+.menushield { position: fixed; inset: 0; z-index: 11; }
+.menu { position: fixed; z-index: 12; min-width: min(15em, calc(100vw - 8px)); max-width: min(22em, calc(100vw - 8px)); box-sizing: border-box; background: var(--menu); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.3em; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.menu > button { display: flex; align-items: center; gap: 0.5em; width: 100%; text-align: left; background: transparent; padding: 0.45em 0.7em; }
+.menu > button:hover, .menu > button:focus-visible { background: var(--hover); }
+.menu hr { border: 0; border-top: 1px solid var(--line); margin: 0.3em 0; }
+.menu button:disabled { opacity: .45; cursor: default; }
+.menu button:disabled:hover { background: transparent; }
+.menu .ml { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu .mhead { padding: 0.25em 0.7em 0; color: var(--muted); font-size: .85em; }
+.menu .arrow { margin-left: auto; opacity: .6; }
+.menu .mi { display: inline-flex; align-items: center; justify-content: center; width: 1.1em; flex: none; color: var(--muted); }
+.menu .mi svg { display: block; width: 1.1em; height: 1.1em; }
+.meditor { padding: 0.3em 0.4em 0; display: grid; gap: 0.5em; }
+.meditor input { width: 100%; box-sizing: border-box; padding: 0.4em 0.5em; }
+/* the nine colours always fit on one line: they share the width and shrink a little if needed */
+.swatches { display: grid; grid-template-columns: repeat(9, minmax(0, 1.5em)); gap: 0.3em; justify-content: start; }
+.sw { width: 100%; height: auto; aspect-ratio: 1; padding: 0; border-radius: 50%; }
+.sw[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+
+/* ---------- selection bar and messages ---------- */
+/* the count on top, three equal buttons below; long labels wrap inside */
+.bar { position: fixed; left: 0.6em; right: 0.6em; bottom: 2.6em; z-index: 11; display: flex; flex-direction: column; gap: 0.4em;
+  padding: 0.6em; border-radius: 8px; background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.bartext { color: var(--muted); font-size: .92em; }
+.barbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; }
+.barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
+.toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
+  background: var(--fg); color: var(--bg); }
+/* Undo, inside a message */
+.toastbtn { margin-left: 0.8em; padding: 0.1em 0.6em; background: transparent; color: var(--bg); border: 1px solid currentColor; font-weight: 600; }
+/* messages rise above the selection bar instead of covering it */
+#bar:not([hidden]) ~ #toast { bottom: 9.2em; }
+.setpage .toast { bottom: 0.8em; }
+/* which Tabaton this is, at the very bottom of Settings */
+.verline { margin: 1.4em 0 0.2em; padding-top: 0.6em; border-top: 1px solid var(--line); text-align: center;
+  color: var(--muted); font-size: .85em; }
+
+/* ---------- sheets: settings and tips ---------- */
+.sheet { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.35); display: flex;
+  align-items: flex-start; justify-content: center; padding: 1em 0.8em; overflow: auto; }
+.sheetbox { background: var(--menu); color: var(--fg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 0.8em 1em 1em; width: 100%; max-width: 34em; box-sizing: border-box; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.sheethead { display: flex; align-items: center; justify-content: space-between; }
+.sheethead h2 { font-size: 1.15em; margin: 0; }
+.sheethead button { background: transparent; font-size: 1.3em; padding: 0 0.3em; }
+.sheetbox h3 { font-size: 1em; margin: 0.9em 0 0.3em; }
+.sheetbox ul { margin: 0; padding-left: 1.2em; }
+.sheetbox li { margin: 0.25em 0; line-height: 1.4; }
+.opt { display: flex; align-items: center; gap: 0.5em; margin: 0.35em 0; }
+.opt.sub { padding-left: 1.6em; }
+.opt .grow { flex: 1; min-width: 0; }
+.opt input[type=checkbox] { margin: 0; width: 1.05em; height: 1.05em; }
+.opt input[type=color] { width: 2.4em; height: 1.8em; padding: 0.1em; cursor: pointer; }
+.opt .num { min-width: 3em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* air between the frame and the background, so the opacity clearly belongs to the background */
+.sample { color: var(--muted); }
+.samplev { color: var(--fg); background: var(--hover); border-radius: 5px; padding: 0.05em 0.45em; font-variant-numeric: tabular-nums; }
+.samplev.none { color: var(--muted); font-style: italic; }
+
+/* ---------- search results ---------- */
+/* the matching part of a name pulses: darker, bolder, a touch larger; drawn over the text,
+   so nothing around it moves */
+mark.hit { display: inline-block; background: none; color: inherit; transform-origin: center bottom;
+  animation: hitpulse 1s ease-in-out infinite; }
+@keyframes hitpulse {
+  0%, 100% { transform: scale(1); -webkit-text-stroke: 0 currentColor; }
+  50% { transform: scale(1.1); -webkit-text-stroke: 0.45px currentColor; }
+}
+.tab mark.hit { color: var(--fg); }
+/* a tab found inside its page or by its address: a dark frame fades in and out */
+.tab.hitframe::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--fg); border-radius: 5px;
+  pointer-events: none; animation: hitframe 1s ease-in-out infinite; }
+@keyframes hitframe { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  mark.hit { animation: none; -webkit-text-stroke: 0.45px currentColor; }
+  .tab.hitframe::after { animation: none; opacity: 0.6; }
+}
+
+/* ---------- small forms in the place of a menu (import choices; features use them too) ---------- */
+.formbox { padding: 0.5em 0.7em 0.6em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55em; }
+.formhead { font-weight: 600; }
+.formsub { color: var(--muted); font-size: .85em; margin-top: -0.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.importask { min-width: 15em; }
+.importask .importbtn { width: 100%; text-align: left; padding: 0.45em 0.7em; }
+/* the way back to all tabs from a view of a feature (sound, bookmarks): the Tabaton T in white on
+   grey, no wider than the buttons next to it, so nothing moves when it swaps in */
+.tlogo { display: none; width: 1.2em; height: 1.2em; }

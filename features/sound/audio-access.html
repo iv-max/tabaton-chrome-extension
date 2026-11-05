@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Show your sound devices</title>
+<link rel="stylesheet" href="../../core/panel.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="setpage">
+  <main class="sheetbox">
+    <div class="sheethead"><h2>Show your sound devices</h2></div>
+    <p>Chrome tells an extension the names of your speakers and headphones only after it is allowed to use the microphone.
+       Nothing is listened to or recorded: the access is closed right away, it is only for the list of devices.</p>
+    <p><button id="allow" type="button">Allow and show devices</button></p>
+    <p id="msg" class="sample"></p>
+  </main>
+  <script src="audio-access.js"></script>
+</body>
+</html>

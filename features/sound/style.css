@@ -1,0 +1,143 @@
+/* ---------- the sound view ---------- */
+/* the ♪ button wears the sound colour; it pulses gently, once every two seconds, while any
+   tab's sound differs from the default */
+#soundBtn .notesvg { color: var(--sound, #ff7f50); transform-origin: center; }
+body.audioview #soundBtn { background: #80868b; color: #fff; }
+body.audioview #soundBtn .notesvg { display: none; }
+body.audioview #soundBtn .tlogo { display: block; }
+#soundBtn.changed .notesvg, .sndfold.changed svg { animation: notepulse 2s ease-in-out infinite; }
+@keyframes notepulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.22); } }
+/* the faded sound colour says at a glance that this is the other view */
+body.audioview, body.audioview header { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
+/* and its buttons wear an even fainter pink (the colour a tab row gets under the pointer); only
+   the grey T back to the tabs and a pressed Bypass keep their own colours */
+:root { --sound-soft: color-mix(in srgb, var(--sound, #ff7f50) 6.5%, var(--bg)); }
+body.audioview header .ico:not(#soundBtn), body.audioview .sndtop { background: var(--sound-soft); color: var(--fg); }
+body.audioview #show, body.audioview #contentBtn { display: none !important; }
+/* with the window filter gone, the buttons go to the right edge */
+body.audioview .toolbar { justify-content: flex-end; }
+/* every button up here is the same height, the A− / A+ height */
+header .toolbar > button, header .sndtools > button, header .toolbar > select { height: 2.15em; box-sizing: border-box; }
+/* the sound buttons sit on their own row, only in the sound view */
+.sndtools { display: none; gap: 0.3em; margin-top: 0.35em; align-items: center; }
+body.audioview .sndtools { display: flex; }
+.sndtop { flex: 1; min-width: 0; justify-content: center; background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.sndtools .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.sndtools button:disabled { opacity: .4; cursor: default; }
+#sndBypass[aria-pressed=false] { opacity: .55; }
+#sndBypass[aria-pressed=true] { background: var(--sound, #ff7f50); color: #fff; opacity: 1; font-weight: 600; }
+.soundempty { padding: 1.2em 0.5em; text-align: center; }
+
+/* a tab keeps the same place folded or open: the frame and its room are there all the time,
+   only invisible while folded, so opening it moves nothing in its row */
+.sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
+.sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
+/* a folded tab under the pointer: a lighter shade of the background around it */
+.sndbox:not(.open) > .sndrow:hover { background: var(--sound-soft); }
+/* an open tab: its title on that same faint pink across the whole width of its box (the row reaches
+   out over the box's sides and keeps its content where it was), set apart from the settings by a line */
+.sndbox.open > .sndrow { margin: 0 -0.45em; padding-left: calc(0.35em + 0.45em); padding-right: calc(0.35em + 0.45em);
+  border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--line); background: var(--sound-soft); padding-bottom: 0.45em; }
+.sndbox.open > .sndrow:hover { background: var(--sound-soft); }
+/* the time: on hover, or always (Settings › Sound menu) */
+.sndtime { flex: none; display: none; font-size: .8em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sndrow:hover .sndtime, body.timealways .sndtime { display: inline; }
+/* progress: a thin line along the bottom of the row, thicker under the pointer; click or drag to move */
+.sndrow { position: relative; }
+.progbar { display: block; position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
+  cursor: pointer; touch-action: none; }
+.progbar .progfill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--sound, #ff7f50); }
+.sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
+.sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
+/* previous, back 10, the time played of the whole, forward 10, next; speed */
+.sndclock { flex: none; min-width: 5.6em; padding: 0 0.2em; text-align: center; font-size: .82em; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sndclock.live { color: var(--sound, #ff7f50); font-weight: 600; }
+.sndbtns { gap: 0.2em; flex-wrap: wrap; row-gap: 0.25em; }
+/* previous, back 10, the time, forward 10, next and the speed keep to one line at the panel's
+   narrowest: past the width they need (about 18.4 of their own em) they stop growing */
+.sndctl .sndbtns { font-size: min(1em, calc((100vw - 5.4em - 2px) / 18.4)); }
+.sndctrl { flex: none; width: 1.8em; height: 1.8em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--fg); border-radius: 6px; }
+.sndctrl svg { width: 1.2em; height: 1.2em; }
+.sndctrl:hover:not(:disabled) { background: var(--hover); filter: none; }
+.sndctrl:disabled { opacity: .3; cursor: default; }
+.sndspeed { flex: none; padding: 0.05em 0.1em; font-size: .85em; }
+.sndlabel.small { min-width: 0; color: var(--muted); font-size: .9em; }
+#sndPlayAll svg { width: 1.05em; height: 1.05em; }
+body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
+.sndrow { gap: 0.45em; padding: 0.3em 0.35em; }
+.sndrow img { width: 1.1em; height: 1.1em; flex: none; }
+.sndrow .text { flex: 1; min-width: 0; }
+.sndrow .tname { display: block; }
+.sndfold { padding: 0; background: transparent; color: var(--muted); align-self: center; height: auto; }
+.sndfold.note { color: var(--sound, #ff7f50); }
+.chev.note.open svg { transform: none; }
+.sndduck { flex: none; display: inline-flex; color: var(--sound, #ff7f50); }
+.sndduck svg { width: 1.05em; height: 1.05em; }
+/* play/pause: round and outlined, like a player's button */
+.sndplay { flex: none; width: 1.9em; height: 1.9em; padding: 0; border-radius: 50%; border: 1.5px solid currentColor;
+  background: transparent; color: var(--fg); display: inline-flex; align-items: center; justify-content: center; }
+.sndplay svg { width: 0.95em; height: 0.95em; }
+.sndplay.playing { color: var(--sound, #ff7f50); }
+.sndplay:hover { background: var(--hover); filter: none; }
+.sndplay.none { border: 0; }
+/* four corners: the video fills its tab; grey and only while the pointer is on the row, black while on */
+.sndfull { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--muted); border-radius: 5px; visibility: hidden; }
+.sndfull svg { width: 1.05em; height: 1.05em; }
+.sndrow:hover .sndfull:not(.none), .sndfull.on { visibility: visible; }
+.sndfull.on { color: var(--fg); }
+.sndfull:hover { background: var(--hover); filter: none; }
+/* S: solo; lit and pulsing while on */
+.sndsolo { flex: none; width: 1.6em; height: 1.6em; padding: 0; border-radius: 5px; border: 1.5px solid var(--line);
+  background: transparent; color: var(--muted); font-weight: 700; font-size: .85em; }
+.sndsolo.on { background: var(--sound, #ff7f50); border-color: var(--sound, #ff7f50); color: #fff; animation: notepulse 2s ease-in-out infinite; }
+.sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
+.sndx { opacity: .7; }
+.sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
+.sndopt, .sndbypass, .sndducker { margin: 0.35em 0; }
+.sndlabel { min-width: 4.6em; }
+/* a checkbox and its words sit on the same middle line */
+.sndcheck { display: inline-flex; align-items: center; gap: 0.4em; flex: none; }
+.sndcheck input { margin: 0; }
+.sndicon { display: inline-flex; color: var(--sound, #ff7f50); }
+.sndicon svg { width: 1.1em; height: 1.1em; }
+.sndaside { color: var(--muted); font-size: .85em; margin-left: 0.4em; }
+.snddimlabel { margin-left: 0.6em; color: var(--muted); white-space: nowrap; }
+.sndducker input[type=range] { min-width: 4.5em; }
+.sndctl .num.dimval { min-width: 1em; }
+/* thin tracks, filled in the sound colour up to a small round knob */
+.sndrange { -webkit-appearance: none; appearance: none; height: 1.1em; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; }
+.sndrange::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, var(--sound, #ff7f50) var(--p, 0%), var(--line) var(--p, 0%)); }
+.sndrange::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.85em; height: 0.85em; margin-top: calc(1.5px - 0.425em);
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--sound, #ff7f50); box-sizing: border-box; }
+.sndrange:disabled { cursor: default; }
+.sndrange:disabled::-webkit-slider-runnable-track { background: var(--line); }
+.sndrange:disabled::-webkit-slider-thumb { border-color: var(--muted); }
+.sndrange:focus-visible { outline: none; }
+.sndrange:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+/* the keys Chrome wants pressed, right under the tab's Bypass */
+.sndcall { margin: 0.3em 0 0.4em; padding: 0.5em 0.7em; border-radius: 6px; background: var(--sound-bg, #fff2ec);
+  border: 1px solid var(--sound, #ff7f50); line-height: 1.35; }
+.sndcall strong { display: block; margin-bottom: 0.15em; }
+.sndroute { position: relative; }
+.sndroute.asleep > .opt { opacity: .4; }
+/* sleeping controls: one press on them is the same as unticking Bypass */
+.sndroute.asleep, .sndroute.asleep * { cursor: pointer; }
+/* the bar at the bottom: a message about a tab, and what the control under the pointer does */
+.soundbar { position: fixed; left: 0.6em; right: 0.6em; bottom: 2.6em; z-index: 10; padding: 0.5em 0.7em; border-radius: 8px;
+  background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); font-size: .92em; }
+.soundnotice { display: flex; gap: 0.5em; align-items: flex-start; }
+.soundnotice > span:first-child { flex: 1; }
+.soundnotebtns { display: inline-flex; gap: 0.3em; flex: none; }
+.soundnotebtns button { padding: 0.1em 0.5em; }
+.soundhint { color: var(--muted); }
+.soundhint:empty { display: none; }
+.soundnotice:not([hidden]) + .soundhint:not(:empty) { margin-top: 0.4em; padding-top: 0.4em; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { #soundBtn.changed .notesvg, .sndfold.changed svg, .sndsolo.on { animation: none; } }
+
+body .sndbox > .sndrow { padding-top: 0.3em; padding-bottom: 0.3em; padding-left: 0.35em; padding-right: 0.35em; }
+body .sndbox.open > .sndrow { padding-left: 0.8em; padding-right: 0.8em; padding-bottom: 0.45em; }
+body.audioview .foot { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }

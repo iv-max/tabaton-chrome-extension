@@ -1,0 +1,9 @@
+{
+  "name": "tabaton",
+  "private": true,
+  "description": "Tabaton: windows, tab groups and tabs in Chrome's side panel",
+  "scripts": {
+    "test": "cd tests && npm test",
+    "build:store": "node tools/build-store.mjs"
+  }
+}

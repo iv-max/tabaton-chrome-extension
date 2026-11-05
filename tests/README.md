@@ -39,6 +39,7 @@ Screenshots for looking at by eye are saved in `tests/output`.
 | `search-history-and-settings.test.mjs` | Recent searches (a click beside the list only closes it), the go-to dot on folded windows and groups, the speaker left of a playing tab's icon, the Settings sections and rows, the Settings window glued to the panel |
 | `video-and-reload.test.mjs` | Full tab (a video stretched over its own tab, back with the button or Esc), a sound tab's row staying put when it opens, Auto-reload: the form, the green mark and its time, the × that stops it, the random timing rule |
 | `bottom-line-bookmarks-and-player.test.mjs` | The line at the bottom (counts, memory, the speedometer and the load), B and the bookmarks view, the Add Bookmarks button setting, bigger tab buttons, a drag held over a folded window opening it, the Merge label above the header, the player in the sound view (time, progress, ±10 s, speed, next through the page's media key, volume on Bypass), the play/pause for everything, Show time always |
+| `store-build.test.mjs` | The store build: store 1.0.0 (the core alone) passes the build's checks, asks only for the core's permissions, runs on its own (tree, search, closed lists, a tab's menu) with no B, ♪, speedometer, Settings, auto-reload or memory; with every feature on it asks for the same permissions as the repository; a build that would add an install warning is refused |
 | `bookmarks-drag-and-look.test.mjs` | Bookmarks dragged to a spot, into a folder and into a top folder (several picked at once too), a folded folder opening under a held drag, a folder never going into itself, the trash can with Undo, Delete, the Tabaton T in place of B and ♪, the faint pink sound view buttons, Settings › Bookmarks (background, opacity) and the version line |
 | `lib.mjs` | Shared setup: test page server, Chromium with the extension, the Settings page, PASS and FAIL |
 | `site/` | The test pages. `heavy.html` holds about 160 MB of script memory, `media.html` plays a quiet tone (`?paused` stops it after a moment), `stuck.html?stuck` keeps its page busy for a minute, `video.html` plays a small video drawn on the page, `long.html` a 30-second tone with its own "next" media key |
@@ -48,5 +49,5 @@ prompt, which a test browser cannot give, so that part is checked by hand.
 
 ## Before publishing to the Chrome Web Store
 
-Chrome ignores this folder when the extension runs. For the store upload, zip the extension
-without `tests`.
+Chrome ignores this folder when the extension runs. The store upload is made by
+`node tools/build-store.mjs` (see the README one folder up), not by zipping this folder.

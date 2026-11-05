@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Tabaton</title>
-<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="core/panel.css">
+<link rel="stylesheet" href="features/layouts/style.css">
+<link rel="stylesheet" href="features/closedView/style.css">
+<link rel="stylesheet" href="features/reload/style.css">
+<link rel="stylesheet" href="features/bookmarks/style.css">
+<link rel="stylesheet" href="features/sound/style.css">
+<link rel="stylesheet" href="features/memory/style.css">
 </head>
 <body>
   <header>
@@ -29,18 +35,23 @@
       </button>
       <button id="zoomOut" class="ico" aria-label="Smaller" title="Smaller">A−</button>
       <button id="zoomIn" class="ico" aria-label="Larger" title="Larger">A+</button>
+      <!-- @feature bookmarks -->
       <button id="bmBtn" class="ico" aria-pressed="false" aria-label="Bookmarks" title="Bookmarks: Chrome's own, to open from here">
         <span class="blabel">B</span>
         <!-- in the bookmarks view: the Tabaton T, back to all tabs -->
         <svg class="tlogo" viewBox="1.7 2 12.6 12.6" aria-hidden="true"><path d="M2.2 7.2C3 7.2 3.4 6.8 3.4 6.1V4.6C3.4 3.6 4 3 5 3h6c1 0 1.6.6 1.6 1.6v1.5c0 .7.4 1.1 1.2 1.1z" fill="currentColor"/><path d="M7.3 7.2h1.4l.2 3.4H7.1z" fill="currentColor"/><circle cx="8" cy="11.8" r="1.8" fill="currentColor"/></svg>
       </button>
+      <!-- @end -->
+      <!-- @feature sound -->
       <button id="soundBtn" class="ico" aria-pressed="false" aria-label="Sound view" title="Sound: tabs that play, or hold paused audio or video">
         <svg class="notesvg" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="4.4" cy="12.4" rx="2" ry="1.6" fill="currentColor"/><ellipse cx="11.4" cy="10.8" rx="2" ry="1.6" fill="currentColor"/></svg>
         <!-- in the sound view: the Tabaton T, back to all tabs -->
         <svg class="tlogo tlabel" viewBox="1.7 2 12.6 12.6" aria-hidden="true"><path d="M2.2 7.2C3 7.2 3.4 6.8 3.4 6.1V4.6C3.4 3.6 4 3 5 3h6c1 0 1.6.6 1.6 1.6v1.5c0 .7.4 1.1 1.2 1.1z" fill="currentColor"/><path d="M7.3 7.2h1.4l.2 3.4H7.1z" fill="currentColor"/><circle cx="8" cy="11.8" r="1.8" fill="currentColor"/></svg>
       </button>
+      <!-- @end -->
       <button id="moreBtn" class="ico" aria-label="More actions" title="More actions">⋯</button>
     </div>
+    <!-- @feature sound -->
     <!-- the sound view's own buttons, on a row of their own -->
     <div class="sndtools">
       <button id="sndPlayAll" class="ico" type="button" title="Pause everything that plays" aria-label="Pause everything that plays"></button>
@@ -53,6 +64,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.3" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">S</text><path d="M2.5 2.5l11 11" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
+    <!-- @end -->
   </header>
   <main>
     <div id="list"></div>
@@ -60,10 +72,13 @@
   <!-- the counts at the very bottom; the speedometer adds the load -->
   <footer id="foot" class="foot">
     <span id="stats" class="stats"></span>
+    <!-- @feature memory -->
     <button id="perfBtn" class="ico" aria-pressed="false" aria-label="Show the load" title="Show the load: CPU of the computer and of the tabs, every 5 s">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 11l2.6-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="1.1" fill="currentColor"/></svg>
     </button>
+    <!-- @end -->
   </footer>
+  <!-- @feature sound -->
   <div id="soundBar" class="soundbar" hidden>
     <div class="soundnotice" hidden>
       <span id="soundNote"></span>
@@ -71,6 +86,7 @@
     </div>
     <div id="soundHint" class="soundhint"></div>
   </div>
+  <!-- @end -->
   <div id="bar" class="bar" hidden>
     <div id="barText" class="bartext"></div>
     <div class="barbtns">
@@ -104,11 +120,14 @@
       <h3>Recently closed</h3>
       <ul>
         <li>Under the line, Recently closed holds windows, groups, tabs and sessions. Sessions: the windows that were open when Chrome last closed, to bring back in one go. Windows Chrome reopens by itself are recognised and do not show up a second time.</li>
+        <!-- @feature closedView -->
         <li>Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs.</li>
+        <!-- @end -->
         <li>Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead.</li>
         <li>Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list.</li>
         <li>A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab.</li>
       </ul>
+      <!-- @feature memory -->
       <h3>Memory and CPU</h3>
       <ul>
         <li>Counters read tabs, groups, memory: 16t/2g/0.3G. G is memory in gigabytes: 0.1G is about 100 MB, refreshed every 30 seconds. Settings, in the ⋯ menu, choose which counters to show.</li>
@@ -116,6 +135,8 @@
         <li>A tab's memory counts its scripts, pictures, video and the page itself. Tabs you have not looked at for a while are checked every few minutes, sleeping tabs not at all, so 100 tabs cost the computer next to nothing.</li>
         <li>With the memory alert on, a tab over the limit pulses red, and so do its group and window, so the heavy tab is easy to track down.</li>
       </ul>
+      <!-- @end -->
+      <!-- @feature sound -->
       <h3>Sound (♪)</h3>
       <ul>
         <li>♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal.</li>
@@ -128,22 +149,33 @@
         <li>S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again.</li>
         <li>The second row: the first button pauses everything that plays, and pressed again plays the same tabs again. Default puts every tab back to normal, Bypass sends them all straight to the system, the crossed duck removes all duckers, the crossed S takes every S off. Double-click Volume, Balance or Device to reset it.</li>
       </ul>
+      <!-- @end -->
+      <!-- @feature backup -->
       <h3>Backup</h3>
       <ul>
         <li>Settings › Automatic backup saves the same file as "Export session to file" into a folder in Downloads every few minutes, only when something changed, and keeps fewer files for older days.</li>
       </ul>
+      <!-- @end -->
       <h3>Look</h3>
       <ul>
+        <!-- @feature colors -->
         <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
         <li>Styles: Default, Chrome default (follows light and dark mode) and Chrome current (the same look in a colour you pick). Below them, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
+        <!-- @end -->
+        <!-- @feature styles -->
         <li>Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them).</li>
+        <!-- @end -->
+        <!-- @feature bookmarks -->
         <li>B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks). A click opens one in this window; search looks through them. The Tabaton T in its place takes you back.</li>
         <li>Bookmarks and folders can be dragged: between rows to move them there, onto the middle of a folder to put them inside. Hold over a folded folder and it opens. Cmd or Ctrl and click picks several bookmarks, Shift and click a range; they move, open or go together. The trash can on a row deletes it, with Undo for a few seconds.</li>
+        <!-- @end -->
       </ul>
       <h3>Search and size</h3>
       <ul>
         <li>The Content button also searches the text inside open pages.</li>
+        <!-- @feature reload -->
         <li>Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed. Hover the green sign on the tab for the time left; its × stops it.</li>
+        <!-- @end -->
         <li>While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside.</li>
         <li>Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it.</li>
         <li>In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame.</li>
@@ -154,21 +186,31 @@
   <div id="toast" class="toast" role="status" hidden></div>
   <input id="importFile" type="file" accept="application/json,.json" hidden>
   <!-- one scope shared by plain scripts, loaded in this order; main.js starts everything -->
-  <script src="js/core.js"></script>
-  <script src="js/pieces.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/search.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/fold.js"></script>
-  <script src="js/closed.js"></script>
-  <script src="js/drag.js"></script>
-  <script src="js/menu.js"></script>
-  <script src="js/actions.js"></script>
-  <script src="js/perf.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/sound.js"></script>
-  <script src="js/autoreload.js"></script>
-  <script src="js/bookmarks.js"></script>
-  <script src="js/main.js"></script>
+  <script src="core/core.js"></script>
+  <script src="core/pieces.js"></script>
+  <script src="core/data.js"></script>
+  <script src="core/search.js"></script>
+  <script src="core/render.js"></script>
+  <script src="core/fold.js"></script>
+  <script src="core/closed.js"></script>
+  <script src="core/drag.js"></script>
+  <script src="core/menu.js"></script>
+  <script src="core/actions.js"></script>
+  <script src="core/counts.js"></script>
+  <script src="core/settings.js"></script>
+  <!-- the features: each folder in features/ is one; a store build keeps only those it ships -->
+  <script src="features/colors/colors.js"></script>
+  <script src="features/colors/panel.js"></script>
+  <script src="features/layouts/panel.js"></script>
+  <script src="features/styles/styles.js"></script>
+  <script src="features/styles/panel.js"></script>
+  <script src="features/closedView/panel.js"></script>
+  <script src="features/backup/panel.js"></script>
+  <script src="features/reload/panel.js"></script>
+  <script src="features/bookmarks/panel.js"></script>
+  <script src="features/sound/panel.js"></script>
+  <script src="features/memory/panel.js"></script>
+  <!-- last: starts everything -->
+  <script src="core/main.js"></script>
 </body>
 </html>

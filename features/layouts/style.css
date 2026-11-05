@@ -1,0 +1,41 @@
+/* ---------- layouts: Compact and Edge to edge (Classic is everything above) ---------- */
+body.lay-compact header, body.lay-edge header { padding: 0.45em 0.4em; }
+body.lay-compact .toolbar, body.lay-edge .toolbar { margin-top: 0.35em; gap: 0.2em; }
+body.lay-compact main { padding: 0.3em 0.25em 6.5em; }
+body.lay-compact .row { padding: 0.25em 0.3em; }
+body.lay-compact .wbox { margin-bottom: 0.3em; border-radius: 7px; }
+body.lay-compact .whead { padding: 0.4em 0.3em; }
+body.lay-compact .inner { padding: 0.1em; }
+body.lay-compact .gbox { margin: 0.15em 0; border-radius: 7px; }
+body.lay-compact .tab { padding: 0.15em 0.25em 0.15em 1.05em; gap: 0.4em; }
+body.lay-compact .dropstrip { height: 0.4em; }
+
+/* edge to edge: no outer margin; a window is a stripe down its left side and a line under it */
+body.lay-edge main { padding: 0 0 6.5em; }
+body.lay-edge .row { padding: 0.25em 0.3em; }
+body.lay-edge .wbox, body.lay-edge .wbox.open { margin: 0; border-radius: 0; border-width: 0 0 1px 3px;
+  border-color: var(--line); border-left-color: var(--wline); }
+body.lay-edge .winbox, body.lay-edge .winbox.open { border-left-color: var(--win-frame, var(--wline)); }
+body.lay-edge .wbox > .whead, body.lay-edge .wbox.open > .whead { margin: 0; border-radius: 0; }
+body.lay-edge .whead { padding: 0.4em 0.35em 0.4em 0.2em; }
+body.lay-edge .inner { padding: 0.1em 0; }
+body.lay-edge .secsep { margin: 0.8em 0 0; }
+body.lay-edge .secbox { margin-top: 0; }
+body.lay-edge .tab { padding: 0.15em 0.3em 0.15em 0.95em; gap: 0.4em; border-radius: 0; }
+body.lay-edge .dropstrip { height: 0.4em; }
+/* a group: a stripe of its colour down the left of its tabs, its name in a label of that colour */
+body.lay-edge .gbox, body.lay-edge .gbox.open { margin: 0.1em 0 0.1em 0.3em; border-width: 0 0 0 3px;
+  border-color: var(--gc); border-radius: 0; }
+body.lay-edge .gbox > .ghead, body.lay-edge .gbox.open > .ghead { margin: 0; border-radius: 0;
+  background: transparent !important; color: var(--fg); padding: 0.2em 0.3em 0.2em 0.15em; }
+body.lay-edge .gbox > .ghead:hover { background: var(--hover) !important; filter: none; }
+body.lay-edge .gbox > .inner { border-radius: 0; }
+body.lay-edge .ghead .name { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 0 0.45em;
+  border-radius: 4px; background: var(--gc); color: #fff; }
+body.lay-edge .ghead.dark .name { color: #202124; }
+body.lay-edge .ghead.closed .name { background: transparent; color: var(--muted); padding: 0; }
+body.lay-edge .ghead .chev { color: var(--muted); opacity: 1; }
+body.lay-edge .ghead > .actions { background: var(--hover); }
+body.lay-edge .ghead .alarm { animation-name: alarm; }
+body.lay-edge .closedhead { margin: 0.5em 0.5em 0.3em; }
+body.lay-compact .tabsound, body.lay-edge .tabsound { font-size: .7em; left: 0.05em; }

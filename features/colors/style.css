@@ -1,0 +1,72 @@
+/* ---------- the Settings window ---------- */
+body.setpage { background: var(--menu); }
+.setpage .sheetbox { max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 0.8em 1em 1.6em; }
+.setpage h2.part { font-size: 1.05em; margin: 1.5em 0 0.5em; padding-top: 0.9em; border-top: 1px solid var(--line); }
+/* rows that belong together sit close; sections get room between them */
+.setpage .opt { margin: 0.22em 0; min-height: 1.9em; }
+.setpage h3 { margin: 1.25em 0 0.3em; }
+/* the window's own background and its opacity stand a little apart from its frame and header */
+.setpage .opt.apart { margin-top: 1.1em; }
+.setpage h2.part + .opt, .setpage h2.part + .presets { margin-top: 0.4em; }
+.opt button { flex: none; }
+/* "Same as header" sits on the colour's own row; in a narrow window the right-hand part
+   moves under the name, still lined up on the right */
+.opt.wrap { flex-wrap: wrap; row-gap: 0.15em; }
+.opt.wrap > .grow { flex: 1 0 auto; }
+.opt .tail { display: inline-flex; align-items: center; gap: 0.5em; margin-left: auto; }
+.opt .link { display: inline-flex; align-items: center; gap: 0.3em; color: var(--muted); font-size: .92em; white-space: nowrap; cursor: pointer; }
+.opt .link input { margin: 0; }
+.opt button.step { width: 1.9em; padding: 0.15em 0; font-size: 1.05em; line-height: 1.3; }
+.opt .step + .num, .opt .num + .step { margin-left: -0.2em; }
+.opt #setFontVal, .opt #setLhVal, .opt #setLwVal, .opt #setLhsVal { min-width: 2.8em; text-align: center; color: var(--fg); }
+/* the backup rows: more air between them */
+.setpage .roomy .opt { margin: 0.5em 0; }
+.setpage .roomy .opt.sub + .opt.sub { margin-top: 0.55em; }
+.opt input[type=color]:disabled, .opt button:disabled { opacity: .4; cursor: default; }
+.seg { display: flex; gap: 0.3em; }
+.seg button { flex: 1; }
+.seg button[aria-checked=true], .presets button.on { background: var(--sel); color: var(--accent); font-weight: 600; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; }
+/* Default, Chrome default, Chrome current and the colour stay on one line: past the width they
+   need (about 25.8 of their own em) their text stops growing */
+.setpage .presets { font-size: min(1em, calc((100vw - 2.2em - 2px) / 25.8)); }
+.seedwrap { display: inline-flex; align-items: center; gap: 0.25em; }
+.seedwrap input[type=color] { width: 2em; height: 1.8em; padding: 0.1em; cursor: pointer; }
+/* five style slots: "Slot 1"… on top, light blue when it holds a style and faded while empty;
+   below, save on the left and apply on the right */
+.slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4em; margin: 0.6em 0 0.2em; }
+.slot { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.9em 1.9em;
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.slot.empty { border-style: dashed; }
+.slot.current { border: 2px solid var(--accent); }
+.slot button { display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 0;
+  background: transparent; color: var(--fg); border-top: 1px solid var(--line); }
+.slot button + button { border-left: 1px solid var(--line); }
+.slot button:hover:not(:disabled) { background: var(--hover); filter: none; }
+.slot button:disabled { opacity: .3; cursor: default; }
+.slot svg { width: 1.1em; height: 1.1em; }
+.slotname { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; justify-content: center; font-size: .85em;
+  white-space: nowrap; overflow: hidden; pointer-events: none; }
+.slot.saved .slotname { background: var(--sel); color: var(--accent); font-weight: 600; }
+.slot.empty .slotname { color: var(--muted); opacity: .6; }
+
+/* ---------- Settings: a colour row with its opacity in it, thin flat sliders ---------- */
+.opt.crow .lbl { flex: none; }
+.opt.crow .alpha { flex: 1; min-width: 3em; margin-left: 0.9em; }
+.opt.crow .num { min-width: 2.6em; }
+.opt.tree .branch { flex: none; width: 0.8em; height: 1.05em; margin: -0.55em 0 0 0.4em; align-self: flex-start;
+  border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); border-bottom-left-radius: 3px; opacity: .7; }
+.opt.tree .lbl { flex: none; }
+.setpage input[type=range] { -webkit-appearance: none; appearance: none; height: 1.2em; padding: 0; margin-top: 0; margin-bottom: 0;
+  border: 0; background: transparent; cursor: pointer; }
+.setpage input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, var(--muted) var(--p, 0%), var(--line) var(--p, 0%)); }
+.setpage input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.9em; height: 0.9em;
+  margin-top: calc(1.5px - 0.45em); border-radius: 50%; background: var(--menu); border: 2px solid var(--muted); box-sizing: border-box; }
+.setpage input[type=range]:hover::-webkit-slider-thumb { border-color: var(--fg); }
+.setpage input[type=range]:disabled { cursor: default; opacity: .45; }
+.setpage input[type=range]:focus-visible { outline: none; }
+.setpage input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+/* what a slider is, over the pointer */
+.tipfloat { position: fixed; z-index: 40; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; white-space: nowrap;
+  padding: 0.15em 0.5em; border-radius: 5px; background: var(--fg); color: var(--bg); font-size: .85em; }

@@ -179,7 +179,8 @@ const parts = await sp.evaluate(() => {
 });
 ok('Settings: a Bookmarks part under the Sound menu, with the B checkbox and Background, opacity, colour', JSON.stringify(parts.parts.slice(-2)) === '["Sound menu","Bookmarks"]' &&
   parts.after[0] === 'setBmButton' && parts.after[1] === 'setBmAlpha', JSON.stringify(parts));
-ok('  ...and at the very bottom, which version this is', parts.last === 'setVersion' && parts.version === 'Tabaton, version 1.35', parts.version);
+const version = await panel.evaluate(() => chrome.runtime.getManifest().version);
+ok('  ...and at the very bottom, which version this is', parts.last === 'setVersion' && parts.version === 'Tabaton, version ' + version, parts.version);
 const bg = () => panel.evaluate(() => getComputedStyle(document.querySelector('.bmrow:not(.selected)')).backgroundColor);
 ok('  ...the default: a faint warm grey', (await bg()) === 'rgb(241, 238, 234)', await bg());
 await sp.evaluate(() => { const r = document.getElementById('setBmAlpha'); r.value = '50'; r.dispatchEvent(new Event('input', { bubbles: true })); });

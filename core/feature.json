@@ -1,0 +1,29 @@
+{
+  "id": "core",
+  "name": "Core: windows, groups and tabs",
+  "store": "1.0.0",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "sidePanel",
+    "favicon",
+    "bookmarks",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "uses": {
+    "tabs": "chrome.tabs",
+    "tabGroups": "chrome.tabGroups",
+    "storage": "chrome.storage",
+    "sidePanel": "side_panel",
+    "favicon": "/_favicon/",
+    "bookmarks": "chrome.bookmarks",
+    "scripting": "chrome.scripting",
+    "<all_urls>": "chrome.scripting"
+  },
+  "symbols": [],
+  "optional_permissions": []
+}

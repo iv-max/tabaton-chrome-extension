@@ -1,0 +1,149 @@
+// constants, shared state and small helpers used everywhere
+
+const COLORS = { grey: '#5f6368', blue: '#1a73e8', red: '#d93025', yellow: '#f9ab00', green: '#188038',
+  pink: '#d01884', purple: '#a142f4', cyan: '#007b83', orange: '#fa903e' };
+const COLOR_NAMES = { grey: 'Grey', blue: 'Blue', red: 'Red', yellow: 'Yellow', green: 'Green',
+  pink: 'Pink', purple: 'Purple', cyan: 'Cyan', orange: 'Orange' };
+const BM_ROOT = 'Tab groups backup';
+const CHROME_HINT = 'This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes.';
+const DAY = 86400000;
+const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 13;
+const $ = (id) => document.getElementById(id);
+const isTmp = (uid) => uid.startsWith('tmp:');
+
+const ui = { query: '', show: 'all', expanded: new Set(), started: false,
+  zoom: ZOOM_DEFAULT, deep: false, perf: false, collapsedSecs: new Set(), audio: false, bookmarks: false };
+const deep = { query: '', ids: new Set(), scanned: 0, total: 0, running: false };
+
+// what the person chose in Settings; an empty colour means the theme's own
+const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, showTabs: true, showMem: true,
+  memAlert: false, memAlertMb: 500, layout: 'classic',
+  panelBg: '#808080', panelAlpha: 0, btnBg: '', btnLink: false,
+  frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
+  groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
+  chromeMode: 'off', chromeSeed: '#1a73e8',
+  soundColor: '#ff7f50', soundHints: true, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmAlpha: 100, bmButton: true,
+  backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
+let settings = { ...DEFAULT_SETTINGS };
+
+// Features (in features/, one folder each) plug into the panel through these hooks; the core calls
+// the hooks and never a feature by name, so a feature left out of a build leaves nothing behind.
+//   view() → the nodes of a feature's own view while it is open (bookmarks, sound), else null
+//   selection() → { size, noun, open, del, clear } while that view has things picked, else null
+//   rendered() after every redraw · refreshed() after the numbers are fresh · visible() / hidden()
+//   tabMarks(t) / tabTail(t) → a node before / after a tab's buttons · tabMenu(t, ids) → menu items
+//   counts(kind, id) → nodes after a counter · foot() → { parts, tips } · footView() → its own line
+//   expandAll() / collapseAll() → true when a view handled it · moreMenu() → ⋯ items
+//   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()
+//   sessionChanged(changes) → session storage changed
+const hooks = {};
+function hook(name, fn) { (hooks[name] ||= []).push(fn); }
+function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }
+const sel = new Set();
+let lastTabClick = null;
+let rendered = [];
+let data = null;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+let toastTimer = null;
+function note(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 5000);
+}
+
+// a message with a way back: Undo next to it, for a few seconds longer than a plain message
+function noteUndo(msg, undo) {
+  const t = $('toast');
+  const b = el('button', 'toastbtn', 'Undo');
+  b.type = 'button';
+  b.onclick = () => { t.hidden = true; run(undo); };
+  t.replaceChildren(el('span', null, msg), b);
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 8000);
+}
+
+async function send(msg) {
+  const r = await chrome.runtime.sendMessage(msg);
+  if (r && r.error) throw new Error(r.error);
+  return r && r.result;
+}
+
+async function run(fn) {
+  try { await fn(); } catch (e) { note(e.message || String(e)); }
+  refresh(true);
+}
+
+function fade(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+}
+
+// dark text on light group colours
+function needsDarkText(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45;
+}
+
+// memory in gigabytes, the way every counter writes it: 0.12G
+function fmtMem(bytes) {
+  if (bytes == null) return '';
+  const g = bytes / 1073741824;
+  if (g >= 10) return g.toFixed(0) + 'G';
+  if (g >= 1) return g.toFixed(1) + 'G';
+  if (g >= 0.01) return g.toFixed(2) + 'G';
+  return g > 0 ? '<0.01G' : '0G';
+}
+
+// "16t/2g" from [groups, tabs]: tabs first, then groups, each only when Settings asks for it
+function counterBase([groups, tabs]) {
+  const parts = [];
+  if (tabs != null && settings.showTabs) parts.push(tabs + 't');
+  if (groups != null && settings.showGroups) parts.push(groups + 'g');
+  return parts.join('/');
+}
+
+
+// every short visit to a page goes through here: it does not wait for a page that is still
+// loading, and gives up after a moment, so one stuck tab can never hold up all the others; a
+// page that did not answer is left alone for half a minute (or until it loads again)
+const slowPages = new Map();   // tabId -> until when it is left alone
+// world 'MAIN' runs it in the page's own world, where a player's own commands (YouTube's) live
+function visitPage(target, func, args = [], ms = 2500, world) {
+  const id = target.tabId;
+  if ((slowPages.get(id) || 0) > Date.now()) return Promise.reject(new Error('The page is busy'));
+  let timer;
+  return Promise.race([
+    chrome.scripting.executeScript({ target, func, args, injectImmediately: true, ...(world ? { world } : {}) }),
+    new Promise((_, fail) => {
+      timer = setTimeout(() => { slowPages.set(id, Date.now() + 30000); fail(new Error('The page did not answer')); }, ms);
+    })
+  ]).then((r) => { slowPages.delete(id); return r; }).finally(() => clearTimeout(timer));
+}
+if (chrome.tabs && chrome.tabs.onUpdated) {
+  chrome.tabs.onUpdated.addListener((id, ch) => { if (ch.status === 'loading') slowPages.delete(id); });
+}
+
+// Pro: everyone has it for now. One place decides, so a paid version later only changes this
+// (the first install date is kept in storage as installedAt, so early users can keep Pro)
+const isPro = () => true;
+
+function applyZoom() { document.documentElement.style.fontSize = ui.zoom + 'px'; }
+async function setZoom(px) {
+  ui.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, px));
+  applyZoom();
+  await chrome.storage.local.set({ zoom: ui.zoom });
+}

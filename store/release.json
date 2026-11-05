@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "features": {
+    "colors": false,
+    "layouts": false,
+    "styles": false,
+    "closedView": false,
+    "backup": false,
+    "reload": false,
+    "bookmarks": false,
+    "sound": false,
+    "memory": false
+  }
+}
