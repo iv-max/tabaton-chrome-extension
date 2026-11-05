@@ -74,6 +74,8 @@ function cut(text) {
     new RegExp(`^[ \\t]*/\\* @feature (?:${offRe}) \\*/[^\\n]*\\n[\\s\\S]*?^[ \\t]*/\\* @end \\*/[^\\n]*\\n`, 'gm')
   ];
   for (const re of blocks) text = text.replace(re, '');
+  // a heading whose whole list was cut goes too
+  text = text.replace(/^[ \t]*<h3>[^<]*<\/h3>\s*<ul>\s*<\/ul>[^\n]*\n/gm, '');
   // lines that load a left-out feature's files (script and link tags)
   text = text.replace(new RegExp(`^[^\\n]*["']features/(?:${offRe})/[^\\n]*\\n`, 'gm'), (line) =>
     (/importScripts/.test(line) ? line : ''));

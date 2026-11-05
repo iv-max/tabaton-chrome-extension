@@ -32,7 +32,7 @@ const foot = await panel.evaluate(() => {
 ok('the counts sit at the very bottom: windows, groups, tabs, then the memory', foot.atBottom &&
   /^Windows 2 · Groups 1 · Tabs \d+ · RAM [\d.]+ of [\d.]+G/.test(foot.text) && !/open|closed/.test(foot.text), foot.text);
 ok('  ...the speedometer is at its end; B takes its old place up top', foot.speedo &&
-  foot.bar.indexOf('bmBtn') === foot.bar.indexOf('zoomIn') + 1 && !foot.bar.includes('perfBtn'), JSON.stringify(foot.bar));
+  foot.bar.indexOf('bmBtn') > foot.bar.indexOf('zoomIn') && foot.bar.indexOf('bmBtn') < foot.bar.indexOf('soundBtn') && !foot.bar.includes('perfBtn'), JSON.stringify(foot.bar));
 await panel.click('#perfBtn');
 await wait(6000);
 const load = await panel.evaluate(() => document.getElementById('stats').textContent);

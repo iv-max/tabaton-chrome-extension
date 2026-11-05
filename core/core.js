@@ -4,7 +4,10 @@ const COLORS = { grey: '#5f6368', blue: '#1a73e8', red: '#d93025', yellow: '#f9a
   pink: '#d01884', purple: '#a142f4', cyan: '#007b83', orange: '#fa903e' };
 const COLOR_NAMES = { grey: 'Grey', blue: 'Blue', red: 'Red', yellow: 'Yellow', green: 'Green',
   pink: 'Pink', purple: 'Purple', cyan: 'Cyan', orange: 'Orange' };
-const BM_ROOT = 'Tab groups backup';
+// the bookmark folder (in Other bookmarks) that groups are saved into; until 1.36 it was
+// "Tab groups backup", and an old one is renamed the first time it is used
+const BM_ROOT = 'Tabaton';
+const BM_ROOT_OLD = 'Tab groups backup';
 const CHROME_HINT = 'This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes.';
 const DAY = 86400000;
 const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 13;
@@ -21,8 +24,9 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   panelBg: '#808080', panelAlpha: 0, btnBg: '', btnLink: false,
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
   groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
+  activeBg: '', activeAlpha: 100, activeFrame: false, activeFrameColor: '', activePulse: false,
   chromeMode: 'off', chromeSeed: '#1a73e8',
-  soundColor: '#ff7f50', soundHints: true, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmAlpha: 100, bmButton: true,
+  soundColor: '#ff7f50', soundHints: true, soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmAlpha: 100, bmButton: true,
   backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
 let settings = { ...DEFAULT_SETTINGS };
 
@@ -31,7 +35,8 @@ let settings = { ...DEFAULT_SETTINGS };
 //   view() → the nodes of a feature's own view while it is open (bookmarks, sound), else null
 //   selection() → { size, noun, open, del, clear } while that view has things picked, else null
 //   rendered() after every redraw · refreshed() after the numbers are fresh · visible() / hidden()
-//   tabMarks(t) / tabTail(t) → a node before / after a tab's buttons · tabMenu(t, ids) → menu items
+//   tabMarks(t) / tabTail(t) → a node before / after a tab's buttons · tabEnd(t) → at the row's end
+//   tabMenu(t, ids) → menu items
 //   counts(kind, id) → nodes after a counter · foot() → { parts, tips } · footView() → its own line
 //   expandAll() / collapseAll() → true when a view handled it · moreMenu() → ⋯ items
 //   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()

@@ -21,7 +21,7 @@ Keep the folder in the same place: Chrome ties the extension's saved data to the
 - `core/` — what store version 1.0.0 is made of: windows, groups and tabs, drag and drop, search,
   Recently closed, files, sleeping tabs. `core/feature.json` lists the permissions it uses.
 - `features/<id>/` — one folder per feature of the store roadmap (`colors`, `layouts`, `styles`,
-  `closedView`, `backup`, `reload`, `bookmarks`, `sound`, `memory`). Each has a `feature.json`
+  `closedView`, `backup`, `reload`, `bookmarks`, `sound`, `memory`, `zoom`). Each has a `feature.json`
   (its permissions and which store version brings it), its panel script, background script and
   styles. The core never calls a feature by name: features plug in through hooks (`hook(...)` in
   `core/core.js`, `HANDLERS` and `BG` in `background.js`). Where a page holds a feature's part
@@ -44,6 +44,17 @@ features switched on, and stops if:
   for everyone until they accept it);
 - anything of a feature left out is still there;
 - a script does not parse.
+
+`node tools/build-roadmap.mjs --each-off` builds every store release of the roadmap in order
+(each feature comes with the store version in its `feature.json`), and every set with one feature
+left out, and stops at the first that fails.
+
+## GitHub Actions
+
+- `.github/workflows/tests.yml` — on every push and pull request: every roadmap release builds,
+  then all the browser tests run (the store builds are loaded and checked too).
+- `.github/workflows/store-release.yml` — a tag `store-x.y.z` (matching `store/release.json`)
+  runs the tests, builds that store release and attaches the zip to a GitHub Release.
 
 ## Tests
 

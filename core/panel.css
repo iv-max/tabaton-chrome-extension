@@ -43,9 +43,9 @@ input[type=search]:focus { outline: none; }
 /* at a big text size in a narrow panel the buttons wrap onto a second line instead of being cut off */
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.5em; align-items: center; }
 /* the buttons up top grow with the text only while they still fit on one line across the panel
-   (about 21.6 of their own em: seven buttons and "Everywhere" at its 5em); past that they stay put
+   (about 23.9 of their own em: eight buttons and "Everywhere" at its 5em); past that they stay put
    and only the list's text keeps growing */
-header .toolbar, header .sndtools { font-size: min(1em, calc((100vw - 1.6em - 2px) / 21.6)); }
+header .toolbar, header .sndtools { font-size: min(1em, calc((100vw - 1.6em - 2px) / 23.9)); }
 .toolbar select { flex: 1 1 5em; min-width: 0; }
 .ico { flex: none; min-width: 2em; padding: 0.3em 0.4em; display: inline-flex; align-items: center; justify-content: center; }
 /* the buttons next to search take their colour from Settings */
@@ -163,6 +163,18 @@ main { padding: 0.5em 0.8em 6.5em; }
 .tab:hover { background: var(--hover); }
 .tab.selected { background: var(--sel); }
 .tab.active .tname { font-weight: 600; }
+/* the open tab of each window: bold, on its own background, inset a little from the row's ends
+   (a lighter shade where the window has a colour, light grey on white; Settings › Active tab can
+   change it, add a frame and make it pulse) */
+.tab.active { isolation: isolate; }
+.tab.active::before { content: ''; position: absolute; inset: 1px 3px; border-radius: 6px; z-index: -1; pointer-events: none;
+  background: var(--active-bg, color-mix(in srgb, var(--fg) 8%, transparent));
+  border: var(--active-frame-w, 0px) solid var(--active-frame, transparent); }
+body.activepulse .tab.active::before { animation: activepulse 2s ease-in-out infinite; }
+@keyframes activepulse { 0%, 75%, 100% { opacity: 1; } 87.5% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { body.activepulse .tab.active::before { animation: none; } }
+/* buttons, toolbars and rows are pressed, not read: a quick double press never selects their text */
+button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -webkit-user-select: none; user-select: none; }
 .tab[draggable=true] { cursor: grab; }
 .tab.locked { cursor: default; color: var(--muted); }
 .tab img { width: 1.1em; height: 1.1em; flex: none; }

@@ -382,6 +382,8 @@ function renderTab(t, ctx) {
     if (!part) continue;
     if (firstMark) row.insertBefore(part, firstMark); else row.append(part);
   }
+  // at the very end of the row, after the marks: what a feature keeps in sight (a full tab)
+  for (const n of callHooks('tabEnd', t)) if (n) row.append(n);
   tabDrag(row, t);
   const go = async () => {
     await chrome.tabs.update(t.id, { active: true });

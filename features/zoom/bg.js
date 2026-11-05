@@ -1,0 +1,58 @@
+// Per-tab zoom, the background's part: a tab zoomed from the panel keeps its own zoom, even when
+// other tabs show the same site (Chrome otherwise zooms a whole site at once). Chrome forgets a
+// tab's own zoom when the tab goes to another page, so it is put back each time a page loads.
+// Kept in session storage as zoomTabs: { tabId: factor }.
+
+const zoomState = async () => (await chrome.storage.session.get('zoomTabs')).zoomTabs || {};
+const zoomApplying = new Set();
+
+async function applyZoom(tabId, factor) {
+  zoomApplying.add(tabId);
+  try {
+    await chrome.tabs.setZoomSettings(tabId, { mode: 'automatic', scope: 'per-tab' });
+    await chrome.tabs.setZoom(tabId, factor);
+  } finally { setTimeout(() => zoomApplying.delete(tabId), 300); }
+}
+
+// from the panel: this tab, to this factor (0 = back to Chrome's default for the site)
+async function zoomSet({ tabId, factor }) {
+  const all = await zoomState();
+  if (!factor) {
+    delete all[tabId];
+    await chrome.storage.session.set({ zoomTabs: all });
+    zoomApplying.add(tabId);
+    try { await chrome.tabs.setZoom(tabId, 0); await chrome.tabs.setZoomSettings(tabId, { mode: 'automatic', scope: 'per-origin' }); }
+    finally { setTimeout(() => zoomApplying.delete(tabId), 300); }
+    return 0;
+  }
+  factor = Math.min(5, Math.max(0.25, Math.round(factor * 100) / 100));
+  all[tabId] = factor;
+  await chrome.storage.session.set({ zoomTabs: all });
+  await applyZoom(tabId, factor);
+  return factor;
+}
+
+// a page loaded in a zoomed tab: its zoom comes back
+chrome.tabs.onUpdated.addListener(async (tabId, info) => {
+  if (info.status !== 'complete') return;
+  const all = await zoomState();
+  if (!all[tabId]) return;
+  const now = await chrome.tabs.getZoom(tabId).catch(() => null);
+  if (now != null && Math.abs(now - all[tabId]) > 0.001) applyZoom(tabId, all[tabId]).catch(() => {});
+});
+// zoomed by hand (Cmd/Ctrl and + or −) in a tab of its own: that is its zoom from now on
+chrome.tabs.onZoomChange.addListener(async ({ tabId, newZoomFactor, zoomSettings }) => {
+  if (zoomApplying.has(tabId) || !zoomSettings || zoomSettings.scope !== 'per-tab') return;
+  const tab = await chrome.tabs.get(tabId).catch(() => null);
+  if (!tab || tab.status !== 'complete') return;
+  const all = await zoomState();
+  if (!all[tabId]) return;
+  all[tabId] = newZoomFactor;
+  await chrome.storage.session.set({ zoomTabs: all });
+});
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  const all = await zoomState();
+  if (all[tabId]) { delete all[tabId]; await chrome.storage.session.set({ zoomTabs: all }); }
+});
+
+Object.assign(HANDLERS, { zoomSet });

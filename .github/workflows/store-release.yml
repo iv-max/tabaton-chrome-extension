@@ -1,0 +1,29 @@
+# A tag store-x.y.z (pushed from main) builds that store release from store/release.json, after
+# the tests, and attaches the zip to a GitHub Release, ready to upload to the Chrome Web Store.
+name: Store release
+on:
+  push:
+    tags: ['store-*']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The release named in the tag is the one in store/release.json
+        run: test "store-$(node -p "require('./store/release.json').version")" = "$GITHUB_REF_NAME"
+      - name: Install the test browser
+        run: cd tests && npm install && npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: cd tests && npm test
+      - name: Build
+        run: node tools/build-store.mjs
+      - name: Attach the zip to a release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes "Chrome Web Store build $GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

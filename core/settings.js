@@ -4,7 +4,7 @@ $('moreBtn').onclick = (e) => {
   const top = callHooks('moreMenu').flat();
   openMenu(e, [
     ...top, ...(top.length ? [null] : []),
-    ['Back up everything to bookmarks', backupAll],
+    ['Save everything to bookmarks', saveAllToBookmarks],
     ['Export session to file', exportAll],
     ['Import from file', async () => $('importFile').click()],
     null,

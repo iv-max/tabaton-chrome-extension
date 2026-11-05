@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="features/bookmarks/style.css">
 <link rel="stylesheet" href="features/sound/style.css">
 <link rel="stylesheet" href="features/memory/style.css">
+<link rel="stylesheet" href="features/zoom/style.css">
 </head>
 <body>
   <header>
@@ -35,6 +36,11 @@
       </button>
       <button id="zoomOut" class="ico" aria-label="Smaller" title="Smaller">A−</button>
       <button id="zoomIn" class="ico" aria-label="Larger" title="Larger">A+</button>
+      <!-- @feature zoom -->
+      <button id="zoomBtn" class="ico" aria-pressed="false" aria-label="Zoom of each tab" title="Zoom of each tab: change one tab, not the whole site">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.3 10.3 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+      <!-- @end -->
       <!-- @feature bookmarks -->
       <button id="bmBtn" class="ico" aria-pressed="false" aria-label="Bookmarks" title="Bookmarks: Chrome's own, to open from here">
         <span class="blabel">B</span>
@@ -54,9 +60,9 @@
     <!-- @feature sound -->
     <!-- the sound view's own buttons, on a row of their own -->
     <div class="sndtools">
-      <button id="sndPlayAll" class="ico" type="button" title="Pause everything that plays" aria-label="Pause everything that plays"></button>
       <button id="sndDefault" class="sndtop" type="button" title="Every tab back to normal">Default</button>
       <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" title="Bypass all: every tab straight to the system">Bypass</button>
+      <button id="sndPlayAll" class="ico" type="button" title="Pause everything that plays" aria-label="Pause everything that plays"></button>
       <button id="sndDuckOff" class="ico" type="button" title="Remove every ducker" aria-label="Remove every ducker">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/><circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/><path d="M2 2l12 12" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
@@ -119,7 +125,10 @@
       </ul>
       <h3>Recently closed</h3>
       <ul>
-        <li>Under the line, Recently closed holds windows, groups, tabs and sessions. Sessions: the windows that were open when Chrome last closed, to bring back in one go. Windows Chrome reopens by itself are recognised and do not show up a second time.</li>
+        <li>Under the line, Recently closed holds the windows, groups and tabs you closed. Windows Chrome reopens by itself are recognised and do not show up a second time.</li>
+        <!-- @feature backup -->
+        <li>Sessions: the windows that were open when Chrome last closed, to bring back in one go.</li>
+        <!-- @end -->
         <!-- @feature closedView -->
         <li>Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs.</li>
         <!-- @end -->
@@ -142,12 +151,14 @@
         <li>♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal.</li>
         <li>A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left (Settings › Sound menu › Show time always keeps it in sight).</li>
         <li>Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it.</li>
+        <li>Under a tab's line its player's buttons and Volume are always there, without opening it; Settings › Sound menu › Always show picks which (Ducker too).</li>
         <li>Volume works on Bypass too: it sets the player's own volume, so the site's own slider moves with it.</li>
         <li>Bypass, on by default, sends a tab's sound straight to your system with no delay. Untick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt+Shift+S, or right-click the page).</li>
         <li>Ducker: while that tab plays, the others get quieter, down to "Dim others to" (9 barely, 0 silent). It works on Bypass too.</li>
         <li>The four corners left of play (they show while the pointer is on the row) stretch the video over its own tab, edge to edge. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
+        <li>A tab whose video fills it shows the four corners at the end of its row in the tab list too; a press there puts the video back.</li>
         <li>S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again.</li>
-        <li>The second row: the first button pauses everything that plays, and pressed again plays the same tabs again. Default puts every tab back to normal, Bypass sends them all straight to the system, the crossed duck removes all duckers, the crossed S takes every S off. Double-click Volume, Balance or Device to reset it.</li>
+        <li>The second row: Default puts every tab back to normal, Bypass sends them all straight to the system, the play/pause next to it pauses everything that plays and, pressed again, plays the same tabs again, the crossed duck removes all duckers, the crossed S takes every S off. Double-click Volume, Balance or Device to reset it.</li>
       </ul>
       <!-- @end -->
       <!-- @feature backup -->
@@ -161,6 +172,7 @@
         <!-- @feature colors -->
         <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
         <li>Styles: Default, Chrome default (follows light and dark mode) and Chrome current (the same look in a colour you pick). Below them, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
+        <li>Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse.</li>
         <!-- @end -->
         <!-- @feature styles -->
         <li>Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them).</li>
@@ -179,6 +191,9 @@
         <li>While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside.</li>
         <li>Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it.</li>
         <li>In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame.</li>
+        <!-- @feature zoom -->
+        <li>The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back; the magnifier again hides the numbers, and the zooms stay.</li>
+        <!-- @end -->
         <li>A− and A+, or Cmd with + and −, change the text size of this panel.</li>
       </ul>
     </div>
@@ -210,6 +225,7 @@
   <script src="features/bookmarks/panel.js"></script>
   <script src="features/sound/panel.js"></script>
   <script src="features/memory/panel.js"></script>
+  <script src="features/zoom/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>
 </body>

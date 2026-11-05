@@ -436,4 +436,4 @@ chrome.tabGroups.onRemoved.addListener((group) => {
 });
 
 // ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
-importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/sound/bg.js', 'features/reload/bg.js');
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/sound/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js');
