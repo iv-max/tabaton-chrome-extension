@@ -32,7 +32,7 @@ const look = await panel.evaluate(() => ({
   top: ['sndDefault', 'sndBypass', 'sndDuckOff', 'sndSoloOff'].map((id) => getComputedStyle(document.getElementById(id)).display),
   // the sound buttons have a row of their own, under the search buttons
   ownRow: document.querySelector('.sndtools').getBoundingClientRect().top >= document.getElementById('moreBtn').getBoundingClientRect().bottom - 1,
-  heights: ['expandBtn', 'collapseBtn', 'zoomOut', 'zoomIn', 'perfBtn', 'moreBtn', 'sndDefault', 'sndBypass', 'sndDuckOff', 'sndSoloOff']
+  heights: ['expandBtn', 'collapseBtn', 'zoomOut', 'zoomIn', 'bmBtn', 'moreBtn', 'sndPlayAll', 'sndDefault', 'sndBypass', 'sndDuckOff', 'sndSoloOff']
     .map((id) => Math.round(document.getElementById(id).getBoundingClientRect().height)),
   tHeight: Math.round(document.getElementById('soundBtn').getBoundingClientRect().height)
 }));

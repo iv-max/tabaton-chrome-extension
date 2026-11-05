@@ -82,11 +82,20 @@ await sp.check('#setTabs'); await sp.check('#setGroups'); await sp.check('#setMe
 const labels = await sp.evaluate(() => ({
   bgReset: document.getElementById('setBgReset').textContent,
   frameReset: document.getElementById('setFrameReset').textContent,
-  bgAlphaLabel: document.querySelector('label[for=setBgAlpha]').textContent,
-  gap: parseFloat(getComputedStyle(document.querySelector('.opt.apart')).marginTop)
+  // the opacity sits in the Background row itself: name, slider, percent, colour, Default
+  row: [...document.getElementById('setBgAlpha').closest('.opt').children].map((c) => c.id || c.tagName.toLowerCase()),
+  tip: document.getElementById('setBgAlpha').dataset.tip
 }));
-ok('both window buttons say Default, slider says Opacity', labels.bgReset === 'Default' && labels.frameReset === 'Default' && labels.bgAlphaLabel === 'Opacity', JSON.stringify(labels));
-ok('extra space above window background', labels.gap > 10, String(labels.gap));
+ok('both window buttons say Default', labels.bgReset === 'Default' && labels.frameReset === 'Default', JSON.stringify(labels));
+ok('window background: name, opacity slider and percent, colour, Default on one row', JSON.stringify(labels.row) ===
+  '["label","setBgAlpha","setBgAlphaVal","setBg","setBgReset"]' && labels.tip === 'Opacity', JSON.stringify(labels));
+await sp.locator('#setBgAlpha').scrollIntoViewIfNeeded();
+const bgBox = await sp.locator('#setBgAlpha').boundingBox();
+await sp.mouse.move(bgBox.x + bgBox.width / 2, bgBox.y + bgBox.height / 2);
+await sp.waitForTimeout(200);
+const tipText = await sp.evaluate(() => { const t = document.querySelector('.tipfloat'); return t && !t.hidden ? t.textContent : null; });
+ok('  ..."Opacity" shows over the pointer on the slider', /^Opacity \d+%$/.test(tipText || ''), String(tipText));
+await sp.mouse.move(5, 5);
 // panel background
 await sp.evaluate(() => { const b = document.getElementById('setPanelBg'); b.value = '#3a7d44'; b.dispatchEvent(new Event('input', { bubbles: true })); });
 await panel.waitForTimeout(400);

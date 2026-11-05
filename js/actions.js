@@ -443,9 +443,11 @@ async function purgeClosed(olderThanDays) {
 //
 // One file format for all three exports: windows as lists of tabs (each tab knowing its group,
 // the same shape Closed windows keep), groups with their tabs, and the nesting between them.
-// Everything: open and closed windows, every group, closed tabs. A window: its tabs and groups.
-// A group: it and the groups nested in it. Import adds what is missing: windows land in Closed
-// windows (ready to restore), groups in Closed groups, tabs in Closed tabs.
+// A session: open windows, and all of Recently closed (closed windows, every group, closed tabs,
+// sessions). A window: its tabs and groups. A group: it and the groups nested in it.
+// Import opens what the file holds: one group, or one window, opens in a new window at once;
+// several windows ask first: as they were, all in one window (windows become groups, their
+// groups nested in them), or only into Recently closed. What was closed goes to Recently closed.
 
 const EXPORT_VERSION = 6;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -500,11 +502,12 @@ async function exportAll() {
     ...data.windows.map((w) => windowRecord(w, st.idToWuid[w.id])),
     ...data.closedWindows.map((r) => ({ ...r, open: false }))
   ];
-  download('tab-groups-everything-' + today() + '.json', {
+  download('tabaton-session-' + today() + '.json', {
     kind: 'everything', windows, groups: st.groups || {}, parents: st.parents || {}, closedTabs: st.closedTabs || [],
     sessions: st.sessions || []
   });
-  note(`Exported ${windows.length} windows, ${Object.keys(st.groups || {}).length} groups and ${(st.closedTabs || []).length} closed tabs.`);
+  note(`Session exported: ${data.windows.length} open windows, ${Object.keys(st.groups || {}).length} groups, ` +
+    `and Recently closed: ${data.closedWindows.length} windows, ${(st.closedTabs || []).length} tabs, ${(st.sessions || []).length} sessions.`);
 }
 
 async function exportWindow(w) {
@@ -537,16 +540,119 @@ $('importFile').onchange = (e) => {
     let d;
     try { d = JSON.parse(await file.text()); } catch (err) { throw new Error('That file is not an export from this extension.'); }
     if (!d || d.app !== 'tab-groups-panel') throw new Error('That file is not an export from this extension.');
-    const groups = await send({ type: 'importGroups', groups: d.groups });
-    const local = await chrome.storage.local.get('parents');
-    await chrome.storage.local.set({ parents: { ...(d.parents || {}), ...(local.parents || {}) } });
-    const windows = Array.isArray(d.windows) ? await send({ type: 'importWindows', windows: d.windows }) : 0;
-    const tabs = Array.isArray(d.closedTabs) ? await send({ type: 'importClosedTabs', tabs: d.closedTabs }) : 0;
-    const sessions = Array.isArray(d.sessions) ? await send({ type: 'importSessions', sessions: d.sessions }) : 0;
-    const parts = [`${groups} groups`];
-    if (Array.isArray(d.windows)) parts.push(`${windows} windows`);
-    if (Array.isArray(d.closedTabs)) parts.push(`${tabs} closed tabs`);
-    if (Array.isArray(d.sessions)) parts.push(`${sessions} sessions`);
-    note('Imported ' + parts.join(', ') + '. Anything already in the list was skipped.');
+    const wins = Array.isArray(d.windows) ? d.windows.filter((r) => r && Array.isArray(r.tabs) && r.tabs.length) : [];
+    const openWins = d.kind === 'window' ? wins : wins.filter((r) => r.open !== false);
+    if (d.kind === 'group') { await importOpen(d, 'group'); return; }
+    if (openWins.length <= 1) { await importOpen(d, 'asIs'); return; }
+    askImport(d, openWins.length);
   });
 };
+
+// a file with several windows: how to bring them in
+function askImport(d, n) {
+  const form = el('div', 'arform importask');
+  form.append(el('div', 'arhead', 'Import ' + n + ' windows'),
+    el('div', 'artab', 'From ' + (d.kind === 'everything' ? 'a saved session' : 'a file') + '. What was closed goes to Recently closed.'));
+  const btn = (text, title, mode) => {
+    const b = el('button', 'importbtn', text);
+    b.type = 'button';
+    b.title = title;
+    b.onclick = () => { closeMenu(); run(() => importOpen(d, mode)); };
+    return b;
+  };
+  form.append(
+    btn('Open them as they were', 'Every window opens as a window, with its groups', 'asIs'),
+    btn('Open in one window', 'One new window: each window becomes a group, its groups nested in it', 'oneWindow'),
+    btn('Only add to Recently closed', 'Nothing opens; the windows wait under Recently closed', 'closed'));
+  openForm(form);
+}
+
+const IMPORT_COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
+
+async function importOpen(d, mode) {
+  const wins = Array.isArray(d.windows) ? d.windows.filter((r) => r && Array.isArray(r.tabs) && r.tabs.length) : [];
+  const isOpen = (r) => d.kind === 'window' || r.open !== false;
+  const openWins = mode === 'closed' ? [] : wins.filter(isOpen);
+  const closedWins = mode === 'closed' ? wins : wins.filter((r) => !isOpen(r));
+  // every group that opens is tied to a record: its own from the file, or a copy when that very
+  // group is open right now; the nesting from the file follows the same records
+  const fileGroups = d.groups || {};
+  const liveNow = new Set(Object.values(data.items).filter((x) => x.live).map((x) => x.uid));
+  const uidFor = {}, extraGroups = {}, extraParents = {};
+  const useUid = (fu) => {
+    if (uidFor[fu]) return uidFor[fu];
+    if (!liveNow.has(fu)) return (uidFor[fu] = fu);
+    const nu = crypto.randomUUID();
+    extraGroups[nu] = { ...fileGroups[fu], uid: nu };
+    return (uidFor[fu] = nu);
+  };
+  const fileUidOf = (g) => {
+    const hit = Object.values(fileGroups).find((x) => x && x.title === g.title && x.color === g.color);
+    return hit ? hit.uid : null;
+  };
+  const tagged = (t) => {
+    if (!t.group) return { url: t.url, pinned: t.pinned };
+    const fu = fileUidOf(t.group);
+    return { url: t.url, pinned: t.pinned, group: { title: t.group.title, color: t.group.color, ...(fu ? { uid: useUid(fu) } : {}) } };
+  };
+  let lists = [];
+  if (mode === 'group') {
+    // the top group of the file, then the groups nested in it, all in one new window
+    const uids = Object.keys(fileGroups);
+    const parents = d.parents || {};
+    const order = [];
+    const visit = (u) => { order.push(u); for (const c of uids.filter((x) => parents[x] === u)) visit(c); };
+    for (const u of uids.filter((x) => !parents[x] || !fileGroups[parents[x]])) visit(u);
+    const list = [];
+    for (const u of order) {
+      const g = fileGroups[u];
+      const uid = useUid(u);
+      for (const t of g.tabs || []) list.push({ url: t.url, group: { title: g.title || '', color: g.color || 'grey', uid } });
+    }
+    lists = [list];
+  } else if (mode === 'oneWindow') {
+    // each window becomes a group named after it; its own groups are nested in that group
+    const list = [];
+    openWins.forEach((r, i) => {
+      const name = r.name || 'Window ' + (i + 1);
+      const color = IMPORT_COLORS[i % IMPORT_COLORS.length];
+      const loose = r.tabs.filter((t) => !t.group);
+      let holder = null;
+      if (loose.length) {
+        holder = crypto.randomUUID();
+        extraGroups[holder] = { uid: holder, title: name, color, tabs: loose.map((t) => ({ title: t.title || t.url, url: t.url })), lastSeen: Date.now() };
+        for (const t of loose) list.push({ url: t.url, group: { title: name, color, uid: holder } });
+      }
+      // its groups, in order, each right after the one before
+      const seen = [];
+      for (const t of r.tabs) if (t.group && !seen.some((x) => x.title === t.group.title && x.color === t.group.color)) seen.push(t.group);
+      for (const g of seen) {
+        for (const t of r.tabs) if (t.group && t.group.title === g.title && t.group.color === g.color) list.push(tagged(t));
+        const fu = fileUidOf(g);
+        if (holder && fu) extraParents[useUid(fu)] = holder;
+      }
+    });
+    lists = [list];
+  } else lists = openWins.map((r) => r.tabs.map(tagged));
+  // the file's nesting, between the records the groups open as
+  const fileParents = {};
+  for (const [c, p] of Object.entries(d.parents || {})) fileParents[uidFor[c] || c] = uidFor[p] || p;
+  // nested from the file, the window's own groups keep their nesting inside the window group
+  for (const [c, p] of Object.entries(fileParents)) if (extraParents[c] && fileParents[c] && Object.values(uidFor).includes(p)) delete extraParents[c];
+
+  const groups = await send({ type: 'importGroups', groups: { ...fileGroups, ...extraGroups } });
+  const local = await chrome.storage.local.get('parents');
+  await chrome.storage.local.set({ parents: { ...fileParents, ...extraParents, ...(local.parents || {}) } });
+  const opened = lists.length ? await send({ type: 'openTabLists', lists }) : 0;
+  const closed = closedWins.length ? await send({ type: 'importWindows', windows: closedWins }) : 0;
+  const tabs = Array.isArray(d.closedTabs) ? await send({ type: 'importClosedTabs', tabs: d.closedTabs }) : 0;
+  const sessions = Array.isArray(d.sessions) ? await send({ type: 'importSessions', sessions: d.sessions }) : 0;
+  const parts = [];
+  if (opened) parts.push(mode === 'oneWindow' ? `${openWins.length} windows opened as groups in one window` : `${opened} window${opened > 1 ? 's' : ''} opened`);
+  if (closed) parts.push(`${closed} windows to Recently closed`);
+  if (mode !== 'oneWindow' && !opened && groups) parts.push(`${groups} groups`);
+  if (tabs) parts.push(`${tabs} closed tabs`);
+  if (sessions) parts.push(`${sessions} sessions`);
+  note(parts.length ? 'Imported: ' + parts.join(', ') + '.' : 'Nothing new in that file: everything in it is already here.');
+}
+

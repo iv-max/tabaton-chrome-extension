@@ -4,7 +4,7 @@ $('moreBtn').onclick = (e) => openMenu(e, [
   ['Settings', openSettingsWindow, null, 'gear'],
   null,
   ['Back up everything to bookmarks', backupAll],
-  ['Export everything to file', exportAll],
+  ['Export session to file', exportAll],
   ['Import from file', async () => $('importFile').click()],
   null,
   ['Show tips', async () => openSheet('tips', 'tipsClose'), null, 'help']
@@ -58,12 +58,20 @@ function applyWindowStyle() {
   root.setProperty('--panel-tint', c.panelAlpha ? fade(c.panelBg, c.panelAlpha / 100) : 'transparent');
   const sc = /^#[0-9a-f]{6}$/i.test(settings.soundColor || '') ? settings.soundColor : DEFAULT_SETTINGS.soundColor;
   root.setProperty('--sound', sc);
+  set('--bm-bg', /^#[0-9a-f]{6}$/i.test(settings.bmBg || '') ? settings.bmBg : '');
   root.setProperty('--sound-bg', fade(sc, 0.14));
-  root.setProperty('--lh', String(lineHeightOf(settings)));
+  root.setProperty('--lh', String(Math.round(lineSpacing(settings) * 1000) / 1000));
   const lw = letterWidthOf(settings), lhs = letterHeightOf(settings);
   root.setProperty('--lw', String(lw / 100));
   root.setProperty('--lhs', String(lhs / 100));
   document.body.classList.toggle('squash', lw !== 100 || lhs !== 100);
+  document.body.classList.toggle('timealways', !!settings.showTime);
+  // the B button (bookmarks) can be left out; gone while its view is open, the view closes too
+  const bmb = document.getElementById('bmBtn');
+  if (bmb) {
+    bmb.hidden = settings.bmButton === false;
+    if (bmb.hidden && ui.bookmarks && typeof setBookmarksView === 'function') setTimeout(() => setBookmarksView(false));
+  }
   document.body.classList.toggle('lay-compact', settings.layout === 'compact');
   document.body.classList.toggle('lay-edge', settings.layout === 'edge');
 }

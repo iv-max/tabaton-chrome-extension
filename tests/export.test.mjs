@@ -1,5 +1,6 @@
-// Export: everything, one window, one group; import brings windows back as restorable closed
-// windows and groups as closed groups. An open menu keeps clicks off the list under it.
+// Export: a session (open windows and all of Recently closed), one window, one group. Import opens
+// what a file holds: one window at once; several windows after a question (as they were, all in
+// one window, or only into Recently closed). An open menu keeps clicks off the list under it.
 import fs from 'node:fs';
 import { launch, ok, finish } from './lib.mjs';
 
@@ -38,10 +39,12 @@ const grab = async (open) => {
 const menuItem = (text) => panel.locator('#menu > button', { hasText: text }).click();
 const titles = (groups) => Object.values(groups).map((g) => g.title).sort().join(',');
 
-// everything
-let f = await grab(async () => { await panel.click('#moreBtn'); await menuItem('Export everything to file'); });
+// the session
+let f = await grab(async () => { await panel.click('#moreBtn'); await menuItem('Export session to file'); });
+const sessionFile = f;
 const w1 = f.json.windows.find((w) => w.tabs.some((t) => t.url.endsWith('beta.html')));
-ok('everything: both open windows, every group, the nesting', f.json.kind === 'everything' && f.json.windows.length === 2 &&
+ok('session: both open windows, every group, the nesting', /^tabaton-session-/.test(f.name) && f.json.kind === 'everything' && f.json.windows.length === 2 &&
+  Array.isArray(f.json.closedTabs) && Array.isArray(f.json.sessions) &&
   titles(f.json.groups) === 'Side,Study,Work' && Object.keys(f.json.parents).length === 1, f.name + ' ' + titles(f.json.groups));
 ok('  ...each window lists its tabs with their groups', w1 && w1.tabs.find((t) => t.url.endsWith('beta.html')).group.title === 'Work' &&
   w1.tabs.find((t) => t.url.endsWith('alpha.html')).group === null, JSON.stringify(w1 && w1.tabs.map((t) => t.group && t.group.title)));
@@ -88,26 +91,43 @@ await panel.waitForTimeout(1500);
 const gone = await panel.evaluate(() => ({ w: data.closedWindows.length, side: data.closed.some((x) => x.title === 'Side') }));
 const tmp = (await import('node:os')).tmpdir() + '/window-import-test.json';
 fs.writeFileSync(tmp, JSON.stringify(winFile.json));
+const winsBefore = await panel.evaluate(async () => (await chrome.windows.getAll()).length);
 await panel.setInputFiles('#importFile', tmp);
-await panel.waitForTimeout(2000);
-const back = await panel.evaluate(() => ({
-  windows: data.closedWindows.map((r) => ({ name: r.name, n: r.tabs.length })),
-  side: data.closed.some((x) => x.title === 'Side'),
-  toast: document.getElementById('toast').textContent
-}));
-ok('import: the window comes back under Closed windows, named, with its tabs', gone.w === 0 && !gone.side &&
-  back.windows.length === 1 && /^Win 2/.test(back.windows[0].name) && back.windows[0].n === 2, JSON.stringify({ gone, back }));
-ok('  ...and its group under Closed groups', back.side, back.toast);
-await panel.locator('.closedwin .whead').first().hover();
-await panel.locator('.closedwin .whead button[aria-label="Restore this window"]').first().click();
-await panel.waitForTimeout(3000);
-const restored = await panel.evaluate(async () => {
+await panel.waitForTimeout(3500);
+const opened = await panel.evaluate(async () => {
   const wins = await chrome.windows.getAll({ populate: true });
   const w = wins.find((x) => x.tabs.some((t) => (t.url || '').endsWith('zeta.html')));
   if (!w) return null;
   const gs = await chrome.tabGroups.query({ windowId: w.id });
-  return { tabs: w.tabs.length, groups: gs.map((g) => g.title) };
+  return { all: wins.length, tabs: w.tabs.length, groups: gs.map((g) => g.title), toast: document.getElementById('toast').textContent,
+    menu: !document.getElementById('menu').hidden };
 });
-ok('  ...and restores like any closed window', restored && restored.tabs === 2 && restored.groups.join() === 'Side', JSON.stringify(restored));
+ok('import of one window: it opens right away in a new window, with its group, no question', gone.w === 0 && !gone.side &&
+  opened && opened.all === winsBefore + 1 && opened.tabs === 2 && opened.groups.join() === 'Side' && !opened.menu, JSON.stringify({ gone, opened }));
+
+// a session file with two windows: a question first, then all in one window
+fs.writeFileSync(tmp, JSON.stringify(sessionFile.json));
+await panel.setInputFiles('#importFile', tmp);
+await panel.waitForTimeout(800);
+const ask = await panel.evaluate(() => ({ shown: !document.getElementById('menu').hidden,
+  buttons: [...document.querySelectorAll('#menu .importbtn')].map((b) => b.textContent) }));
+ok('a file with several windows asks how to bring them in', ask.shown && JSON.stringify(ask.buttons) ===
+  '["Open them as they were","Open in one window","Only add to Recently closed"]', JSON.stringify(ask));
+const allWins = await panel.evaluate(async () => (await chrome.windows.getAll()).map((w) => w.id));
+await panel.locator('#menu .importbtn', { hasText: 'Open in one window' }).click();
+await panel.waitForTimeout(5000);
+const one = await panel.evaluate(async (old) => {
+  const wins = (await chrome.windows.getAll({ populate: true })).filter((w) => !old.includes(w.id));
+  if (wins.length !== 1) return { count: wins.length };
+  const gs = await chrome.tabGroups.query({ windowId: wins[0].id });
+  const items = Object.values(data.items).filter((x) => x.live && x.live.windowId === wins[0].id);
+  const byTitle = (t) => items.find((x) => x.title === t);
+  const nested = (child, parent) => !!(byTitle(child) && byTitle(parent) && data.parents[byTitle(child).uid] === byTitle(parent).uid);
+  return { count: 1, groups: gs.map((g) => g.title), tabs: wins[0].tabs.length,
+    workInWin1: nested('Work', 'Win 1'), sideInWin2: nested('Side', 'Win 2') };
+}, allWins);
+ok('  ..."Open in one window": each window becomes a group, its groups nested in it', one.count === 1 &&
+  one.groups.includes('Win 1') && one.groups.includes('Work') && one.groups.includes('Side') && one.workInWin1 && one.sideInWin2,
+  JSON.stringify(one));
 fs.rmSync(tmp, { force: true });
 await finish(run);

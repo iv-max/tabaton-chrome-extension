@@ -167,8 +167,8 @@ ok('preview shows 2 items', prev.every((n) => n <= 2) && prev.some((n) => n === 
 // 11. fast mode still works with memory off (CPU only)
 await panel.click('#perfBtn');
 await panel.waitForTimeout(6500);
-const fast = await panel.evaluate(() => ({ sys: document.getElementById('sysline').textContent, timer: perf.timer !== null }));
-ok('fast mode runs with memory hidden', fast.timer && /Computer/.test(fast.sys), fast.sys);
+const fast = await panel.evaluate(() => ({ sys: document.getElementById('stats').textContent, timer: perf.timer !== null }));
+ok('the speedometer (in the bottom line) shows the load, with memory hidden', fast.timer && /CPU \d+%/.test(fast.sys) && /RAM [\d.]+ of [\d.]+G/.test(fast.sys), fast.sys);
 
 // 12. windows: reorder still works
 const before = await panel.evaluate(() => [...document.querySelectorAll('.winbox > .whead .name')].map((n) => n.textContent.slice(0, 8)));

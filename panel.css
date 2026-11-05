@@ -2,16 +2,20 @@
 :root {
   --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
   --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
-  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038;
+  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-bg: #f3efe8;
   font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
 }
 /* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
    same place: the inner box is wider by as much as it is then squeezed */
 body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% / var(--lw, 1));
-  transform: scale(var(--lw, 1), var(--lhs, 1)); transform-origin: left center; overflow: hidden; text-overflow: ellipsis; }
+  transform: scale(var(--lw, 1), var(--lhs, 1)); transform-origin: left center; overflow: hidden; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent); }
+/* the names' lines follow the letter height: lower letters, lower rows */
+.tname, .name { line-height: calc(var(--lh, 1.45) * var(--lhs, 1)); }
 @media (prefers-color-scheme: dark) {
-  :root { --reload: #81c995; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
+  :root { --reload: #81c995; --bm-bg: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
           --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
           --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; }
 }
@@ -44,12 +48,19 @@ input[type=search]:focus { outline: none; }
 header .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
 .ico svg { width: 1.1em; height: 1.1em; }
 #perfBtn[aria-pressed=true] { background: var(--sel); color: var(--accent); }
-.sysline { margin-top: 0.45em; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
+
 
 /* ---------- list ---------- */
-main { padding: 0.5em 0.8em 5em; }
+main { padding: 0.5em 0.8em 6.5em; }
 .empty { color: var(--muted); padding: 0.3em 0.5em; }
-.stats { color: var(--muted); font-size: .92em; margin-top: 1.2em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+/* the counts, at the very bottom of the panel, with the speedometer at their end */
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 0.4em;
+  padding: 0.25em 0.5em 0.25em 0.8em; border-top: 1px solid var(--line); color: var(--muted); font-size: .9em;
+  background: linear-gradient(var(--panel-tint, transparent), var(--panel-tint, transparent)), var(--bg); }
+body.audioview .foot { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
+.stats { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.foot #perfBtn { flex: none; background: transparent; color: var(--muted); padding: 0.2em 0.3em; }
+.foot #perfBtn[aria-pressed=true] { color: var(--accent); background: var(--sel); }
 .sechead { display: flex; align-items: baseline; gap: 0.5em; margin: 1.1em 0 0.3em; font-weight: 600; }
 /* open windows above the line, the closed lists below it, under their own heading */
 .secsep { border: 0; border-top: 1px solid var(--wline); margin: 1em 0 0.2em; }
@@ -84,7 +95,8 @@ body.lay-edge .closedhead { margin: 0.5em 0.5em 0.3em; }
 .row:hover .actions, .row:focus-within .actions { display: inline-flex; }
 .more, .act { padding: 0 0.25em; background: transparent; color: inherit; flex: none; }
 .act.ico { min-width: auto; padding: 0 0.2em; }
-.act.ico svg { width: 1em; height: 1em; }
+.act.ico svg { width: 1.1em; height: 1.1em; }
+.actions .act, .actions .more, .tab .act { line-height: 1; }
 .dotbtn { font-size: .9em; line-height: 1; }
 
 /* window header: the name may take up to three lines; counters, preview and buttons
@@ -172,7 +184,7 @@ body.lay-edge .closedhead { margin: 0.5em 0.5em 0.3em; }
 .tab:hover > .perfval, .tab:focus-within > .perfval { display: none; }
 .tab .act { padding: 0 0.2em; color: var(--muted); }
 .tab .act:hover { color: var(--fg); }
-.tab .act.ico svg { width: 1.05em; height: 1.05em; display: block; }
+.tab .act.ico svg { width: 1.16em; height: 1.16em; display: block; }
 /* the sleep button stays visible on tabs that cannot sleep, just faded */
 .tab .act.off { opacity: .3; cursor: default; }
 .tab .act.off:hover { color: var(--muted); }
@@ -203,6 +215,16 @@ body.dragsoft .dropline { border-top-color: var(--soft); }
 body.dragsoft .z-into { outline-color: var(--soft); }
 /* a window about to merge into a window or a group: the target fades and a label says what happens */
 .z-merge { opacity: .45; }
+/* held over a folded header while dragging: an outline draws itself around it, then it opens */
+.springing { position: relative; }
+@property --spring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.springing::after { content: ''; position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; z-index: 1;
+  border: 2px solid var(--dropline); --spring: 0deg;
+  -webkit-mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
+  mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
+  animation: springdraw var(--spring-ms, 2s) linear var(--spring-delay, 0ms) forwards; }
+body.dragsoft .springing::after { border-color: var(--soft); }
+@keyframes springdraw { to { --spring: 360deg; } }
 .mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
   white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
   font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
@@ -231,15 +253,16 @@ body.dragsoft .z-into { outline-color: var(--soft); }
 
 /* ---------- selection bar and messages ---------- */
 /* the count on top, three equal buttons below; long labels wrap inside */
-.bar { position: fixed; left: 0.6em; right: 0.6em; bottom: 0.6em; z-index: 11; display: flex; flex-direction: column; gap: 0.4em;
+.bar { position: fixed; left: 0.6em; right: 0.6em; bottom: 2.6em; z-index: 11; display: flex; flex-direction: column; gap: 0.4em;
   padding: 0.6em; border-radius: 8px; background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 .bartext { color: var(--muted); font-size: .92em; }
 .barbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; }
 .barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
-.toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 0.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
+.toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
   background: var(--fg); color: var(--bg); }
 /* messages rise above the selection bar instead of covering it */
-#bar:not([hidden]) ~ #toast { bottom: 7.2em; }
+#bar:not([hidden]) ~ #toast { bottom: 9.2em; }
+.setpage .toast { bottom: 0.8em; }
 
 /* ---------- sheets: settings and tips ---------- */
 .sheet { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.35); display: flex;
@@ -307,7 +330,7 @@ mark.hit { display: inline-block; background: none; color: inherit; transform-or
 /* ---------- layouts: Compact and Edge to edge (Classic is everything above) ---------- */
 body.lay-compact header, body.lay-edge header { padding: 0.45em 0.4em; }
 body.lay-compact .toolbar, body.lay-edge .toolbar { margin-top: 0.35em; gap: 0.2em; }
-body.lay-compact main { padding: 0.3em 0.25em 5em; }
+body.lay-compact main { padding: 0.3em 0.25em 6.5em; }
 body.lay-compact .row { padding: 0.25em 0.3em; }
 body.lay-compact .wbox { margin-bottom: 0.3em; border-radius: 7px; }
 body.lay-compact .whead { padding: 0.4em 0.3em; }
@@ -317,7 +340,7 @@ body.lay-compact .tab { padding: 0.15em 0.25em 0.15em 1.05em; gap: 0.4em; }
 body.lay-compact .dropstrip { height: 0.4em; }
 
 /* edge to edge: no outer margin; a window is a stripe down its left side and a line under it */
-body.lay-edge main { padding: 0 0 5em; }
+body.lay-edge main { padding: 0 0 6.5em; }
 body.lay-edge .row { padding: 0.25em 0.3em; }
 body.lay-edge .wbox, body.lay-edge .wbox.open { margin: 0; border-radius: 0; border-width: 0 0 1px 3px;
   border-color: var(--line); border-left-color: var(--wline); }
@@ -398,15 +421,17 @@ body.setpage { background: var(--menu); }
    tab's sound differs from the default */
 #soundBtn svg { color: var(--sound, #ff7f50); transform-origin: center; }
 #soundBtn .tlabel { display: none; font-weight: 700; }
+#bmBtn .blabel { font-weight: 700; }
+#bmBtn[aria-pressed=true] { background: #80868b; color: #fff; }
 #soundBtn.changed svg, .sndfold.changed svg { animation: notepulse 2s ease-in-out infinite; }
 @keyframes notepulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.22); } }
 body.audioview #soundBtn svg { display: none; }
 body.audioview #soundBtn .tlabel { display: inline; }
 /* the faded sound colour says at a glance that this is the other view */
 body.audioview, body.audioview header { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
-body.audioview #show, body.audioview #contentBtn { display: none !important; }
+body.audioview #show, body.audioview #contentBtn, body.bmview #show, body.bmview #contentBtn { display: none !important; }
 /* with the window filter gone, the buttons go to the right edge */
-body.audioview .toolbar { justify-content: flex-end; }
+body.audioview .toolbar, body.bmview .toolbar { justify-content: flex-end; }
 /* every button up here is the same height, the A− / A+ height */
 header .toolbar > button, header .sndtools > button, header .toolbar > select { height: 2.15em; box-sizing: border-box; }
 /* back to the tabs: a bigger grey button with a white T */
@@ -426,9 +451,39 @@ body.audioview .sndtools { display: flex; }
    only invisible while folded, so opening it moves nothing in its row */
 .sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
 .sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
-/* an open tab: its title stands apart from its settings by a line and a soft shadow */
-.sndbox.open > .sndrow { border-radius: 6px 6px 0 0; border-bottom: 1px solid var(--line);
-  box-shadow: 0 2px 3px -2px rgba(0, 0, 0, .18); padding-bottom: 0.45em; }
+/* a folded tab under the pointer: a lighter shade of the background around it */
+.sndbox:not(.open) > .sndrow:hover { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+/* an open tab: its title on grey across the whole width of its box (the row reaches out over the
+   box's sides and keeps its content where it was), set apart from the settings by a line */
+.sndbox.open > .sndrow { margin: 0 -0.45em; padding-left: calc(0.35em + 0.45em); padding-right: calc(0.35em + 0.45em);
+  border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--line); background: var(--hover); padding-bottom: 0.45em; }
+.sndbox.open > .sndrow:hover { background: var(--hover); }
+/* the time: on hover, or always (Settings › Sound menu) */
+.sndtime { flex: none; display: none; font-size: .8em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sndrow:hover .sndtime, body.timealways .sndtime { display: inline; }
+/* progress: a thin line along the bottom of the row, thicker under the pointer; click or drag to move */
+.sndrow { position: relative; }
+.progbar { display: block; position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
+  cursor: pointer; touch-action: none; }
+.progbar .progfill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--sound, #ff7f50); }
+.sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
+.sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
+.sndbig { flex: 1; min-width: 3em; height: 4px; transition: height .12s; }
+.sndbig:hover, .sndbig.dragging { height: 7px; }
+.sndpos { gap: 0.5em; }
+.sndpos.live { color: var(--sound, #ff7f50); font-weight: 600; font-size: .9em; }
+.sndclock { flex: none; min-width: 3.2em; font-size: .82em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sndclock.right { text-align: right; }
+/* previous, back 10, forward 10, next; speed */
+.sndbtns { gap: 0.3em; }
+.sndctrl { flex: none; width: 2em; height: 1.8em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--fg); border-radius: 6px; }
+.sndctrl svg { width: 1.2em; height: 1.2em; }
+.sndctrl:hover:not(:disabled) { background: var(--hover); filter: none; }
+.sndctrl:disabled { opacity: .3; cursor: default; }
+.sndspeed { flex: none; padding: 0.1em 0.2em; }
+.sndlabel.small { min-width: 0; color: var(--muted); font-size: .9em; }
+#sndPlayAll svg { width: 1.05em; height: 1.05em; }
 body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrow { gap: 0.45em; padding: 0.3em 0.35em; }
 .sndrow img { width: 1.1em; height: 1.1em; flex: none; }
@@ -491,7 +546,7 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 /* sleeping controls: one press on them is the same as unticking Bypass */
 .sndroute.asleep, .sndroute.asleep * { cursor: pointer; }
 /* the bar at the bottom: a message about a tab, and what the control under the pointer does */
-.soundbar { position: fixed; left: 0.6em; right: 0.6em; bottom: 0.6em; z-index: 10; padding: 0.5em 0.7em; border-radius: 8px;
+.soundbar { position: fixed; left: 0.6em; right: 0.6em; bottom: 2.6em; z-index: 10; padding: 0.5em 0.7em; border-radius: 8px;
   background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); font-size: .92em; }
 .soundnotice { display: flex; gap: 0.5em; align-items: flex-start; }
 .soundnotice > span:first-child { flex: 1; }
@@ -511,7 +566,7 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
   padding: 0.2em 0.5em; border-radius: 6px; background: transparent; color: var(--fg); font-weight: 500; }
 .cttab { color: inherit; }
 .cttab:hover { filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); }
-.cttab.on, .cttab.on:hover { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.cttab.on, .cttab.on:hover { background: color-mix(in srgb, var(--head-bg, var(--hover)) 78%, var(--fg)); color: var(--head-fg, var(--fg)); }
 .ctcount { font-variant-numeric: tabular-nums; }
 .ctmore { margin-left: auto; flex: none; }
 /* short of room: the text gets smaller in steps and the tabs closer together; past the
@@ -566,3 +621,39 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .arbtns { display: flex; gap: 0.4em; justify-content: flex-end; }
 .argo { background: var(--reload); color: #fff; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .argo { color: #202124; } }
+
+/* ---------- Settings: a colour row with its opacity in it, thin flat sliders ---------- */
+.opt.crow .lbl { flex: none; }
+.opt.crow .alpha { flex: 1; min-width: 3em; margin-left: 0.9em; }
+.opt.crow .num { min-width: 2.6em; }
+.opt.tree .branch { flex: none; width: 0.8em; height: 1.05em; margin: -0.55em 0 0 0.4em; align-self: flex-start;
+  border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); border-bottom-left-radius: 3px; opacity: .7; }
+.opt.tree .lbl { flex: none; }
+.setpage input[type=range] { -webkit-appearance: none; appearance: none; height: 1.2em; padding: 0; margin-top: 0; margin-bottom: 0;
+  border: 0; background: transparent; cursor: pointer; }
+.setpage input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, var(--muted) var(--p, 0%), var(--line) var(--p, 0%)); }
+.setpage input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.9em; height: 0.9em;
+  margin-top: calc(1.5px - 0.45em); border-radius: 50%; background: var(--menu); border: 2px solid var(--muted); box-sizing: border-box; }
+.setpage input[type=range]:hover::-webkit-slider-thumb { border-color: var(--fg); }
+.setpage input[type=range]:disabled { cursor: default; opacity: .45; }
+.setpage input[type=range]:focus-visible { outline: none; }
+.setpage input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+/* what a slider is, over the pointer */
+.tipfloat { position: fixed; z-index: 40; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; white-space: nowrap;
+  padding: 0.15em 0.5em; border-radius: 5px; background: var(--fg); color: var(--bg); font-size: .85em; }
+
+/* ---------- the bookmarks view ---------- */
+.bmrow { background: var(--bm-bg); margin: 1px 0; }
+.bmrow:hover { background: color-mix(in srgb, var(--bm-bg) 80%, var(--fg) 8%); }
+.bmpath { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .8em; }
+.bmfrow { gap: 0.4em; }
+.bmfrow .name { flex: 1; min-width: 0; font-weight: 500; }
+.bmficon { display: inline-flex; color: var(--muted); }
+.bmficon svg { width: 1.05em; height: 1.05em; }
+.bmfolder > .inner { padding-left: 1em; }
+.empty.small { font-size: .85em; padding: 0.3em 0.6em; }
+.importask { min-width: 15em; }
+.importask .importbtn { width: 100%; text-align: left; padding: 0.45em 0.7em; }
+body .sndbox > .sndrow { padding-top: 0.3em; padding-bottom: 0.3em; padding-left: 0.35em; padding-right: 0.35em; }
+body .sndbox.open > .sndrow { padding-left: 0.8em; padding-right: 0.8em; padding-bottom: 0.45em; }

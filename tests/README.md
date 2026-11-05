@@ -33,13 +33,14 @@ Screenshots for looking at by eye are saved in `tests/output`.
 | `memory-alert.test.mjs` | The memory alert: the setting and its sample, a heavy tab, its group, the group around it and the window pulsing, the limit field |
 | `look.test.mjs` | Counters order, centred arrows, folding animation, fading names, the three layouts, header / frame / buttons / group colours, style slots, line height, condensed letters and text size, Chrome styles |
 | `closed-and-windows.test.mjs` | Closed tabs and empty closed sections; a whole window dropped into a group, at a spot inside a group, between tabs and onto another window |
-| `export.test.mjs` | Export of everything, one window and one group; import back into Closed windows and Closed groups; an open menu keeping clicks off the list |
+| `export.test.mjs` | Export of a session, one window and one group; import of one window (opens at once) and of a session (asks; all in one window with windows as groups and their groups nested); an open menu keeping clicks off the list |
 | `sound.test.mjs` | The sound view: which tabs it lists (a stuck page open does not hold it up), play/pause, Solo, ×, Bypass on by default, hints, the ducker, Bypass all, Default, search, the way back |
 | `sessions-and-backup.test.mjs` | Backup thinning rules and fingerprint, closed lists as tabs, a big text size, a reopened window recognised, the last session after a Chrome restart |
 | `search-history-and-settings.test.mjs` | Recent searches (a click beside the list only closes it), the go-to dot on folded windows and groups, the speaker left of a playing tab's icon, the Settings sections and rows, the Settings window glued to the panel |
 | `video-and-reload.test.mjs` | Full tab (a video stretched over its own tab, back with the button or Esc), a sound tab's row staying put when it opens, Auto-reload: the form, the green mark and its time, the × that stops it, the random timing rule |
+| `bottom-line-bookmarks-and-player.test.mjs` | The line at the bottom (counts, memory, the speedometer and the load), B and the bookmarks view, the Add Bookmarks button setting, bigger tab buttons, a drag held over a folded window opening it, the Merge label above the header, the player in the sound view (time, progress, ±10 s, speed, next through the page's media key, volume on Bypass), the play/pause for everything, Show time always |
 | `lib.mjs` | Shared setup: test page server, Chromium with the extension, the Settings page, PASS and FAIL |
-| `site/` | The test pages. `heavy.html` holds about 160 MB of script memory, `media.html` plays a quiet tone (`?paused` stops it after a moment), `stuck.html?stuck` keeps its page busy for a minute, `video.html` plays a small video drawn on the page |
+| `site/` | The test pages. `heavy.html` holds about 160 MB of script memory, `media.html` plays a quiet tone (`?paused` stops it after a moment), `stuck.html?stuck` keeps its page busy for a minute, `video.html` plays a small video drawn on the page, `long.html` a 30-second tone with its own "next" media key |
 
 Capturing a tab's sound (Bypass off) needs a real click on the extension and a permission
 prompt, which a test browser cannot give, so that part is checked by hand.

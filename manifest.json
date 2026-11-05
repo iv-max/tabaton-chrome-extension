@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Tab Group Window Manager",
-  "version": "1.33",
+  "name": "Tabaton",
+  "version": "1.34",
   "description": "Windows, tab groups, nested groups and tabs in one side panel: drag between windows, rename tabs, reopen closed windows.",
   "minimum_chrome_version": "137",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "tabs",
     "tabGroups",
@@ -29,7 +35,11 @@
     "default_path": "panel.html"
   },
   "action": {
-    "default_title": "Tab Group Window Manager"
+    "default_title": "Tabaton",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "optional_permissions": [
     "tabCapture",
@@ -44,5 +54,18 @@
       },
       "description": "Send this tab's sound through the panel (volume, balance, output device)"
     }
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/media-hooks.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
 }

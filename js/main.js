@@ -41,6 +41,7 @@ $('contentBtn').onclick = () => {
 };
 $('show').onchange = (e) => { ui.show = e.target.value; render(); };
 $('expandBtn').onclick = () => run(async () => {
+  if (ui.bookmarks) { if (bm.tree) for (const id of [...(bm.tree.children || []).map((t) => t.id), ...bmAllFolders(bm.tree)]) bm.open.add(id); render(); return; }
   if (ui.audio) { for (const id of Object.keys(sound.found)) sound.open.add(Number(id)); render(); return; }
   Object.keys(data.items).forEach((u) => ui.expanded.add(u));
   data.windows.forEach((w) => ui.expanded.add('w:' + w.id));
@@ -50,6 +51,7 @@ $('expandBtn').onclick = () => run(async () => {
   }
 });
 $('collapseBtn').onclick = () => run(async () => {
+  if (ui.bookmarks) { bm.open.clear(); render(); return; }
   if (ui.audio) { sound.open.clear(); render(); return; }
   ui.expanded.clear();
   render();
@@ -121,7 +123,7 @@ function redrawSoon() {
   }, 30);
 }
 chrome.storage.onChanged.addListener((changes, area) => {
-  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsWidth'] : ['audio', 'tabCache', 'startedAt'];
+  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsWidth', 'installedAt', 'autoReloadLast'] : ['audio', 'tabCache', 'startedAt'];
   if (area === 'session' && changes.audio) soundStateChanged(changes.audio.newValue);
   if (changes.settings && area === 'local') {
     const was = measuring();

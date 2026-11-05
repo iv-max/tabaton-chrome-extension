@@ -20,6 +20,15 @@ const DUCK_SHAPES = '<path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5
 const ICON_DUCK = `<svg viewBox="0 0 16 16" aria-hidden="true">${DUCK_SHAPES}</svg>`;
 const ICON_FULL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" ' +
   'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_PREV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13 3.2v9.6L5.6 8z" fill="currentColor"/></svg>';
+const ICON_NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 3.2v9.6L10.4 8z" fill="currentColor"/></svg>';
+// a round arrow with 10 in it, back or forward, like a video player's
+const tenIcon = (back) => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (back
+  ? 'M3.3 5.6A5.6 5.6 0 1 1 2.6 9.4' : 'M12.7 5.6A5.6 5.6 0 1 0 13.4 9.4') + '" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+  '<path d="' + (back ? 'M3.6 2.4 3.2 5.8l3.3.2' : 'M12.4 2.4l.4 3.4-3.3.2') + '" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<text x="8" y="10.9" text-anchor="middle" font-size="6.2" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">10</text></svg>';
+const ICON_BACK10 = tenIcon(true);
+const ICON_FWD10 = tenIcon(false);
 const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
 const ICON_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.6 7.8 6 4.4 9.4" fill="none" stroke="currentColor" ' +
@@ -32,7 +41,12 @@ const HINTS = {
   solo: 'Solo: only the tabs with S on keep playing, every other tab is paused. Take the last S off and they play again.',
   close: 'Close this tab.',
   bypass: 'Bypass: the sound goes straight to your system, untouched and with no delay. Untick it to set volume, balance and device here.',
-  volume: 'Volume of this tab only, on top of the page\'s own volume. Double-click: back to 100%.',
+  volume: 'Volume of this tab: on Bypass the player\'s own (its slider moves too); through the panel, on top of it. Double-click: back to 100%.',
+  volumeNone: 'This page plays sound without a player the panel can reach: untick Bypass to set its volume.',
+  position: 'Where the player is: click or drag along the bar to move.',
+  live: 'A live stream: it has no end to move along.',
+  controls: 'Previous, back 10 seconds, forward 10 seconds, next. Greyed out where this player does not allow it.',
+  speed: 'Playback speed of this tab\'s player.',
   balance: 'Moves this tab\'s sound between the left and the right speaker. Double-click: back to the centre.',
   device: 'Which speakers or headphones play this tab. Double-click: back to the system device.',
   ducker: 'Ducker: while this tab plays, every other tab gets quieter. Several duckers dim the others but not each other.',
@@ -40,7 +54,8 @@ const HINTS = {
   defaults: 'Every tab back to normal: full volume, centre, system device, Bypass, no duckers, no solo.',
   bypassAll: 'Bypass all: every tab straight to the system. Press again and the tabs that went through the panel do so again.',
   duckOff: 'Remove every ducker.',
-  soloOff: 'Take every S off: the tabs Solo paused play again.'
+  soloOff: 'Take every S off: the tabs Solo paused play again.',
+  playAll: 'Pause everything that plays; press again and the same tabs play again.'
 };
 
 const EMPTY_SOUND = () => ({ tabs: {}, bypassAll: false, routedBefore: [], solo: [], held: {} });
@@ -70,8 +85,56 @@ function soundProbe() {
     return out;
   };
   const els = media().filter((m) => m.readyState > 0 && (m.currentTime > 0 || !m.paused));
-  return els.length ? { playing: els.some((m) => !m.paused && !m.ended), video: els.some((m) => m.tagName === 'VIDEO'),
-    full: !!window.__tgpFull } : (window.__tgpFull ? { playing: false, video: true, full: true, quiet: true } : null);
+  if (!els.length) return window.__tgpFull ? { playing: false, video: true, full: true, quiet: true } : null;
+  // the one that matters: a playing one first, then the longest
+  const m = els.slice().sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || ((b.duration || 0) - (a.duration || 0)))[0];
+  // YouTube is asked through its own player; other pages answer through their media keys, if any
+  const yt = /(^|\.)youtube\.com$/.test(location.hostname) && document.getElementById('movie_player');
+  const ytOk = !!(yt && typeof yt.getCurrentTime === 'function');
+  const keys = (navigator.mediaSession && navigator.mediaSession.__tgp) || {};
+  let t = m.currentTime, d = m.duration, vol = Math.round(m.volume * 100), live = !Number.isFinite(m.duration);
+  if (ytOk) {
+    try {
+      t = yt.getCurrentTime(); d = yt.getDuration(); vol = yt.isMuted() ? 0 : yt.getVolume();
+      const vd = yt.getVideoData && yt.getVideoData();
+      live = !!(vd && vd.isLive);
+    } catch (e) { /* the player is busy */ }
+  }
+  let playlist = false;
+  try { playlist = ytOk && !!(yt.getPlaylist && yt.getPlaylist()); } catch (e) { /* no playlist */ }
+  return { playing: els.some((x) => !x.paused && !x.ended), video: els.some((x) => x.tagName === 'VIDEO'), full: !!window.__tgpFull,
+    info: { t, d: Number.isFinite(d) ? d : 0, live, rate: m.playbackRate, vol, paused: m.paused },
+    caps: { seek: !live && (ytOk || Number.isFinite(m.duration)), next: ytOk || !!keys.nexttrack,
+      prev: (ytOk && playlist) || !!keys.previoustrack, yt: ytOk } };
+}
+
+// a command for the player: seek, speed, next or previous (the page's own world, the frame that plays)
+function pageMedia(cmd, arg) {
+  const out = [];
+  const walk = (r) => { for (const x of r.querySelectorAll('video, audio')) out.push(x); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
+  walk(document);
+  const els = out.filter((x) => x.readyState > 0);
+  const m = els.sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || ((b.duration || 0) - (a.duration || 0)))[0];
+  const yt = /(^|\.)youtube\.com$/.test(location.hostname) && document.getElementById('movie_player');
+  const ytOk = !!(yt && typeof yt.getCurrentTime === 'function');
+  const keys = (navigator.mediaSession && navigator.mediaSession.__tgp) || {};
+  const end = m && Number.isFinite(m.duration) ? m.duration : Infinity;
+  if (cmd === 'seek') {
+    if (ytOk) yt.seekTo(Math.max(0, yt.getCurrentTime() + arg), true);
+    else if (m) m.currentTime = Math.max(0, Math.min(end, m.currentTime + arg));
+  } else if (cmd === 'seekTo') {
+    if (ytOk) yt.seekTo(arg, true);
+    else if (m) m.currentTime = Math.max(0, Math.min(end, arg));
+  } else if (cmd === 'rate') {
+    const rates = ytOk && yt.getAvailablePlaybackRates ? yt.getAvailablePlaybackRates() : [];
+    if (ytOk && rates.includes(arg)) yt.setPlaybackRate(arg);
+    else if (m) m.playbackRate = arg;
+  } else if (cmd === 'next') {
+    if (ytOk) yt.nextVideo(); else if (keys.nexttrack) keys.nexttrack({ action: 'nexttrack' }); else return false;
+  } else if (cmd === 'prev') {
+    if (ytOk) yt.previousVideo(); else if (keys.previoustrack) keys.previoustrack({ action: 'previoustrack' }); else return false;
+  }
+  return true;
 }
 
 // ---- Full tab: a video player stretched edge to edge inside its own tab ----
@@ -183,14 +246,14 @@ function pageFullFrame(url) {
 }
 
 async function fullTab(t, on) {
-  if (!on) await visitPage({ tabId: t.id, allFrames: true }, pageFullTab, [false]);
+  if (!on) await visitPage({ tabId: t.id, allFrames: true }, pageFullTab, [false], 2500, 'MAIN');
   else {
-    const res = await visitPage({ tabId: t.id, allFrames: true }, pageVideoInfo);
+    const res = await visitPage({ tabId: t.id, allFrames: true }, pageVideoInfo, [], 2500, 'MAIN');
     const best = res.filter((r) => r && r.result)
       .sort((a, b) => (b.result.playing - a.result.playing) || (b.result.area - a.result.area))[0];
     if (!best) { note('No video to stretch on this page.'); return; }
-    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFullTab, [true]);
-    if (best.frameId !== 0) await visitPage({ tabId: t.id, frameIds: [0] }, pageFullFrame, [best.result.url]);
+    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFullTab, [true], 2500, 'MAIN');
+    if (best.frameId !== 0) await visitPage({ tabId: t.id, frameIds: [0] }, pageFullFrame, [best.result.url], 2500, 'MAIN');
   }
   sound.touched.set(t.id, Date.now());
   sound.found[t.id] = { ...(sound.found[t.id] || { media: true, playing: false }), video: true, full: on };
@@ -233,10 +296,14 @@ async function lookForSound() {
   for (let i = 0; i < web.length; i += 8) {
     await Promise.all(web.slice(i, i + 8).map(async (t) => {
       try {
-        const res = await visitPage({ tabId: t.id, allFrames: true }, soundProbe);
-        const hits = res.map((r) => r && r.result).filter(Boolean);
-        if (hits.length) found[t.id] = { media: hits.some((h) => !h.quiet), playing: hits.some((h) => h.playing),
-          video: hits.some((h) => h.video), full: hits.some((h) => h.full) };
+        const res = await visitPage({ tabId: t.id, allFrames: true }, soundProbe, [], 2500, 'MAIN');
+        const hits = res.filter((r) => r && r.result).map((r) => ({ ...r.result, frame: r.frameId }));
+        if (hits.length) {
+          const best = hits.filter((h) => h.info).sort((a, b) => (b.playing - a.playing) || ((b.info.d || 0) - (a.info.d || 0)))[0];
+          found[t.id] = { media: hits.some((h) => !h.quiet), playing: hits.some((h) => h.playing),
+            video: hits.some((h) => h.video), full: hits.some((h) => h.full),
+            info: best ? { ...best.info, at: Date.now() } : null, caps: best ? best.caps : null, frame: best ? best.frame : 0 };
+        }
       } catch (e) { /* a page Chrome keeps to itself */ }
     }));
   }
@@ -252,11 +319,16 @@ async function lookForSound() {
     if (at < started) { sound.touched.delete(id); continue; }
     if (sound.found[id]) found[id] = sound.found[id];
   }
-  const was = JSON.stringify(sound.found);
+  // the list is drawn again only when what it shows changes; the time and the progress move by
+  // themselves in place (soundTick)
+  const shape = (all) => JSON.stringify(Object.entries(all).map(([id, x]) => [id, x.media, x.playing, x.video, x.full,
+    x.caps, x.info ? [x.info.live, x.info.d > 0, x.info.rate] : null]));
+  const was = shape(sound.found);
   sound.found = found;
   const first = !sound.ready;
   sound.ready = true;
-  if (first || JSON.stringify(found) !== was) redrawSoon();
+  if (first || shape(found) !== was) redrawSoon();
+  else soundTick();
 }
 
 function startSoundPoll() {
@@ -270,6 +342,12 @@ function stopSoundPoll() { clearInterval(sound.timer); sound.timer = null; }
 // ---- the view ----
 
 function setSoundView(on) {
+  // one other view at a time: the sound view closes the bookmarks
+  if (on && ui.bookmarks) {
+    ui.bookmarks = false;
+    document.body.classList.remove('bmview');
+    $('bmBtn').setAttribute('aria-pressed', 'false');
+  }
   ui.audio = on;
   document.body.classList.toggle('audioview', on);
   $('soundBtn').setAttribute('aria-pressed', String(on));
@@ -278,7 +356,7 @@ function setSoundView(on) {
   if (on) { sound.deepBefore = ui.deep; ui.deep = true; sound.ready = false; sound.found = {}; loadDevices(); }
   else { ui.deep = sound.deepBefore; sound.notice = null; }
   scheduleScan();
-  if (on) startSoundPoll(); else stopSoundPoll();
+  if (on) { startSoundPoll(); startSoundTicker(); } else { stopSoundPoll(); stopSoundTicker(); }
   paintSoundBar();
   render();
 }
@@ -334,8 +412,15 @@ function renderSoundTab(t) {
     d.title = 'Ducker: other tabs get quieter while this one plays';
     row.append(d);
   }
-  // four corners: the video fills its tab (grey, shown while the pointer is on the row; black
-  // while on), then a round play/pause like a player's, then S for solo
+  // the time (shown on hover, or always: Settings › Sound menu), then four corners: the video
+  // fills its tab (grey, shown while the pointer is on the row; black while on), then a round
+  // play/pause like a player's, then S for solo
+  if (f.info) {
+    const time = el('span', 'sndtime');
+    time.dataset.tid = String(t.id);
+    time.textContent = timeText(t.id);
+    row.append(time);
+  }
   if (f.video) {
     const full = hinted(el('button', 'sndfull' + (f.full ? ' on' : '')), 'full');
     full.type = 'button';
@@ -375,13 +460,116 @@ function renderSoundTab(t) {
     await chrome.tabs.update(t.id, { active: true });
     await chrome.windows.update(t.windowId, { focused: true });
   });
+  if (f.info && !f.info.live && f.info.d > 0) row.append(progressBar(t, 'sndprog'));
   box.append(row);
   if (open) box.append(soundControls(t, st));
   return box;
 }
 
+// ---- where a player is: time and progress, moving on by themselves between looks ----
+
+const fmtClock = (sec) => {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+};
+function playerNow(id) {
+  const f = sound.found[id];
+  const i = f && f.info;
+  if (!i) return null;
+  const moving = f.playing && !i.live;
+  const t = Math.min(i.d || Infinity, i.t + (moving ? (Date.now() - i.at) / 1000 * (i.rate || 1) : 0));
+  return { t, d: i.d, live: i.live };
+}
+function timeText(id) {
+  const p = playerNow(id);
+  if (!p) return '';
+  if (p.live) return 'Live';
+  return p.d > 0 ? fmtClock(p.t) + ' · −' + fmtClock(p.d - p.t) : fmtClock(p.t);
+}
+
+// a progress bar: thin, thicker under the pointer; a click or a drag along it moves the player
+function progressBar(t, cls) {
+  const bar = el('span', cls + ' progbar');
+  bar.dataset.tid = String(t.id);
+  const fill = el('span', 'progfill');
+  bar.append(fill);
+  const p = playerNow(t.id);
+  if (p && p.d) fill.style.width = (p.t / p.d * 100).toFixed(2) + '%';
+  bar.title = 'Click or drag to move along';
+  const at = (e) => {
+    const r = bar.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  };
+  bar.addEventListener('click', (e) => e.stopPropagation());
+  bar.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const f = sound.found[t.id];
+    if (!f || !f.info || !f.info.d) return;
+    bar.setPointerCapture(e.pointerId);
+    bar.classList.add('dragging');
+    const move = (ev) => { fill.style.width = (at(ev) * 100).toFixed(2) + '%'; };
+    const up = (ev) => {
+      bar.removeEventListener('pointermove', move);
+      bar.removeEventListener('pointerup', up);
+      bar.classList.remove('dragging');
+      seekTo(t, at(ev) * f.info.d);
+    };
+    move(e);
+    bar.addEventListener('pointermove', move);
+    bar.addEventListener('pointerup', up);
+  });
+  return bar;
+}
+
+// moves every shown time and bar on, in place (no redraw), a few times a second
+function soundTick() {
+  for (const n of document.querySelectorAll('.sndtime[data-tid], .sndclock[data-tid]')) {
+    const id = Number(n.dataset.tid);
+    n.textContent = n.classList.contains('sndclock') ? clockPart(id, n.dataset.part) : timeText(id);
+  }
+  for (const b of document.querySelectorAll('.progbar:not(.dragging)')) {
+    const p = playerNow(Number(b.dataset.tid));
+    if (p && p.d) b.firstChild.style.width = (p.t / p.d * 100).toFixed(2) + '%';
+  }
+}
+function clockPart(id, part) {
+  const p = playerNow(id);
+  if (!p) return '';
+  if (p.live) return part === 'left' ? 'Live' : '';
+  return part === 'left' ? fmtClock(p.t) : '−' + fmtClock(p.d - p.t);
+}
+let soundTicker = 0;
+function startSoundTicker() {
+  clearInterval(soundTicker);
+  soundTicker = setInterval(() => { if (ui.audio && !document.hidden) soundTick(); }, 500);
+}
+function stopSoundTicker() { clearInterval(soundTicker); soundTicker = 0; }
+
+// a command to the player of a tab, in the frame that plays; what it did is shown at once
+async function playerDo(t, cmd, arg) {
+  const f = sound.found[t.id];
+  if (!f) return;
+  // (a missing argument is left out: Chrome refuses undefined in the arguments it passes on)
+  const [r] = await visitPage({ tabId: t.id, frameIds: [f.frame || 0] }, pageMedia, arg === undefined ? [cmd] : [cmd, arg], 2500, 'MAIN');
+  if (r && r.result === false) note("This player doesn't let the panel do that.");
+  setTimeout(pollSound, 400);
+}
+function seekTo(t, sec) {
+  const f = sound.found[t.id];
+  if (f && f.info) { f.info.t = sec; f.info.at = Date.now(); soundTick(); }
+  run(() => playerDo(t, 'seekTo', sec));
+}
+function seekBy(t, delta) {
+  const p = playerNow(t.id);
+  const f = sound.found[t.id];
+  if (p && f && f.info) { f.info.t = Math.max(0, Math.min(p.d || Infinity, p.t + delta)); f.info.at = Date.now(); soundTick(); }
+  run(() => playerDo(t, 'seek', delta));
+}
+
 async function playPause(t, play) {
-  await visitPage({ tabId: t.id, allFrames: true }, soundToggle, [play]);
+  await visitPage({ tabId: t.id, allFrames: true }, soundToggle, [play], 2500, 'MAIN');
   sound.touched.set(t.id, Date.now());
   sound.found[t.id] = { ...(sound.found[t.id] || { media: true }), playing: play };
   render();
@@ -426,16 +614,94 @@ function range(min, max, step, value) {
 
 const balanceText = (b) => (b === 0 ? 'Centre' : (b < 0 ? 'L ' : 'R ') + Math.abs(b));
 
+const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+const CANT = "This player doesn't let the panel control ";
+
 function soundControls(t, st) {
   const box = el('div', 'inner sndctl');
   const all = sound.state.bypassAll;
   const bypassed = st.bypass || all;
+  const f = sound.found[t.id] || {};
+  const caps = f.caps || {};
+  const player = !!(f.media && f.info);
 
-  // Bypass, ticked by default: straight to the system; the note beside it says when to use it
+  // ---- first what needs no permission: where the player is, its buttons, speed, volume ----
+  if (player && f.info.live) box.append(hinted(el('div', 'opt sndpos live', 'Live'), 'live'));
+  else if (player && f.info.d > 0) {
+    const pos = hinted(el('div', 'opt sndpos'), 'position');
+    const left = el('span', 'sndclock', clockPart(t.id, 'left'));
+    left.dataset.tid = String(t.id);
+    left.dataset.part = 'left';
+    const right = el('span', 'sndclock right', clockPart(t.id, 'right'));
+    right.dataset.tid = String(t.id);
+    right.dataset.part = 'right';
+    pos.append(left, progressBar(t, 'sndbig'), right);
+    box.append(pos);
+  }
+  const btns = hinted(el('div', 'opt sndbtns'), 'controls');
+  const mk = (icon, label, ok, what, fn) => {
+    const b = el('button', 'sndctrl');
+    b.type = 'button';
+    b.innerHTML = icon;
+    b.setAttribute('aria-label', label);
+    b.disabled = !ok;
+    b.title = ok ? label : CANT + what + '.';
+    b.onclick = (e) => { e.stopPropagation(); fn(); };
+    return b;
+  };
+  btns.append(
+    mk(ICON_PREV, 'Previous', player && caps.prev, 'previous and next', () => run(() => playerDo(t, 'prev'))),
+    mk(ICON_BACK10, 'Back 10 seconds', player && caps.seek, 'where it plays', () => seekBy(t, -10)),
+    mk(ICON_FWD10, 'Forward 10 seconds', player && caps.seek, 'where it plays', () => seekBy(t, 10)),
+    mk(ICON_NEXT, 'Next', player && caps.next, 'next', () => run(() => playerDo(t, 'next'))));
+  const speed = el('select', 'sndspeed');
+  const now = player ? Math.round((f.info.rate || 1) * 100) / 100 : 1;
+  for (const r of [...new Set([...SPEEDS, now])].sort((a, b) => a - b)) {
+    const o = el('option', null, r + '×');
+    o.value = String(r);
+    speed.append(o);
+  }
+  speed.value = String(now);
+  speed.disabled = !player;
+  speed.title = player ? 'Playback speed' : CANT + 'the speed.';
+  speed.setAttribute('aria-label', 'Playback speed');
+  speed.dataset.hint = HINTS.speed;
+  speed.onclick = (e) => e.stopPropagation();
+  speed.onchange = () => {
+    if (f.info) f.info.rate = Number(speed.value);
+    run(() => playerDo(t, 'rate', Number(speed.value)));
+  };
+  btns.append(el('span', 'spacer'), el('span', 'sndlabel small', 'Speed'), speed);
+  box.append(btns);
+
+  // the volume: of the player itself while on Bypass (its own slider moves too), of the panel's
+  // sound once the tab goes through the panel
+  const vol = range(0, 100, 1, st.volume);
+  const volVal = el('span', 'num', st.volume + '%');
+  const volOk = !bypassed || f.media;
+  vol.disabled = !volOk;
+  vol.oninput = () => { volVal.textContent = vol.value + '%'; tweak(t.id, { volume: Number(vol.value) }); };
+  const volRow = soundRow('Volume', volOk ? 'volume' : 'volumeNone', vol, volVal, () => tweak(t.id, { volume: 100 }, true));
+  box.append(volRow);
+
+  // the ducker works on Bypass too: it needs no capture; all on one line
+  const dRow = hinted(el('div', 'opt sndducker'), 'ducker');
+  const { label: dl, box: dc } = soundCheck('Ducker', st.ducker, ICON_DUCK);
+  dc.onchange = () => tweak(t.id, { ducker: dc.checked }, true);
+  const dim = range(0, 9, 1, st.dim);
+  const dimVal = el('span', 'num dimval', String(st.dim));
+  dim.disabled = !st.ducker;
+  dim.oninput = () => { dimVal.textContent = dim.value; tweak(t.id, { dim: Number(dim.value) }); };
+  const dimLabel = hinted(el('span', 'snddimlabel', 'Dim others to'), 'dim');
+  dim.dataset.hint = HINTS.dim;
+  dRow.append(dl, dimLabel, dim, dimVal);
+  box.append(dRow);
+
+  // ---- then Bypass, and below it what needs the tab to go through the panel ----
   const bpRow = hinted(el('div', 'opt sndbypass'), 'bypass');
   const { label: bpLabel, box: bp } = soundCheck(all ? 'Bypass (all)' : 'Bypass', bypassed);
   bp.disabled = all;
-  bpRow.append(bpLabel, el('span', 'sndaside', bypassed ? 'Untick to set volume, balance and device'
+  bpRow.append(bpLabel, el('span', 'sndaside', bypassed ? 'Untick to set balance and device'
     : 'If the delay is noticeable, use Bypass'));
   bp.onchange = () => {
     if (bp.checked) { setSound(t.id, { bypass: true, routed: false }); send({ type: 'audioStop', tabId: t.id }).catch((e) => note(e.message)); }
@@ -451,12 +717,8 @@ function soundControls(t, st) {
     box.append(call);
   }
 
-  // what needs the tab to go through the panel: faded and asleep while on Bypass
+  // faded and asleep while on Bypass
   const routed = el('div', 'sndroute' + (bypassed ? ' asleep' : ''));
-  const vol = range(0, 100, 1, st.volume);
-  const volVal = el('span', 'num', st.volume + '%');
-  vol.oninput = () => { volVal.textContent = vol.value + '%'; tweak(t.id, { volume: Number(vol.value) }); };
-  routed.append(soundRow('Volume', 'volume', vol, volVal, () => tweak(t.id, { volume: 100 }, true)));
   const bal = range(-100, 100, 5, st.balance);
   const balVal = el('span', 'num', balanceText(st.balance));
   bal.oninput = () => { balVal.textContent = balanceText(Number(bal.value)); tweak(t.id, { balance: Number(bal.value) }); };
@@ -480,19 +742,6 @@ function soundControls(t, st) {
     for (const type of ['mousedown', 'click', 'keydown']) routed.addEventListener(type, wake, true);
   }
   box.append(routed);
-
-  // the ducker works on Bypass too: it needs no capture; all on one line
-  const dRow = hinted(el('div', 'opt sndducker'), 'ducker');
-  const { label: dl, box: dc } = soundCheck('Ducker', st.ducker, ICON_DUCK);
-  dc.onchange = () => tweak(t.id, { ducker: dc.checked }, true);
-  const dim = range(0, 9, 1, st.dim);
-  const dimVal = el('span', 'num dimval', String(st.dim));
-  dim.disabled = !st.ducker;
-  dim.oninput = () => { dimVal.textContent = dim.value; tweak(t.id, { dim: Number(dim.value) }); };
-  const dimLabel = hinted(el('span', 'snddimlabel', 'Dim others to'), 'dim');
-  dim.dataset.hint = HINTS.dim;
-  dRow.append(dl, dimLabel, dim, dimVal);
-  box.append(dRow);
   return box;
 }
 
@@ -583,6 +832,33 @@ $('sndBypass').onclick = () => {
 $('sndDuckOff').onclick = () => run(() => send({ type: 'audioDuckReset' }));
 $('sndSoloOff').onclick = () => { sound.state.solo = []; render(); run(() => send({ type: 'audioSoloOff' })); };
 
+// one play/pause for everything: pauses whatever plays and remembers those tabs; pressed again
+// it plays exactly those again; with nothing remembered and one tab with a player, that one
+async function playPauseAll() {
+  const playing = Object.entries(sound.found).filter(([, f]) => f.playing && f.media).map(([id]) => Number(id));
+  const pause = (id) => visitPage({ tabId: id, allFrames: true }, soundToggle, [false], 2500, 'MAIN').catch(() => {});
+  const play = (id) => visitPage({ tabId: id, allFrames: true }, soundToggle, [true], 2500, 'MAIN').catch(() => {});
+  if (playing.length) {
+    await Promise.all(playing.map(pause));
+    await chrome.storage.session.set({ pausedAll: playing });
+    for (const id of playing) { sound.found[id].playing = false; sound.touched.set(id, Date.now()); }
+  } else {
+    const { pausedAll = [] } = await chrome.storage.session.get('pausedAll');
+    let ids = pausedAll.filter((id) => sound.found[id] && sound.found[id].media);
+    if (!ids.length) {
+      const withPlayer = Object.entries(sound.found).filter(([, f]) => f.media).map(([id]) => Number(id));
+      if (withPlayer.length === 1) ids = withPlayer;
+      else { note(withPlayer.length ? 'Nothing was paused here: press play on the tab you want.' : 'No tab has a player to start.'); return; }
+    }
+    await Promise.all(ids.map(play));
+    await chrome.storage.session.set({ pausedAll: [] });
+    for (const id of ids) { sound.found[id].playing = true; sound.touched.set(id, Date.now()); }
+  }
+  render();
+  setTimeout(pollSound, 600);
+}
+$('sndPlayAll').onclick = () => run(playPauseAll);
+
 // ---- devices ----
 
 async function loadDevices() {
@@ -615,7 +891,7 @@ function paintSoundBar() {
   const n = sound.notice;
   const openNeedingPerms = !sound.perms && [...sound.open].some((id) => sound.found[id] && soundOf(id).bypass);
   const text = n ? n.text : openNeedingPerms
-    ? 'To set volume, balance or device, untick Bypass: Chrome then asks for permission to send this tab\'s sound through the panel.'
+    ? 'To set balance or device, untick Bypass: Chrome then asks for permission to send this tab\'s sound through the panel.'
     : '';
   $('soundNote').textContent = text;
   $('soundGo').hidden = !(n && n.go);
@@ -636,7 +912,7 @@ $('list').addEventListener('mouseover', (e) => {
   if ($('soundHint').textContent !== text) { $('soundHint').textContent = text; paintSoundBar(); }
 });
 $('list').addEventListener('mouseleave', () => { $('soundHint').textContent = ''; paintSoundBar(); });
-for (const [id, key] of [['sndDefault', 'defaults'], ['sndBypass', 'bypassAll'], ['sndDuckOff', 'duckOff'], ['sndSoloOff', 'soloOff']]) {
+for (const [id, key] of [['sndPlayAll', 'playAll'], ['sndDefault', 'defaults'], ['sndBypass', 'bypassAll'], ['sndDuckOff', 'duckOff'], ['sndSoloOff', 'soloOff']]) {
   $(id).addEventListener('mouseenter', () => {
     if (!ui.audio || settings.soundHints === false) return;
     $('soundHint').textContent = HINTS[key];
@@ -654,6 +930,11 @@ function paintSoundBtn() {
   $('soundBtn').classList.toggle('changed', changed);
   $('sndBypass').setAttribute('aria-pressed', String(!!sound.state.bypassAll));
   $('sndSoloOff').disabled = !sound.state.solo.length;
+  const anyPlaying = Object.values(sound.found).some((f) => f.playing && f.media);
+  const btn = $('sndPlayAll');
+  btn.innerHTML = anyPlaying ? ICON_PAUSE : ICON_PLAY;
+  btn.title = anyPlaying ? 'Pause everything that plays' : 'Play again what was paused here';
+  btn.setAttribute('aria-label', btn.title);
 }
 
 function soundStateChanged(next) {

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Settings · Tab Group Window Manager</title>
+<title>Settings · Tabaton</title>
 <link rel="stylesheet" href="panel.css">
 </head>
 <body class="setpage">
@@ -15,6 +15,7 @@
       <button type="button" role="radio" data-layout="compact">Compact</button>
       <button type="button" role="radio" data-layout="edge">Edge to edge</button>
     </div>
+    <label class="opt"><input type="checkbox" id="setBmButton"> Add Bookmarks button</label>
 
     <h3>Closed lists</h3>
     <div class="seg" role="radiogroup" aria-label="Closed lists">
@@ -43,7 +44,7 @@
 
     <h2 class="part">Automatic backup</h2>
     <div class="roomy">
-    <label class="opt"><input type="checkbox" id="setBackup"> Save a backup file automatically</label>
+    <label class="opt"><input type="checkbox" id="setBackup"> Save session backup automatically</label>
     <div class="opt sub">
       <label for="setBackupFolder">Folder in Downloads</label>
       <input type="text" id="setBackupFolder" class="grow txt" spellcheck="false">
@@ -72,9 +73,6 @@
     <div class="opt sub sample" id="setBackupStatus"></div>
     </div>
 
-    <h2 class="part">Sound menu</h2>
-    <label class="opt"><input type="checkbox" id="setSoundHints"> Explain sound controls on hover</label>
-
     <h2 class="part">Styles</h2>
     <div class="presets">
       <button type="button" id="preDefault">Default</button>
@@ -94,10 +92,10 @@
       <button type="button" class="step" id="setFontUp" aria-label="Larger text">+</button>
       <button type="button" id="setFontReset">Default</button>
     </div>
-    <div class="opt">
+    <div class="opt" title="100% is the usual spacing for the letter height you have">
       <span class="grow">Line height</span>
       <button type="button" class="step" id="setLhDown" aria-label="Lines closer together">−</button>
-      <span id="setLhVal" class="num">1.45</span>
+      <span id="setLhVal" class="num">100%</span>
       <button type="button" class="step" id="setLhUp" aria-label="Lines further apart">+</button>
       <button type="button" id="setLhReset">Default</button>
     </div>
@@ -108,24 +106,21 @@
       <button type="button" class="step" id="setLwUp" aria-label="Wider letters">+</button>
       <button type="button" id="setLwReset">Default</button>
     </div>
-    <div class="opt" title="Flatter letters; with a smaller line height the rows get shorter too">
+    <div class="opt" title="Lower or taller letters; the lines follow them">
       <span class="grow">Letter height</span>
-      <button type="button" class="step" id="setLhsDown" aria-label="Flatter letters">−</button>
+      <button type="button" class="step" id="setLhsDown" aria-label="Lower letters">−</button>
       <span id="setLhsVal" class="num">100%</span>
       <button type="button" class="step" id="setLhsUp" aria-label="Taller letters">+</button>
       <button type="button" id="setLhsReset">Default</button>
     </div>
 
     <h3>Panel style</h3>
-    <div class="opt">
-      <label for="setPanelBg" class="grow">Background</label>
+    <div class="opt crow">
+      <label for="setPanelBg" class="lbl">Background</label>
+      <input type="range" id="setPanelAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Panel background opacity">
+      <span id="setPanelAlphaVal" class="num">0%</span>
       <input type="color" id="setPanelBg" aria-label="Panel background colour">
       <button type="button" id="setPanelReset">Default</button>
-    </div>
-    <div class="opt sub">
-      <label for="setPanelAlpha">Opacity</label>
-      <input type="range" id="setPanelAlpha" min="0" max="100" step="5" class="grow">
-      <span id="setPanelAlphaVal" class="num">0%</span>
     </div>
     <div class="opt wrap">
       <label for="setBtnBg" class="grow">Buttons background</label>
@@ -136,9 +131,9 @@
       </span>
     </div>
     <div class="opt">
-      <label for="setSoundColor" class="grow">Music page button</label>
-      <input type="color" id="setSoundColor" aria-label="Colour of the sound button and the sound view">
-      <button type="button" id="setSoundReset">Default</button>
+      <label for="setBmBg" class="grow">Bookmarks background</label>
+      <input type="color" id="setBmBg" aria-label="Background of bookmarks in the bookmarks view">
+      <button type="button" id="setBmReset">Default</button>
     </div>
 
     <h3>Window style</h3>
@@ -155,34 +150,37 @@
       <input type="color" id="setHead" aria-label="Window header background">
       <button type="button" id="setHeadReset">Default</button>
     </div>
-    <div class="opt apart">
-      <label for="setBg" class="grow">Background</label>
+    <div class="opt crow">
+      <label for="setBg" class="lbl">Background</label>
+      <input type="range" id="setBgAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Window background opacity">
+      <span id="setBgAlphaVal" class="num">0%</span>
       <input type="color" id="setBg" aria-label="Window background colour">
       <button type="button" id="setBgReset">Default</button>
     </div>
-    <div class="opt sub">
-      <label for="setBgAlpha">Opacity</label>
-      <input type="range" id="setBgAlpha" min="0" max="100" step="5" class="grow">
-      <span id="setBgAlphaVal" class="num">0%</span>
-    </div>
 
     <h3>Groups</h3>
-    <div class="opt">
-      <label for="setGroupBg" class="grow">Background</label>
+    <div class="opt crow">
+      <label for="setGroupBg" class="lbl">Background</label>
+      <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity: how much the group covers the window behind it" aria-label="Group background opacity">
+      <span id="setGroupAlphaVal" class="num">0%</span>
       <input type="color" id="setGroupBg" aria-label="Background under a group's tabs">
       <button type="button" id="setGroupReset">Default</button>
     </div>
     <label class="opt"><input type="checkbox" id="setTint"> Faint group colour under its tabs</label>
-    <div class="opt sub">
-      <label for="setTintLevel">Strength</label>
-      <input type="range" id="setTintLevel" min="1" max="5" step="1" list="tintSteps" class="grow">
+    <div class="opt tree">
+      <span class="branch" aria-hidden="true"></span>
+      <label for="setTintLevel" class="lbl">Strength</label>
+      <input type="range" id="setTintLevel" min="1" max="5" step="1" class="grow">
       <span id="setTintLevelVal" class="num">3</span>
-      <datalist id="tintSteps"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></datalist>
     </div>
+
+    <h2 class="part">Sound menu</h2>
+    <label class="opt"><input type="checkbox" id="setSoundHints"> Show hints on hover</label>
+    <label class="opt"><input type="checkbox" id="setShowTime"> Show time always</label>
     <div class="opt">
-      <label for="setGroupAlpha">Opacity</label>
-      <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="grow">
-      <span id="setGroupAlphaVal" class="num">0%</span>
+      <label for="setSoundColor" class="grow">Music page button</label>
+      <input type="color" id="setSoundColor" aria-label="Colour of the sound button and the sound view">
+      <button type="button" id="setSoundReset">Default</button>
     </div>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>

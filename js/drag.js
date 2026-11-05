@@ -24,11 +24,15 @@ let renderWaiting = false;
 function startDrag(e, d) {
   drag = d;
   e.dataTransfer.effectAllowed = 'move';
+  // the list may be redrawn under the drag (a folded header opening): the row the drag started
+  // from is then gone from the page, so it tells us itself when the drag ends
+  e.target.addEventListener('dragend', endDrag, { once: true });
   // windows and groups get the soft green hint, tabs keep the blue one
   document.body.classList.toggle('dragsoft', !!(d.uid || d.win));
 }
 
 function endDrag() {
+  stopSpring();
   if (!drag) return;
   drag = null;
   document.body.classList.remove('dragsoft');
@@ -44,7 +48,8 @@ const dropLine = el('div', 'dropline');
 dropLine.hidden = true;
 document.body.append(dropLine);
 
-// a window dropped on a header merges into it: the header fades and says so
+// a window dropped on a header merges into it: the header fades and a label above it says so
+// (above, not on it: on it the dragged window would cover the words)
 const mergeLabel = el('div', 'mergelabel');
 mergeLabel.hidden = true;
 document.body.append(mergeLabel);
@@ -52,8 +57,45 @@ function showMerge(node, text) {
   const r = node.getBoundingClientRect();
   mergeLabel.textContent = text;
   mergeLabel.style.left = Math.round(r.left + r.width / 2) + 'px';
-  mergeLabel.style.top = Math.round(r.top + r.height / 2) + 'px';
   mergeLabel.hidden = false;
+  const h = mergeLabel.offsetHeight;
+  // no room above (the header is at the top of the list): just below it instead
+  const above = r.top - h - 6 > 0;
+  mergeLabel.style.top = Math.round(above ? r.top - h / 2 - 6 : r.bottom + h / 2 + 6) + 'px';
+}
+
+// held over a folded window or group while dragging: an outline draws itself around the header
+// for two seconds, then it opens, so the drop can go to a spot inside it
+const SPRING_MS = 2000;
+const spring = { node: null, key: null, timer: 0, at: 0 };
+const springKey = (node) => { const box = node.closest('[data-fold]'); return box ? box.dataset.fold : null; };
+function startSpring(node, open) {
+  if (spring.node === node) return;
+  const key = springKey(node);
+  // the list was drawn again under the pointer: the same header, a new element; the outline
+  // carries on where it was
+  if (key && key === spring.key) {
+    if (spring.node) spring.node.classList.remove('springing');
+    spring.node = node;
+    node.style.setProperty('--spring-ms', SPRING_MS + 'ms');
+    node.style.setProperty('--spring-delay', -(Date.now() - spring.at) + 'ms');
+    node.classList.add('springing');
+    return;
+  }
+  stopSpring();
+  spring.node = node;
+  spring.key = key;
+  spring.at = Date.now();
+  node.classList.add('springing');
+  node.style.setProperty('--spring-ms', SPRING_MS + 'ms');
+  node.style.setProperty('--spring-delay', '0ms');
+  spring.timer = setTimeout(() => { stopSpring(); open(); }, SPRING_MS);
+}
+function stopSpring() {
+  clearTimeout(spring.timer);
+  if (spring.node) spring.node.classList.remove('springing');
+  spring.node = null;
+  spring.key = null;
 }
 
 // neighbouring row or box, ignoring the invisible landing strips
@@ -94,6 +136,8 @@ function dropTarget(node, cfg) {
   let zone = null;
   let framed = null;
   const clear = () => { if (framed) clearZone(framed); framed = null; hideLine(); };
+  // a folded header that can open while something is held over it
+  const springy = () => drag && cfg.unfold && cfg.unfold();
   node.addEventListener('dragover', (e) => {
     const types = e.dataTransfer.types;
     const kind = types.includes('text/tab-ids') ? 'tabs'
@@ -111,6 +155,7 @@ function dropTarget(node, cfg) {
       if (zone && cfg.skip && cfg.skip(zone)) zone = null;
     }
     clear();
+    if (springy()) startSpring(node, cfg.unfoldNow);
     if (!zone) return;
     e.preventDefault();
     e.stopPropagation();
@@ -125,10 +170,14 @@ function dropTarget(node, cfg) {
     }
   });
   node.addEventListener('dragleave', (e) => {
-    if (!node.contains(e.relatedTarget)) clear();
+    if (node.contains(e.relatedTarget)) return;
+    clear();
+    // left for good (not just drawn again): the outline stops
+    if (spring.node === node && !(e.relatedTarget && e.relatedTarget.closest && springKey(e.relatedTarget) === spring.key)) stopSpring();
   });
   node.addEventListener('drop', (e) => {
     clear();
+    stopSpring();
     // not ours: let it reach the area around (a tab row inside an open group, say)
     if (!zone) return;
     e.preventDefault();
