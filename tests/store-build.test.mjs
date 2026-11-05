@@ -3,6 +3,9 @@
 // is left out is there (no B, no ♪, no speedometer, no Settings, no auto-reload, no memory).
 // Built with every feature it behaves like the repository. The build refuses a new install
 // warning and a permission nothing uses.
+// Version 1.38: without a list in release.json the build takes every feature whose store version
+// has come; a feature that requires another (Playing Tabs Plus and audio routing need Playing
+// Tabs) is refused without it; a permission the build does not know stops it.
 
 import { launch, ok, finish } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
@@ -13,14 +16,17 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-store-'));
-const features = JSON.parse(fs.readFileSync(path.join(ROOT, 'store/release.json'), 'utf8')).features;
-const build = (name, on, env = {}) => {
+const features = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'features'))
+  .filter((d) => fs.existsSync(path.join(ROOT, 'features', d, 'feature.json'))).map((d) => [d, true]));
+// on: a list of features, or null for "whatever the version brings"; root: another copy of the code
+const build = (name, on, env = {}, root = ROOT) => {
   const rel = path.join(tmp, name + '.json');
-  fs.writeFileSync(rel, JSON.stringify({ version: name, features: Object.fromEntries(Object.keys(features).map((k) => [k, on.includes(k)])) }));
+  fs.writeFileSync(rel, JSON.stringify(on ? { version: name, features: Object.fromEntries(Object.keys(features).map((k) => [k, on.includes(k)])) } : { version: name }));
   try {
-    return { out: execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), rel, path.join(tmp, name)], { encoding: 'utf8', env: { ...process.env, ...env } }), dir: path.join(tmp, name) };
+    return { out: execFileSync(process.execPath, [path.join(root, 'tools/build-store.mjs'), rel, path.join(tmp, name)], { encoding: 'utf8', env: { ...process.env, ...env } }), dir: path.join(tmp, name) };
   } catch (e) { return { error: String(e.stderr || e.message) }; }
 };
+const builtWith = (b) => ((b.out || '').match(/^Built [^:]+: (.*)$/m) || [])[1] || b.error;
 
 // ---- 1.0.0: the core alone ----
 const core = build('1.0.0', []);
@@ -45,6 +51,28 @@ const warn = path.join(tmp, 'warnings.json');
 fs.writeFileSync(warn, JSON.stringify({ warnings: ['Read your browsing history'] }));
 const bad = build('1.0.1', [], { TABATON_WARNINGS: warn });
 ok('a build that would add install warnings is refused', !!bad.error && /new install warnings/.test(bad.error), (bad.error || '').split('\n')[0]);
+
+// ---- the release number picks the features ----
+const at141 = build('1.4.1', null);
+ok('a release.json with no list takes every feature whose store version has come (1.4.1: zoom, not bookmarks)',
+  !at141.error && /\bzoom\b/.test(builtWith(at141)) && /\breload\b/.test(builtWith(at141)) && !/bookmarks/.test(builtWith(at141)), builtWith(at141));
+const at161 = build('1.6.1', null);
+ok('  ...1.6.1 brings Playing Tabs and Plus, not audio routing', !at161.error && /\bplayingTabs\b/.test(builtWith(at161)) &&
+  /\bplayingTabsPlus\b/.test(builtWith(at161)) && !/audioRouting/.test(builtWith(at161)), builtWith(at161));
+const m161 = !at161.error && JSON.parse(fs.readFileSync(path.join(at161.dir, 'manifest.json'), 'utf8'));
+ok('  ...and no capture permissions, no shortcut, no page menu until audio routing (1.7.0)', m161 && !m161.commands &&
+  !(m161.permissions || []).includes('contextMenus') && !(m161.optional_permissions || []).includes('tabCapture'), JSON.stringify(m161 && [m161.permissions, m161.optional_permissions]));
+const orphan = build('9.9.8', Object.keys(features).filter((id) => id !== 'playingTabs'));
+ok('a feature without one it requires is refused (audio routing without Playing Tabs)', !!orphan.error && /requires|which it requires/.test(orphan.error), (orphan.error || '').split('\n')[0]);
+// a copy of the code where a feature asks for a permission the build has never seen
+const copy = path.join(tmp, 'code');
+for (const rel of ['tools', 'core', 'features', 'icons', 'store', 'background.js', 'panel.html', 'manifest.json']) fs.cpSync(path.join(ROOT, rel), path.join(copy, rel), { recursive: true });
+const zj = path.join(copy, 'features/zoom/feature.json');
+const zf = JSON.parse(fs.readFileSync(zj, 'utf8'));
+fs.writeFileSync(zj, JSON.stringify({ ...zf, permissions: ['pageCapture'], uses: { pageCapture: 'chrome.pageCapture' } }));
+fs.appendFileSync(path.join(copy, 'features/zoom/bg.js'), '\nchrome.pageCapture;\n');
+const unknown = build('9.9.7', Object.keys(features), {}, copy);
+ok('a permission the build does not know stops it', !!unknown.error && /unknown to the build/.test(unknown.error), (unknown.error || '').split('\n')[0]);
 
 // ---- every release of the roadmap, and every "all but one feature": each builds, loads and
 // draws its panel (and its Settings, where it has them) without one error ----

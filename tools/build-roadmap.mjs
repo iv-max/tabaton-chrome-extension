@@ -1,7 +1,8 @@
 // Builds every store release of the roadmap in order, the way GitHub Actions will pick them: each
 // release is the core plus every feature whose "store" version (features/<id>/feature.json) has
-// come by then. With --each-off it also builds "everything but one feature" for every feature.
-// Stops at the first build that fails its checks.
+// come by then. With --each-off it also builds "everything but one feature" for every feature
+// (a feature that requires the one left out goes with it: without Playing Tabs there is no
+// Playing Tabs Plus). Stops at the first build that fails its checks.
 //
 //   node tools/build-roadmap.mjs [--each-off] [out folder]
 //
@@ -27,7 +28,16 @@ const versions = [...new Set(['1.0.0', ...Object.values(features).map((f) => f.s
 
 const builds = [];
 for (const v of versions) builds.push({ name: v, on: Object.keys(features).filter((id) => cmp(features[id].store, v) <= 0) });
-if (eachOff) for (const id of Object.keys(features)) builds.push({ name: 'all-but-' + id, on: Object.keys(features).filter((x) => x !== id) });
+// a feature left out takes along every feature that requires it, and those that require them
+const without = (id) => {
+  const out = new Set([id]);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [x, f] of Object.entries(features)) if (!out.has(x) && (f.requires || []).some((r) => out.has(r))) { out.add(x); grew = true; }
+  }
+  return out;
+};
+if (eachOff) for (const id of Object.keys(features)) { const gone = without(id); builds.push({ name: 'all-but-' + id, on: Object.keys(features).filter((x) => !gone.has(x)) }); }
 
 fs.mkdirSync(OUT, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-roadmap-'));

@@ -1,15 +1,23 @@
-// Builds the Chrome Web Store version from the same code: only the core and the features switched
-// on in store/release.json go in; everything else is left out, not hidden.
+// Builds the Chrome Web Store version from the same code: only the core and the features of this
+// release go in; everything else is left out, not hidden.
 //
 //   node tools/build-store.mjs [release.json] [out folder]
 //
+// Which features: store/release.json holds the release's number. Without a "features" list in it,
+// every feature whose "store" version (features/<id>/feature.json) has come by that number is in,
+// so the order of the releases is written once, in the features themselves. A "features" list
+// ({ "id": true | false }) still picks them by hand (GitHub Actions builds such sets).
+//
 // What it does:
-//   1. copies the core and the folders of the features switched on;
+//   1. copies the core and the folders of the features that are in;
 //   2. cuts the blocks marked for features left out (JS "// @feature id" … "// @end", HTML
 //      "<!-- @feature id -->" … "<!-- @end -->", CSS "/* @feature id */" … "/* @end */") and the
 //      lines that load their files;
 //   3. writes manifest.json: the store's version number and only the permissions of what is in;
 //   4. checks, and stops at the first problem:
+//      - a feature that is in has the features it requires ("requires" in its feature.json);
+//      - every permission is known: it is in the table of install warnings below, or in the list
+//        of permissions Chrome shows no warning for (a new one has to be looked up and added);
 //      - every permission is used by the code that is in (the store refuses "future" ones);
 //      - no install warning is new against store/warnings.json (a new one would switch the
 //        extension off for everyone until they accept it);
@@ -42,8 +50,13 @@ const WARNINGS = {
   'identity.email': 'Know your email address',
   webNavigation: 'Read your browsing history',
   tabCapture: 'Read and change all your data on all websites',
+  'downloads.ui': 'Manage your downloads',
   '<all_urls>': 'Read and change all your data on all websites'
 };
+// the permissions Chrome asks for without any install warning (same list); a permission in
+// neither list stops the build, so a new one is never taken for safe without a look
+const NO_WARNING = ['activeTab', 'alarms', 'browsingData', 'contextMenus', 'offscreen', 'scripting', 'sidePanel',
+  'storage', 'system.cpu', 'system.memory'];
 
 const fail = (msg) => { console.error('BUILD FAILED: ' + msg); process.exit(1); };
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -52,9 +65,19 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const all = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'features'))
   .filter((d) => fs.existsSync(path.join(ROOT, 'features', d, 'feature.json')))
   .map((d) => [d, readJson(path.join(ROOT, 'features', d, 'feature.json'))]));
+const ver = (v) => String(v).split('.').map(Number);
+const cmp = (a, b) => { const x = ver(a), y = ver(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+if (!/^\d+\.\d+\.\d+$/.test(release.version || '')) fail(`release.json: "${release.version}" is no x.y.z version`);
 for (const id of Object.keys(release.features || {})) if (!all[id]) fail(`release.json names "${id}", which is no feature`);
-const on = Object.keys(all).filter((id) => release.features && release.features[id]);
+for (const [id, f] of Object.entries(all)) if (!/^\d+\.\d+\.\d+$/.test(f.store || '')) fail(`features/${id}/feature.json: "store" is no x.y.z version`);
+const on = release.features
+  ? Object.keys(all).filter((id) => release.features[id])
+  : Object.keys(all).filter((id) => cmp(all[id].store, release.version) <= 0);
 const off = Object.keys(all).filter((id) => !on.includes(id));
+for (const id of on) for (const need of all[id].requires || []) {
+  if (!all[need]) fail(`features/${id}/feature.json requires "${need}", which is no feature`);
+  if (!on.includes(need)) fail(`"${id}" is in, but "${need}", which it requires, is not`);
+}
 const modules = [readJson(path.join(ROOT, 'core/feature.json')), ...on.map((id) => all[id])];
 
 // ---- copy ----
@@ -120,6 +143,10 @@ fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null,
 const code = files.filter((f) => /\.(js|html|css)$/.test(f) && fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
 const uses = Object.assign({}, ...modules.map((m) => m.uses || {}));
 for (const p of [...manifest.permissions, ...(manifest.optional_permissions || []), ...(manifest.host_permissions || [])]) {
+  if (!(p in WARNINGS) && !NO_WARNING.includes(p)) {
+    fail(`permission "${p}" is unknown to the build: look up its install warning (developer.chrome.com, permissions list) ` +
+      'and add it to WARNINGS, or to NO_WARNING if Chrome shows none, in tools/build-store.mjs');
+  }
   const needle = uses[p];
   if (needle === undefined && p !== 'activeTab') fail(`permission "${p}" has no "uses" entry in any module`);
   if (p === 'sidePanel') { if (!manifest.side_panel) fail('sidePanel without a side_panel'); continue; }

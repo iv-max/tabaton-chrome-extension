@@ -1,22 +1,62 @@
 # On every push and pull request: every store release of the roadmap (and every set with one
 # feature left out) is built and checked, then the browser tests run, store builds included.
+#
+# The same code is not tested twice: when this exact content (the same tree) already passed here,
+# say on the feature branch before it was merged into develop or main, the tests are skipped and
+# the run says where they passed. A re-run by hand always tests. A newer push to the same branch
+# cancels the run still going.
 name: Tests
 on:
   push:
     branches: [develop, main, 'feature/**']
   pull_request:
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  already:
+    name: Already tested?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      at: ${{ steps.look.outputs.at }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: look
+        name: Look for a passed run of the same content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then echo "A re-run: testing again."; exit 0; fi
+          tree=$(git rev-parse 'HEAD^{tree}')
+          for sha in $(gh run list -R "$GITHUB_REPOSITORY" --workflow tests.yml --status success --limit 40 \
+              --json headSha --jq '.[].headSha' | awk '!seen[$0]++'); do
+            other=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq .commit.tree.sha 2>/dev/null || true)
+            if [ "$other" = "$tree" ]; then
+              echo "at=$sha" >> "$GITHUB_OUTPUT"
+              echo "::notice::This content already passed the tests at $sha; skipping them."
+              exit 0
+            fi
+          done
+          echo "Not tested yet."
   test:
-    runs-on: ubuntu-latest
+    needs: already
+    if: needs.already.outputs.at == ''
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
       - name: Every roadmap release builds
         run: node tools/build-roadmap.mjs --each-off
       - name: Install the test browser
-        run: cd tests && npm install && npx playwright install --with-deps chromium
+        run: cd tests && npm ci && npx playwright install --with-deps chromium
       - name: Browser tests
         run: cd tests && npm test

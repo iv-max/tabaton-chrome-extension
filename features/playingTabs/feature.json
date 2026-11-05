@@ -1,0 +1,35 @@
+{
+  "id": "playingTabs",
+  "name": "Playing Tabs: the sound view",
+  "store": "1.6.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "manifest": {
+    "content_scripts": [
+      {
+        "matches": [
+          "<all_urls>"
+        ],
+        "js": [
+          "features/playingTabs/media-hooks.js"
+        ],
+        "run_at": "document_start",
+        "all_frames": true,
+        "world": "MAIN"
+      }
+    ]
+  },
+  "symbols": [
+    "renderSoundView",
+    "setSoundView",
+    "soundBtn",
+    "soundHook",
+    "soundProbe",
+    "fullTab",
+    "pollSound",
+    "audioSet",
+    "playerVolume",
+    "SOUND_BG"
+  ]
+}

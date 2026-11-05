@@ -21,16 +21,22 @@ Keep the folder in the same place: Chrome ties the extension's saved data to the
 - `core/` — what store version 1.0.0 is made of: windows, groups and tabs, drag and drop, search,
   Recently closed, files, sleeping tabs. `core/feature.json` lists the permissions it uses.
 - `features/<id>/` — one folder per feature of the store roadmap (`colors`, `layouts`, `styles`,
-  `closedView`, `backup`, `reload`, `bookmarks`, `sound`, `memory`, `zoom`). Each has a `feature.json`
-  (its permissions and which store version brings it), its panel script, background script and
-  styles. The core never calls a feature by name: features plug in through hooks (`hook(...)` in
-  `core/core.js`, `HANDLERS` and `BG` in `background.js`). Where a page holds a feature's part
-  inline, it is marked `@feature <id>` … `@end`.
+  `closedView`, `backup`, `reload`, `zoom`, `bookmarks`, `playingTabs`, `playingTabsPlus`,
+  `audioRouting`, `memory`). Each has a `feature.json` (its permissions, which store version brings
+  it, and the features it `requires`), its panel script, background script and styles. The core
+  never calls a feature by name: features plug in through hooks (`hook(...)` in `core/core.js`,
+  `HANDLERS` and `BG` in `background.js`). Where a page holds a feature's part inline, it is marked
+  `@feature <id>` … `@end`; the marks stay flat, one after another, never one inside another.
+- Sound is three features: `playingTabs` (the ♪ view: play/pause, the player, volume through the
+  player, Full tab), `playingTabsPlus` (solo, the ducker, Always show) and `audioRouting` (Bypass,
+  balance, device, the engine page). The last two plug into the first through `soundHook(...)` in
+  its panel script and `SOUND_BG` in its background script, so either can be left out.
 - Loaded as it is (Load unpacked), the folder has every feature on: this is the working version.
 
 ## The Chrome Web Store build
 
-`store/release.json` says which store version this is and which features are in it. Then:
+`store/release.json` says which store version this is. Every feature whose `store` version has come
+by then is in; a `features` list in it (`{ "id": true | false }`) can still pick them by hand. Then:
 
 ```
 node tools/build-store.mjs
@@ -39,6 +45,9 @@ node tools/build-store.mjs
 writes `dist/store-<version>/` and `dist/tabaton-store-<version>.zip` with only the core and the
 features switched on, and stops if:
 
+- a feature is in without one it requires;
+- a permission is unknown to the build (it must be added to the build's table of install warnings,
+  or to its list of permissions without one);
 - a permission is asked for that nothing in the build uses (the store refuses those);
 - an install warning would be new against `store/warnings.json` (it would switch the extension off
   for everyone until they accept it);
@@ -47,15 +56,19 @@ features switched on, and stops if:
 
 `node tools/build-roadmap.mjs --each-off` builds every store release of the roadmap in order
 (each feature comes with the store version in its `feature.json`), and every set with one feature
-left out, and stops at the first that fails.
+left out (with the features that require it), and stops at the first that fails.
 
 ## GitHub Actions
 
 - `.github/workflows/tests.yml` — on every push and pull request: every roadmap release builds,
-  then all the browser tests run (the store builds are loaded and checked too).
-- `.github/workflows/store-release.yml` — a tag `store-x.y.z` (matching `store/release.json`)
-  runs the tests, builds that store release and attaches the zip to a GitHub Release.
+  then all the browser tests run (the store builds are loaded and checked too). Content that
+  already passed (the same tree, say a feature branch merged into `develop`) is not tested again;
+  a newer push to the same branch cancels the run still going.
+- `.github/workflows/store-release.yml` — a tag `store-x.y.z` on a commit in `main` (matching
+  `store/release.json`) runs the tests, builds that store release and attaches the zip to a GitHub
+  Release. A tag anywhere else is refused.
+- Both run on `ubuntu-24.04` and install the Playwright pinned in `tests/package-lock.json` (`npm ci`).
 
 ## Tests
 
-Browser tests live in `tests/` (see `tests/README.md`): `cd tests && npm install && npx playwright install chromium && npm test`.
+Browser tests live in `tests/` (see `tests/README.md`): `cd tests && npm ci && npx playwright install chromium && npm test`.

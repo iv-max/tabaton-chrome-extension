@@ -1,4 +1,4 @@
-/* ---------- the sound view ---------- */
+/* ---------- Playing Tabs: the sound view ---------- */
 /* the ♪ button wears the sound colour; it pulses gently, once every two seconds, while any
    tab's sound differs from the default */
 #soundBtn .notesvg { color: var(--sound, #ff7f50); transform-origin: center; }
@@ -24,24 +24,22 @@ body.audioview .sndtools { display: flex; }
 .sndtop { flex: 1; min-width: 0; justify-content: center; background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
 .sndtools .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
 .sndtools button:disabled { opacity: .4; cursor: default; }
-#sndBypass[aria-pressed=false] { opacity: .55; }
-#sndBypass[aria-pressed=true] { background: var(--sound, #ff7f50); color: #fff; opacity: 1; font-weight: 600; }
 .soundempty { padding: 1.2em 0.5em; text-align: center; }
 
 /* a tab keeps the same place folded or open: the frame and its room are there all the time,
    only invisible while folded, so opening it moves nothing in its row */
 .sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
 .sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
-/* a folded tab under the pointer: a lighter shade of the background around it */
-.sndbox:not(.open) > .sndrow:hover { background: var(--sound-soft); }
+/* a tab under the pointer, anywhere on it (its name, its player's buttons, Volume, the rows under
+   its name): the whole tab takes the faint pink, so it is clear which tab those rows belong to */
+.sndbox:hover { background: var(--sound-soft); }
 /* an open tab: its title on that same faint pink across the whole width of its box (the row reaches
    out over the box's sides and keeps its content where it was), set apart from the settings by a line */
 .sndbox.open > .sndrow { margin: 0 -0.45em; padding-left: calc(0.35em + 0.45em); padding-right: calc(0.35em + 0.45em);
   border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--line); background: var(--sound-soft); padding-bottom: 0.45em; }
-.sndbox.open > .sndrow:hover { background: var(--sound-soft); }
-/* the time: on hover, or always (Settings › Sound menu) */
+/* the time: on hover (Playing Tabs Plus can keep it in sight) */
 .sndtime { flex: none; display: none; font-size: .8em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sndrow:hover .sndtime, body.timealways .sndtime { display: inline; }
+.sndbox:hover .sndtime { display: inline; }
 /* progress: a thin line along the bottom of the row, thicker under the pointer; click or drag to move */
 .sndrow { position: relative; }
 .progbar { display: block; position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
@@ -75,8 +73,6 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndfold { padding: 0; background: transparent; color: var(--muted); align-self: center; height: auto; }
 .sndfold.note { color: var(--sound, #ff7f50); }
 .chev.note.open svg { transform: none; }
-.sndduck { flex: none; display: inline-flex; color: var(--sound, #ff7f50); }
-.sndduck svg { width: 1.05em; height: 1.05em; }
 /* play/pause: round and outlined, like a player's button */
 .sndplay { flex: none; width: 1.9em; height: 1.9em; padding: 0; border-radius: 50%; border: 1.5px solid currentColor;
   background: transparent; color: var(--fg); display: inline-flex; align-items: center; justify-content: center; }
@@ -88,33 +84,23 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndfull { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--muted); border-radius: 5px; visibility: hidden; }
 .sndfull svg { width: 1.05em; height: 1.05em; }
-.sndrow:hover .sndfull:not(.none), .sndfull.on { visibility: visible; }
+.sndbox:hover .sndfull:not(.none), .sndfull.on { visibility: visible; }
 .sndfull.on { color: var(--fg); }
 .sndfull:hover { background: var(--hover); filter: none; }
-/* S: solo; lit and pulsing while on */
-.sndsolo { flex: none; width: 1.6em; height: 1.6em; padding: 0; border-radius: 5px; border: 1.5px solid var(--line);
-  background: transparent; color: var(--muted); font-weight: 700; font-size: .85em; }
-.sndsolo.on { background: var(--sound, #ff7f50); border-color: var(--sound, #ff7f50); color: #fff; animation: notepulse 2s ease-in-out infinite; }
 .sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
 .sndx { opacity: .7; }
 .sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
 /* a tab's settings stop growing with the text once their widest row (Ducker with "Dim others to"
-   and its slider, about 19.5 of their own em) would reach the panel's edge */
+   and its slider, about 19.5 of their own em, with Playing Tabs Plus) would reach the panel's edge */
 .sndctl { font-size: min(1em, calc((100vw - 5.4em - 2px) / 19.5)); }
-.sndopt, .sndbypass, .sndducker { margin: 0.65em 0; }
+.sndopt { margin: 0.65em 0; }
 .sndctl .sndbtns { margin-bottom: 0.7em; }
-.sndroute { margin-top: 0.15em; }
 .sndlabel { min-width: 4.6em; }
 /* a checkbox and its words sit on the same middle line */
 .sndcheck { display: inline-flex; align-items: center; gap: 0.4em; flex: none; }
 .sndcheck input { margin: 0; }
 .sndicon { display: inline-flex; color: var(--sound, #ff7f50); }
 .sndicon svg { width: 1.1em; height: 1.1em; }
-.sndaside { color: var(--muted); font-size: .85em; margin-left: 0.4em; }
-.snddimlabel { margin-left: 0.6em; color: var(--muted); white-space: nowrap; }
-.sndducker input[type=range] { min-width: 4.5em; }
-.sndducker { flex-wrap: wrap; row-gap: 0.3em; }
-.sndctl .num.dimval { min-width: 1em; }
 /* thin tracks, filled in the sound colour up to a small round knob */
 .sndrange { -webkit-appearance: none; appearance: none; height: 1.1em; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; }
 .sndrange::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
@@ -126,14 +112,6 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrange:disabled::-webkit-slider-thumb { border-color: var(--muted); }
 .sndrange:focus-visible { outline: none; }
 .sndrange:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
-/* the keys Chrome wants pressed, right under the tab's Bypass */
-.sndcall { margin: 0.3em 0 0.4em; padding: 0.5em 0.7em; border-radius: 6px; background: var(--sound-bg, #fff2ec);
-  border: 1px solid var(--sound, #ff7f50); line-height: 1.35; }
-.sndcall strong { display: block; margin-bottom: 0.15em; }
-.sndroute { position: relative; }
-.sndroute.asleep > .opt { opacity: .4; }
-/* sleeping controls: one press on them is the same as unticking Bypass */
-.sndroute.asleep, .sndroute.asleep * { cursor: pointer; }
 /* the bar at the bottom: a message about a tab, and what the control under the pointer does */
 .soundbar { position: fixed; left: 0.6em; right: 0.6em; bottom: 2.6em; z-index: 10; padding: 0.5em 0.7em; border-radius: 8px;
   background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); font-size: .92em; }
@@ -144,15 +122,11 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .soundhint { color: var(--muted); }
 .soundhint:empty { display: none; }
 .soundnotice:not([hidden]) + .soundhint:not(:empty) { margin-top: 0.4em; padding-top: 0.4em; border-top: 1px solid var(--line); }
-@media (prefers-reduced-motion: reduce) { #soundBtn.changed .notesvg, .sndfold.changed svg, .sndsolo.on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #soundBtn.changed .notesvg, .sndfold.changed svg { animation: none; } }
 
 body .sndbox > .sndrow { padding-top: 0.3em; padding-bottom: 0.3em; padding-left: 0.35em; padding-right: 0.35em; }
 body .sndbox.open > .sndrow { padding-left: 0.8em; padding-right: 0.8em; padding-bottom: 0.45em; }
 body.audioview .foot { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
-/* a folded tab's rows that are always shown (Settings › Sound menu › Always show) */
-.sndquick { padding: 0.15em 0.5em 0.45em 1.7em; }
-.sndquick .sndopt, .sndquick .sndducker { margin: 0.35em 0; }
-.sndquick .sndbtns { margin: 0.25em 0 0.2em; }
 /* a full tab in the tab list: its four corners at the end of the row, black */
 .tab .tabfull { flex: none; width: 1.5em; height: 1.4em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--fg); border-radius: 5px; }

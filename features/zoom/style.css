@@ -3,13 +3,14 @@
 @media (prefers-color-scheme: dark) { :root { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; } }
 #zoomBtn[aria-pressed=true] { background: var(--zoom-bg); color: var(--zoom); }
 #zoomBtn svg { width: 1.1em; height: 1.1em; }
-/* a tab's zoom, light blue: − 100% +, in front of its buttons */
+/* a tab's zoom, light blue: − 100% +, at the right end of its row; the memory and, on hover, the
+   buttons sit left of it, so it never moves */
 .zoomrow { flex: none; display: inline-flex; align-items: center; gap: 0.1em; margin-left: 0.3em; padding: 0 0.15em;
   border-radius: 999px; background: var(--zoom-bg); color: var(--zoom); font-size: .85em; font-variant-numeric: tabular-nums; }
 .zoomrow button { background: transparent; color: inherit; padding: 0 0.35em; line-height: 1.5; font-weight: 600; }
 .zoomrow .zoomval { min-width: 3em; font-weight: 600; }
 .zoomrow button:hover { background: color-mix(in srgb, var(--zoom) 15%, transparent); filter: none; }
-/* while the zooms are shown they take the place of the auto-reload sign */
+/* while the zooms are shown the auto-reload sign steps aside, so the row stays short */
 /* @feature reload */
 body.zoommode .tab .arl { display: none; }
 /* @end */

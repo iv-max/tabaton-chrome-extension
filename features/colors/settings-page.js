@@ -84,7 +84,7 @@ function fill() {
     b.setAttribute('aria-checked', String(b.dataset.closed === s.closedView));
   }
   // @end
-  // @feature sound
+  // @feature playingTabsPlus
   $('setSoundColor').value = hexOr(s.soundColor, '--accent');
   // @end
   // @feature styles
@@ -103,8 +103,10 @@ function fill() {
   $('setLhsDown').disabled = lhs <= LETTER_MIN;
   $('setLhsUp').disabled = lhs >= LETTER_H_MAX;
   // @end
-  // @feature sound
+  // @feature playingTabs
   $('setSoundHints').checked = s.soundHints !== false;
+  // @end
+  // @feature playingTabsPlus
   $('setShowTime').checked = !!s.showTime;
   $('setShowPlayer').checked = s.soundShowPlayer !== false;
   $('setShowVolume').checked = s.soundShowVolume !== false;
@@ -301,11 +303,13 @@ $('setLhsUp').onclick = () => stepLetters('letterHeight', letterHeightOf(setting
 $('setLhsReset').onclick = () => save({ letterHeight: 100 });
 // @end
 
-// @feature sound
-// ---- sound ----
+// @feature playingTabs
+// ---- the sound menu ----
+$('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
+// @end
+// @feature playingTabsPlus
 $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
-$('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
 $('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
 $('setShowPlayer').onchange = (e) => save({ soundShowPlayer: e.target.checked });
 $('setShowVolume').onchange = (e) => save({ soundShowVolume: e.target.checked });
