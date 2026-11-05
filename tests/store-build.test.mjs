@@ -46,6 +46,29 @@ fs.writeFileSync(warn, JSON.stringify({ warnings: ['Read your browsing history']
 const bad = build('1.0.1', [], { TABATON_WARNINGS: warn });
 ok('a build that would add install warnings is refused', !!bad.error && /new install warnings/.test(bad.error), (bad.error || '').split('\n')[0]);
 
+// ---- every release of the roadmap, and every "all but one feature": each builds, loads and
+// draws its panel (and its Settings, where it has them) without one error ----
+const roadmap = path.join(tmp, 'roadmap');
+let list = '';
+try { list = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-roadmap.mjs'), '--each-off', roadmap], { encoding: 'utf8' }); }
+catch (e) { list = ''; ok('every roadmap release builds', false, String(e.stderr || e.message).split('\n').slice(0, 3).join(' ')); }
+const builds = list.trim().split('\n').filter(Boolean).map((l) => l.split('\t'));
+ok('every roadmap release builds, and every set with one feature left out', builds.length >= 10, builds.map((b) => b[0]).join(', '));
+const broken = [];
+for (const [name, dir, on] of builds) {
+  const r = await launch({ pages: ['alpha', 'beta'], ext: dir });
+  await r.panel.waitForTimeout(1300);
+  const drawn = await r.panel.evaluate(() => document.querySelectorAll('.winbox').length);
+  if ((on || '').split(',').includes('colors')) {
+    const sp = await r.settingsPage();
+    await sp.waitForTimeout(300);
+    await sp.close();
+  }
+  if (!drawn || r.errors.length) broken.push(name + ': ' + (drawn ? r.errors.join(' | ') : 'nothing drawn'));
+  await r.close();
+}
+ok('  ...each of them loads, draws its panel and Settings without an error', builds.length && !broken.length, broken.join(' ;; ').slice(0, 600));
+
 const run = await launch({ pages: ['alpha', 'beta', 'gamma'], ext: core.dir });
 const { panel } = run;
 const wait = (ms) => panel.waitForTimeout(ms);

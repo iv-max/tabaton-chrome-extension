@@ -49,6 +49,21 @@ hook('style', (root) => {
   set('--btn-fg', btn ? ink(btn) : '');
   root.setProperty('--win-bg', c.bgAlpha ? fade(c.bg, c.bgAlpha / 100) : 'transparent');
   root.setProperty('--panel-tint', c.panelAlpha ? fade(c.panelBg, c.panelAlpha / 100) : 'transparent');
+
+  // the open tab (Settings › Active tab): your colour at its opacity, or on its own a lighter
+  // shade where the window or panel has a colour and light grey on white; a frame; a pulse
+  const a = Number.isFinite(Number(c.activeAlpha)) ? Math.min(100, Math.max(0, Number(c.activeAlpha))) / 100 : 1;
+  const tinted = !isDark() && (c.bgAlpha > 0 || c.panelAlpha > 0);
+  set('--active-bg', /^#[0-9a-f]{6}$/i.test(c.activeBg || '') ? fade(c.activeBg, a)
+    : tinted ? `rgba(255, 255, 255, ${Math.round(60 * a) / 100})`
+    : a !== 1 ? `color-mix(in srgb, var(--fg) ${Math.round(8 * a * 10) / 10}%, transparent)` : '');
+  set('--active-frame-w', c.activeFrame ? '1.5px' : '');
+  set('--active-frame', c.activeFrame ? (/^#[0-9a-f]{6}$/i.test(c.activeFrameColor || '') ? c.activeFrameColor : 'var(--accent)') : '');
+  document.body.classList.toggle('activepulse', !!c.activePulse);
+  // the picked list among the closed ones: on a white header, light grey instead of a lighter shade
+  const head = /^#[0-9a-f]{6}$/i.test(c.headBg || '') ? parseInt(c.headBg.slice(1), 16) : null;
+  const white = head != null && [16, 8, 0].every((sh) => ((head >> sh) & 255) >= 240);
+  set('--picked', white ? (isDark() ? '#3c4043' : '#e3e5e8') : '');
 });
 
 // what lies under a group's tabs: the group background and, on top of it, the faint wash of the

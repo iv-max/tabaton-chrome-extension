@@ -50,7 +50,7 @@ body.audioview .sndtools { display: flex; }
 .sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
 .sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
 /* previous, back 10, the time played of the whole, forward 10, next; speed */
-.sndclock { flex: none; min-width: 5.6em; padding: 0 0.2em; text-align: center; font-size: .82em; color: var(--muted);
+.sndclock { flex: none; min-width: 5.6em; padding: 0 0.6em; text-align: center; font-size: .82em; color: var(--muted);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sndclock.live { color: var(--sound, #ff7f50); font-weight: 600; }
 .sndbtns { gap: 0.2em; flex-wrap: wrap; row-gap: 0.25em; }
@@ -65,7 +65,9 @@ body.audioview .sndtools { display: flex; }
 .sndspeed { flex: none; padding: 0.05em 0.1em; font-size: .85em; }
 .sndlabel.small { min-width: 0; color: var(--muted); font-size: .9em; }
 #sndPlayAll svg { width: 1.05em; height: 1.05em; }
+/* @feature layouts */
 body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
+/* @end */
 .sndrow { gap: 0.45em; padding: 0.3em 0.35em; }
 .sndrow img { width: 1.1em; height: 1.1em; flex: none; }
 .sndrow .text { flex: 1; min-width: 0; }
@@ -96,7 +98,12 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
 .sndx { opacity: .7; }
 .sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
-.sndopt, .sndbypass, .sndducker { margin: 0.35em 0; }
+/* a tab's settings stop growing with the text once their widest row (Ducker with "Dim others to"
+   and its slider, about 19.5 of their own em) would reach the panel's edge */
+.sndctl { font-size: min(1em, calc((100vw - 5.4em - 2px) / 19.5)); }
+.sndopt, .sndbypass, .sndducker { margin: 0.65em 0; }
+.sndctl .sndbtns { margin-bottom: 0.7em; }
+.sndroute { margin-top: 0.15em; }
 .sndlabel { min-width: 4.6em; }
 /* a checkbox and its words sit on the same middle line */
 .sndcheck { display: inline-flex; align-items: center; gap: 0.4em; flex: none; }
@@ -106,6 +113,7 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndaside { color: var(--muted); font-size: .85em; margin-left: 0.4em; }
 .snddimlabel { margin-left: 0.6em; color: var(--muted); white-space: nowrap; }
 .sndducker input[type=range] { min-width: 4.5em; }
+.sndducker { flex-wrap: wrap; row-gap: 0.3em; }
 .sndctl .num.dimval { min-width: 1em; }
 /* thin tracks, filled in the sound colour up to a small round knob */
 .sndrange { -webkit-appearance: none; appearance: none; height: 1.1em; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; }
@@ -141,3 +149,12 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 body .sndbox > .sndrow { padding-top: 0.3em; padding-bottom: 0.3em; padding-left: 0.35em; padding-right: 0.35em; }
 body .sndbox.open > .sndrow { padding-left: 0.8em; padding-right: 0.8em; padding-bottom: 0.45em; }
 body.audioview .foot { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
+/* a folded tab's rows that are always shown (Settings › Sound menu › Always show) */
+.sndquick { padding: 0.15em 0.5em 0.45em 1.7em; }
+.sndquick .sndopt, .sndquick .sndducker { margin: 0.35em 0; }
+.sndquick .sndbtns { margin: 0.25em 0 0.2em; }
+/* a full tab in the tab list: its four corners at the end of the row, black */
+.tab .tabfull { flex: none; width: 1.5em; height: 1.4em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--fg); border-radius: 5px; }
+.tab .tabfull svg { width: 1.05em; height: 1.05em; }
+.tab .tabfull:hover { background: var(--hover); filter: none; }

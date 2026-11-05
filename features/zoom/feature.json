@@ -1,0 +1,9 @@
+{
+  "id": "zoom",
+  "name": "Per-tab zoom",
+  "store": "1.9.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["zoomBtn", "zoomSet", "zoomRow"]
+}

@@ -4,7 +4,8 @@
 
 // the settings a colour style holds: presets set them, the five style slots save and restore them
 const COLOR_KEYS = ['panelBg', 'panelAlpha', 'btnBg', 'btnLink', 'frame', 'frameLink', 'headBg', 'bg', 'bgAlpha',
-  'groupBg', 'groupAlpha', 'groupTint', 'tintLevel', 'chromeMode', 'chromeSeed'];
+  'groupBg', 'groupAlpha', 'groupTint', 'tintLevel', 'chromeMode', 'chromeSeed',
+  'activeBg', 'activeAlpha', 'activeFrame', 'activeFrameColor', 'activePulse'];
 
 // how strong the group tint is at each of its five steps
 const TINT = [0, 0.04, 0.06, 0.09, 0.13, 0.18];

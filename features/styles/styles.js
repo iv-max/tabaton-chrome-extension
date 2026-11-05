@@ -21,7 +21,3 @@ const letterWidthOf = (s) => letterPct(s && s.letterWidth, s && s.condensed ? 90
 const letterHeightOf = (s) => letterPct(s && s.letterHeight, 100, LETTER_H_MAX);
 // the spacing of lines as a number of lines: 1.45 at 100%
 const lineSpacing = (s) => LH_BASE * linePctOf(s) / 100;
-
-// a style slot holds the colours, the sound view's look and the text: line height, letter width
-// and height, and the text size (zoom)
-const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'bmAlpha', 'linePct', 'letterWidth', 'letterHeight'];

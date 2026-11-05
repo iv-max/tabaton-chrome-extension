@@ -7,7 +7,7 @@
   padding: 0.2em 0.5em; border-radius: 6px; background: transparent; color: var(--fg); font-weight: 500; }
 .cttab { color: inherit; }
 .cttab:hover { filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); }
-.cttab.on, .cttab.on:hover { background: color-mix(in srgb, var(--head-bg, var(--hover)) 78%, var(--fg)); color: var(--head-fg, var(--fg)); }
+.cttab.on, .cttab.on:hover { background: var(--picked, color-mix(in srgb, var(--head-bg, var(--hover)) 30%, #fff)); color: var(--head-fg, var(--fg)); }
 .ctcount { font-variant-numeric: tabular-nums; }
 .ctmore { margin-left: auto; flex: none; }
 /* short of room: the text gets smaller in steps and the tabs closer together; past the
@@ -28,3 +28,6 @@
   mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent); }
 .sesswin { gap: 0.6em; }
 .sesswin .preview { margin-left: auto; }
+/* the picked list: a lighter shade of the header (light grey when the header is white, set by the
+   colours); on a dark theme a lighter shade too */
+@media (prefers-color-scheme: dark) { .cttab.on, .cttab.on:hover { background: var(--picked, color-mix(in srgb, var(--head-bg, var(--hover)) 75%, #fff)); } }

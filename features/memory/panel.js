@@ -282,8 +282,8 @@ hook('foot', () => {
     let tabMem = 0, known = false;
     for (const v of Object.values(perf.tabs)) if (v.mem != null) { tabMem += v.mem; known = true; }
     if (known) {
-      parts.push(`tabs ${Math.round(tabMem / perf.ram.total * 100)}%`);
-      tips.push('tabs: the share of that memory the open tabs take.');
+      parts.push(`tabs ${gb(tabMem)}G`);
+      tips.push('tabs: how much of that memory the open tabs take.');
     }
   }
   if (ui.perf && perf.sys) {

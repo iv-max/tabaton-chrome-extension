@@ -2,6 +2,9 @@
 // so the result is visible while you choose.
 
 // @feature styles
+// a style slot holds the colours, the sound view's look and the text: line height, letter width
+// and height, and the text size (zoom)
+const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'bmAlpha', 'linePct', 'letterWidth', 'letterHeight'];
 const SLOTS = 5;
 let slots = Array(SLOTS).fill(null);
 // @end
@@ -103,6 +106,9 @@ function fill() {
   // @feature sound
   $('setSoundHints').checked = s.soundHints !== false;
   $('setShowTime').checked = !!s.showTime;
+  $('setShowPlayer').checked = s.soundShowPlayer !== false;
+  $('setShowVolume').checked = s.soundShowVolume !== false;
+  $('setShowDucker').checked = !!s.soundShowDucker;
   // @end
   // @feature bookmarks
   $('setBmButton').checked = s.bmButton !== false;
@@ -168,6 +174,13 @@ function fill() {
   $('setTintLevelVal').textContent = String(c.tintLevel);
   $('setGroupAlpha').value = String(c.groupAlpha);
   $('setGroupAlphaVal').textContent = c.groupAlpha + '%';
+  const aa = Number.isFinite(Number(c.activeAlpha)) ? Number(c.activeAlpha) : 100;
+  $('setActiveBg').value = hexOr(c.activeBg, '--hover');
+  $('setActiveAlpha').value = String(aa);
+  $('setActiveAlphaVal').textContent = aa + '%';
+  $('setActiveFrame').checked = !!c.activeFrame;
+  $('setActiveFrameColor').value = hexOr(c.activeFrameColor, '--accent');
+  $('setActivePulse').checked = !!c.activePulse;
   for (const r of document.querySelectorAll('input[type=range]')) paintRange(r);
   // @feature styles
   fillSlots();
@@ -294,6 +307,9 @@ $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
 $('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
 $('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
+$('setShowPlayer').onchange = (e) => save({ soundShowPlayer: e.target.checked });
+$('setShowVolume').onchange = (e) => save({ soundShowVolume: e.target.checked });
+$('setShowDucker').onchange = (e) => save({ soundShowDucker: e.target.checked });
 // @end
 
 // @feature bookmarks
@@ -353,7 +369,6 @@ $('setBackupNow').onclick = async () => {
     note('Backup saved.');
   } catch (e) { note(e.message || String(e)); }
   showBackupStatus();
-// @end
 };
 $('setBackupShow').onclick = () => send({ type: 'backupShow' }).catch((e) => note(e.message || String(e)));
 async function showBackupStatus() {
@@ -365,6 +380,7 @@ async function showBackupStatus() {
   $('setBackupShow').disabled = !st.lastId;
 }
 showBackupStatus();
+// @end
 $('setPreviews').onchange = (e) => save({ previews: e.target.checked });
 $('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.value) });
 $('setGroups').onchange = (e) => save({ showGroups: e.target.checked });
@@ -408,6 +424,14 @@ $('setGroupReset').onclick = () => save({ groupBg: '', groupAlpha: 0 }, true);
 $('setTint').onchange = (e) => save({ groupTint: e.target.checked }, true);
 $('setTintLevel').oninput = (e) => save({ tintLevel: Number(e.target.value) }, true);
 $('setGroupAlpha').oninput = (e) => save({ groupAlpha: Number(e.target.value) }, true);
+// the open tab: its background, a frame and a pulse
+$('setActiveBg').oninput = (e) => save({ activeBg: e.target.value, activeAlpha: Number(colorsNow().activeAlpha) || 100 }, true);
+$('setActiveAlpha').oninput = (e) => save({ activeAlpha: Number(e.target.value) }, true);
+$('setActiveBgReset').onclick = () => save({ activeBg: '', activeAlpha: 100 }, true);
+$('setActiveFrame').onchange = (e) => save({ activeFrame: e.target.checked }, true);
+$('setActiveFrameColor').oninput = (e) => save({ activeFrameColor: e.target.value, activeFrame: true }, true);
+$('setActiveFrameReset').onclick = () => save({ activeFrameColor: '', activeFrame: false }, true);
+$('setActivePulse').onchange = (e) => save({ activePulse: e.target.checked }, true);
 
 $('setClose').onclick = () => window.close();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.close(); });

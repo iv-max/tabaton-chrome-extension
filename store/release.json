@@ -9,6 +9,7 @@
     "reload": false,
     "bookmarks": false,
     "sound": false,
-    "memory": false
+    "memory": false,
+    "zoom": false
   }
 }

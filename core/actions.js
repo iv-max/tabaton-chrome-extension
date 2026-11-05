@@ -380,8 +380,11 @@ async function bookmarksRoot() {
   const other = tree.children.find((n) => n.folderType === 'other') ||
     tree.children.find((n) => n.id === '2') || tree.children[tree.children.length - 1];
   const kids = await chrome.bookmarks.getChildren(other.id);
-  return kids.find((n) => !n.url && n.title === BM_ROOT) ||
-    chrome.bookmarks.create({ parentId: other.id, title: BM_ROOT });
+  const now = kids.find((n) => !n.url && n.title === BM_ROOT);
+  if (now) return now;
+  const old = kids.find((n) => !n.url && n.title === BM_ROOT_OLD);
+  if (old) return chrome.bookmarks.update(old.id, { title: BM_ROOT });
+  return chrome.bookmarks.create({ parentId: other.id, title: BM_ROOT });
 }
 
 async function writeFolder(parentId, uid) {
@@ -402,7 +405,7 @@ async function saveToBookmarks(uids) {
   note(`Saved to Other bookmarks > ${BM_ROOT}.`);
 }
 
-async function backupAll() {
+async function saveAllToBookmarks() {
   if (!confirm(`The folder "${BM_ROOT}" in Other bookmarks will be replaced. Continue?`)) return;
   const root = await bookmarksRoot();
   for (const k of await chrome.bookmarks.getChildren(root.id)) {
@@ -417,7 +420,7 @@ async function backupAll() {
     }
   }
   for (const u of closedTop()) if (!done.has(u)) await writeFolder(root.id, u);
-  note(`Backup saved to Other bookmarks > ${BM_ROOT}.`);
+  note(`Everything saved to Other bookmarks > ${BM_ROOT}.`);
 }
 
 async function purgeClosed(olderThanDays) {
