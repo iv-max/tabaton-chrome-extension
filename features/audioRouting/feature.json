@@ -1,7 +1,8 @@
 {
-  "id": "sound",
-  "name": "Playing Tabs and audio routing",
-  "store": "1.6.0",
+  "id": "audioRouting",
+  "name": "Audio routing: Bypass, balance, output device",
+  "store": "1.7.0",
+  "requires": ["playingTabs"],
   "permissions": [
     "activeTab",
     "contextMenus"
@@ -10,25 +11,13 @@
     "tabCapture",
     "offscreen"
   ],
+  "host_permissions": [],
   "uses": {
     "contextMenus": "chrome.contextMenus",
     "tabCapture": "chrome.tabCapture",
     "offscreen": "chrome.offscreen"
   },
   "manifest": {
-    "content_scripts": [
-      {
-        "matches": [
-          "<all_urls>"
-        ],
-        "js": [
-          "features/sound/media-hooks.js"
-        ],
-        "run_at": "document_start",
-        "all_frames": true,
-        "world": "MAIN"
-      }
-    ],
     "commands": {
       "route-sound": {
         "suggested_key": {
@@ -39,11 +28,13 @@
     }
   },
   "symbols": [
-    "renderSoundView",
     "audioStart",
-    "soundBtn",
-    "setSoundView"
-  ],
-  "note": "To be split into playingTabs (1.6) and audioRouting (1.7) before 1.6.",
-  "host_permissions": []
+    "routeTab",
+    "routeRows",
+    "ensureEngine",
+    "loadDevices",
+    "captureFromGesture",
+    "sndBypass",
+    "sndDefault"
+  ]
 }

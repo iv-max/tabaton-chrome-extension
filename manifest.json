@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tabaton",
-  "version": "1.37",
+  "version": "1.38",
   "description": "All your windows, tab groups and tabs in one side panel: drag & merge, nested groups, search page text, reopen closed, sleep tabs.",
   "minimum_chrome_version": "137",
   "icons": {
@@ -61,7 +61,7 @@
         "<all_urls>"
       ],
       "js": [
-        "features/sound/media-hooks.js"
+        "features/playingTabs/media-hooks.js"
       ],
       "run_at": "document_start",
       "all_frames": true,

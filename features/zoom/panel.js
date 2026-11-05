@@ -52,7 +52,8 @@ function paintZooms() {
 }
 
 $('zoomBtn').onclick = () => setZoomMode(!zoomUi.on);
-hook('tabMarks', zoomRow);
+// always the rightmost thing on a tab's row: the memory and, on hover, the buttons sit left of it
+hook('tabRight', zoomRow);
 // zoomed anywhere (the panel, the keys, Chrome's menu): the number follows, in place
 chrome.tabs.onZoomChange.addListener(({ tabId, newZoomFactor }) => {
   if (!zoomUi.on) return;

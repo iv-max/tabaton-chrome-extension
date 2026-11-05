@@ -35,7 +35,8 @@ let settings = { ...DEFAULT_SETTINGS };
 //   view() → the nodes of a feature's own view while it is open (bookmarks, sound), else null
 //   selection() → { size, noun, open, del, clear } while that view has things picked, else null
 //   rendered() after every redraw · refreshed() after the numbers are fresh · visible() / hidden()
-//   tabMarks(t) / tabTail(t) → a node before / after a tab's buttons · tabEnd(t) → at the row's end
+//   tabMarks(t) / tabTail(t) → a node before / after a tab's buttons · tabEnd(t) → after the marks
+//   tabRight(t) → the very right edge of the row, after everything (it never moves on hover)
 //   tabMenu(t, ids) → menu items
 //   counts(kind, id) → nodes after a counter · foot() → { parts, tips } · footView() → its own line
 //   expandAll() / collapseAll() → true when a view handled it · moreMenu() → ⋯ items

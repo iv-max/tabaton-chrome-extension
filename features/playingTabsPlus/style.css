@@ -1,0 +1,21 @@
+/* ---------- Playing Tabs Plus: solo, the ducker, Always show, Show time always ---------- */
+/* the duck after a ducker tab's name */
+.sndduck { flex: none; display: inline-flex; color: var(--sound, #ff7f50); }
+.sndduck svg { width: 1.05em; height: 1.05em; }
+/* S: solo; lit and pulsing while on */
+.sndsolo { flex: none; width: 1.6em; height: 1.6em; padding: 0; border-radius: 5px; border: 1.5px solid var(--line);
+  background: transparent; color: var(--muted); font-weight: 700; font-size: .85em; }
+.sndsolo.on { background: var(--sound, #ff7f50); border-color: var(--sound, #ff7f50); color: #fff; animation: notepulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sndsolo.on { animation: none; } }
+/* Ducker, "Dim others to" and its slider on one line */
+.sndducker { margin: 0.65em 0; }
+.snddimlabel { margin-left: 0.6em; color: var(--muted); white-space: nowrap; }
+.sndducker input[type=range] { min-width: 4.5em; }
+.sndducker { flex-wrap: wrap; row-gap: 0.3em; }
+.sndctl .num.dimval { min-width: 1em; }
+/* a folded tab's rows that are always shown (Settings › Sound menu › Always show) */
+.sndquick { padding: 0.15em 0.5em 0.45em 1.7em; }
+.sndquick .sndopt, .sndquick .sndducker { margin: 0.35em 0; }
+.sndquick .sndbtns { margin: 0.25em 0 0.2em; }
+/* the time always in sight (Settings › Sound menu › Show time always) */
+body.timealways .sndtime { display: inline; }

@@ -9,9 +9,13 @@ and works it with the mouse, the way a person would. Every check prints PASS or 
 You need Node.js 18 or newer. In this `tests` folder:
 
 ```
-npm install
+npm ci
 npx playwright install chromium
 ```
+
+`npm ci` installs exactly the Playwright written in `package-lock.json`, the same one GitHub Actions
+uses, so a new Playwright never breaks the tests by itself. To move to a newer one on purpose:
+`npm install --save-dev --save-exact playwright@<version>`, run the tests, and commit both files.
 
 ## Running
 
@@ -39,10 +43,11 @@ Screenshots for looking at by eye are saved in `tests/output`.
 | `search-history-and-settings.test.mjs` | Recent searches (a click beside the list only closes it), the go-to dot on folded windows and groups, the speaker left of a playing tab's icon, the Settings sections and rows, the Settings window glued to the panel |
 | `video-and-reload.test.mjs` | Full tab (a video stretched over its own tab, back with the button or Esc), a sound tab's row staying put when it opens, Auto-reload: the form, the green mark and its time, the × that stops it, the random timing rule |
 | `bottom-line-bookmarks-and-player.test.mjs` | The line at the bottom (counts, memory, the speedometer and the load), B and the bookmarks view, the Add Bookmarks button setting, bigger tab buttons, a drag held over a folded window opening it, the Merge label above the header, the player in the sound view (time, progress, ±10 s, speed, next through the page's media key, volume on Bypass), the play/pause for everything, Show time always |
-| `store-build.test.mjs` | The store build: every roadmap release and every set with one feature left out builds, loads and draws its panel and Settings without an error; store 1.0.0 (the core alone) passes the build's checks, asks only for the core's permissions, runs on its own (tree, search, closed lists, a tab's menu) with no B, ♪, speedometer, Settings, auto-reload or memory; with every feature on it asks for the same permissions as the repository; a build that would add an install warning is refused |
+| `store-build.test.mjs` | The store build: every roadmap release and every set with one feature left out builds, loads and draws its panel and Settings without an error; store 1.0.0 (the core alone) passes the build's checks, asks only for the core's permissions, runs on its own (tree, search, closed lists, a tab's menu) with no B, ♪, speedometer, Settings, auto-reload or memory; with every feature on it asks for the same permissions as the repository; a build that would add an install warning is refused; without a list in release.json the release number picks the features (1.4.1, 1.6.1); a feature without one it requires is refused; a permission the build does not know stops it |
 | `look-sound-zoom.test.mjs` | The open tab's background and Settings › Active tab (colour and opacity, frame, pulse), the picked closed list lighter than its header, the tabs' memory as an amount, unselectable button text, Save everything to bookmarks into the Tabaton folder, the store summary in the manifest, the sound view's always-shown rows, the play/pause next to Bypass, the full tab's corners in the tab list, the device list read again, settings that stay inside the panel at the biggest text, the zoom of each tab |
 | `speed.test.mjs` | 100 tabs in 4 windows: drawing the whole list stays under 200 ms, and the panel shows its tabs soon after it opens (the numbers are printed) |
 | `bookmarks-drag-and-look.test.mjs` | Bookmarks dragged to a spot, into a folder and into a top folder (several picked at once too), a folded folder opening under a held drag, a folder never going into itself, the trash can with Undo, Delete, the Tabaton T in place of B and ♪, the faint pink sound view buttons, Settings › Bookmarks (background, opacity) and the version line |
+| `zoom-sleep-and-sound-modules.test.mjs` | The zoom as the last thing on a tab's row, not moving on hover with the memory and buttons left of it; 💤 left of a sleeping tab's icon (a pinned one keeps it on the right); the whole sound tab lighting up wherever the pointer is on it; the three sound modules each bringing their part of an open tab, the second row and the bottom line |
 | `lib.mjs` | Shared setup: test page server, Chromium with the extension, the Settings page, PASS and FAIL |
 | `site/` | The test pages. `heavy.html` holds about 160 MB of script memory, `media.html` plays a quiet tone (`?paused` stops it after a moment), `stuck.html?stuck` keeps its page busy for a minute, `video.html` plays a small video drawn on the page, `long.html` a 30-second tone with its own "next" media key |
 

@@ -213,6 +213,9 @@ button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -web
 .tabsound { position: absolute; left: 0.1em; top: calc(50% - 0.5em); width: 1.1em; height: 1em; display: flex; align-items: center;
   justify-content: center; font-size: .78em; line-height: 1; transform-origin: center; animation: speaker 1.2s infinite; }
 .tab.playing > .pin { display: none; }
+/* asleep: 💤 in that same space left of the icon (a pinned tab keeps its pin there, and its 💤 on the right) */
+.sleepmark { position: absolute; left: 0.1em; top: calc(50% - 0.5em); width: 1.1em; height: 1em; display: flex; align-items: center;
+  justify-content: center; font-size: .72em; line-height: 1; opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .tabsound { animation: none; } }
 
 /* ---------- drag and drop ---------- */

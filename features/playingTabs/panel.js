@@ -1,10 +1,19 @@
-// The sound view (♪): only tabs that play sound or hold paused audio or video.
+// Playing Tabs (♪): a view of only the tabs that play sound or hold paused audio or video.
 //
-// Each tab shows play/pause, S (solo) and × at all times. Its fold button opens Bypass, Volume,
-// Balance, Device (a double-click resets each) and Ducker. A tab whose sound was changed from the default
-// gets a pulsing note instead of the arrow, and the ♪ button pulses in the normal view, so
-// changed tabs are easy to find. Where the sound goes is kept by the background (bg/audio.js);
-// this file draws it and asks for the permissions only when a tab is taken off Bypass.
+// Each tab shows play/pause and × at all times, the four corners of Full tab while the pointer is
+// on it, and a thin line of how far its player is. Its fold button opens the player (previous,
+// back 10 s, the time, forward 10 s, next, speed) and Volume, set through the player itself. A
+// tab whose sound was changed from the default gets a pulsing note instead of the arrow, and the
+// ♪ button pulses in the normal view, so changed tabs are easy to find. The settings are kept by
+// the background (playingTabs/bg.js).
+//
+// Playing Tabs Plus (solo, the ducker, Always show) and audio routing (Bypass, balance, device)
+// plug into this view through soundHook(); it never calls them by name, so each can be left out:
+//   rowMarks(t, st) → nodes after a tab's name · rowButtons(t, st) → after play, before ×
+//   controls(t, st) → rows of an open tab, after Volume · folded(t, st) → rows under a folded tab
+//   opened() as the view opens · state(fresh) after the stored state changed
+//   paint() with the ♪ button · changed() → true while something differs from the default
+//   barText() → a message for the bar at the bottom · foot() → more for the bottom line
 
 const SOUND_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3 };
 const SOUND_POLL_MS = 2500;
@@ -12,12 +21,6 @@ const SOUND_POLL_MS = 2500;
 const ICON_NOTE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" ' +
   'stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="4.4" cy="12.4" rx="2" ry="1.6" fill="currentColor"/>' +
   '<ellipse cx="11.4" cy="10.8" rx="2" ry="1.6" fill="currentColor"/></svg>';
-// a rubber duck seen from the side: body, head, beak, eye
-const DUCK_SHAPES = '<path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5' +
-  '.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/>' +
-  '<circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/>' +
-  '<circle cx="10.9" cy="4.3" r=".55" fill="var(--bg)"/>';
-const ICON_DUCK = `<svg viewBox="0 0 16 16" aria-hidden="true">${DUCK_SHAPES}</svg>`;
 const ICON_FULL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" ' +
   'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_PREV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13 3.2v9.6L5.6 8z" fill="currentColor"/></svg>';
@@ -38,29 +41,25 @@ const HINTS = {
   fold: 'Sound settings of this tab. A pulsing note means something here differs from the default.',
   play: 'Play or pause the audio or video on this page.',
   full: 'Full tab: the video fills its own tab, edge to edge, with its player\'s buttons. Press again, or Esc in the tab, to go back. A reload of the page also puts it back.',
-  solo: 'Solo: only the tabs with S on keep playing, every other tab is paused. Take the last S off and they play again.',
   close: 'Close this tab.',
-  bypass: 'Bypass: the sound goes straight to your system, untouched and with no delay. Untick it to set volume, balance and device here.',
-  volume: 'Volume of this tab: on Bypass the player\'s own (its slider moves too); through the panel, on top of it. Double-click: back to 100%.',
-  volumeNone: 'This page plays sound without a player the panel can reach: untick Bypass to set its volume.',
+  volume: 'Volume of this tab: the player\'s own, so its slider moves too. Double-click: back to 100%.',
+  volumeNone: 'This page plays sound without a player the panel can reach.',
   position: 'Time played of the whole. To move along, click or drag the thin line under the tab\'s name.',
   live: 'A live stream: it has no end to move along.',
   controls: 'Previous, back 10 seconds, the time played of the whole, forward 10 seconds, next. Greyed out where this player does not allow it.',
   speed: 'Playback speed of this tab\'s player.',
-  balance: 'Moves this tab\'s sound between the left and the right speaker. Double-click: back to the centre.',
-  device: 'Which speakers or headphones play this tab. Double-click: back to the system device.',
-  ducker: 'Ducker: while this tab plays, every other tab gets quieter. Several duckers dim the others but not each other.',
-  dim: 'How quiet the other tabs get while a ducker plays: 9 barely quieter, 0 silent.',
-  defaults: 'Every tab back to normal: full volume, centre, system device, Bypass, no duckers, no solo.',
-  bypassAll: 'Bypass all: every tab straight to the system. Press again and the tabs that went through the panel do so again.',
-  duckOff: 'Remove every ducker.',
-  soloOff: 'Take every S off: the tabs Solo paused play again.',
   playAll: 'Pause everything that plays; press again and the same tabs play again.'
 };
 
 const EMPTY_SOUND = () => ({ tabs: {}, bypassAll: false, routedBefore: [], solo: [], held: {} });
-const sound = { found: {}, ready: false, state: EMPTY_SOUND(), perms: false, polling: false, touched: new Map(),
-  devices: [], named: false, open: new Set(), timer: null, notice: null, deepBefore: false };
+const sound = { found: {}, ready: false, state: EMPTY_SOUND(), polling: false, touched: new Map(),
+  open: new Set(), timer: null, notice: null, deepBefore: false };
+
+const soundHooks = {};
+function soundHook(name, fn) { (soundHooks[name] ||= []).push(fn); }
+const callSound = (name, ...args) => (soundHooks[name] || []).map((fn) => fn(...args));
+// the nodes the sockets hand back, in order, empty ones left out
+const soundNodes = (name, ...args) => callSound(name, ...args).flat().filter(Boolean);
 
 const soundOf = (id) => ({ ...SOUND_DEFAULTS, ...(sound.state.tabs[id] || {}) });
 const isChanged = (s) => s.volume !== 100 || s.balance !== 0 || !!s.device || s.bypass === false || !!s.routed || !!s.ducker;
@@ -389,7 +388,7 @@ function setSoundView(on) {
   $('soundBtn').setAttribute('aria-pressed', String(on));
   $('soundBtn').title = on ? 'Back to all tabs' : 'Sound: tabs that play, or hold paused audio or video';
   // search here always looks at page text too, among these tabs only
-  if (on) { sound.deepBefore = ui.deep; ui.deep = true; sound.ready = false; sound.found = {}; loadDevices(); }
+  if (on) { sound.deepBefore = ui.deep; ui.deep = true; sound.ready = false; sound.found = {}; callSound('opened'); }
   else { ui.deep = sound.deepBefore; sound.notice = null; }
   scheduleScan();
   if (on) { startSoundPoll(); startSoundTicker(); } else { stopSoundPoll(); stopSoundTicker(); }
@@ -441,16 +440,9 @@ function renderSoundTab(t) {
   const w = data.windows.find((x) => x.id === t.windowId);
   const g = t.groupId !== -1 ? Object.values(data.items).find((x) => x.live && x.live.id === t.groupId) : null;
   text.append(highlighted('tname', tabTitle(t)), el('span', 'path', [w ? windowName(w) : '', g ? (g.title || 'group') : ''].filter(Boolean).join(' · ')));
-  row.append(fold, img, text);
-  if (st.ducker) {
-    const d = el('span', 'sndduck');
-    d.innerHTML = ICON_DUCK;
-    d.title = 'Ducker: other tabs get quieter while this one plays';
-    row.append(d);
-  }
-  // the time (shown on hover, or always: Settings › Sound menu), then four corners: the video
-  // fills its tab (grey, shown while the pointer is on the row; black while on), then a round
-  // play/pause like a player's, then S for solo
+  row.append(fold, img, text, ...soundNodes('rowMarks', t, st));
+  // the time (shown on hover), then four corners: the video fills its tab (grey, shown while the
+  // pointer is on the row; black while on), then a round play/pause like a player's
   if (f.info) {
     const time = el('span', 'sndtime');
     time.dataset.tid = String(t.id);
@@ -476,19 +468,7 @@ function renderSoundTab(t) {
     play.onclick = (e) => { e.stopPropagation(); run(() => playPause(t, !f.playing)); };
     row.append(play);
   } else row.append(el('span', 'sndplay none'));
-  const inSolo = sound.state.solo.includes(t.id);
-  const solo = hinted(el('button', 'sndsolo' + (inSolo ? ' on' : ''), 'S'), 'solo');
-  solo.type = 'button';
-  solo.setAttribute('aria-pressed', String(inSolo));
-  solo.setAttribute('aria-label', 'Solo');
-  solo.title = inSolo ? 'Solo is on: take it off' : 'Solo: pause every other tab';
-  solo.onclick = (e) => {
-    e.stopPropagation();
-    sound.state.solo = inSolo ? sound.state.solo.filter((x) => x !== t.id) : [...sound.state.solo, t.id];
-    render();
-    run(() => send({ type: 'audioSolo', tabId: t.id, on: !inSolo }));
-  };
-  row.append(solo);
+  row.append(...soundNodes('rowButtons', t, st));
   const close = hinted(iconBtn('close', 'Close tab', () => chrome.tabs.remove(t.id)), 'close');
   close.classList.add('sndx');
   row.append(close);
@@ -499,10 +479,7 @@ function renderSoundTab(t) {
   if (f.info && !f.info.live && f.info.d > 0) row.append(progressBar(t, 'sndprog'));
   box.append(row);
   if (open) box.append(soundControls(t, st));
-  else {
-    const quick = soundQuick(t, st);
-    if (quick) box.append(quick);
-  }
+  else box.append(...soundNodes('folded', t, st));
   return box;
 }
 
@@ -653,13 +630,11 @@ function range(min, max, step, value) {
   return i;
 }
 
-const balanceText = (b) => (b === 0 ? 'Centre' : (b < 0 ? 'L ' : 'R ') + Math.abs(b));
-
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 const CANT = "This player doesn't let the panel control ";
 
-// ---- the rows a sound tab can show: the player (buttons, time, speed), Volume, Ducker; in its
-// open settings, and (Settings › Sound menu › Always show) under its name while folded ----
+// ---- the rows a sound tab can show: the player (buttons, time, speed) and Volume; in its open
+// settings (and, with Playing Tabs Plus, under its name while folded) ----
 
 function playerRow(t) {
   const f = sound.found[t.id] || {};
@@ -706,7 +681,7 @@ function playerRow(t) {
   return btns;
 }
 
-// the volume: of the player itself while on Bypass (its own slider moves too), of the panel's
+// the volume: of the player itself (its own slider moves too); with audio routing, of the panel's
 // sound once the tab goes through the panel
 function volumeRow(t, st) {
   const f = sound.found[t.id] || {};
@@ -719,92 +694,15 @@ function volumeRow(t, st) {
   return soundRow('Volume', volOk ? 'volume' : 'volumeNone', vol, volVal, () => tweak(t.id, { volume: 100 }, true));
 }
 
-// the ducker works on Bypass too: it needs no capture; all on one line
-function duckerRow(t, st) {
-  const dRow = hinted(el('div', 'opt sndducker'), 'ducker');
-  const { label: dl, box: dc } = soundCheck('Ducker', st.ducker, ICON_DUCK);
-  dc.onchange = () => tweak(t.id, { ducker: dc.checked }, true);
-  const dim = range(0, 9, 1, st.dim);
-  const dimVal = el('span', 'num dimval', String(st.dim));
-  dim.disabled = !st.ducker;
-  dim.oninput = () => { dimVal.textContent = dim.value; tweak(t.id, { dim: Number(dim.value) }); };
-  const dimLabel = hinted(el('span', 'snddimlabel', 'Dim others to'), 'dim');
-  dim.dataset.hint = HINTS.dim;
-  dRow.append(dl, dimLabel, dim, dimVal);
-  return dRow;
-}
-
-// a folded tab: the rows chosen in Settings › Sound menu › Always show, under its progress line
-function soundQuick(t, st) {
-  const f = sound.found[t.id] || {};
-  const box = el('div', 'sndctl sndquick');
-  if (settings.soundShowPlayer !== false && f.media && f.info) box.append(playerRow(t));
-  if (settings.soundShowVolume !== false && (f.media || !(st.bypass || sound.state.bypassAll))) box.append(volumeRow(t, st));
-  if (settings.soundShowDucker) box.append(duckerRow(t, st));
-  return box.childElementCount ? box : null;
-}
-
 function soundControls(t, st) {
   const box = el('div', 'inner sndctl');
-  const all = sound.state.bypassAll;
-  const bypassed = st.bypass || all;
-  const f = sound.found[t.id] || {};
-
-  // ---- first what needs no permission: the player's buttons with its time between them, speed,
-  // volume (where it is shows on the thin line under the tab's name, no second bar here) ----
-  box.append(playerRow(t), volumeRow(t, st), duckerRow(t, st));
-
-  // ---- then Bypass, and below it what needs the tab to go through the panel ----
-  const bpRow = hinted(el('div', 'opt sndbypass'), 'bypass');
-  const { label: bpLabel, box: bp } = soundCheck(all ? 'Bypass (all)' : 'Bypass', bypassed);
-  bp.disabled = all;
-  bpRow.append(bpLabel, el('span', 'sndaside', bypassed ? 'Untick to set balance and device'
-    : 'If the delay is noticeable, use Bypass'));
-  bp.onchange = () => {
-    if (bp.checked) { setSound(t.id, { bypass: true, routed: false }); send({ type: 'audioStop', tabId: t.id }).catch((e) => note(e.message)); }
-    else { bp.checked = true; routeTab(t, {}); }
-  };
-  box.append(bpRow);
-  // Chrome wants the extension called on that tab first: say exactly what to do, right here
-  if (sound.notice && sound.notice.tab === t.id && sound.notice.callout) {
-    const call = el('div', 'sndcall');
-    call.append(el('strong', null, 'Now press Alt+Shift+S'), el('span', null,
-      ' on this tab (it is open now). Or right-click the page → "Send this tab\'s sound through the panel". ' +
-      'If the keys do nothing, set them at chrome://extensions/shortcuts.'));
-    box.append(call);
-  }
-
-  // faded and asleep while on Bypass
-  const routed = el('div', 'sndroute' + (bypassed ? ' asleep' : ''));
-  const bal = range(-100, 100, 5, st.balance);
-  const balVal = el('span', 'num', balanceText(st.balance));
-  bal.oninput = () => { balVal.textContent = balanceText(Number(bal.value)); tweak(t.id, { balance: Number(bal.value) }); };
-  routed.append(soundRow('Balance', 'balance', bal, balVal, () => tweak(t.id, { balance: 0 }, true)));
-  const dev = el('select', 'grow');
-  fillDevices(dev, st.device);
-  // opening the list reads the devices again, in case they changed without a word
-  dev.addEventListener('focus', () => loadDevices().then(() => { dev.replaceChildren(); fillDevices(dev, st.device); }));
-  dev.onchange = () => {
-    if (dev.value === '__names') { dev.value = st.device || ''; openDeviceAccess(); return; }
-    tweak(t.id, { device: dev.value }, true);
-  };
-  routed.append(soundRow('Device', 'device', dev, null, () => tweak(t.id, { device: '' }, true)));
-  if (bypassed) {
-    // asleep: hovering still explains each control, but a press on any of them is the same as
-    // unticking Bypass (with Bypass all on, it does nothing)
-    for (const c of routed.querySelectorAll('input, select, button')) c.tabIndex = -1;
-    const wake = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.type === 'mousedown' && !all) routeTab(t, {});
-    };
-    for (const type of ['mousedown', 'click', 'keydown']) routed.addEventListener(type, wake, true);
-  }
-  box.append(routed);
+  // the player's buttons with its time between them, the speed and the volume (where it is shows
+  // on the thin line under the tab's name, no second bar here); then what the other modules add
+  box.append(playerRow(t), volumeRow(t, st), ...soundNodes('controls', t, st));
   return box;
 }
 
-// a change made here is shown at once; the background keeps it and tells the engine
+// a change made here is shown at once; the background keeps it and passes it on
 function setSound(id, patch) {
   sound.state.tabs[id] = { ...soundOf(id), ...patch };
 }
@@ -820,76 +718,8 @@ function tweak(id, patch, redraw) {
   paintSoundBtn();
 }
 
-// ---- taking a tab off Bypass ----
-
-function routeTab(t, patch) {
-  if (!sound.perms) {
-    chrome.permissions.request({ permissions: ['tabCapture', 'offscreen'] }).then((ok) => {
-      sound.perms = ok;
-      if (!ok) {
-        sound.open.delete(t.id);
-        setNotice(null);
-        render();
-        note('Without these permissions the tab keeps playing straight through your system.');
-        return;
-      }
-      capture(t, patch);
-    }, (e) => note(e.message || String(e)));
-    return;
-  }
-  capture(t, patch);
-}
-
-function capture(t, patch) {
-  // Chrome hands over a tab's sound only after the extension was called on that tab: open the
-  // tab for the person and say, under the tab's row, which keys to press
-  const fail = () => {
-    sound.open.add(t.id);
-    setNotice({ tab: t.id, go: true, callout: true,
-      text: 'Now press Alt+Shift+S on that tab — it is open now. Chrome asks for this once per tab.' });
-    render();
-    run(async () => {
-      await chrome.tabs.update(t.id, { active: true });
-      await chrome.windows.update(t.windowId, { focused: true });
-    });
-  };
-  try {
-    chrome.tabCapture.getMediaStreamId({ targetTabId: t.id }, (streamId) => {
-      if (chrome.runtime.lastError || !streamId) { fail(); return; }
-      setNotice(null);
-      run(() => send({ type: 'audioStart', tabId: t.id, streamId, patch }));
-    });
-  } catch (e) { fail(); }
-}
-
-// ---- the three buttons that replace the window filter in this view ----
-
-$('sndDefault').onclick = () => run(async () => {
-  if (!confirm('Put every tab back to normal?\n\nFull volume, centre, system device, Bypass, no duckers, no solo.')) return;
-  sound.state = EMPTY_SOUND();
-  await send({ type: 'audioDefaults' });
-});
-$('sndBypass').onclick = () => {
-  if (!sound.state.bypassAll) { run(() => send({ type: 'audioBypassAll', on: true })); return; }
-  // back from Bypass all: the tabs that went through the panel need fresh stream ids, asked for
-  // right here inside the click
-  const ids = sound.state.routedBefore || [];
-  const asks = ids.map((tabId) => new Promise((done) => {
-    try {
-      chrome.tabCapture.getMediaStreamId({ targetTabId: tabId }, (streamId) => {
-        done(chrome.runtime.lastError || !streamId ? null : { tabId, streamId, patch: {} });
-      });
-    } catch (e) { done(null); }
-  }));
-  run(async () => {
-    const restart = (await Promise.all(asks)).filter(Boolean);
-    const r = await send({ type: 'audioBypassAll', on: false, restart });
-    const missed = ids.length - restart.length + ((r && r.failed) || 0);
-    if (missed) note(`${missed} tab${missed > 1 ? 's' : ''} stayed on Bypass: Chrome wants the extension called on them again (Alt+Shift+S).`);
-  });
-};
-$('sndDuckOff').onclick = () => run(() => send({ type: 'audioDuckReset' }));
-$('sndSoloOff').onclick = () => { sound.state.solo = []; render(); run(() => send({ type: 'audioSoloOff' })); };
+// ---- the buttons on the view's own row: play/pause for everything here; the other modules add
+// theirs to the same row ----
 
 // one play/pause for everything: pauses whatever plays and remembers those tabs; pressed again
 // it plays exactly those again; with nothing remembered and one tab with a player, that one
@@ -918,35 +748,6 @@ async function playPauseAll() {
 }
 $('sndPlayAll').onclick = () => run(playPauseAll);
 
-// ---- devices ----
-
-async function loadDevices() {
-  try {
-    const all = await navigator.mediaDevices.enumerateDevices();
-    sound.devices = all.filter((d) => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default');
-    sound.named = sound.devices.some((d) => d.label);
-  } catch (e) { sound.devices = []; sound.named = false; }
-}
-// the list is read again whenever it may have changed: a device plugged in or out, the names
-// allowed in the small window (it says so), or the microphone permission changing anyhow
-const devicesAgain = () => loadDevices().then(() => ui.audio && render());
-navigator.mediaDevices && navigator.mediaDevices.addEventListener('devicechange', devicesAgain);
-chrome.runtime.onMessage.addListener((m) => { if (m && m.type === 'devicesAllowed') devicesAgain(); });
-navigator.permissions && navigator.permissions.query({ name: 'microphone' })
-  .then((p) => { p.onchange = devicesAgain; }).catch(() => {});
-
-function fillDevices(select, current) {
-  const add = (value, label) => { const o = el('option', null, label); o.value = value; select.append(o); };
-  add('', 'System default');
-  for (const d of sound.devices) if (d.label) add(d.deviceId, d.label);
-  if (!sound.named) add('__names', 'Show my devices…');
-  select.value = current && [...select.options].some((o) => o.value === current) ? current : '';
-}
-
-function openDeviceAccess() {
-  chrome.windows.create({ url: chrome.runtime.getURL('features/sound/audio-access.html'), type: 'popup', width: 440, height: 300, focused: true });
-}
-
 // ---- the bar at the bottom: a message about the open tab, and what the control under the pointer does ----
 
 function setNotice(n) { sound.notice = n; paintSoundBar(); }
@@ -954,10 +755,7 @@ function setNotice(n) { sound.notice = n; paintSoundBar(); }
 function paintSoundBar() {
   const bar = $('soundBar');
   const n = sound.notice;
-  const openNeedingPerms = !sound.perms && [...sound.open].some((id) => sound.found[id] && soundOf(id).bypass);
-  const text = n ? n.text : openNeedingPerms
-    ? 'To set balance or device, untick Bypass: Chrome then asks for permission to send this tab\'s sound through the panel.'
-    : '';
+  const text = n ? n.text : (callSound('barText').find(Boolean) || '');
   $('soundNote').textContent = text;
   $('soundGo').hidden = !(n && n.go);
   $('soundNote').parentElement.hidden = !text;
@@ -977,7 +775,8 @@ $('list').addEventListener('mouseover', (e) => {
   if ($('soundHint').textContent !== text) { $('soundHint').textContent = text; paintSoundBar(); }
 });
 $('list').addEventListener('mouseleave', () => { $('soundHint').textContent = ''; paintSoundBar(); });
-for (const [id, key] of [['sndPlayAll', 'playAll'], ['sndDefault', 'defaults'], ['sndBypass', 'bypassAll'], ['sndDuckOff', 'duckOff'], ['sndSoloOff', 'soloOff']]) {
+// a button on the view's own row explains itself in the bar while the pointer is on it
+function soundTopHint(id, key) {
   $(id).addEventListener('mouseenter', () => {
     if (!ui.audio || settings.soundHints === false) return;
     $('soundHint').textContent = HINTS[key];
@@ -985,16 +784,16 @@ for (const [id, key] of [['sndPlayAll', 'playAll'], ['sndDefault', 'defaults'], 
   });
   $(id).addEventListener('mouseleave', () => { $('soundHint').textContent = ''; paintSoundBar(); });
 }
+soundTopHint('sndPlayAll', 'playAll');
 
 // ---- the ♪ button: pulses while any tab's sound differs from the default ----
 
 function paintSoundBtn() {
   const live = (id) => !data || data.tabById[id];
-  const changed = sound.state.bypassAll || sound.state.solo.some(live) ||
+  const changed = callSound('changed').some(Boolean) ||
     Object.entries(sound.state.tabs).some(([id, s]) => live(id) && isChanged({ ...SOUND_DEFAULTS, ...s }));
   $('soundBtn').classList.toggle('changed', changed);
-  $('sndBypass').setAttribute('aria-pressed', String(!!sound.state.bypassAll));
-  $('sndSoloOff').disabled = !sound.state.solo.length;
+  callSound('paint');
   const anyPlaying = Object.values(sound.found).some((f) => f.playing && f.media);
   const btn = $('sndPlayAll');
   btn.innerHTML = anyPlaying ? ICON_PAUSE : ICON_PLAY;
@@ -1009,12 +808,7 @@ function soundStateChanged(next) {
   const same = sameSound(fresh.tabs, sound.state.tabs) && fresh.bypassAll === sound.state.bypassAll &&
     JSON.stringify([...fresh.solo].sort()) === JSON.stringify([...sound.state.solo].sort());
   sound.state = fresh;
-  // the tab asked for has gone through the panel: the message about the keys is done
-  if (sound.notice && sound.notice.callout && (fresh.tabs[sound.notice.tab] || {}).routed) {
-    sound.notice = null;
-    paintSoundBar();
-    redrawSoon();
-  }
+  callSound('state', fresh);
   paintSoundBtn();
   if (!same && ui.audio) redrawSoon();
 }
@@ -1022,18 +816,12 @@ function soundStateChanged(next) {
 $('soundBtn').onclick = () => setSoundView(!ui.audio);
 
 chrome.storage.session.get('audio').then(({ audio }) => soundStateChanged(audio));
-const checkSoundPerms = () => chrome.permissions.contains({ permissions: ['tabCapture', 'offscreen'] })
-  .then((ok) => { sound.perms = ok; paintSoundBar(); });
-checkSoundPerms();
-chrome.permissions.onAdded.addListener(checkSoundPerms);
-chrome.permissions.onRemoved.addListener(checkSoundPerms);
 
-// the sound view's colours (Settings › Sound menu) and the time always in sight
+// the sound view's colour: coral (Playing Tabs Plus lets Settings change it)
 hook('style', (root) => {
-  const sc = /^#[0-9a-f]{6}$/i.test(settings.soundColor || '') ? settings.soundColor : DEFAULT_SETTINGS.soundColor;
+  const sc = DEFAULT_SETTINGS.soundColor;
   root.setProperty('--sound', sc);
   root.setProperty('--sound-bg', fade(sc, 0.14));
-  document.body.classList.toggle('timealways', !!settings.showTime);
 });
 
 // ---- the sound view in the panel's hooks ----
@@ -1049,7 +837,7 @@ hook('viewOpening', (who) => {
 });
 hook('rendered', () => { paintSoundBtn(); paintSoundBar(); });
 hook('footView', () => (ui.audio
-  ? `Tabs with sound ${Object.keys(sound.found).length} · through the panel ${Object.values(sound.state.tabs).filter((x) => x.routed).length}`
+  ? [`Tabs with sound ${Object.keys(sound.found).length}`, ...callSound('foot')].filter(Boolean).join(' · ')
   : null));
 hook('expandAll', () => { if (!ui.audio) return false; for (const id of Object.keys(sound.found)) sound.open.add(Number(id)); render(); return true; });
 hook('collapseAll', () => { if (!ui.audio) return false; sound.open.clear(); render(); return true; });

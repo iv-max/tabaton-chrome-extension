@@ -1,24 +1,37 @@
 # A tag store-x.y.z (pushed from main) builds that store release from store/release.json, after
 # the tests, and attaches the zip to a GitHub Release, ready to upload to the Chrome Web Store.
+# The tag is taken only from a commit that is in main, and only when its number is the one in
+# store/release.json; which features go in follows from that number (features/<id>/feature.json).
 name: Store release
 on:
   push:
     tags: ['store-*']
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: The tag is on a commit in main
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on a commit in main: store releases are built only from main."
+            exit 1
+          fi
       - name: The release named in the tag is the one in store/release.json
         run: test "store-$(node -p "require('./store/release.json').version")" = "$GITHUB_REF_NAME"
       - name: Install the test browser
-        run: cd tests && npm install && npx playwright install --with-deps chromium
+        run: cd tests && npm ci && npx playwright install --with-deps chromium
       - name: Browser tests
         run: cd tests && npm test
       - name: Build

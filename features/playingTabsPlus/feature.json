@@ -1,0 +1,20 @@
+{
+  "id": "playingTabsPlus",
+  "name": "Playing Tabs Plus: solo, the ducker, Always show",
+  "store": "1.6.1",
+  "requires": ["playingTabs"],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": [
+    "duckerRow",
+    "soundQuick",
+    "updateDucking",
+    "duckApplied",
+    "releaseTab",
+    "audioSolo",
+    "sndSoloOff",
+    "sndDuckOff",
+    "setShowDucker"
+  ]
+}

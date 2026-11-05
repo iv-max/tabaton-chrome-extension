@@ -1,7 +1,7 @@
 {
   "id": "zoom",
   "name": "Per-tab zoom",
-  "store": "1.9.0",
+  "store": "1.4.1",
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
