@@ -1,0 +1,23 @@
+{
+  "id": "backup",
+  "name": "Automatic backup and previous sessions",
+  "store": "1.3.0",
+  "permissions": [
+    "alarms"
+  ],
+  "optional_permissions": [
+    "downloads",
+    "downloads.ui"
+  ],
+  "uses": {
+    "alarms": "chrome.alarms",
+    "downloads": "chrome.downloads",
+    "downloads.ui": "setUiOptions"
+  },
+  "symbols": [
+    "runBackup",
+    "renderSession",
+    "backupNow"
+  ],
+  "host_permissions": []
+}

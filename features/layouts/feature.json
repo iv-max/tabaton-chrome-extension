@@ -1,0 +1,12 @@
+{
+  "id": "layouts",
+  "name": "Layouts: Compact and Edge to edge",
+  "store": "1.1.1",
+  "symbols": [
+    "lay-compact",
+    "lay-edge"
+  ],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": []
+}

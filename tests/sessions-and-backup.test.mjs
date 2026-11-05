@@ -11,7 +11,7 @@ import { launch, ok, shot, finish } from './lib.mjs';
 // ---- the thinning rules, on their own ----
 const here = path.dirname(fileURLToPath(import.meta.url));
 const plan = {};
-vm.runInNewContext(fs.readFileSync(path.join(here, '..', 'bg', 'backup-plan.js'), 'utf8') +
+vm.runInNewContext(fs.readFileSync(path.join(here, '..', 'features', 'backup', 'plan.js'), 'utf8') +
   '\nObject.assign(out, { pickEven, backupsToDrop, localDay, fingerprint });', { out: plan, Date, Math, Number, String, Map, Set });
 const day = (y, m, d, h, min = 0) => new Date(y, m - 1, d, h, min).getTime();
 ok('pickEven: 3 of 10 are first, middle, last', JSON.stringify(plan.pickEven([...Array(10).keys()], 3)) === '[0,5,9]');

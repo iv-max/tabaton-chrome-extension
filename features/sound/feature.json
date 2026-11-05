@@ -1,0 +1,49 @@
+{
+  "id": "sound",
+  "name": "Playing Tabs and audio routing",
+  "store": "1.6.0",
+  "permissions": [
+    "activeTab",
+    "contextMenus"
+  ],
+  "optional_permissions": [
+    "tabCapture",
+    "offscreen"
+  ],
+  "uses": {
+    "contextMenus": "chrome.contextMenus",
+    "tabCapture": "chrome.tabCapture",
+    "offscreen": "chrome.offscreen"
+  },
+  "manifest": {
+    "content_scripts": [
+      {
+        "matches": [
+          "<all_urls>"
+        ],
+        "js": [
+          "features/sound/media-hooks.js"
+        ],
+        "run_at": "document_start",
+        "all_frames": true,
+        "world": "MAIN"
+      }
+    ],
+    "commands": {
+      "route-sound": {
+        "suggested_key": {
+          "default": "Alt+Shift+S"
+        },
+        "description": "Send this tab's sound through the panel (volume, balance, output device)"
+      }
+    }
+  },
+  "symbols": [
+    "renderSoundView",
+    "audioStart",
+    "soundBtn",
+    "setSoundView"
+  ],
+  "note": "To be split into playingTabs (1.6) and audioRouting (1.7) before 1.6.",
+  "host_permissions": []
+}

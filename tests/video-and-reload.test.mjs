@@ -141,10 +141,10 @@ const later = await panel.evaluate(() => window.__reloads);
 ok('the × stops it: no mark, no more reloads', !stopped.rec && !stopped.mark && later === stopped.n, JSON.stringify({ stopped, later }));
 
 // the time wanders around the time set: never three times in a row on the same side, never very short
-const code = fs.readFileSync(path.join(here, '..', 'bg', 'reload.js'), 'utf8');
+const code = fs.readFileSync(path.join(here, '..', 'features', 'reload', 'bg.js'), 'utf8');
 const box = { chrome: { storage: { session: { get: async () => ({}), set: async () => {} } },
   alarms: { create() {}, clear: async () => {}, onAlarm: { addListener() {} } },
-  tabs: { onRemoved: { addListener() {} }, reload: async () => {}, get: async () => ({}) } }, setTimeout, clearTimeout, Math, Date };
+  tabs: { onRemoved: { addListener() {} }, reload: async () => {}, get: async () => ({}) } }, HANDLERS: {}, setTimeout, clearTimeout, Math, Date };
 vm.createContext(box);
 vm.runInContext(code + '\nthis.nextReloadDelay = nextReloadDelay;', box);
 const base = 90000;

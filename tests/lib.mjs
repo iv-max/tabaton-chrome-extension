@@ -27,14 +27,15 @@ function serve() {
 
 // pages: names from site/ to open as tabs, in order; height: the panel's height in pixels
 // profile: a folder to keep between two launches (a Chrome restart); otherwise a fresh one
-export async function launch({ pages = [], height = 900, colorScheme = 'light', profile: keep = null } = {}) {
+// ext: the folder to load (the repository itself, or a store build)
+export async function launch({ pages = [], height = 900, colorScheme = 'light', profile: keep = null, ext = EXT } = {}) {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   const profile = keep || fs.mkdtempSync(path.join(os.tmpdir(), 'tgwm-test-'));
   const ctx = await chromium.launchPersistentContext(profile, {
     // a screen bigger than the panel, as on a real computer (the pages see it as window.screen)
     channel: 'chromium', headless: true, viewport: { width: 360, height }, screen: { width: 1600, height: 1000 }, colorScheme,
-    args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--autoplay-policy=no-user-gesture-required']
+    args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--autoplay-policy=no-user-gesture-required']
   });
   let [sw] = ctx.serviceWorkers();
   if (!sw) sw = await ctx.waitForEvent('serviceworker');
@@ -62,7 +63,7 @@ export async function launch({ pages = [], height = 900, colorScheme = 'light', 
     p.on('pageerror', (e) => errors.push('settings pageerror: ' + e.message));
     p.on('console', (m) => { if (m.type() === 'error') errors.push('settings console: ' + m.text()); });
     p.on('dialog', (d) => d.accept());
-    await p.goto(`chrome-extension://${id}/settings.html`);
+    await p.goto(`chrome-extension://${id}/features/colors/settings.html`);
     await p.waitForTimeout(300);
     return p;
   };

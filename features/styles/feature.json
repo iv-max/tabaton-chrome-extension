@@ -1,0 +1,13 @@
+{
+  "id": "styles",
+  "name": "Text styles and the five style slots",
+  "store": "1.2.0",
+  "symbols": [
+    "linePctOf",
+    "letterWidthOf",
+    "fillSlots"
+  ],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": []
+}

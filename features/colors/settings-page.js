@@ -1,0 +1,533 @@
+// The Settings window. Every change is saved at once; the panel beside it listens and redraws,
+// so the result is visible while you choose.
+
+// @feature styles
+const SLOTS = 5;
+let slots = Array(SLOTS).fill(null);
+// @end
+let zoomNow = ZOOM_DEFAULT;
+
+// @feature styles
+const ICON_SAVE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7.8L13.5 5.2V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5z" ' +
+  'fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 2.5V6h5V2.5M5 13.5V9.5h6v4" fill="none" ' +
+  'stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const ICON_BRUSH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 2.4 8.2 7.8" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.7" stroke-linecap="round"/><path d="M7.4 8.3c-1.4-.5-2.8.2-3.1 1.6-.3 1.2-.7 2-2.3 2.6 1.7.9 4.4.7 5.6-.6.9-.9.9-2.6-.2-3.6z" ' +
+  'fill="currentColor"/></svg>';
+// @end
+
+// ---- saving ----
+
+// one write at a time, the newest settings always win (sliders fire many times a second)
+let writing = null, writeAgain = false;
+function persist() {
+  if (writing) { writeAgain = true; return; }
+  writing = chrome.storage.local.set({ settings }).finally(() => {
+    writing = null;
+    if (writeAgain) { writeAgain = false; persist(); }
+  });
+}
+
+// while a Chrome style is on, its colours are worked out, not stored; touching any colour turns
+// the look into your own, starting from exactly what is on screen
+function colourPatch(patch) {
+  if (!settings.chromeMode || settings.chromeMode === 'off') return patch;
+  const shown = colorsNow();
+  const mine = {};
+  for (const k of COLOR_KEYS) mine[k] = shown[k];
+  return { ...mine, chromeMode: 'off', chromeSeed: settings.chromeSeed, ...patch };
+}
+
+function save(patch, colour) {
+  settings = { ...settings, ...(colour ? colourPatch(patch) : patch) };
+  fill();
+  persist();
+}
+
+const pick = (s) => Object.fromEntries(COLOR_KEYS.map((k) => [k, s[k]]));
+// the Chrome colour only matters while "Chrome current" is the style
+const sameKey = (k, a, b) => a[k] === b[k] || (k === 'chromeSeed' && a.chromeMode !== 'seed' && b.chromeMode !== 'seed');
+const sameColours = (a, b) => COLOR_KEYS.every((k) => sameKey(k, a, b));
+// @feature styles
+// a slot keeps colours and text together; a slot saved by an older version holds only colours,
+// so only what it holds is compared and put back
+const pickSlot = (s) => ({ ...Object.fromEntries(SLOT_KEYS.map((k) => [k, s[k]])), zoom: zoomNow });
+const sameSlot = (slot, s) => Object.keys(slot).every((k) => (k === 'zoom' ? slot.zoom === zoomNow
+  : k === 'condensed' ? letterWidthOf(slot) === letterWidthOf(s)
+  : k === 'lineHeight' ? linePctOf(slot) === linePctOf(s) : sameKey(k, slot, s)));
+// @end
+
+// ---- showing the current state ----
+
+const themeVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const hexOr = (v, name) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : (/^#[0-9a-f]{6}$/i.test(themeVar(name)) ? themeVar(name) : '#808080'));
+
+// the counter sample; memory adds "0.3G" to it when it is part of the build
+let memSample = () => '';
+// @feature memory
+memSample = (s) => (s.showMem ? '0.3G' : '');
+// @end
+
+function fill() {
+  const s = settings;
+  const c = colorsNow();
+  // @feature layouts
+  for (const b of document.querySelectorAll('[data-layout]')) {
+    b.setAttribute('aria-checked', String(b.dataset.layout === s.layout));
+  }
+  // @end
+  // @feature closedView
+  for (const b of document.querySelectorAll('[data-closed]')) {
+    b.setAttribute('aria-checked', String(b.dataset.closed === s.closedView));
+  }
+  // @end
+  // @feature sound
+  $('setSoundColor').value = hexOr(s.soundColor, '--accent');
+  // @end
+  // @feature styles
+  $('setFontVal').textContent = String(zoomNow);
+  $('setFontDown').disabled = zoomNow <= ZOOM_MIN;
+  $('setFontUp').disabled = zoomNow >= ZOOM_MAX;
+  const lp = linePctOf(s);
+  $('setLhVal').textContent = lp + '%';
+  $('setLhDown').disabled = lp <= LINE_MIN;
+  $('setLhUp').disabled = lp >= LINE_MAX;
+  const lw = letterWidthOf(s), lhs = letterHeightOf(s);
+  $('setLwVal').textContent = lw + '%';
+  $('setLwDown').disabled = lw <= LETTER_MIN;
+  $('setLwUp').disabled = lw >= LETTER_W_MAX;
+  $('setLhsVal').textContent = lhs + '%';
+  $('setLhsDown').disabled = lhs <= LETTER_MIN;
+  $('setLhsUp').disabled = lhs >= LETTER_H_MAX;
+  // @end
+  // @feature sound
+  $('setSoundHints').checked = s.soundHints !== false;
+  $('setShowTime').checked = !!s.showTime;
+  // @end
+  // @feature bookmarks
+  $('setBmButton').checked = s.bmButton !== false;
+  $('setBmBg').value = hexOr(s.bmBg, '--bm-base');
+  const bmA = Number.isFinite(Number(s.bmAlpha)) ? Number(s.bmAlpha) : 100;
+  $('setBmAlpha').value = String(bmA);
+  $('setBmAlphaVal').textContent = bmA + '%';
+  // @end
+  // @feature backup
+  $('setBackup').checked = !!s.backupOn;
+  if (document.activeElement !== $('setBackupFolder')) $('setBackupFolder').value = s.backupFolder;
+  $('setBackupEvery').value = String(s.backupEvery);
+  $('setBackupToday').value = String(s.backupToday);
+  $('setBackupDays').value = String(s.backupDays);
+  $('setBackupPerDay').value = String(s.backupPerDay);
+  // @end
+  $('setPreviews').checked = s.previews;
+  $('setPreviewCount').value = String(s.previewCount);
+  $('setPreviewCount').disabled = !s.previews;
+  $('setGroups').checked = s.showGroups;
+  $('setTabs').checked = s.showTabs;
+  // @feature memory
+  $('setMem').checked = s.showMem;
+  // @end
+  const sample = [counterBase([2, 16]), memSample(s)].filter(Boolean).join('/');
+  $('setSample').textContent = sample || 'nothing';
+  $('setSample').classList.toggle('none', !sample);
+  // @feature memory
+  $('setAlert').checked = s.memAlert;
+  $('setAlertMb').value = String(s.memAlertMb);
+  $('setAlertMb').disabled = !s.memAlert;
+  $('setAlertSample').textContent = fmtMem(s.memAlertMb * 1048576);
+  $('setAlertSample').classList.toggle('alarm', s.memAlert);
+  // @end
+
+  const preset = s.chromeMode === 'default' ? 'preChrome' : s.chromeMode === 'seed' ? 'preSeed'
+    : sameColours(s, { ...s, ...pick(DEFAULT_SETTINGS), chromeSeed: s.chromeSeed }) ? 'preDefault' : '';
+  for (const id of ['preDefault', 'preChrome', 'preSeed']) {
+    $(id).classList.toggle('on', id === preset);
+    $(id).setAttribute('aria-pressed', String(id === preset));
+  }
+  $('setSeed').value = hexOr(s.chromeSeed, '--accent');
+
+  $('setPanelBg').value = hexOr(c.panelBg, '--bg');
+  $('setPanelAlpha').value = String(c.panelAlpha);
+  $('setPanelAlphaVal').textContent = c.panelAlpha + '%';
+  $('setBtnLink').checked = c.btnLink;
+  $('setBtnBg').value = hexOr(c.btnLink ? c.headBg : c.btnBg, c.btnLink ? '--hover' : '--btn');
+  $('setBtnBg').disabled = c.btnLink;
+  $('setFrameLink').checked = c.frameLink;
+  $('setFrame').value = hexOr(c.frameLink ? c.headBg : c.frame, c.frameLink ? '--hover' : '--wline');
+  $('setFrame').disabled = c.frameLink;
+  $('setHead').value = hexOr(c.headBg, '--hover');
+  $('setBg').value = hexOr(c.bg, '--bg');
+  $('setBgAlpha').value = String(c.bgAlpha);
+  $('setBgAlphaVal').textContent = c.bgAlpha + '%';
+  $('setGroupBg').value = hexOr(c.groupBg, '--bg');
+  $('setGroupBg').disabled = c.groupTint;
+  $('setGroupReset').disabled = c.groupTint;
+  $('setTint').checked = c.groupTint;
+  $('setTintLevel').value = String(c.tintLevel);
+  $('setTintLevel').disabled = !c.groupTint;
+  $('setTintLevelVal').textContent = String(c.tintLevel);
+  $('setGroupAlpha').value = String(c.groupAlpha);
+  $('setGroupAlphaVal').textContent = c.groupAlpha + '%';
+  for (const r of document.querySelectorAll('input[type=range]')) paintRange(r);
+  // @feature styles
+  fillSlots();
+  // @end
+}
+
+// the thin sliders are filled up to their knob
+function paintRange(r) {
+  const lo = Number(r.min || 0), hi = Number(r.max || 100);
+  r.style.setProperty('--p', ((Number(r.value) - lo) / (hi - lo) * 100) + '%');
+}
+document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) paintRange(e.target); });
+
+// a slider with no word beside it says what it is over the pointer: "Opacity 40%"
+const tipFloat = el('div', 'tipfloat');
+tipFloat.hidden = true;
+document.body.append(tipFloat);
+function showTip(e, r) {
+  const words = r.dataset.tip;
+  tipFloat.textContent = words.split(':')[0] + ' ' + r.value + '%';
+  tipFloat.title = words;
+  tipFloat.style.left = e.clientX + 'px';
+  tipFloat.style.top = e.clientY + 'px';
+  tipFloat.hidden = false;
+}
+for (const r of document.querySelectorAll('input[data-tip]')) {
+  r.addEventListener('pointermove', (e) => showTip(e, r));
+  r.addEventListener('input', () => { if (!tipFloat.hidden) tipFloat.textContent = r.dataset.tip.split(':')[0] + ' ' + r.value + '%'; });
+  r.addEventListener('pointerleave', () => { tipFloat.hidden = true; });
+}
+
+// @feature styles
+// five style slots: the disk saves the style you have now (colours and text), the brush puts it
+// back; "Slot 1"… on top is light blue while the slot holds a style, faded while it is empty
+function fillSlots() {
+  const box = $('slots');
+  box.replaceChildren();
+  slots.forEach((slot, i) => {
+    const n = i + 1;
+    const cell = el('div', 'slot' + (slot ? ' saved' : ' empty') + (slot && sameSlot(slot, settings) ? ' current' : ''));
+    const saveBtn = el('button', 'slotsave');
+    saveBtn.type = 'button';
+    saveBtn.innerHTML = ICON_SAVE;
+    saveBtn.title = slot ? `Replace style ${n} with the style you have now` : `Save the style you have now as style ${n}`;
+    saveBtn.setAttribute('aria-label', saveBtn.title);
+    saveBtn.onclick = () => saveSlot(i);
+    const useBtn = el('button', 'slotuse');
+    useBtn.type = 'button';
+    useBtn.innerHTML = ICON_BRUSH;
+    useBtn.title = slot ? `Apply style ${n}` : `Style ${n} is empty`;
+    useBtn.setAttribute('aria-label', useBtn.title);
+    useBtn.disabled = !slot;
+    useBtn.onclick = () => useSlot(i);
+    cell.append(el('span', 'slotname', 'Slot ' + n), saveBtn, useBtn);
+    box.append(cell);
+  });
+}
+
+async function saveSlot(i) {
+  const n = i + 1;
+  const ask = slots[i] ? `Replace style ${n} with the style you have now?` : `Save the style you have now as style ${n}?`;
+  if (!confirm(ask + '\n\nA style keeps the colours, the sound view\'s look, the text size, the line height and the letter width and height.')) return;
+  slots[i] = pickSlot(settings);
+  await chrome.storage.local.set({ styleSlots: slots });
+  fillSlots();
+  note(`Saved as style ${n}.`);
+}
+
+function useSlot(i) {
+  const slot = slots[i];
+  if (!slot) return;
+  if (!confirm(`Apply style ${i + 1}?\n\nThe style you have now is replaced. Save it to a free slot first if you want to keep it.`)) return;
+  const { zoom, condensed, lineHeight, ...rest } = slot;
+  // a slot saved by version 1.31 knows only "condensed", one saved up to 1.33 the line height as 1.45
+  if (condensed != null && rest.letterWidth == null) rest.letterWidth = condensed ? 90 : 100;
+  if (lineHeight != null && rest.linePct == null) rest.linePct = linePctOf({ lineHeight });
+  save(rest);
+  if (zoom) setFontSize(zoom);
+}
+
+// @end
+// presets replace your colours too, so they ask first, unless that preset is already on
+function preset(id, patch, label) {
+  if (!$(id).classList.contains('on') &&
+      !confirm(`Switch to ${label}?\n\nThe colours you have now are replaced. Save them to a free slot first if you want to keep them.`)) return;
+  save(patch);
+}
+
+// ---- controls ----
+
+// @feature layouts
+for (const b of document.querySelectorAll('[data-layout]')) b.onclick = () => save({ layout: b.dataset.layout });
+// @end
+// @feature closedView
+for (const b of document.querySelectorAll('[data-closed]')) b.onclick = () => save({ closedView: b.dataset.closed });
+// @end
+
+// @feature styles
+// ---- text: size (the panel's A− / A+), line height, narrow letters ----
+function setFontSize(z) {
+  zoomNow = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z)));
+  chrome.storage.local.set({ zoom: zoomNow });
+  fill();
+}
+$('setFontDown').onclick = () => setFontSize(zoomNow - 1);
+$('setFontUp').onclick = () => setFontSize(zoomNow + 1);
+$('setFontReset').onclick = () => setFontSize(ZOOM_DEFAULT);
+const stepLh = (d) => save({ linePct: clampPct(linePctOf(settings) + d, LINE_MIN, LINE_MAX) });
+$('setLhDown').onclick = () => stepLh(-LINE_STEP);
+$('setLhUp').onclick = () => stepLh(LINE_STEP);
+$('setLhReset').onclick = () => save({ linePct: 100 });
+const stepLetters = (key, now, d) => save({ [key]: clampPct(now + d, LETTER_MIN, key === 'letterWidth' ? LETTER_W_MAX : LETTER_H_MAX) });
+$('setLwDown').onclick = () => stepLetters('letterWidth', letterWidthOf(settings), -LETTER_STEP);
+$('setLwUp').onclick = () => stepLetters('letterWidth', letterWidthOf(settings), LETTER_STEP);
+$('setLwReset').onclick = () => save({ letterWidth: 100 });
+$('setLhsDown').onclick = () => stepLetters('letterHeight', letterHeightOf(settings), -LETTER_STEP);
+$('setLhsUp').onclick = () => stepLetters('letterHeight', letterHeightOf(settings), LETTER_STEP);
+$('setLhsReset').onclick = () => save({ letterHeight: 100 });
+// @end
+
+// @feature sound
+// ---- sound ----
+$('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
+$('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
+$('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
+$('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
+// @end
+
+// @feature bookmarks
+// ---- bookmarks ----
+$('setBmButton').onchange = (e) => save({ bmButton: e.target.checked });
+$('setBmBg').oninput = (e) => save({ bmBg: e.target.value, bmAlpha: Number(settings.bmAlpha) || 100 });
+$('setBmAlpha').oninput = (e) => save({ bmAlpha: Number(e.target.value) });
+$('setBmReset').onclick = () => save({ bmBg: '', bmAlpha: DEFAULT_SETTINGS.bmAlpha });
+// @end
+
+// which Tabaton this is, at the very bottom
+$('setVersion').textContent = 'Tabaton, version ' + chrome.runtime.getManifest().version;
+
+// @feature backup
+// ---- automatic backup: saving files needs a permission, asked for when it is switched on ----
+const backupPerms = { permissions: ['downloads', 'downloads.ui'] };
+async function allowFiles() {
+  if (await chrome.permissions.contains({ permissions: ['downloads'] })) return true;
+  glue.asking = true;
+  try { return await chrome.permissions.request(backupPerms).catch(() => false); }
+  finally { setTimeout(() => { glue.asking = false; }, 500); }
+}
+$('setBackup').onchange = async (e) => {
+  const on = e.target.checked;
+  if (on && !(await allowFiles())) {
+    e.target.checked = false;
+    note('Without permission to save files the backup stays off.');
+    return;
+  }
+  save({ backupOn: on });
+  setTimeout(showBackupStatus, 300);
+};
+$('setBackupFolder').onchange = (e) => {
+  const v = e.target.value.trim();
+  if (!v || /(^|[\\/])\.\.([\\/]|$)/.test(v)) { note('Enter a folder name inside Downloads, for example: Tabaton'); e.target.value = settings.backupFolder; return; }
+  save({ backupFolder: v });
+};
+const numberSetting = (id, key, lo, hi, what) => {
+  $(id).onchange = (e) => {
+    const n = Math.round(Number(e.target.value));
+    if (!Number.isFinite(n) || n < lo || n > hi) {
+      note(`${what}: enter a number from ${lo} to ${hi}.`);
+      e.target.value = String(settings[key]);
+      return;
+    }
+    save({ [key]: n });
+  };
+};
+numberSetting('setBackupEvery', 'backupEvery', 1, 1000, 'Minutes between backups');
+numberSetting('setBackupToday', 'backupToday', 1, 100, 'Files kept today');
+numberSetting('setBackupDays', 'backupDays', 1, 1000, 'Days of backups');
+numberSetting('setBackupPerDay', 'backupPerDay', 1, 100, 'Files per earlier day');
+$('setBackupNow').onclick = async () => {
+  if (!(await allowFiles())) { note('Without permission to save files no backup can be made.'); return; }
+  try {
+    await send({ type: 'backupNow' });
+    note('Backup saved.');
+  } catch (e) { note(e.message || String(e)); }
+  showBackupStatus();
+// @end
+};
+$('setBackupShow').onclick = () => send({ type: 'backupShow' }).catch((e) => note(e.message || String(e)));
+async function showBackupStatus() {
+  let st;
+  try { st = await send({ type: 'backupStatus' }); } catch (e) { return; }
+  const where = 'Downloads/' + st.folder;
+  const last = st.last ? 'last saved ' + new Date(st.last).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : 'nothing saved yet';
+  $('setBackupStatus').textContent = (st.on ? 'On' : 'Off') + ' · ' + where + ' · ' + last + ' · ' + st.kept + ' files kept';
+  $('setBackupShow').disabled = !st.lastId;
+}
+showBackupStatus();
+$('setPreviews').onchange = (e) => save({ previews: e.target.checked });
+$('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.value) });
+$('setGroups').onchange = (e) => save({ showGroups: e.target.checked });
+$('setTabs').onchange = (e) => save({ showTabs: e.target.checked });
+// @feature memory
+$('setMem').onchange = (e) => save({ showMem: e.target.checked });
+$('setAlert').onchange = (e) => save({ memAlert: e.target.checked });
+$('setAlertMb').onchange = (e) => {
+  const mb = Math.round(Number(e.target.value));
+  if (!Number.isFinite(mb) || mb < 50 || mb > 16000) {
+    note('Enter a number of megabytes between 50 and 16000.');
+    e.target.value = String(settings.memAlertMb);
+    return;
+  }
+  save({ memAlertMb: mb });
+};
+// @end
+
+$('preDefault').onclick = () => preset('preDefault', { ...pick(DEFAULT_SETTINGS), chromeSeed: settings.chromeSeed }, 'the default colours');
+$('preChrome').onclick = () => preset('preChrome', { chromeMode: 'default' }, "Chrome's default look");
+$('preSeed').onclick = () => preset('preSeed', { chromeMode: 'seed', chromeSeed: $('setSeed').value }, "Chrome's look in your colour");
+$('setSeed').oninput = (e) => save({ chromeSeed: e.target.value });
+
+$('setPanelBg').oninput = (e) => save({ panelBg: e.target.value, panelAlpha: colorsNow().panelAlpha || 15 }, true);
+$('setPanelAlpha').oninput = (e) => save({ panelAlpha: Number(e.target.value) }, true);
+$('setPanelReset').onclick = () => save({ panelBg: DEFAULT_SETTINGS.panelBg, panelAlpha: 0 }, true);
+$('setBtnBg').oninput = (e) => save({ btnBg: e.target.value, btnLink: false }, true);
+$('setBtnReset').onclick = () => save({ btnBg: '', btnLink: false }, true);
+$('setBtnLink').onchange = (e) => save({ btnLink: e.target.checked }, true);
+$('setFrame').oninput = (e) => save({ frame: e.target.value, frameLink: false }, true);
+$('setFrameReset').onclick = () => save({ frame: '', frameLink: false }, true);
+$('setFrameLink').onchange = (e) => save({ frameLink: e.target.checked }, true);
+$('setHead').oninput = (e) => save({ headBg: e.target.value }, true);
+$('setHeadReset').onclick = () => save({ headBg: '' }, true);
+$('setBg').oninput = (e) => save({ bg: e.target.value, bgAlpha: colorsNow().bgAlpha || 15 }, true);
+$('setBgAlpha').oninput = (e) => save({ bgAlpha: Number(e.target.value) }, true);
+$('setBgReset').onclick = () => save({ bg: DEFAULT_SETTINGS.bg, bgAlpha: 0 }, true);
+// a group background is there to cover the window's: picking one makes it solid
+$('setGroupBg').oninput = (e) => save({ groupBg: e.target.value, groupAlpha: colorsNow().groupAlpha || 100 }, true);
+$('setGroupReset').onclick = () => save({ groupBg: '', groupAlpha: 0 }, true);
+$('setTint').onchange = (e) => save({ groupTint: e.target.checked }, true);
+$('setTintLevel').oninput = (e) => save({ tintLevel: Number(e.target.value) }, true);
+$('setGroupAlpha').oninput = (e) => save({ groupAlpha: Number(e.target.value) }, true);
+
+$('setClose').onclick = () => window.close();
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.close(); });
+
+// another window (or the panel) may change things too: keep in step
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+  // @feature styles
+  if (changes.styleSlots) slots = Array.from({ length: SLOTS }, (_, i) => (changes.styleSlots.newValue || [])[i] || null);
+  // @end
+  if (changes.settings && !writing) settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+  if (changes.styleSlots || changes.settings) fill();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fill);
+
+// the text size follows the panel's A− / A+
+// the text is the panel's size, always
+const applyPageZoom = (z) => {
+  zoomNow = z || ZOOM_DEFAULT;
+  document.documentElement.style.fontSize = zoomNow + 'px';
+  fill();
+};
+chrome.storage.local.get('zoom').then(({ zoom }) => applyPageZoom(zoom));
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.zoom) applyPageZoom(changes.zoom.newValue);
+  if (area === 'local' && changes.panelBox) placeSoon();
+  // @feature backup
+  if (area === 'local' && (changes.backupState || changes.backups)) showBackupStatus();
+  // @end
+});
+
+// ---- the window: glued to the left edge of the panel ----
+// It stands just left of the panel (only its shadow touches it), starts at the panel's top and is
+// as tall as its settings, at most the panel's height (then it scrolls). It opens as wide as the
+// panel, is never narrower than that nor wider than one and a half panels, keeps the width you
+// give it (only a width you set yourself is kept, never one it was given), moves with
+// the browser window, closes when you click back in Chrome, and never goes full screen. All of
+// this only when it is the small Settings window (opened as a tab, as in the tests, it is a page).
+const HOST = Number(new URLSearchParams(location.search).get('host')) || null;
+const GAP = 5;
+const glue = { me: null, busy: false, timer: 0, asking: false, pw: 360, ph: 0, host: null, width: 0 };
+const clampWidth = (w, pw) => Math.min(Math.round(pw * 1.5), Math.max(pw, Math.round(w)));
+
+// where the window belongs for a given width: its right edge a few pixels left of the panel
+function spot(width) {
+  const h = glue.host;
+  return { left: Math.max(screen.availLeft || 0, h.left + h.width - glue.pw - GAP - width),
+    top: Math.max(screen.availTop || 0, h.top + h.height - glue.ph) };
+}
+// as tall as what is in it, plus the window's own title bar, at most the panel's height
+function wantedHeight() {
+  const frame = Math.max(0, window.outerHeight - window.innerHeight);
+  const content = Math.ceil(document.querySelector('main').getBoundingClientRect().height);
+  return Math.max(200, Math.min(glue.ph, content + frame));
+}
+
+async function placeNow() {
+  if (!glue.me || !HOST) return;
+  const host = await chrome.windows.get(HOST).catch(() => null);
+  if (!host) return;
+  const { panelBox, settingsW } = await chrome.storage.local.get(['panelBox', 'settingsW']);
+  const me = await chrome.windows.get(glue.me).catch(() => null);
+  if (!me) return;
+  if (me.state !== 'normal') await chrome.windows.update(glue.me, { state: 'normal' }).catch(() => {});
+  glue.host = host;
+  glue.pw = (panelBox && panelBox.w) || 360;
+  glue.ph = Math.min((panelBox && panelBox.h) || host.height, host.height);
+  const width = clampWidth(settingsW || glue.pw, glue.pw);
+  glue.width = width;
+  const want = { ...spot(width), width, height: wantedHeight() };
+  if (Object.keys(want).some((k) => Math.abs((me[k] || 0) - want[k]) > 2)) {
+    glue.busy = true;
+    await chrome.windows.update(glue.me, want).catch(() => {});
+    setTimeout(() => { glue.busy = false; }, 400);
+  }
+}
+function placeSoon() { clearTimeout(glue.timer); glue.timer = setTimeout(placeNow, 120); }
+
+chrome.windows.getCurrent().then((w) => {
+  if (!w || w.type !== 'popup' || !HOST) return;
+  glue.me = w.id;
+  glue.width = w.width;
+  placeSoon();
+  chrome.windows.onBoundsChanged.addListener((b) => {
+    if (b.id === HOST) { placeSoon(); return; }
+    if (b.id !== glue.me || glue.busy) return;
+    // maximized or full screen (some systems report it only as a window the size of the screen):
+    // back to its place, at the width it had
+    if (b.state !== 'normal' || b.width >= screen.availWidth - 8) { placeSoon(); return; }
+    // you changed the width: keep it (within its limits), and stay glued to the panel; a width
+    // it was only given (when it opened, or by the glue) is not taken for your choice
+    if (Math.abs(b.width - glue.width) <= 2) { placeSoon(); return; }
+    glue.width = clampWidth(b.width, glue.pw);
+    chrome.storage.local.set({ settingsW: glue.width }).then(placeSoon);
+  });
+  chrome.windows.onFocusChanged.addListener((id) => {
+    if (glue.asking || id === glue.me || id === chrome.windows.WINDOW_ID_NONE) return;
+    window.close();
+  });
+  chrome.windows.onRemoved.addListener((id) => { if (id === HOST) window.close(); });
+});
+
+// past its limits while you drag its edge, the window is held at the limit right away
+addEventListener('resize', () => {
+  if (!glue.me || !glue.host || glue.busy) return;
+  const w = window.outerWidth, ok = clampWidth(w, glue.pw);
+  if (Math.abs(ok - w) <= 1) return;
+  glue.busy = true;
+  glue.width = ok;
+  chrome.storage.local.set({ settingsW: ok });
+  chrome.windows.update(glue.me, { ...spot(ok), width: ok }).catch(() => {})
+    .finally(() => setTimeout(() => { glue.busy = false; }, 150));
+});
+// the settings grow or shrink (a bigger text size): the window follows their height
+new ResizeObserver(() => { if (glue.me) placeSoon(); }).observe(document.querySelector('main'));
+
+chrome.storage.local.get(['settings', 'styleSlots']).then(({ settings: saved, styleSlots }) => {
+  settings = { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  // @feature styles
+  slots = Array.from({ length: SLOTS }, (_, i) => (styleSlots && styleSlots[i]) || null);
+  // @end
+  fill();
+});

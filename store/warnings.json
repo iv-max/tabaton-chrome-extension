@@ -1,0 +1,10 @@
+{
+  "since": "1.0.0",
+  "warnings": [
+    "Read and change all your data on all websites",
+    "Read and change your bookmarks",
+    "Read the icons of the websites you visit",
+    "Read your browsing history",
+    "View and manage your tab groups"
+  ]
+}

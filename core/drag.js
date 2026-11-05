@@ -1,0 +1,335 @@
+// drag and drop: what can land where, the drop line, and the moves themselves
+
+function clearZone(node) { node.classList.remove('z-into', 'z-merge'); mergeLabel.hidden = true; }
+
+// Chrome refuses tab edits while a drag is still finishing, so retry briefly
+async function tabOp(fn, tries = 5) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try { return await fn(); }
+    catch (e) {
+      last = e;
+      const msg = (e && e.message) || '';
+      if (/no tab with id|no group with id|invalid tab/i.test(msg)) throw e;
+      await new Promise((r) => setTimeout(r, 120 * (i + 1)));
+    }
+  }
+  throw last;
+}
+
+// what is being dragged right now: { ids } for tabs, { uid } for a group
+let drag = null;
+let renderWaiting = false;
+
+function startDrag(e, d) {
+  drag = d;
+  e.dataTransfer.effectAllowed = 'move';
+  // the list may be redrawn under the drag (a folded header opening): the row the drag started
+  // from is then gone from the page, so it tells us itself when the drag ends
+  e.target.addEventListener('dragend', endDrag, { once: true });
+  // windows and groups get the soft green hint, tabs keep the blue one
+  document.body.classList.toggle('dragsoft', !!(d.uid || d.win));
+}
+
+function endDrag() {
+  stopSpring();
+  if (!drag) return;
+  drag = null;
+  document.body.classList.remove('dragsoft');
+  hideLine();
+  for (const n of document.querySelectorAll('.z-into, .z-merge')) clearZone(n);
+  mergeLabel.hidden = true;
+  if (renderWaiting) { renderWaiting = false; render(); callHooks('refreshed'); }
+}
+document.addEventListener('dragend', endDrag, true);
+document.addEventListener('drop', () => setTimeout(endDrag, 0), true);
+
+const dropLine = el('div', 'dropline');
+dropLine.hidden = true;
+document.body.append(dropLine);
+
+// a window dropped on a header merges into it: the header fades and a label above it says so
+// (above, not on it: on it the dragged window would cover the words)
+const mergeLabel = el('div', 'mergelabel');
+mergeLabel.hidden = true;
+document.body.append(mergeLabel);
+function showMerge(node, text) {
+  const r = node.getBoundingClientRect();
+  mergeLabel.textContent = text;
+  mergeLabel.style.left = Math.round(r.left + r.width / 2) + 'px';
+  mergeLabel.hidden = false;
+  const h = mergeLabel.offsetHeight;
+  // no room above (the header is at the top of the list): just below it instead
+  const above = r.top - h - 6 > 0;
+  mergeLabel.style.top = Math.round(above ? r.top - h / 2 - 6 : r.bottom + h / 2 + 6) + 'px';
+}
+
+// held over a folded window or group while dragging: an outline draws itself around the header
+// for two seconds, then it opens, so the drop can go to a spot inside it
+const SPRING_MS = 2000;
+const spring = { node: null, key: null, timer: 0, at: 0 };
+const springKey = (node) => { const box = node.closest('[data-fold]'); return box ? box.dataset.fold : null; };
+function startSpring(node, open) {
+  if (spring.node === node) return;
+  const key = springKey(node);
+  // the list was drawn again under the pointer: the same header, a new element; the outline
+  // carries on where it was
+  if (key && key === spring.key) {
+    if (spring.node) spring.node.classList.remove('springing');
+    spring.node = node;
+    node.style.setProperty('--spring-ms', SPRING_MS + 'ms');
+    node.style.setProperty('--spring-delay', -(Date.now() - spring.at) + 'ms');
+    node.classList.add('springing');
+    return;
+  }
+  stopSpring();
+  spring.node = node;
+  spring.key = key;
+  spring.at = Date.now();
+  node.classList.add('springing');
+  node.style.setProperty('--spring-ms', SPRING_MS + 'ms');
+  node.style.setProperty('--spring-delay', '0ms');
+  spring.timer = setTimeout(() => { stopSpring(); open(); }, SPRING_MS);
+}
+function stopSpring() {
+  clearTimeout(spring.timer);
+  if (spring.node) spring.node.classList.remove('springing');
+  spring.node = null;
+  spring.key = null;
+}
+
+// neighbouring row or box, ignoring the invisible landing strips
+function blockSibling(node, dir) {
+  let s = dir < 0 ? node.previousElementSibling : node.nextElementSibling;
+  while (s && s.classList.contains('dropstrip')) s = dir < 0 ? s.previousElementSibling : s.nextElementSibling;
+  return s;
+}
+function isOnlyDragged(node) {
+  return !!(node && drag && drag.ids && drag.ids.length === 1 && node.dataset && node.dataset.tid === String(drag.ids[0]));
+}
+function isWinBox(node, id) {
+  return !!(node && node.dataset && node.dataset.win === String(id));
+}
+function isGroupBox(node, uid) {
+  return !!(node && node.dataset && node.dataset.uid === uid);
+}
+function tabGroupOf(id) {
+  const t = data.tabById[id];
+  return t ? t.groupId : null;
+}
+
+// one dashed line, drawn in the middle of the gap between two rows
+function showLine(block, zone) {
+  const r = block.getBoundingClientRect();
+  const sib = blockSibling(block, zone === 'before' ? -1 : 1);
+  let y;
+  if (zone === 'before') y = sib ? (sib.getBoundingClientRect().bottom + r.top) / 2 : r.top - 2;
+  else y = sib ? (r.bottom + sib.getBoundingClientRect().top) / 2 : r.bottom + 2;
+  dropLine.style.top = Math.round(y - 1.5) + 'px';
+  dropLine.style.left = Math.round(r.left) + 'px';
+  dropLine.style.width = Math.round(r.width) + 'px';
+  dropLine.hidden = false;
+}
+function hideLine() { dropLine.hidden = true; }
+
+function dropTarget(node, cfg) {
+  let zone = null;
+  let framed = null;
+  const clear = () => { if (framed) clearZone(framed); framed = null; hideLine(); };
+  // a folded header that can open while something is held over it
+  const springy = () => drag && cfg.unfold && cfg.unfold();
+  node.addEventListener('dragover', (e) => {
+    const types = e.dataTransfer.types;
+    const kind = types.includes('text/tab-ids') ? 'tabs'
+      : types.includes('text/group-uid') ? 'group'
+      : types.includes('text/win-id') ? 'win' : null;
+    zone = null;
+    if (kind && drag) {
+      const mode = cfg.accepts(kind);
+      const r = node.getBoundingClientRect();
+      const y = (e.clientY - r.top) / r.height;
+      if (mode === 'into') zone = 'into';
+      else if (mode === 'split') zone = y < 0.5 ? 'before' : 'after';
+      else if (mode === 'edges') zone = y < 0.3 ? 'before' : y > 0.7 ? 'after' : 'into';
+      else if (mode === 'nest') zone = y < 0.25 ? 'before' : y > 0.75 ? 'after' : 'into';
+      if (zone && cfg.skip && cfg.skip(zone)) zone = null;
+    }
+    clear();
+    if (springy()) startSpring(node, cfg.unfoldNow);
+    if (!zone) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = 'move';
+    const line = cfg.line ? cfg.line(zone) : (zone === 'into' ? null : [node, zone]);
+    if (line) showLine(line[0], line[1]);
+    else {
+      framed = node;
+      const text = cfg.label ? cfg.label(zone) : null;
+      if (text) { node.classList.add('z-merge'); showMerge(node, text); }
+      else node.classList.add('z-into');
+    }
+  });
+  node.addEventListener('dragleave', (e) => {
+    if (node.contains(e.relatedTarget)) return;
+    clear();
+    // left for good (not just drawn again): the outline stops
+    if (spring.node === node && !(e.relatedTarget && e.relatedTarget.closest && springKey(e.relatedTarget) === spring.key)) stopSpring();
+  });
+  node.addEventListener('drop', (e) => {
+    clear();
+    stopSpring();
+    // not ours: let it reach the area around (a tab row inside an open group, say)
+    if (!zone) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const z = zone;
+    const rawTabs = e.dataTransfer.getData('text/tab-ids');
+    const uid = e.dataTransfer.getData('text/group-uid');
+    const win = Number(e.dataTransfer.getData('text/win-id'));
+    if (rawTabs && cfg.onTabs) {
+      let ids = [];
+      try { ids = JSON.parse(rawTabs); } catch (err) { return; }
+      if (ids.length) setTimeout(() => run(() => tabOp(() => cfg.onTabs(ids, z))), 60);
+    } else if (uid && cfg.onGroup) {
+      setTimeout(() => run(() => tabOp(() => cfg.onGroup(uid, z))), 60);
+    } else if (win && cfg.onWin) {
+      // a merge asks first, so it is not retried behind the person's back
+      setTimeout(() => run(() => cfg.onWin(win, z)), 60);
+    }
+  });
+}
+
+async function dropTabs(ids, target) {
+  const g = target.live;
+  const start = [];
+  for (const id of ids) start.push(await chrome.tabs.get(id));
+  if (start.every((t) => t.groupId === g.id)) return;
+
+  // a tab that still belongs to another group travels badly between windows
+  const leaving = start.filter((t) => t.groupId !== -1 && t.groupId !== g.id).map((t) => t.id);
+  if (leaving.length) await tabOp(() => chrome.tabs.ungroup(leaving));
+
+  const foreign = [];
+  for (const id of ids) {
+    const t = await chrome.tabs.get(id);
+    if (t.windowId !== g.windowId) foreign.push(id);
+  }
+  if (foreign.length) await tabOp(() => chrome.tabs.move(foreign, { windowId: g.windowId, index: -1 }));
+  await tabOp(() => chrome.tabs.group({ groupId: g.id, tabIds: ids }));
+}
+
+// dropped on the top or bottom edge of a group: land next to it, outside the group
+async function moveTabsBesideGroup(ids, group, zone) {
+  const winId = group.live.windowId;
+  const start = [];
+  for (const id of ids) start.push(await chrome.tabs.get(id));
+  if (start.some((t) => t.pinned)) {
+    throw new Error('Pinned tabs live in their own row and cannot be placed here.');
+  }
+  // leaving the group first, otherwise Chrome drags the tab back next to it
+  const grouped = start.filter((t) => t.groupId !== -1).map((t) => t.id);
+  if (grouped.length) await chrome.tabs.ungroup(grouped);
+
+  // park them at the end of the target window first, so the index needs no shift correction
+  await tabOp(() => chrome.tabs.move(ids, { windowId: winId, index: -1 }));
+
+  const gTabs = (await chrome.tabs.query({ groupId: group.live.id })).sort((a, b) => a.index - b.index);
+  if (!gTabs.length) return;
+  const index = zone === 'before' ? gTabs[0].index : gTabs[gTabs.length - 1].index + 1;
+  const parked = await chrome.tabs.get(ids[0]);
+  if (zone === 'after' && parked.index === index) return; // already right under the group
+  await tabOp(() => chrome.tabs.move(ids, { windowId: winId, index }));
+}
+
+// dropped on a window header: move there and take out of any group
+async function moveTabsOutOfGroups(ids, winId) {
+  const start = [];
+  for (const id of ids) start.push(await chrome.tabs.get(id));
+  if (start.some((t) => t.pinned)) {
+    throw new Error('Pinned tabs live in their own row and cannot be placed here.');
+  }
+  const grouped = start.filter((t) => t.groupId !== -1).map((t) => t.id);
+  if (grouped.length) await tabOp(() => chrome.tabs.ungroup(grouped));
+  // always land at the bottom of that window
+  await tabOp(() => chrome.tabs.move(ids, { windowId: winId, index: -1 }));
+}
+
+async function moveTabsNear(ids, target, zone) {
+  if (ids.includes(target.id)) return;
+  const tgt = await chrome.tabs.get(target.id);
+  const moving = [];
+  for (const id of ids) moving.push(await chrome.tabs.get(id));
+  if (moving.some((t) => t.pinned) !== tgt.pinned) {
+    throw new Error('Pinned tabs live in their own row, they cannot be mixed with the rest.');
+  }
+
+  const foreign = moving.filter((t) => t.windowId !== tgt.windowId).map((t) => t.id);
+  if (foreign.length) await tabOp(() => chrome.tabs.move(foreign, { windowId: tgt.windowId, index: -1 }));
+
+  if (tgt.groupId !== -1) {
+    // join the group first: Chrome refuses an index that would split a group
+    await tabOp(() => chrome.tabs.group({ groupId: tgt.groupId, tabIds: ids }));
+  } else {
+    const grouped = [];
+    for (const id of ids) { const t = await chrome.tabs.get(id); if (t.groupId !== -1) grouped.push(id); }
+    if (grouped.length) await tabOp(() => chrome.tabs.ungroup(grouped));
+    await tabOp(() => chrome.tabs.move(ids, { windowId: tgt.windowId, index: -1 }));
+  }
+
+  // the moved tabs now sit after the target, so the index needs no correction
+  const fresh = await chrome.tabs.get(target.id);
+  const index = zone === 'before' ? fresh.index : fresh.index + 1;
+  await tabOp(() => chrome.tabs.move(ids, { windowId: tgt.windowId, index }));
+}
+
+// dropped on a window header: leave the parent group and land in that window
+// a group dropped on a window header, or sent there from its menu:
+// it leaves its parent group and lands at the bottom of that window
+async function sendGroupToWindow(uid, winId) {
+  const it = data.items[uid];
+  if (!it || !it.live) throw new Error('Only open groups can be moved between windows.');
+  if (data.parents[uid]) {
+    delete data.parents[uid];
+    await saveParents();
+  }
+  await chrome.tabGroups.move(it.live.id, { windowId: winId, index: -1 });
+}
+
+async function dropGroup(dragUid, target, zone) {
+  const moving = data.items[dragUid];
+  if (!moving || dragUid === target.uid || isDescendant(target.uid, dragUid)) return;
+
+  if (zone === 'into') {
+    const parent = await storedGroup(target);
+    const child = data.items[dragUid];
+    if (child && child.live && parent.live && child.live.windowId !== parent.live.windowId) {
+      await chrome.tabGroups.move(child.live.id, { windowId: parent.live.windowId, index: -1 });
+    }
+    if (!!child.live !== !!parent.live) {
+      throw new Error('An open group can only go inside an open group, and a closed one inside a closed one.');
+    }
+    data.parents[dragUid] = parent.uid;
+    await saveParents();
+    // open the parent, otherwise the nested group seems to vanish inside it
+    ui.expanded.add(parent.uid);
+    if (parent.live) await chrome.tabGroups.update(parent.live.id, { collapsed: false }).catch(() => {});
+    note(`"${child.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+    return;
+  }
+
+  // reordering means moving the group inside Chrome itself
+  const a = moving.live, b = target.live;
+  if (!a || !b || !moving.tabs.length || !target.tabs.length) {
+    throw new Error('Closed groups keep the order Chrome gives them.');
+  }
+  const tFirst = target.tabs[0].index;
+  const tLast = target.tabs[target.tabs.length - 1].index;
+  const props = { index: zone === 'before' ? tFirst : tLast + 1 };
+  if (a.windowId !== b.windowId) props.windowId = b.windowId;
+  else if (moving.tabs[0].index < tFirst) props.index -= moving.tabs.length;
+  await chrome.tabGroups.move(a.id, props);
+
+  const tp = data.parents[target.uid];
+  if (tp) data.parents[dragUid] = tp; else delete data.parents[dragUid];
+  await saveParents();
+}

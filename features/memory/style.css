@@ -1,0 +1,25 @@
+/* ---------- memory alert ---------- */
+/* a number over the limit turns from grey to red and back once a second, a touch larger at the peak */
+.alarm { display: inline-block; transform-origin: center; animation: alarm 1s ease-in-out infinite; }
+@keyframes alarm {
+  0%, 100% { color: var(--muted); transform: scale(1); }
+  50% { color: var(--alarm); transform: scale(1.1); -webkit-text-stroke: 0.4px currentColor; }
+}
+.rowcount .alarm { padding: 0 0.1em; }
+/* on a coloured group header red text would vanish: there the number gets a red pill instead */
+.ghead .alarm { border-radius: 4px; padding: 0 0.2em; animation-name: alarmpill; }
+@keyframes alarmpill {
+  0%, 100% { background: transparent; transform: scale(1); }
+  50% { background: var(--alarm); color: #fff; transform: scale(1.1); }
+}
+#setAlertSample:not(.alarm) { color: var(--muted); }
+.opt input.mb { width: 5em; padding: 0.2em 0.3em; }
+.opt input.txt { padding: 0.25em 0.4em; }
+@media (prefers-reduced-motion: reduce) {
+  .alarm { animation: none; color: var(--alarm); }
+  .ghead .alarm { background: var(--alarm); color: #fff; }
+}
+/* the speedometer at the end of the bottom line */
+#perfBtn[aria-pressed=true] { background: var(--sel); color: var(--accent); }
+.foot #perfBtn { flex: none; background: transparent; color: var(--muted); padding: 0.2em 0.3em; }
+.foot #perfBtn[aria-pressed=true] { color: var(--accent); background: var(--sel); }

@@ -1,0 +1,12 @@
+{
+  "id": "closedView",
+  "name": "Recently closed as Tab view",
+  "store": "1.2.1",
+  "symbols": [
+    "renderClosedTabs",
+    "squeezeStrip"
+  ],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": []
+}

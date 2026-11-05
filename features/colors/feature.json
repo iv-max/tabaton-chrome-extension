@@ -1,0 +1,13 @@
+{
+  "id": "colors",
+  "name": "Colours and the Settings window",
+  "store": "1.1.0",
+  "symbols": [
+    "openSettingsWindow",
+    "colorsNow",
+    "chromePalette"
+  ],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": []
+}

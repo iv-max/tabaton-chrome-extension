@@ -1,0 +1,20 @@
+{
+  "id": "reload",
+  "name": "Reload kinds and auto-reload",
+  "store": "1.4.0",
+  "permissions": [
+    "alarms",
+    "browsingData"
+  ],
+  "uses": {
+    "alarms": "chrome.alarms",
+    "browsingData": "chrome.browsingData"
+  },
+  "symbols": [
+    "autoReloadStart",
+    "openAutoReload",
+    "wipeAndReload"
+  ],
+  "optional_permissions": [],
+  "host_permissions": []
+}

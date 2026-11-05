@@ -1,0 +1,18 @@
+{
+  "id": "bookmarks",
+  "name": "Chrome's bookmarks in the panel",
+  "store": "1.5.0",
+  "permissions": [
+    "bookmarks"
+  ],
+  "uses": {
+    "bookmarks": "chrome.bookmarks"
+  },
+  "symbols": [
+    "renderBookmarksView",
+    "moveBookmarks",
+    "bmBtn"
+  ],
+  "optional_permissions": [],
+  "host_permissions": []
+}

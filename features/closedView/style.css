@@ -1,0 +1,30 @@
+/* ---------- closed lists as tabs ---------- */
+.ctstrip { gap: 0.2em; padding: 0.35em; align-items: center; flex-wrap: nowrap; overflow: hidden; cursor: default; }
+.ctstrip:hover { filter: none; }
+/* tabs keep their width until the last step, so the strip can tell when they stop fitting */
+/* the strip is a header like a window's; the picked list is a light tab on it */
+.cttab { flex: none; display: inline-flex; align-items: baseline; white-space: nowrap; overflow: hidden;
+  padding: 0.2em 0.5em; border-radius: 6px; background: transparent; color: var(--fg); font-weight: 500; }
+.cttab { color: inherit; }
+.cttab:hover { filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); }
+.cttab.on, .cttab.on:hover { background: color-mix(in srgb, var(--head-bg, var(--hover)) 78%, var(--fg)); color: var(--head-fg, var(--fg)); }
+.ctcount { font-variant-numeric: tabular-nums; }
+.ctmore { margin-left: auto; flex: none; }
+/* short of room: the text gets smaller in steps and the tabs closer together; past the
+   smallest size the numbers go, then the names fade at their ends */
+.ctstrip.p1 .cttab { padding: 0.2em 0.4em; }
+.ctstrip.p2 { gap: 0.05em; }
+.ctstrip.p2 .cttab { padding: 0.2em 0.3em; }
+.ctstrip.z1 .cttab { font-size: .96em; }
+.ctstrip.z2 .cttab { font-size: .92em; }
+.ctstrip.z3 .cttab { font-size: .88em; }
+.ctstrip.z4 .cttab { font-size: .84em; padding: 0.2em 0.26em; }
+.ctstrip.z5 .cttab { font-size: .8em; }
+.ctstrip.z6 .cttab { font-size: .76em; }
+.ctstrip.sq2 .ctcount { display: none; }
+.ctstrip.sq3 .cttab { flex: 0 1 auto; min-width: 1.6em; }
+.ctstrip.sq3 .ctname { overflow: hidden; min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent); }
+.sesswin { gap: 0.6em; }
+.sesswin .preview { margin-left: auto; }

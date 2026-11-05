@@ -7,8 +7,11 @@ function serial(fn) {
   return p;
 }
 
-// the rest of the background lives in bg/: sessions, the automatic backup, sound and auto-reload
-importScripts('bg/sessions.js', 'bg/backup-plan.js', 'bg/backup.js', 'bg/audio.js', 'bg/reload.js');
+// previous sessions and recognising windows Chrome reopens; the features load at the very end
+importScripts('core/bg/sessions.js');
+
+// what the features add: message handlers (HANDLERS, below) and these hooks
+const BG = { wake: [], tabRemoved: [] };
 
 // ---- snapshot of open groups --------------------------------------------
 
@@ -377,7 +380,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, info) => {
 });
 
 chrome.tabs.onRemoved.addListener(async (tabId, info) => {
-  serial(() => audioTabGone(tabId)).catch(() => {});
+  for (const fn of BG.tabRemoved) serial(() => fn(tabId)).catch(() => {});
   if (!info.isWindowClosing) {
     // the note is read right away, before the next snapshot forgets this tab, and the work
     // queued at once, so it runs before the "group closed" that may follow
@@ -389,28 +392,9 @@ chrome.tabs.onRemoved.addListener(async (tabId, info) => {
   if (renames[tabId]) { delete renames[tabId]; await chrome.storage.session.set({ renames }); }
 });
 
-// ---- site data --------------------------------------------------------------
-
-// wipes cookies and storage for this site only, then reloads past the cache
-async function clearSiteAndReload({ tabId }) {
-  const tab = await chrome.tabs.get(tabId);
-  const url = tab.url || tab.pendingUrl || '';
-  if (!/^https?:/.test(url)) throw new Error('This page has no site data to clear.');
-  const origin = new URL(url).origin;
-  await chrome.browsingData.remove({ origins: [origin] }, {
-    cacheStorage: true, cookies: true, fileSystems: true, indexedDB: true,
-    localStorage: true, serviceWorkers: true, webSQL: true
-  });
-  await chrome.tabs.reload(tabId, { bypassCache: true });
-  return origin;
-}
-
 const HANDLERS = { snapshot, restore, deleteGroups, deleteLiveGroup, forgetGroupRecord, importGroups, importWindows,
-  importClosedTabs, renameTab, clearSiteAndReload, restoreWindow, deleteWindowRec, restoreClosedTab, deleteClosedTabs,
-  restoreSession, deleteSessions, importSessions,
-  backupNow, backupStatus, backupShow, backupPreview,
-  audioStart, audioSet, audioStop, audioBypassAll, audioDuckReset, audioDefaults, audioEnded, audioSolo, audioSoloOff,
-  autoReloadStart, autoReloadStop, openTabLists };
+  importClosedTabs, renameTab, restoreWindow, deleteWindowRec, restoreClosedTab, deleteClosedTabs,
+  restoreSession, deleteSessions, importSessions, openTabLists };
 chrome.runtime.onMessage.addListener((msg, sender, send) => {
   const fn = HANDLERS[msg && msg.type];
   if (!fn) return false;
@@ -427,10 +411,8 @@ function schedule() {
   timer = setTimeout(() => serial(snapshot), 800);
 }
 
-const wakeUp = () => {
-  scheduleBackup().catch(() => {});
-  serial(setupSoundMenu).catch(() => {});
-};
+// Chrome started, or the extension was installed or updated: the features set themselves up
+const wakeUp = () => { for (const fn of BG.wake) fn(); };
 chrome.runtime.onInstalled.addListener(() => {
   schedule();
   wakeUp();
@@ -441,8 +423,6 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 chrome.runtime.onStartup.addListener(() => { schedule(); wakeUp(); });
-// the worker may have slept: a ducker that is on keeps working
-serial(updateDucking).catch(() => {});
 chrome.tabs.onCreated.addListener(schedule);
 chrome.tabs.onMoved.addListener(schedule);
 chrome.tabs.onAttached.addListener(schedule);
@@ -454,3 +434,6 @@ chrome.tabGroups.onRemoved.addListener((group) => {
   serial(() => groupClosed(group));
   schedule();
 });
+
+// ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/sound/bg.js', 'features/reload/bg.js');

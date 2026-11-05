@@ -1,0 +1,33 @@
+/* ---------- auto-reload ---------- */
+/* on the tab: a green reload sign pulsing like the others; with the pointer on the row also the
+   time to the next reload and a green × that stops it */
+.arl { display: inline-flex; align-items: center; gap: 0.25em; flex: none; margin-left: 0.3em; color: var(--reload); }
+.arl .arlx, .arl .arltime { display: none; }
+.tab:hover .arl .arlx, .tab:hover .arl .arltime, .tab:focus-within .arl .arlx, .tab:focus-within .arl .arltime { display: inline-flex; }
+.arlx { color: var(--reload); font-weight: 700; padding: 0 0.2em; }
+.arltime { font-size: .82em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.arlicon { display: inline-flex; }
+.arlicon svg { width: 1em; height: 1em; animation: notepulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .arlicon svg { animation: none; } }
+/* the form */
+.menu.formhost { max-width: calc(100vw - 8px); }
+.arform { padding: 0.5em 0.7em 0.6em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55em; }
+.arhead { font-weight: 600; }
+.artab { color: var(--muted); font-size: .85em; margin-top: -0.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arrow2 { display: flex; align-items: center; gap: 0.5em; }
+.archeck { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; cursor: pointer; }
+.archeck input { margin: 0; }
+.arspread { flex: 1; min-width: 3em; }
+.arpct { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+.arpct.off { color: var(--muted); }
+.arevery { gap: 0.6em; }
+.arlabel { color: var(--muted); }
+.arspin { display: inline-flex; align-items: center; gap: 0.2em; }
+.arcol { display: inline-flex; flex-direction: column; align-items: center; }
+.arform .arstep { width: 2.2em; padding: 0; height: 1.1em; font-size: .7em; line-height: 1; background: transparent; color: var(--muted); }
+.arform .arstep:hover { background: var(--hover); filter: none; color: var(--fg); }
+.arnum { width: 2.2em; text-align: center; padding: 0.15em 0; font-variant-numeric: tabular-nums; font-size: 1.05em; }
+.arunit { color: var(--muted); }
+.arbtns { display: flex; gap: 0.4em; justify-content: flex-end; }
+.argo { background: var(--reload); color: #fff; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .argo { color: #202124; } }
