@@ -53,7 +53,7 @@ let bmv = await panel.evaluate(() => ({ on: document.body.classList.contains('bm
   rows: [...document.querySelectorAll('.bmrow .tname')].map((n) => n.textContent), folders: [...document.querySelectorAll('.bmfrow .name')].map((n) => n.textContent),
   bg: document.querySelector('.bmrow') && getComputedStyle(document.querySelector('.bmrow')).backgroundColor, foot: document.getElementById('stats').textContent }));
 ok('B shows Chrome\'s bookmarks: folders fold, bookmarks on a faint warm background', bmv.on && bmv.pressed === 'true' &&
-  bmv.folders.includes('Study') && bmv.rows.includes('Zeta page') && bmv.bg === 'rgb(243, 239, 232)' && /^Bookmarks 3$/.test(bmv.foot), JSON.stringify(bmv));
+  bmv.folders.includes('Study') && bmv.rows.includes('Zeta page') && bmv.bg === 'rgb(241, 238, 234)' && /^Bookmarks 3$/.test(bmv.foot), JSON.stringify(bmv));
 await panel.locator('.bmfrow', { hasText: 'Study' }).click();
 await wait(400);
 bmv = await panel.evaluate(() => [...document.querySelectorAll('.bmrow .tname')].map((n) => n.textContent));
@@ -156,13 +156,16 @@ ok('a playing tab: a thin progress line, and the time played and left on hover',
 await row.locator('.sndfold').click();
 await wait(600);
 const ctl = await row.evaluate((b) => ({
-  pos: !!b.querySelector('.sndpos .sndbig'),
+  pos: !b.querySelector('.sndpos, .sndbig'),
+  line: [...b.querySelector('.sndbtns').children].map((x) => x.getAttribute('aria-label') || x.className.split(' ')[0]),
+  clock: (b.querySelector('.sndbtns .sndclock') || {}).textContent,
   btns: [...b.querySelectorAll('.sndbtns .sndctrl')].map((x) => [x.getAttribute('aria-label'), x.disabled, x.title]),
   speed: b.querySelector('.sndspeed').disabled,
   order: [...b.querySelectorAll('.sndctl > *')].map((x) => x.className.split(' ').filter((c) => c !== 'opt')[0])
 }));
 const btn = (label) => ctl.btns.find((x) => x[0] === label);
-ok('open: progress, then previous, back 10, forward 10, next and speed, above Bypass', ctl.pos && ctl.btns.length === 4 &&
+ok('open: previous, back 10, the time played of the whole, forward 10, next and speed, above Bypass; no second progress bar', ctl.pos &&
+  ctl.line.slice(0, 5).join('|') === 'Previous|Back 10 seconds|sndclock|Forward 10 seconds|Next' && /^0:\d\d \/ 0:30$/.test(ctl.clock || '') && ctl.btns.length === 4 &&
   !btn('Back 10 seconds')[1] && !btn('Forward 10 seconds')[1] && !ctl.speed &&
   ctl.order.indexOf('sndbtns') < ctl.order.indexOf('sndbypass') && ctl.order.indexOf('sndroute') > ctl.order.indexOf('sndbypass'), JSON.stringify(ctl));
 ok('  ...next works through the page\'s own media key; previous, which the page lacks, is greyed out with a note', !btn('Next')[1] &&
@@ -180,11 +183,13 @@ ok('  ...forward and back 10 seconds move the player', Math.abs(pos1 - 15) < 0.6
 await row.locator('.sndspeed').selectOption('1.5');
 await wait(500);
 ok('  ...speed 1.5×', await page.evaluate(() => document.getElementById('a').playbackRate) === 1.5);
-const big = await row.locator('.sndbig').boundingBox();
-await panel.mouse.click(big.x + big.width * 0.25, big.y + big.height / 2);
+await row.locator('.sndrow').hover();
+await wait(200);
+const line = await row.locator('.sndprog').boundingBox();
+await panel.mouse.click(line.x + line.width * 0.25, line.y + line.height / 2);
 await wait(600);
 const pos2 = await page.evaluate(() => document.getElementById('a').currentTime);
-ok('  ...a click on the progress bar moves there', pos2 > 6 && pos2 < 9.5, String(pos2));
+ok('  ...a click on the thin line under the name moves there', pos2 > 6 && pos2 < 9.5, String(pos2));
 await row.locator('.sndctrl[aria-label="Next"]').click();
 await wait(800);
 ok('  ...Next presses the page\'s own "next"', await page.evaluate(() => window.__next) === 1);

@@ -43,9 +43,9 @@ const HINTS = {
   bypass: 'Bypass: the sound goes straight to your system, untouched and with no delay. Untick it to set volume, balance and device here.',
   volume: 'Volume of this tab: on Bypass the player\'s own (its slider moves too); through the panel, on top of it. Double-click: back to 100%.',
   volumeNone: 'This page plays sound without a player the panel can reach: untick Bypass to set its volume.',
-  position: 'Where the player is: click or drag along the bar to move.',
+  position: 'Time played of the whole. To move along, click or drag the thin line under the tab\'s name.',
   live: 'A live stream: it has no end to move along.',
-  controls: 'Previous, back 10 seconds, forward 10 seconds, next. Greyed out where this player does not allow it.',
+  controls: 'Previous, back 10 seconds, the time played of the whole, forward 10 seconds, next. Greyed out where this player does not allow it.',
   speed: 'Playback speed of this tab\'s player.',
   balance: 'Moves this tab\'s sound between the left and the right speaker. Double-click: back to the centre.',
   device: 'Which speakers or headphones play this tab. Double-click: back to the system device.',
@@ -527,18 +527,19 @@ function progressBar(t, cls) {
 function soundTick() {
   for (const n of document.querySelectorAll('.sndtime[data-tid], .sndclock[data-tid]')) {
     const id = Number(n.dataset.tid);
-    n.textContent = n.classList.contains('sndclock') ? clockPart(id, n.dataset.part) : timeText(id);
+    n.textContent = n.classList.contains('sndclock') ? clockPart(id) : timeText(id);
   }
   for (const b of document.querySelectorAll('.progbar:not(.dragging)')) {
     const p = playerNow(Number(b.dataset.tid));
     if (p && p.d) b.firstChild.style.width = (p.t / p.d * 100).toFixed(2) + '%';
   }
 }
-function clockPart(id, part) {
+// the clock between back 10 and forward 10: played of all
+function clockPart(id) {
   const p = playerNow(id);
   if (!p) return '';
-  if (p.live) return part === 'left' ? 'Live' : '';
-  return part === 'left' ? fmtClock(p.t) : '−' + fmtClock(p.d - p.t);
+  if (p.live) return 'Live';
+  return p.d > 0 ? fmtClock(p.t) + ' / ' + fmtClock(p.d) : fmtClock(p.t);
 }
 let soundTicker = 0;
 function startSoundTicker() {
@@ -625,19 +626,8 @@ function soundControls(t, st) {
   const caps = f.caps || {};
   const player = !!(f.media && f.info);
 
-  // ---- first what needs no permission: where the player is, its buttons, speed, volume ----
-  if (player && f.info.live) box.append(hinted(el('div', 'opt sndpos live', 'Live'), 'live'));
-  else if (player && f.info.d > 0) {
-    const pos = hinted(el('div', 'opt sndpos'), 'position');
-    const left = el('span', 'sndclock', clockPart(t.id, 'left'));
-    left.dataset.tid = String(t.id);
-    left.dataset.part = 'left';
-    const right = el('span', 'sndclock right', clockPart(t.id, 'right'));
-    right.dataset.tid = String(t.id);
-    right.dataset.part = 'right';
-    pos.append(left, progressBar(t, 'sndbig'), right);
-    box.append(pos);
-  }
+  // ---- first what needs no permission: the player's buttons with its time between them, speed,
+  // volume (where it is shows on the thin line under the tab's name, no second bar here) ----
   const btns = hinted(el('div', 'opt sndbtns'), 'controls');
   const mk = (icon, label, ok, what, fn) => {
     const b = el('button', 'sndctrl');
@@ -649,9 +639,13 @@ function soundControls(t, st) {
     b.onclick = (e) => { e.stopPropagation(); fn(); };
     return b;
   };
+  // played of all, always in sight, between back 10 and forward 10
+  const clock = hinted(el('span', 'sndclock' + (player && f.info.live ? ' live' : ''), player ? clockPart(t.id) : ''), player && f.info.live ? 'live' : 'position');
+  clock.dataset.tid = String(t.id);
   btns.append(
     mk(ICON_PREV, 'Previous', player && caps.prev, 'previous and next', () => run(() => playerDo(t, 'prev'))),
     mk(ICON_BACK10, 'Back 10 seconds', player && caps.seek, 'where it plays', () => seekBy(t, -10)),
+    clock,
     mk(ICON_FWD10, 'Forward 10 seconds', player && caps.seek, 'where it plays', () => seekBy(t, 10)),
     mk(ICON_NEXT, 'Next', player && caps.next, 'next', () => run(() => playerDo(t, 'next'))));
   const speed = el('select', 'sndspeed');
@@ -671,7 +665,7 @@ function soundControls(t, st) {
     if (f.info) f.info.rate = Number(speed.value);
     run(() => playerDo(t, 'rate', Number(speed.value)));
   };
-  btns.append(el('span', 'spacer'), el('span', 'sndlabel small', 'Speed'), speed);
+  btns.append(el('span', 'spacer'), speed);
   box.append(btns);
 
   // the volume: of the player itself while on Bypass (its own slider moves too), of the panel's

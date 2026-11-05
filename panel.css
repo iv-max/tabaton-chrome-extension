@@ -2,7 +2,7 @@
 :root {
   --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
   --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
-  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-bg: #f3efe8;
+  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
   font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
 }
@@ -15,7 +15,7 @@ body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% /
 /* the names' lines follow the letter height: lower letters, lower rows */
 .tname, .name { line-height: calc(var(--lh, 1.45) * var(--lhs, 1)); }
 @media (prefers-color-scheme: dark) {
-  :root { --reload: #81c995; --bm-bg: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
+  :root { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
           --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
           --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; }
 }
@@ -260,9 +260,14 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
 .toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
   background: var(--fg); color: var(--bg); }
+/* Undo, inside a message */
+.toastbtn { margin-left: 0.8em; padding: 0.1em 0.6em; background: transparent; color: var(--bg); border: 1px solid currentColor; font-weight: 600; }
 /* messages rise above the selection bar instead of covering it */
 #bar:not([hidden]) ~ #toast { bottom: 9.2em; }
 .setpage .toast { bottom: 0.8em; }
+/* which Tabaton this is, at the very bottom of Settings */
+.verline { margin: 1.4em 0 0.2em; padding-top: 0.6em; border-top: 1px solid var(--line); text-align: center;
+  color: var(--muted); font-size: .85em; }
 
 /* ---------- sheets: settings and tips ---------- */
 .sheet { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.35); display: flex;
@@ -419,24 +424,27 @@ body.setpage { background: var(--menu); }
 /* ---------- the sound view ---------- */
 /* the ♪ button wears the sound colour; it pulses gently, once every two seconds, while any
    tab's sound differs from the default */
-#soundBtn svg { color: var(--sound, #ff7f50); transform-origin: center; }
-#soundBtn .tlabel { display: none; font-weight: 700; }
-#bmBtn .blabel { font-weight: 700; }
-#bmBtn[aria-pressed=true] { background: #80868b; color: #fff; }
-#soundBtn.changed svg, .sndfold.changed svg { animation: notepulse 2s ease-in-out infinite; }
+#soundBtn .notesvg { color: var(--sound, #ff7f50); transform-origin: center; }
+#bmBtn .blabel { font-weight: 700; line-height: 1; }
+/* the way back to all tabs, from the sound view and from the bookmarks view: the Tabaton T in
+   white on grey, no wider than the buttons next to it, so nothing moves when it swaps in */
+.tlogo { display: none; width: 1.2em; height: 1.2em; }
+body.audioview #soundBtn, body.bmview #bmBtn { background: #80868b; color: #fff; }
+body.audioview #soundBtn .notesvg, body.bmview #bmBtn .blabel { display: none; }
+body.audioview #soundBtn .tlogo, body.bmview #bmBtn .tlogo { display: block; }
+#soundBtn.changed .notesvg, .sndfold.changed svg { animation: notepulse 2s ease-in-out infinite; }
 @keyframes notepulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.22); } }
-body.audioview #soundBtn svg { display: none; }
-body.audioview #soundBtn .tlabel { display: inline; }
 /* the faded sound colour says at a glance that this is the other view */
 body.audioview, body.audioview header { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
+/* and its buttons wear an even fainter pink (the colour a tab row gets under the pointer); only
+   the grey T back to the tabs and a pressed Bypass keep their own colours */
+:root { --sound-soft: color-mix(in srgb, var(--sound, #ff7f50) 6.5%, var(--bg)); }
+body.audioview header .ico:not(#soundBtn), body.audioview .sndtop { background: var(--sound-soft); color: var(--fg); }
 body.audioview #show, body.audioview #contentBtn, body.bmview #show, body.bmview #contentBtn { display: none !important; }
 /* with the window filter gone, the buttons go to the right edge */
 body.audioview .toolbar, body.bmview .toolbar { justify-content: flex-end; }
 /* every button up here is the same height, the A− / A+ height */
 header .toolbar > button, header .sndtools > button, header .toolbar > select { height: 2.15em; box-sizing: border-box; }
-/* back to the tabs: a bigger grey button with a white T */
-body.audioview #soundBtn { background: #80868b; color: #fff; min-width: 2.8em; }
-body.audioview #soundBtn .tlabel { color: #fff; font-size: 1.1em; }
 /* the sound buttons sit on their own row, only in the sound view */
 .sndtools { display: none; gap: 0.3em; margin-top: 0.35em; align-items: center; }
 body.audioview .sndtools { display: flex; }
@@ -452,12 +460,12 @@ body.audioview .sndtools { display: flex; }
 .sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
 .sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
 /* a folded tab under the pointer: a lighter shade of the background around it */
-.sndbox:not(.open) > .sndrow:hover { background: color-mix(in srgb, var(--bg) 55%, transparent); }
-/* an open tab: its title on grey across the whole width of its box (the row reaches out over the
-   box's sides and keeps its content where it was), set apart from the settings by a line */
+.sndbox:not(.open) > .sndrow:hover { background: var(--sound-soft); }
+/* an open tab: its title on that same faint pink across the whole width of its box (the row reaches
+   out over the box's sides and keeps its content where it was), set apart from the settings by a line */
 .sndbox.open > .sndrow { margin: 0 -0.45em; padding-left: calc(0.35em + 0.45em); padding-right: calc(0.35em + 0.45em);
-  border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--line); background: var(--hover); padding-bottom: 0.45em; }
-.sndbox.open > .sndrow:hover { background: var(--hover); }
+  border-radius: 7px 7px 0 0; border-bottom: 1px solid var(--line); background: var(--sound-soft); padding-bottom: 0.45em; }
+.sndbox.open > .sndrow:hover { background: var(--sound-soft); }
 /* the time: on hover, or always (Settings › Sound menu) */
 .sndtime { flex: none; display: none; font-size: .8em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sndrow:hover .sndtime, body.timealways .sndtime { display: inline; }
@@ -468,14 +476,11 @@ body.audioview .sndtools { display: flex; }
 .progbar .progfill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--sound, #ff7f50); }
 .sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
 .sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
-.sndbig { flex: 1; min-width: 3em; height: 4px; transition: height .12s; }
-.sndbig:hover, .sndbig.dragging { height: 7px; }
-.sndpos { gap: 0.5em; }
-.sndpos.live { color: var(--sound, #ff7f50); font-weight: 600; font-size: .9em; }
-.sndclock { flex: none; min-width: 3.2em; font-size: .82em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.sndclock.right { text-align: right; }
-/* previous, back 10, forward 10, next; speed */
-.sndbtns { gap: 0.3em; }
+/* previous, back 10, the time played of the whole, forward 10, next; speed */
+.sndclock { flex: none; min-width: 5.6em; padding: 0 0.2em; text-align: center; font-size: .82em; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sndclock.live { color: var(--sound, #ff7f50); font-weight: 600; }
+.sndbtns { gap: 0.3em; flex-wrap: wrap; row-gap: 0.25em; }
 .sndctrl { flex: none; width: 2em; height: 1.8em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--fg); border-radius: 6px; }
 .sndctrl svg { width: 1.2em; height: 1.2em; }
@@ -555,7 +560,7 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .soundhint { color: var(--muted); }
 .soundhint:empty { display: none; }
 .soundnotice:not([hidden]) + .soundhint:not(:empty) { margin-top: 0.4em; padding-top: 0.4em; border-top: 1px solid var(--line); }
-@media (prefers-reduced-motion: reduce) { #soundBtn.changed svg, .sndfold.changed svg, .sndsolo.on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #soundBtn.changed .notesvg, .sndfold.changed svg, .sndsolo.on { animation: none; } }
 
 /* ---------- closed lists as tabs ---------- */
 .ctstrip { gap: 0.2em; padding: 0.35em; align-items: center; flex-wrap: nowrap; overflow: hidden; cursor: default; }
@@ -645,7 +650,17 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 
 /* ---------- the bookmarks view ---------- */
 .bmrow { background: var(--bm-bg); margin: 1px 0; }
-.bmrow:hover { background: color-mix(in srgb, var(--bm-bg) 80%, var(--fg) 8%); }
+.bmrow:hover { background: linear-gradient(color-mix(in srgb, var(--fg) 7%, transparent), color-mix(in srgb, var(--fg) 7%, transparent)), var(--bm-bg); }
+.bmrow.selected { background: var(--sel); }
+.bmrow[draggable=true], .bmfrow[draggable=true] { cursor: grab; }
+/* a folder under the pointer: its trash can takes the place of its count */
+.bmfrow .tabacts { display: none; align-items: center; flex: none; }
+.bmfrow:hover .tabacts, .bmfrow:focus-within .tabacts { display: inline-flex; }
+.bmfrow:hover > .rowcount, .bmfrow:focus-within > .rowcount { display: none; }
+.bmfrow .act { padding: 0 0.2em; color: var(--muted); background: transparent; }
+.bmfrow .act:hover { color: var(--fg); }
+.bmfrow .act.ico svg { width: 1.16em; height: 1.16em; display: block; }
+.bmrow .act { background: transparent; }
 .bmpath { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .8em; }
 .bmfrow { gap: 0.4em; }
 .bmfrow .name { flex: 1; min-width: 0; font-weight: 500; }

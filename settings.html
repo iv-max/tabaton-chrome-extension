@@ -15,7 +15,6 @@
       <button type="button" role="radio" data-layout="compact">Compact</button>
       <button type="button" role="radio" data-layout="edge">Edge to edge</button>
     </div>
-    <label class="opt"><input type="checkbox" id="setBmButton"> Add Bookmarks button</label>
 
     <h3>Closed lists</h3>
     <div class="seg" role="radiogroup" aria-label="Closed lists">
@@ -130,11 +129,6 @@
         <button type="button" id="setBtnReset">Default</button>
       </span>
     </div>
-    <div class="opt">
-      <label for="setBmBg" class="grow">Bookmarks background</label>
-      <input type="color" id="setBmBg" aria-label="Background of bookmarks in the bookmarks view">
-      <button type="button" id="setBmReset">Default</button>
-    </div>
 
     <h3>Window style</h3>
     <div class="opt wrap">
@@ -182,6 +176,18 @@
       <input type="color" id="setSoundColor" aria-label="Colour of the sound button and the sound view">
       <button type="button" id="setSoundReset">Default</button>
     </div>
+
+    <h2 class="part">Bookmarks</h2>
+    <label class="opt"><input type="checkbox" id="setBmButton"> Add Bookmarks button</label>
+    <div class="opt crow">
+      <label for="setBmBg" class="lbl">Background</label>
+      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Bookmarks background opacity">
+      <span id="setBmAlphaVal" class="num">100%</span>
+      <input type="color" id="setBmBg" aria-label="Background of bookmarks in the bookmarks view">
+      <button type="button" id="setBmReset">Default</button>
+    </div>
+
+    <div id="setVersion" class="verline"></div>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
   <script src="js/core.js"></script>

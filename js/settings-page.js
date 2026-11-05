@@ -83,7 +83,10 @@ function fill() {
   $('setSoundHints').checked = s.soundHints !== false;
   $('setShowTime').checked = !!s.showTime;
   $('setBmButton').checked = s.bmButton !== false;
-  $('setBmBg').value = hexOr(s.bmBg, '--bm-bg');
+  $('setBmBg').value = hexOr(s.bmBg, '--bm-base');
+  const bmA = Number.isFinite(Number(s.bmAlpha)) ? Number(s.bmAlpha) : 100;
+  $('setBmAlpha').value = String(bmA);
+  $('setBmAlphaVal').textContent = bmA + '%';
   $('setBackup').checked = !!s.backupOn;
   if (document.activeElement !== $('setBackupFolder')) $('setBackupFolder').value = s.backupFolder;
   $('setBackupEvery').value = String(s.backupEvery);
@@ -250,9 +253,15 @@ $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
 $('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
 $('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
+
+// ---- bookmarks ----
 $('setBmButton').onchange = (e) => save({ bmButton: e.target.checked });
-$('setBmBg').oninput = (e) => save({ bmBg: e.target.value });
-$('setBmReset').onclick = () => save({ bmBg: '' });
+$('setBmBg').oninput = (e) => save({ bmBg: e.target.value, bmAlpha: Number(settings.bmAlpha) || 100 });
+$('setBmAlpha').oninput = (e) => save({ bmAlpha: Number(e.target.value) });
+$('setBmReset').onclick = () => save({ bmBg: '', bmAlpha: DEFAULT_SETTINGS.bmAlpha });
+
+// which Tabaton this is, at the very bottom
+$('setVersion').textContent = 'Tabaton, version ' + chrome.runtime.getManifest().version;
 
 // ---- automatic backup: saving files needs a permission, asked for when it is switched on ----
 const backupPerms = { permissions: ['downloads', 'downloads.ui'] };
@@ -380,13 +389,14 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 // ---- the window: glued to the left edge of the panel ----
 // It stands just left of the panel (only its shadow touches it), starts at the panel's top and is
-// as tall as its settings, at most the panel's height (then it scrolls). It is never narrower
-// than the panel nor wider than one and a half panels, keeps the width you give it, moves with
+// as tall as its settings, at most the panel's height (then it scrolls). It opens as wide as the
+// panel, is never narrower than that nor wider than one and a half panels, keeps the width you
+// give it (only a width you set yourself is kept, never one it was given), moves with
 // the browser window, closes when you click back in Chrome, and never goes full screen. All of
 // this only when it is the small Settings window (opened as a tab, as in the tests, it is a page).
 const HOST = Number(new URLSearchParams(location.search).get('host')) || null;
 const GAP = 5;
-const glue = { me: null, busy: false, timer: 0, asking: false, pw: 360, ph: 0, host: null };
+const glue = { me: null, busy: false, timer: 0, asking: false, pw: 360, ph: 0, host: null, width: 0 };
 const clampWidth = (w, pw) => Math.min(Math.round(pw * 1.5), Math.max(pw, Math.round(w)));
 
 // where the window belongs for a given width: its right edge a few pixels left of the panel
@@ -406,14 +416,15 @@ async function placeNow() {
   if (!glue.me || !HOST) return;
   const host = await chrome.windows.get(HOST).catch(() => null);
   if (!host) return;
-  const { panelBox, settingsWidth } = await chrome.storage.local.get(['panelBox', 'settingsWidth']);
+  const { panelBox, settingsW } = await chrome.storage.local.get(['panelBox', 'settingsW']);
   const me = await chrome.windows.get(glue.me).catch(() => null);
   if (!me) return;
   if (me.state !== 'normal') await chrome.windows.update(glue.me, { state: 'normal' }).catch(() => {});
   glue.host = host;
   glue.pw = (panelBox && panelBox.w) || 360;
   glue.ph = Math.min((panelBox && panelBox.h) || host.height, host.height);
-  const width = clampWidth(settingsWidth || me.width, glue.pw);
+  const width = clampWidth(settingsW || glue.pw, glue.pw);
+  glue.width = width;
   const want = { ...spot(width), width, height: wantedHeight() };
   if (Object.keys(want).some((k) => Math.abs((me[k] || 0) - want[k]) > 2)) {
     glue.busy = true;
@@ -426,6 +437,7 @@ function placeSoon() { clearTimeout(glue.timer); glue.timer = setTimeout(placeNo
 chrome.windows.getCurrent().then((w) => {
   if (!w || w.type !== 'popup' || !HOST) return;
   glue.me = w.id;
+  glue.width = w.width;
   placeSoon();
   chrome.windows.onBoundsChanged.addListener((b) => {
     if (b.id === HOST) { placeSoon(); return; }
@@ -433,8 +445,11 @@ chrome.windows.getCurrent().then((w) => {
     // maximized or full screen (some systems report it only as a window the size of the screen):
     // back to its place, at the width it had
     if (b.state !== 'normal' || b.width >= screen.availWidth - 8) { placeSoon(); return; }
-    // you changed the width: keep it (within its limits), and stay glued to the panel
-    chrome.storage.local.set({ settingsWidth: clampWidth(b.width, glue.pw) }).then(placeSoon);
+    // you changed the width: keep it (within its limits), and stay glued to the panel; a width
+    // it was only given (when it opened, or by the glue) is not taken for your choice
+    if (Math.abs(b.width - glue.width) <= 2) { placeSoon(); return; }
+    glue.width = clampWidth(b.width, glue.pw);
+    chrome.storage.local.set({ settingsW: glue.width }).then(placeSoon);
   });
   chrome.windows.onFocusChanged.addListener((id) => {
     if (glue.asking || id === glue.me || id === chrome.windows.WINDOW_ID_NONE) return;
@@ -449,6 +464,8 @@ addEventListener('resize', () => {
   const w = window.outerWidth, ok = clampWidth(w, glue.pw);
   if (Math.abs(ok - w) <= 1) return;
   glue.busy = true;
+  glue.width = ok;
+  chrome.storage.local.set({ settingsW: ok });
   chrome.windows.update(glue.me, { ...spot(ok), width: ok }).catch(() => {})
     .finally(() => setTimeout(() => { glue.busy = false; }, 150));
 });
