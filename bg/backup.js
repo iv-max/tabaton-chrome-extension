@@ -7,7 +7,7 @@
 // Saving needs the "downloads" permission, asked for when the backup is switched on.
 
 const BACKUP_ALARM = 'backup';
-const BACKUP_DEFAULTS = { backupOn: false, backupFolder: 'Tab Group Window Manager', backupEvery: 5,
+const BACKUP_DEFAULTS = { backupOn: false, backupFolder: 'Tabaton', backupEvery: 5,
   backupToday: 100, backupDays: 30, backupPerDay: 1 };
 const clampInt = (v, lo, hi, dflt) => {
   const n = Math.round(Number(v));

@@ -186,16 +186,36 @@ async function openWindowFromTabs(list) {
   const runs = [];
   for (const m of made) {
     const g = m.rec.group;
-    const key = g ? g.title + '|' + g.color : null;
+    const key = g ? g.title + '|' + g.color + '|' + (g.uid || '') : null;
     if (key && run && run.key === key) run.ids.push(m.id);
-    else if (key) { run = { key, title: g.title, color: g.color, ids: [m.id] }; runs.push(run); }
+    else if (key) { run = { key, title: g.title, color: g.color, uid: g.uid, ids: [m.id] }; runs.push(run); }
     else run = null;
   }
+  // a group that comes with its own record (an import) is tied to it right away, so its name
+  // and its place in the nesting are the record's, whatever other groups look like it
+  const { idToUid = {} } = await chrome.storage.session.get('idToUid');
+  let tied = false;
   for (const r of runs) {
     const gid = await chrome.tabs.group({ tabIds: r.ids, createProperties: { windowId: win.id } });
     await chrome.tabGroups.update(gid, { title: r.title, color: r.color });
+    if (r.uid) { idToUid[gid] = r.uid; tied = true; }
   }
+  if (tied) await chrome.storage.session.set({ idToUid });
   return win.id;
+}
+
+// windows from an imported file, opened: each list of tabs becomes a window of its own
+async function openTabLists({ lists }) {
+  let opened = 0;
+  for (const list of lists || []) {
+    const tabs = (list || []).filter((t) => t && t.url).map((t) => ({ url: String(t.url), pinned: !!t.pinned,
+      group: t.group && t.group.color ? { title: String(t.group.title || ''), color: String(t.group.color),
+        ...(typeof t.group.uid === 'string' ? { uid: t.group.uid } : {}) } : null }));
+    if (!tabs.length) continue;
+    await openWindowFromTabs(tabs);
+    opened++;
+  }
+  return opened;
 }
 
 async function deleteWindowRec({ wuid, all }) {
@@ -390,7 +410,7 @@ const HANDLERS = { snapshot, restore, deleteGroups, deleteLiveGroup, forgetGroup
   restoreSession, deleteSessions, importSessions,
   backupNow, backupStatus, backupShow, backupPreview,
   audioStart, audioSet, audioStop, audioBypassAll, audioDuckReset, audioDefaults, audioEnded, audioSolo, audioSoloOff,
-  autoReloadStart, autoReloadStop };
+  autoReloadStart, autoReloadStop, openTabLists };
 chrome.runtime.onMessage.addListener((msg, sender, send) => {
   const fn = HANDLERS[msg && msg.type];
   if (!fn) return false;
@@ -411,7 +431,15 @@ const wakeUp = () => {
   scheduleBackup().catch(() => {});
   serial(setupSoundMenu).catch(() => {});
 };
-chrome.runtime.onInstalled.addListener(() => { schedule(); wakeUp(); });
+chrome.runtime.onInstalled.addListener(() => {
+  schedule();
+  wakeUp();
+  // the day this person first had the extension (set once; an update from an older version
+  // that did not know it sets it now), so early users can keep Pro if there is ever a paid one
+  chrome.storage.local.get('installedAt').then(({ installedAt }) => {
+    if (!installedAt) chrome.storage.local.set({ installedAt: Date.now() });
+  });
+});
 chrome.runtime.onStartup.addListener(() => { schedule(); wakeUp(); });
 // the worker may have slept: a ducker that is on keeps working
 serial(updateDucking).catch(() => {});

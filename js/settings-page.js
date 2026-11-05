@@ -48,7 +48,8 @@ const sameColours = (a, b) => COLOR_KEYS.every((k) => sameKey(k, a, b));
 // so only what it holds is compared and put back
 const pickSlot = (s) => ({ ...Object.fromEntries(SLOT_KEYS.map((k) => [k, s[k]])), zoom: zoomNow });
 const sameSlot = (slot, s) => Object.keys(slot).every((k) => (k === 'zoom' ? slot.zoom === zoomNow
-  : k === 'condensed' ? letterWidthOf(slot) === letterWidthOf(s) : sameKey(k, slot, s)));
+  : k === 'condensed' ? letterWidthOf(slot) === letterWidthOf(s)
+  : k === 'lineHeight' ? linePctOf(slot) === linePctOf(s) : sameKey(k, slot, s)));
 
 // ---- showing the current state ----
 
@@ -68,18 +69,21 @@ function fill() {
   $('setFontVal').textContent = String(zoomNow);
   $('setFontDown').disabled = zoomNow <= ZOOM_MIN;
   $('setFontUp').disabled = zoomNow >= ZOOM_MAX;
-  const lh = lineHeightOf(s);
-  $('setLhVal').textContent = lh.toFixed(2).replace(/0$/, '');
-  $('setLhDown').disabled = lh <= LH_MIN + 1e-6;
-  $('setLhUp').disabled = lh >= LH_MAX - 1e-6;
+  const lp = linePctOf(s);
+  $('setLhVal').textContent = lp + '%';
+  $('setLhDown').disabled = lp <= LINE_MIN;
+  $('setLhUp').disabled = lp >= LINE_MAX;
   const lw = letterWidthOf(s), lhs = letterHeightOf(s);
   $('setLwVal').textContent = lw + '%';
   $('setLwDown').disabled = lw <= LETTER_MIN;
-  $('setLwUp').disabled = lw >= 100;
+  $('setLwUp').disabled = lw >= LETTER_W_MAX;
   $('setLhsVal').textContent = lhs + '%';
   $('setLhsDown').disabled = lhs <= LETTER_MIN;
-  $('setLhsUp').disabled = lhs >= 100;
+  $('setLhsUp').disabled = lhs >= LETTER_H_MAX;
   $('setSoundHints').checked = s.soundHints !== false;
+  $('setShowTime').checked = !!s.showTime;
+  $('setBmButton').checked = s.bmButton !== false;
+  $('setBmBg').value = hexOr(s.bmBg, '--bm-bg');
   $('setBackup').checked = !!s.backupOn;
   if (document.activeElement !== $('setBackupFolder')) $('setBackupFolder').value = s.backupFolder;
   $('setBackupEvery').value = String(s.backupEvery);
@@ -131,7 +135,33 @@ function fill() {
   $('setTintLevelVal').textContent = String(c.tintLevel);
   $('setGroupAlpha').value = String(c.groupAlpha);
   $('setGroupAlphaVal').textContent = c.groupAlpha + '%';
+  for (const r of document.querySelectorAll('input[type=range]')) paintRange(r);
   fillSlots();
+}
+
+// the thin sliders are filled up to their knob
+function paintRange(r) {
+  const lo = Number(r.min || 0), hi = Number(r.max || 100);
+  r.style.setProperty('--p', ((Number(r.value) - lo) / (hi - lo) * 100) + '%');
+}
+document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) paintRange(e.target); });
+
+// a slider with no word beside it says what it is over the pointer: "Opacity 40%"
+const tipFloat = el('div', 'tipfloat');
+tipFloat.hidden = true;
+document.body.append(tipFloat);
+function showTip(e, r) {
+  const words = r.dataset.tip;
+  tipFloat.textContent = words.split(':')[0] + ' ' + r.value + '%';
+  tipFloat.title = words;
+  tipFloat.style.left = e.clientX + 'px';
+  tipFloat.style.top = e.clientY + 'px';
+  tipFloat.hidden = false;
+}
+for (const r of document.querySelectorAll('input[data-tip]')) {
+  r.addEventListener('pointermove', (e) => showTip(e, r));
+  r.addEventListener('input', () => { if (!tipFloat.hidden) tipFloat.textContent = r.dataset.tip.split(':')[0] + ' ' + r.value + '%'; });
+  r.addEventListener('pointerleave', () => { tipFloat.hidden = true; });
 }
 
 // five style slots: the disk saves the style you have now (colours and text), the brush puts it
@@ -163,7 +193,7 @@ function fillSlots() {
 async function saveSlot(i) {
   const n = i + 1;
   const ask = slots[i] ? `Replace style ${n} with the style you have now?` : `Save the style you have now as style ${n}?`;
-  if (!confirm(ask + '\n\nA style keeps the colours, the text size, the line height and the letter width and height.')) return;
+  if (!confirm(ask + '\n\nA style keeps the colours, the sound view\'s look, the text size, the line height and the letter width and height.')) return;
   slots[i] = pickSlot(settings);
   await chrome.storage.local.set({ styleSlots: slots });
   fillSlots();
@@ -174,9 +204,10 @@ function useSlot(i) {
   const slot = slots[i];
   if (!slot) return;
   if (!confirm(`Apply style ${i + 1}?\n\nThe style you have now is replaced. Save it to a free slot first if you want to keep it.`)) return;
-  const { zoom, condensed, ...rest } = slot;
-  // a slot saved by version 1.31 knows only "condensed"
+  const { zoom, condensed, lineHeight, ...rest } = slot;
+  // a slot saved by version 1.31 knows only "condensed", one saved up to 1.33 the line height as 1.45
   if (condensed != null && rest.letterWidth == null) rest.letterWidth = condensed ? 90 : 100;
+  if (lineHeight != null && rest.linePct == null) rest.linePct = linePctOf({ lineHeight });
   save(rest);
   if (zoom) setFontSize(zoom);
 }
@@ -202,11 +233,11 @@ function setFontSize(z) {
 $('setFontDown').onclick = () => setFontSize(zoomNow - 1);
 $('setFontUp').onclick = () => setFontSize(zoomNow + 1);
 $('setFontReset').onclick = () => setFontSize(ZOOM_DEFAULT);
-const stepLh = (d) => save({ lineHeight: Math.round(Math.min(LH_MAX, Math.max(LH_MIN, lineHeightOf(settings) + d)) * 100) / 100 });
-$('setLhDown').onclick = () => stepLh(-0.1);
-$('setLhUp').onclick = () => stepLh(0.1);
-$('setLhReset').onclick = () => save({ lineHeight: LH_DEFAULT });
-const stepLetters = (key, now, d) => save({ [key]: Math.min(100, Math.max(LETTER_MIN, now + d)) });
+const stepLh = (d) => save({ linePct: clampPct(linePctOf(settings) + d, LINE_MIN, LINE_MAX) });
+$('setLhDown').onclick = () => stepLh(-LINE_STEP);
+$('setLhUp').onclick = () => stepLh(LINE_STEP);
+$('setLhReset').onclick = () => save({ linePct: 100 });
+const stepLetters = (key, now, d) => save({ [key]: clampPct(now + d, LETTER_MIN, key === 'letterWidth' ? LETTER_W_MAX : LETTER_H_MAX) });
 $('setLwDown').onclick = () => stepLetters('letterWidth', letterWidthOf(settings), -LETTER_STEP);
 $('setLwUp').onclick = () => stepLetters('letterWidth', letterWidthOf(settings), LETTER_STEP);
 $('setLwReset').onclick = () => save({ letterWidth: 100 });
@@ -218,6 +249,10 @@ $('setLhsReset').onclick = () => save({ letterHeight: 100 });
 $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
 $('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
+$('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
+$('setBmButton').onchange = (e) => save({ bmButton: e.target.checked });
+$('setBmBg').oninput = (e) => save({ bmBg: e.target.value });
+$('setBmReset').onclick = () => save({ bmBg: '' });
 
 // ---- automatic backup: saving files needs a permission, asked for when it is switched on ----
 const backupPerms = { permissions: ['downloads', 'downloads.ui'] };
@@ -239,7 +274,7 @@ $('setBackup').onchange = async (e) => {
 };
 $('setBackupFolder').onchange = (e) => {
   const v = e.target.value.trim();
-  if (!v || /(^|[\\/])\.\.([\\/]|$)/.test(v)) { note('Enter a folder name inside Downloads, for example: Tab Group Window Manager'); e.target.value = settings.backupFolder; return; }
+  if (!v || /(^|[\\/])\.\.([\\/]|$)/.test(v)) { note('Enter a folder name inside Downloads, for example: Tabaton'); e.target.value = settings.backupFolder; return; }
   save({ backupFolder: v });
 };
 const numberSetting = (id, key, lo, hi, what) => {

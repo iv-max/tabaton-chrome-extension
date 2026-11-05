@@ -52,6 +52,8 @@ async function audioStart({ tabId, streamId, patch }) {
   }
   a.tabs[tabId] = { ...s, routed: true };
   await saveAudio(a);
+  // the panel's engine sets the volume now: the player itself goes back to full
+  if (s.volume !== 100) await playerVolume(tabId, 100);
   await updateDucking();
 }
 
@@ -61,6 +63,8 @@ async function audioSet({ tabId, patch }) {
   a.tabs[tabId] = s;
   await saveAudio(a);
   if (s.routed) await engine({ cmd: 'update', tabId, settings: s }).catch(() => {});
+  // on Bypass the volume is the player's own
+  else if ('volume' in (patch || {})) await playerVolume(tabId, s.volume);
   if ('ducker' in (patch || {}) || 'dim' in (patch || {})) await updateDucking();
 }
 
@@ -72,6 +76,7 @@ async function audioStop({ tabId }) {
   a.tabs[tabId] = { ...s, routed: false, bypass: true };
   await saveAudio(a);
   await closeEngineIfIdle(a);
+  if (s.volume !== 100) await playerVolume(tabId, s.volume);
 }
 
 // Bypass all: every tab straight to the system; switched off again, the tabs that went
@@ -83,6 +88,7 @@ async function audioBypassAll({ on, restart }) {
     for (const id of a.routedBefore) {
       await engine({ cmd: 'stop', tabId: id }).catch(() => {});
       a.tabs[id] = { ...tabAudio(a, id), routed: false, bypass: true };
+      if (a.tabs[id].volume !== 100) await playerVolume(id, a.tabs[id].volume);
     }
     a.bypassAll = true;
     await saveAudio(a);
@@ -105,6 +111,7 @@ async function audioDefaults() {
   const a = await audioState();
   for (const [id, s] of Object.entries(a.tabs)) {
     if (s.routed) await engine({ cmd: 'stop', tabId: Number(id) }).catch(() => {});
+    else if (s.volume != null && s.volume !== 100) await playerVolume(Number(id), 100);
   }
   for (const id of Object.keys(a.held)) await releaseTab(a, Number(id));
   const fresh = { tabs: {}, bypassAll: false, routedBefore: [], solo: [], held: {} };
@@ -146,6 +153,33 @@ async function audioTabGone(tabId) {
 }
 
 // ---- the ducker ----
+
+// run inside the page's own world: the player's own volume, so its own slider moves too.
+// YouTube is told through its player's commands (it then keeps the volume itself); any other
+// player through its audio and video, and a video that starts later (the next one) gets the
+// same volume when it starts
+function pagePlayerVolume(v) {
+  const yt = /(^|\.)youtube\.com$/.test(location.hostname) && document.getElementById('movie_player');
+  if (yt && typeof yt.setVolume === 'function') {
+    yt.setVolume(v);
+    if (v > 0 && yt.isMuted && yt.isMuted()) yt.unMute();
+    return true;
+  }
+  const out = [];
+  const walk = (r) => { for (const m of r.querySelectorAll('video, audio')) out.push(m); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
+  walk(document);
+  for (const m of out) m.volume = Math.max(0, Math.min(1, v / 100));
+  window.__tgpVol = v;
+  if (!window.__tgpVolHook) {
+    window.__tgpVolHook = true;
+    document.addEventListener('play', (e) => {
+      const m = e.target;
+      if (window.__tgpVol != null && window.__tgpVol !== 100 && m && 'volume' in m) m.volume = window.__tgpVol / 100;
+    }, true);
+  }
+  return out.length > 0;
+}
+const playerVolume = (tabId, v) => inPage(tabId, pagePlayerVolume, [v], 'MAIN');
 
 // run inside a page: are its audio or video elements playing? (a player's shadow DOM included)
 function pageMediaPlaying() {
@@ -196,12 +230,12 @@ function pageDuck(f) {
 // left alone for half a minute (or until it loads again)
 const slowTabs = new Map();
 chrome.tabs.onUpdated.addListener((id, ch) => { if (ch.status === 'loading') slowTabs.delete(id); });
-async function inPage(tabId, func, args = []) {
+async function inPage(tabId, func, args = [], world) {
   if ((slowTabs.get(tabId) || 0) > Date.now()) return [];
   let timer;
   try {
     const res = await Promise.race([
-      chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func, args, injectImmediately: true }),
+      chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func, args, injectImmediately: true, ...(world ? { world } : {}) }),
       new Promise((_, fail) => { timer = setTimeout(() => { slowTabs.set(tabId, Date.now() + 30000); fail(new Error('no answer')); }, 2000); })
     ]);
     slowTabs.delete(tabId);

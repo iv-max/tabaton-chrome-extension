@@ -12,7 +12,7 @@ const $ = (id) => document.getElementById(id);
 const isTmp = (uid) => uid.startsWith('tmp:');
 
 const ui = { query: '', show: 'all', expanded: new Set(), started: false,
-  zoom: ZOOM_DEFAULT, deep: false, perf: false, collapsedSecs: new Set() };
+  zoom: ZOOM_DEFAULT, deep: false, perf: false, collapsedSecs: new Set(), audio: false, bookmarks: false };
 const deep = { query: '', ids: new Set(), scanned: 0, total: 0, running: false };
 
 // what the person chose in Settings; an empty colour means the theme's own
@@ -22,28 +22,34 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
   groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
   chromeMode: 'off', chromeSeed: '#1a73e8',
-  soundColor: '#ff7f50', soundHints: true, closedView: 'separate', lineHeight: 1.45, letterWidth: 100, letterHeight: 100,
-  backupOn: false, backupFolder: 'Tab Group Window Manager', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
+  soundColor: '#ff7f50', soundHints: true, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmButton: true,
+  backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
 // the settings a colour style holds: presets set them, the five style slots save and restore them
 const COLOR_KEYS = ['panelBg', 'panelAlpha', 'btnBg', 'btnLink', 'frame', 'frameLink', 'headBg', 'bg', 'bgAlpha',
   'groupBg', 'groupAlpha', 'groupTint', 'tintLevel', 'chromeMode', 'chromeSeed'];
-// a style slot holds the colours and the text: line height, letter width and height, and the
-// text size (zoom)
-const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'lineHeight', 'letterWidth', 'letterHeight'];
-const LH_MIN = 1.1, LH_MAX = 2, LH_DEFAULT = 1.45;
-const lineHeightOf = (s) => {
-  const v = Number(s && s.lineHeight);
-  return Number.isFinite(v) ? Math.min(LH_MAX, Math.max(LH_MIN, v)) : LH_DEFAULT;
+// a style slot holds the colours, the sound view's look and the text: line height, letter width
+// and height, and the text size (zoom)
+const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'linePct', 'letterWidth', 'letterHeight'];
+// line height in percent: 100% is the usual spacing (1.45 lines) for the letter height chosen,
+// so lower letters bring the lines closer by themselves (versions up to 1.33 kept 1.45 itself)
+const LH_BASE = 1.45, LINE_MIN = 70, LINE_MAX = 150, LINE_STEP = 5;
+const clampPct = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(v)));
+const linePctOf = (s) => {
+  if (s && Number.isFinite(Number(s.linePct)) && s.linePct !== '' && s.linePct != null) return clampPct(Number(s.linePct), LINE_MIN, LINE_MAX);
+  const old = Number(s && s.lineHeight);
+  return Number.isFinite(old) && old > 0 ? clampPct(Math.round(old / LH_BASE * 20) * 5, LINE_MIN, LINE_MAX) : 100;
 };
-// letters squeezed sideways or flattened, in percent of their normal width and height
-// (version 1.31 had a Condensed checkbox: on is 90% wide)
-const LETTER_MIN = 50, LETTER_STEP = 5;
-const letterPct = (v, fallback) => {
+// letters squeezed sideways (50–100%) or made lower or taller (50–150%), in percent of their
+// normal size (version 1.31 had a Condensed checkbox: on is 90% wide)
+const LETTER_MIN = 50, LETTER_STEP = 5, LETTER_W_MAX = 100, LETTER_H_MAX = 150;
+const letterPct = (v, fallback, hi) => {
   const n = Number(v);
-  return Number.isFinite(n) && v !== '' && v != null ? Math.min(100, Math.max(LETTER_MIN, Math.round(n))) : fallback;
+  return Number.isFinite(n) && v !== '' && v != null ? clampPct(n, LETTER_MIN, hi) : fallback;
 };
-const letterWidthOf = (s) => letterPct(s && s.letterWidth, s && s.condensed ? 90 : 100);
-const letterHeightOf = (s) => letterPct(s && s.letterHeight, 100);
+const letterWidthOf = (s) => letterPct(s && s.letterWidth, s && s.condensed ? 90 : 100, LETTER_W_MAX);
+const letterHeightOf = (s) => letterPct(s && s.letterHeight, 100, LETTER_H_MAX);
+// the spacing of lines as a number of lines: 1.45 at 100%
+const lineSpacing = (s) => LH_BASE * linePctOf(s) / 100;
 // how strong the group tint is at each of its five steps
 const TINT = [0, 0.04, 0.06, 0.09, 0.13, 0.18];
 let settings = { ...DEFAULT_SETTINGS };
@@ -155,12 +161,13 @@ function colorsNow(s = settings) {
 // loading, and gives up after a moment, so one stuck tab can never hold up all the others; a
 // page that did not answer is left alone for half a minute (or until it loads again)
 const slowPages = new Map();   // tabId -> until when it is left alone
-function visitPage(target, func, args = [], ms = 2500) {
+// world 'MAIN' runs it in the page's own world, where a player's own commands (YouTube's) live
+function visitPage(target, func, args = [], ms = 2500, world) {
   const id = target.tabId;
   if ((slowPages.get(id) || 0) > Date.now()) return Promise.reject(new Error('The page is busy'));
   let timer;
   return Promise.race([
-    chrome.scripting.executeScript({ target, func, args, injectImmediately: true }),
+    chrome.scripting.executeScript({ target, func, args, injectImmediately: true, ...(world ? { world } : {}) }),
     new Promise((_, fail) => {
       timer = setTimeout(() => { slowPages.set(id, Date.now() + 30000); fail(new Error('The page did not answer')); }, ms);
     })
@@ -169,6 +176,10 @@ function visitPage(target, func, args = [], ms = 2500) {
 if (chrome.tabs && chrome.tabs.onUpdated) {
   chrome.tabs.onUpdated.addListener((id, ch) => { if (ch.status === 'loading') slowPages.delete(id); });
 }
+
+// Pro: everyone has it for now. One place decides, so a paid version later only changes this
+// (the first install date is kept in storage as installedAt, so early users can keep Pro)
+const isPro = () => true;
 
 function applyZoom() { document.documentElement.style.fontSize = ui.zoom + 'px'; }
 async function setZoom(px) {

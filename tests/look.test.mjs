@@ -164,10 +164,10 @@ await wait(400);
 const h1 = await rowH();
 const lhNow = await panel.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lh').trim());
 const lhShown = await sp.evaluate(() => document.getElementById('setLhVal').textContent);
-ok('Line height −: lines closer, rows shorter', h1 < h0 && lhNow === '1.15' && lhShown === '1.15', JSON.stringify({ h0, h1, lhNow, lhShown }));
+ok('Line height −: lines closer, rows shorter, shown in percent', h1 < h0 && lhNow === '1.233' && lhShown === '85%', JSON.stringify({ h0, h1, lhNow, lhShown }));
 const chev = await panel.evaluate(() => {
   const c = document.querySelector('.gbox > .row > .chev');
-  return { h: c.getBoundingClientRect().height, want: parseFloat(getComputedStyle(c).fontSize) * 1.15 };
+  return { h: c.getBoundingClientRect().height, want: parseFloat(getComputedStyle(c).fontSize) * 1.233 };
 });
 ok('  ...the arrows follow the line height', Math.abs(chev.h - chev.want) < 0.6, JSON.stringify(chev));
 const textW = () => panel.evaluate(() => {
@@ -201,7 +201,7 @@ ok('Font size + in Settings: the panel text grows (same as A+)', fz === '14px', 
 await sp.click('.slot:nth-child(2) .slotsave');
 await wait(300);
 const s2 = (await panel.evaluate(async () => (await chrome.storage.local.get('styleSlots')).styleSlots))[1];
-ok('a style slot keeps the text as well as the colours', s2 && s2.lineHeight === 1.15 && s2.letterWidth === 80 && s2.letterHeight === 90 &&
+ok('a style slot keeps the text as well as the colours', s2 && s2.linePct === 85 && s2.letterWidth === 80 && s2.letterHeight === 90 &&
   s2.zoom === 14 && s2.headBg === '#203a80', JSON.stringify(s2));
 await sp.click('#setLhReset');
 await sp.click('#setLwReset');
@@ -215,7 +215,7 @@ await sp.click('.slot:nth-child(2) .slotuse');
 await wait(600);
 const back2 = await panel.evaluate(() => ({ lh: getComputedStyle(document.documentElement).getPropertyValue('--lh').trim(),
   c: getComputedStyle(document.documentElement).getPropertyValue('--lw').trim(), fz: getComputedStyle(document.documentElement).fontSize }));
-ok('  ...and style 2 brings its text back', back2.lh === '1.15' && back2.c === '0.8' && back2.fz === '14px', JSON.stringify(back2));
+ok('  ...and style 2 brings its text back', back2.lh === '1.233' && back2.c === '0.8' && back2.fz === '14px', JSON.stringify(back2));
 await shot(panel, 'text-squashed');
 await sp.click('#setLhReset');
 await sp.click('#setLwReset');

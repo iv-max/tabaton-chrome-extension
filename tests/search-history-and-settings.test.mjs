@@ -133,14 +133,17 @@ const lay = await sp.evaluate(() => {
   const every = document.getElementById('setBackupEvery').closest('.opt');
   const rows = [...document.querySelectorAll('.opt')].filter((r) => r.offsetParent);
   const tall = rows.filter((r) => r.getBoundingClientRect().height > 40).map((r) => r.textContent.trim().slice(0, 30));
-  return { parts, music: after('setSoundColor'), font: after('setFontUp'), hintsBefore: !after('setSoundHints'),
+  const sm = [...document.querySelectorAll('h2.part')].find((h) => h.textContent === 'Sound menu');
+  const inSound = (id) => !!(sm.compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING);
+  return { parts, font: after('setFontUp') && !inSound('setFontUp'), soundMenu: inSound('setSoundHints') && inSound('setShowTime') && inSound('setSoundColor') &&
+      document.getElementById('setSoundHints').parentElement.textContent.trim() === 'Show hints on hover',
     frame: document.getElementById('setFrameLink').closest('.opt') === document.getElementById('setFrame').closest('.opt') && sameLine('setFrameLink', 'setFrame'),
     btn: document.getElementById('setBtnLink').closest('.opt') === document.getElementById('setBtnBg').closest('.opt'),
     linkText: document.getElementById('setBtnLink').parentElement.textContent.trim(),
     every: every.title, everyText: every.textContent.replace(/\s+/g, ' ').trim(), tall };
 });
-ok('Settings: Automatic backup, Sound menu and Styles each under a line', JSON.stringify(lay.parts) === '["Automatic backup","Sound menu","Styles"]' && lay.hintsBefore, JSON.stringify(lay.parts));
-ok('  ...the music button colour and the text controls are under Styles', lay.music && lay.font);
+ok('Settings: Automatic backup, Styles, and Sound menu at the very bottom, each under a line', JSON.stringify(lay.parts) === '["Automatic backup","Styles","Sound menu"]', JSON.stringify(lay.parts));
+ok('  ...the text controls under Styles; hints, Show time always and the music button colour in Sound menu', lay.font && lay.soundMenu, JSON.stringify(lay));
 ok('  ..."Same as header" sits on the Frame colour and Buttons background rows', lay.frame && lay.btn && lay.linkText === 'Same as header', JSON.stringify(lay));
 ok('  ..."only if something changed" is a hint on the minutes', lay.every === 'A backup is saved only if something changed' && lay.everyText === 'Every minutes', lay.everyText);
 ok('  ...no row breaks onto two lines', lay.tall.length === 0, JSON.stringify(lay.tall));

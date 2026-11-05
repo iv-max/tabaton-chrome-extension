@@ -135,16 +135,59 @@ function paintPerf() {
   }
   for (const sp of document.querySelectorAll('.perfcount')) fillCount(sp);
 
-  const line = $('sysline');
-  if (!ui.perf || !perf.sys) { line.textContent = ''; return; }
-  let tabMem = 0, tabCpu = 0;
-  for (const v of Object.values(perf.tabs)) { tabMem += v.mem || 0; tabCpu += v.cpu || 0; }
-  const comp = [];
-  if (perf.sys.total) comp.push(fmtMem(perf.sys.used) + '/' + fmtMem(perf.sys.total));
-  if (perf.sys.cpu != null) comp.push(Math.round(perf.sys.cpu) + '%');
-  line.textContent = 'Computer ' + comp.join(' ') + ' · Tabs ' + fmtMem(tabMem) + ' ' + fmtCpu(tabCpu || 0);
-  line.title = 'Computer: memory and CPU of the whole computer, all apps included.\n' +
-    'Tabs: the memory of all open tabs added up.';
+  paintFoot();
+}
+
+// ---- the line at the very bottom: counts, the computer's memory, the tabs' share of it, and,
+// with the speedometer on, the load ----
+const gb = (b) => { const g = b / 1073741824; return g < 10 ? String(Math.round(g * 10) / 10) : String(Math.round(g)); };
+// the computer's memory is read now and then (at most every 30 s), only while the panel is open
+async function freshRam() {
+  if (perf.ramBusy || document.hidden || (perf.ram && Date.now() - perf.ram.at < 30000)) return;
+  perf.ramBusy = true;
+  try {
+    const m = await chrome.system.memory.getInfo();
+    perf.ram = { total: m.capacity, used: m.capacity - m.availableCapacity, at: Date.now() };
+    paintFoot();
+  } catch (e) { /* not available */ } finally { perf.ramBusy = false; }
+}
+function paintFoot() {
+  const box = $('stats');
+  if (!data) return;
+  if (ui.bookmarks) {
+    box.textContent = bm.tree ? 'Bookmarks ' + bmCount(bm.tree) : '';
+    box.title = '';
+    return;
+  }
+  if (ui.audio) {
+    box.textContent = `Tabs with sound ${Object.keys(sound.found).length} · through the panel ${Object.values(sound.state.tabs).filter((x) => x.routed).length}`;
+    box.title = '';
+    return;
+  }
+  const liveN = Object.values(data.items).filter((x) => x.live).length;
+  const tabsN = data.windows.reduce((n, w) => n + w.tabCount, 0);
+  const parts = [`Windows ${data.windows.length}`, `Groups ${liveN}`, `Tabs ${tabsN}`];
+  const tips = [];
+  if (perf.ram) {
+    parts.push(`RAM ${gb(perf.ram.used)} of ${gb(perf.ram.total)}G`);
+    tips.push('RAM: memory in use on the whole computer, of all it has.');
+    let tabMem = 0, known = false;
+    for (const v of Object.values(perf.tabs)) if (v.mem != null) { tabMem += v.mem; known = true; }
+    if (known) {
+      parts.push(`tabs ${Math.round(tabMem / perf.ram.total * 100)}%`);
+      tips.push('tabs: the share of that memory the open tabs take.');
+    }
+  }
+  if (ui.perf && perf.sys) {
+    let tabCpu = 0;
+    for (const v of Object.values(perf.tabs)) tabCpu += v.cpu || 0;
+    if (perf.sys.cpu != null) parts.push(`CPU ${Math.round(perf.sys.cpu)}%`);
+    parts.push(`tabs CPU ${fmtCpu(tabCpu || 0)}`);
+    tips.push('CPU: the load of the whole computer; tabs CPU: the part the open tabs take.');
+  }
+  box.textContent = parts.join(' · ');
+  box.title = tips.join('\n');
+  freshRam();
 }
 
 async function pollSystem() {
@@ -271,8 +314,7 @@ function stopPerf() {
 async function setPerf(on, save = true) {
   ui.perf = on;
   $('perfBtn').setAttribute('aria-pressed', String(on));
-  $('perfBtn').title = on ? 'Fast mode on: every 5 s, with CPU' : 'Fast mode: every 5 s, with CPU';
-  $('sysline').hidden = !on;
+  $('perfBtn').title = on ? 'The load is shown, read every 5 s: press to hide it' : 'Show the load: CPU of the computer and of the tabs, every 5 s';
   if (!on) { perf.sys = null; perf.cpuPrev = null; }
   if (save) await chrome.storage.local.set({ perf: on });
   startPerf();

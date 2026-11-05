@@ -22,7 +22,9 @@ function render() {
   const list = $('list');
   const nodes = [];
 
-  if (ui.audio) {
+  if (ui.bookmarks) {
+    nodes.push(...renderBookmarksView());
+  } else if (ui.audio) {
     nodes.push(...renderSoundView());
   } else if (ui.query) {
     const groups = Object.values(data.items).filter(matchesGroup);
@@ -56,12 +58,7 @@ function render() {
   startAutoReloadTicker();
   if (!nodes.length) list.append(el('div', 'empty', 'Nothing found.'));
 
-  const liveN = Object.values(data.items).filter((i) => i.live).length;
-  const tabsN = data.windows.reduce((n, w) => n + w.tabCount, 0);
-  $('stats').textContent = ui.audio
-    ? `Tabs with sound ${Object.keys(sound.found).length} · through the panel ${Object.values(sound.state.tabs).filter((x) => x.routed).length}`
-    : `Windows ${data.windows.length} open, ${data.closedWindows.length} closed · ` +
-      `groups ${liveN} open, ${data.closed.length} closed · tabs ${tabsN}`;
+  paintFoot();
   paintSoundBtn();
   paintSoundBar();
 
@@ -158,6 +155,9 @@ function windowHeadDrag(head, box, w) {
       isWinBox(blockSibling(box, zone === 'before' ? -1 : 1), drag.win),
     line: (zone) => (zone === 'into' ? null : [box, zone]),
     label: () => (drag && drag.win ? 'Merge into ' + windowName(w) : null),
+    // folded: held here, it opens after a moment (not for the window being dragged itself)
+    unfold: () => !box.classList.contains('open') && drag.win !== w.id,
+    unfoldNow: () => { ui.expanded.add('w:' + w.id); render(); },
     onTabs: (ids) => moveTabsOutOfGroups(ids, w.id),
     onGroup: (uid) => sendGroupToWindow(uid, w.id),
     onWin: (id, zone) => (zone === 'into' ? mergeWindow(id, w) : reorderWindow(id, w.id, zone))
@@ -322,6 +322,13 @@ function groupHeadDrag(head, box, it, flat) {
     },
     line: (zone) => (zone === 'into' ? null : [box, zone]),
     label: () => (drag && drag.win ? 'Merge into group ' + gname(it) : null),
+    // folded: held here, it opens after a moment (not the group being dragged itself)
+    unfold: () => !!it.live && !box.classList.contains('open') && drag.uid !== it.uid,
+    unfoldNow: () => {
+      ui.expanded.add(it.uid);
+      render();
+      chrome.tabGroups.update(it.live.id, { collapsed: false }).catch(() => {});
+    },
     onTabs: (ids, zone) => (zone === 'into' ? dropTabs(ids, it) : moveTabsBesideGroup(ids, it, zone)),
     onGroup: (uid, zone) => dropGroup(uid, it, zone),
     onWin: (id, zone) => (zone === 'into' ? mergeWindowIntoGroup(id, it) : insertWindowAt(id, { group: it }, zone))

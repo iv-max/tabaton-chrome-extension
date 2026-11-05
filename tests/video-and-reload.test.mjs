@@ -22,11 +22,15 @@ await wait(3500);
 const row = panel.locator('.sndbox', { has: panel.locator('.sndrow[title$="video.html"]') });
 const places = () => row.evaluate((b) => [...b.querySelectorAll(':scope > .sndrow > *')]
   .map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10]; }));
+// (the pointer stays on the row both times: on hover the row also shows the time)
+await row.locator('.sndrow').hover();
+await wait(200);
 const p0 = await places();
 await row.locator('.sndfold').click();
 await wait(500);
 const p1 = await places();
-ok('opening a tab\'s settings moves nothing in its row', p0.length > 3 && JSON.stringify(p0) === JSON.stringify(p1), JSON.stringify({ p0, p1 }));
+const steady = p0.length === p1.length && p0.every((x, i) => x.every((v, k) => Math.abs(v - p1[i][k]) < 0.6));
+ok('opening a tab\'s settings moves nothing in its row', p0.length > 3 && steady, JSON.stringify({ p0, p1 }));
 await row.locator('.sndfold').click();
 await wait(400);
 

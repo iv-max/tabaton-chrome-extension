@@ -124,7 +124,7 @@ await sp.waitForTimeout(300);
 const bk = await sp.evaluate(() => ({ every: document.getElementById('setBackupEvery').value, toast: document.getElementById('toast').textContent,
   status: document.getElementById('setBackupStatus').textContent, on: document.getElementById('setBackup').checked }));
 ok('backup: an interval of 0 minutes is refused', bk.every === '5' && /from 1 to 1000/.test(bk.toast), JSON.stringify(bk));
-ok('backup: off by default, folder inside Downloads shown', !bk.on && /^Off · Downloads\/Tab Group Window Manager/.test(bk.status), bk.status);
+ok('backup: off by default, folder inside Downloads shown', !bk.on && /^Off · Downloads\/Tabaton/.test(bk.status), bk.status);
 
 // a big text size in a narrow panel: Settings follow it, the closed tabs shorten, the colours
 // stay on one line
