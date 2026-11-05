@@ -1,0 +1,90 @@
+// Shared setup for the tests: a small web server for the pages in site/, Chromium with
+// the extension loaded from the folder above this one, the side panel opened as a page
+// with its errors collected, and PASS / FAIL lines with a total at the end.
+
+import { chromium } from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const EXT = path.resolve(here, '..');
+export const OUT = path.join(here, 'output');
+
+function serve() {
+  const root = path.join(here, 'site');
+  const server = http.createServer((req, res) => {
+    const name = path.basename(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    const file = path.join(root, name);
+    if (!name.endsWith('.html') || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
+}
+
+// pages: names from site/ to open as tabs, in order; height: the panel's height in pixels
+// profile: a folder to keep between two launches (a Chrome restart); otherwise a fresh one
+export async function launch({ pages = [], height = 900, colorScheme = 'light', profile: keep = null } = {}) {
+  const server = await serve();
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const profile = keep || fs.mkdtempSync(path.join(os.tmpdir(), 'tgwm-test-'));
+  const ctx = await chromium.launchPersistentContext(profile, {
+    // a screen bigger than the panel, as on a real computer (the pages see it as window.screen)
+    channel: 'chromium', headless: true, viewport: { width: 360, height }, screen: { width: 1600, height: 1000 }, colorScheme,
+    args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--autoplay-policy=no-user-gesture-required']
+  });
+  let [sw] = ctx.serviceWorkers();
+  if (!sw) sw = await ctx.waitForEvent('serviceworker');
+  const id = sw.url().split('/')[2];
+
+  const [first, ...rest] = pages;
+  if (first) await ctx.pages()[0].goto(base + first + '.html');
+  for (const n of rest) { const p = await ctx.newPage(); await p.goto(base + n + '.html'); }
+
+  const panel = await ctx.newPage();
+  const errors = [];
+  panel.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  panel.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  panel.on('dialog', (d) => d.accept());
+  await panel.goto(`chrome-extension://${id}/panel.html`);
+
+  const close = async () => {
+    await ctx.close();
+    server.close();
+    if (!keep) fs.rmSync(profile, { recursive: true, force: true });
+  };
+  // the Settings window, opened as a page of its own; its errors count as the panel's
+  const settingsPage = async () => {
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errors.push('settings pageerror: ' + e.message));
+    p.on('console', (m) => { if (m.type() === 'error') errors.push('settings console: ' + m.text()); });
+    p.on('dialog', (d) => d.accept());
+    await p.goto(`chrome-extension://${id}/settings.html`);
+    await p.waitForTimeout(300);
+    return p;
+  };
+  return { ctx, panel, base, errors, close, id, settingsPage, profile };
+}
+
+let passed = 0, failed = 0;
+export function ok(name, cond, extra = '') {
+  if (cond) passed++; else failed++;
+  console.log((cond ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : ''));
+}
+
+// screenshots go to tests/output, for looking at by eye
+export async function shot(panel, name, opts = {}) {
+  fs.mkdirSync(OUT, { recursive: true });
+  await panel.screenshot({ path: path.join(OUT, name + '.png'), ...opts });
+}
+
+// the last check of every file: the panel logged no errors
+export async function finish({ errors, close }) {
+  ok('no errors in the panel', errors.length === 0, JSON.stringify(errors));
+  await close();
+  console.log(`${passed} passed, ${failed} failed`);
+  process.exitCode = failed ? 1 : 0;
+}

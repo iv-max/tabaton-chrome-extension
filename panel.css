@@ -1,0 +1,568 @@
+/* ---------- theme ---------- */
+:root {
+  --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
+  --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
+  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038;
+  font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: var(--lh, 1.45);
+}
+/* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
+   same place: the inner box is wider by as much as it is then squeezed */
+body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% / var(--lw, 1));
+  transform: scale(var(--lw, 1), var(--lhs, 1)); transform-origin: left center; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-color-scheme: dark) {
+  :root { --reload: #81c995; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
+          --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
+          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; }
+}
+/* hidden always wins, even over display: flex */
+[hidden] { display: none !important; }
+/* the panel tint from Settings lies over the theme background, the sticky header included */
+body, header { background: linear-gradient(var(--panel-tint, transparent), var(--panel-tint, transparent)), var(--bg); }
+body { margin: 0; color: var(--fg); }
+input, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+select { padding: 0.25em 0.3em; }
+button { font: inherit; border: 0; border-radius: 6px; padding: 0.3em 0.7em; background: var(--btn); color: var(--fg); cursor: pointer; }
+button:hover { filter: brightness(0.95); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ---------- top bar ---------- */
+header { position: sticky; top: 0; padding: 0.8em; border-bottom: 1px solid var(--line); z-index: 2; }
+.searchrow { display: flex; align-items: center; gap: 0.4em; padding: 0 0.4em 0 0.6em; border: 1px solid var(--line); border-radius: 6px; }
+.searchrow:focus-within { border-color: var(--accent); }
+.sicon { width: 1.05em; height: 1.05em; flex: none; color: var(--muted); }
+input[type=search] { flex: 1; min-width: 0; border: 0; padding: 0.45em 0; background: none; }
+input[type=search]:focus { outline: none; }
+.content { display: flex; align-items: center; gap: 0.3em; flex: none; padding: 0.2em 0.5em; background: transparent; color: var(--muted); font-size: .92em; }
+.content svg { width: 1em; height: 1em; }
+.content[aria-pressed=true] { background: var(--sel); color: var(--accent); }
+/* at a big text size in a narrow panel the buttons wrap onto a second line instead of being cut off */
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.5em; align-items: center; }
+.toolbar select { flex: 1 1 5em; min-width: 0; }
+.ico { flex: none; min-width: 2em; padding: 0.3em 0.4em; display: inline-flex; align-items: center; justify-content: center; }
+/* the buttons next to search take their colour from Settings */
+header .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.ico svg { width: 1.1em; height: 1.1em; }
+#perfBtn[aria-pressed=true] { background: var(--sel); color: var(--accent); }
+.sysline { margin-top: 0.45em; color: var(--muted); font-size: .85em; font-variant-numeric: tabular-nums; }
+
+/* ---------- list ---------- */
+main { padding: 0.5em 0.8em 5em; }
+.empty { color: var(--muted); padding: 0.3em 0.5em; }
+.stats { color: var(--muted); font-size: .92em; margin-top: 1.2em; padding-top: 0.6em; border-top: 1px solid var(--line); }
+.sechead { display: flex; align-items: baseline; gap: 0.5em; margin: 1.1em 0 0.3em; font-weight: 600; }
+/* open windows above the line, the closed lists below it, under their own heading */
+.secsep { border: 0; border-top: 1px solid var(--wline); margin: 1em 0 0.2em; }
+.closedhead { margin: 0.5em 0.2em 0.3em; color: var(--muted); font-size: .85em; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+body.lay-edge .closedhead { margin: 0.5em 0.5em 0.3em; }
+
+/* ---------- rows: window, group and section headers ---------- */
+.row { position: relative; display: flex; align-items: center; gap: 0.4em; padding: 0.35em 0.4em; border-radius: 6px; cursor: pointer; }
+.row:hover { background: var(--hover); }
+.chev { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: calc(var(--lh, 1.45) * 1em);
+  flex: none; align-self: flex-start; color: var(--muted); }
+.chev svg { display: block; width: 0.95em; height: 0.95em; }
+.chev.open svg { transform: rotate(90deg); }
+.chev.none { visibility: hidden; }
+/* old content of a list that is folding shut: it only slides away */
+.folding { pointer-events: none; }
+.name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.text { flex: 1; min-width: 0; }
+.path { display: block; color: var(--muted); font-size: .85em; overflow: hidden; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.6em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.6em), transparent); }
+.meta { color: var(--muted); font-size: .92em; white-space: nowrap; }
+.spacer { flex: 1; min-width: 0.3em; }
+.rowcount { flex: none; color: inherit; opacity: .75; font-size: .85em; white-space: nowrap; margin-left: 0.3em; }
+.dot { width: 0.8em; height: 0.8em; border-radius: 50%; flex: none; box-sizing: border-box; }
+.closed { opacity: .8; }
+.closed .dot { background: transparent !important; border: 2px solid currentColor; }
+.badge { flex: none; font-size: .85em; padding: 1px 0.5em; border-radius: 10px; background: rgba(255,255,255,.25); color: inherit; }
+
+/* header buttons take no space until hovered */
+.actions { display: none; align-items: center; flex: none; }
+.row:hover .actions, .row:focus-within .actions { display: inline-flex; }
+.more, .act { padding: 0 0.25em; background: transparent; color: inherit; flex: none; }
+.act.ico { min-width: auto; padding: 0 0.2em; }
+.act.ico svg { width: 1em; height: 1em; }
+.dotbtn { font-size: .9em; line-height: 1; }
+
+/* window header: the name may take up to three lines; counters, preview and buttons
+   follow it, and move to their own line when the name leaves no room */
+/* the header colour and its text colour can be set in Settings; hovering only darkens it a touch */
+.row.whead, .row.whead:hover { background: var(--head-bg, var(--hover)); color: var(--head-fg, inherit); }
+.whead { padding: 0.65em 0.4em; align-items: flex-start; }
+.whead:hover { filter: brightness(0.97); }
+.whead .chev { color: var(--head-fg, var(--muted)); }
+/* the arrow box is exactly as tall as the name's first line (line, padding and border) */
+.whead > .chev { height: calc((var(--lh, 1.45) + 0.1) * 1em + 2px); }
+.wmain { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4em; row-gap: 0.2em; }
+.wmain > .name { flex: 0 1 auto; max-width: 100%; padding: 0.05em 0.15em; border: 1px solid transparent; border-radius: 5px;
+  white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+/* a fixed basis, so the buttons showing on hover never push the line around */
+.wtail { flex: 1 1 10em; min-width: 0; display: flex; align-items: center; gap: 0.4em; }
+.wtail .rowcount { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: 0; }
+.whead.current .name { color: var(--head-accent, var(--accent)); border-color: var(--head-accent, var(--accent)); padding: 0.05em 0.45em; }
+.whead.closed .name { color: var(--muted); font-weight: 500; }
+.whead:hover .preview, .whead:focus-within .preview { display: none; }
+.preview { display: flex; align-items: center; gap: 0.25em; flex: none; max-width: 50%; overflow: hidden; }
+.preview img { width: 1.1em; height: 1.1em; border-radius: 2px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.2em;
+  padding: 0 0.25em; border-radius: 10px; color: #fff; font-size: .78em; font-weight: 600; }
+.chip.dark { color: #202124; }
+
+/* boxes: windows keep a frame on every side, the header sits inside it */
+.wbox { margin-bottom: 0.5em; border: 2px solid transparent; border-radius: 8px; }
+.wbox > .whead { margin: -2px -2px 0; border-radius: 6px; }
+.wbox.open > .whead { border-radius: 6px 6px 0 0; }
+.wbox.open { border-color: var(--line); }
+.winbox, .winbox.open { border-color: var(--win-frame, var(--wline)); background: var(--win-bg, transparent); }
+.winbox > .whead { margin: 0; }
+.closedwin { opacity: .85; }
+.secbox { margin-top: 0.6em; }
+.inner { padding: 0.2em 0.2em 0.2em 0.25em; }
+
+/* group header: the colour fills it; a long name wraps to three lines,
+   the counter and buttons stay on the last line */
+.gbox { position: relative; margin: 0.2em 0; border: 2px solid transparent; border-radius: 8px; }
+.gbox.open { border-color: var(--gc); }
+.gbox > .ghead { margin: -2px -2px 0; border-radius: 6px; }
+.gbox.open > .ghead { border-radius: 6px 6px 0 0; }
+.gbox > .inner { border-radius: 0 0 6px 6px; }
+.ghead { color: #fff; align-items: flex-end; }
+.ghead > .dot { align-self: flex-start; margin-top: 0.325em; }
+.ghead:hover { background: none; filter: brightness(1.06); }
+.ghead.dark { color: #202124; }
+.ghead .name { color: inherit; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.ghead .chev, .ghead .meta, .ghead .path, .ghead .more { color: inherit; opacity: .85; }
+/* an empty closed section: only its header, nothing to open */
+.secbox.empty0 > .whead { cursor: default; }
+.ghead .dot { display: none; }
+.ghead.closed { background: var(--hover) !important; color: var(--muted); }
+.ghead.closed .dot { display: block; }
+/* the buttons appear over the end of the last line instead of squeezing the name:
+   the header keeps its height on hover, so nothing below it jumps */
+.ghead > .actions { position: absolute; right: 0.3em; bottom: 0.3em; background: inherit;
+  border-radius: 5px; padding-left: 0.3em; }
+
+/* ---------- tabs ---------- */
+.tab { position: relative; display: flex; align-items: center; gap: 0.5em; padding: 0.25em 0.3em 0.25em 1.25em; border-radius: 4px; cursor: pointer; }
+.tab:hover { background: var(--hover); }
+.tab.selected { background: var(--sel); }
+.tab.active .tname { font-weight: 600; }
+.tab[draggable=true] { cursor: grab; }
+.tab.locked { cursor: default; color: var(--muted); }
+.tab img { width: 1.1em; height: 1.1em; flex: none; }
+.tab.locked img, .tab.discarded img { filter: grayscale(1); opacity: .6; }
+.tab.discarded .tname { opacity: .6; }
+/* a long name fades out at its end instead of breaking off with "…"; on hover the buttons
+   take the memory's place and the name, now shorter, fades out just before them */
+.tname { overflow: hidden; white-space: nowrap; flex: 1; min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent); }
+.pin { position: absolute; left: 0.15em; top: 50%; transform: translateY(-50%); font-size: .55em; line-height: 1; }
+.renamed { color: var(--accent); flex: none; font-size: .85em; }
+.state { flex: none; font-size: .8em; opacity: .85; }
+/* a tab shows its memory at rest and its buttons on hover, in the same spot */
+.perfval { flex: none; margin-left: 0.4em; font-size: .82em; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabacts { display: none; align-items: center; flex: none; margin-left: 0.2em; }
+.tab:hover .tabacts, .tab:focus-within .tabacts { display: inline-flex; }
+.tab:hover > .perfval, .tab:focus-within > .perfval { display: none; }
+.tab .act { padding: 0 0.2em; color: var(--muted); }
+.tab .act:hover { color: var(--fg); }
+.tab .act.ico svg { width: 1.05em; height: 1.05em; display: block; }
+/* the sleep button stays visible on tabs that cannot sleep, just faded */
+.tab .act.off { opacity: .3; cursor: default; }
+.tab .act.off:hover { color: var(--muted); }
+
+/* something is playing: the speaker steps small, medium, full size */
+.sound { display: inline-block; flex: none; font-size: .9em; line-height: 1; transform-origin: center; animation: speaker 1.2s infinite; }
+@keyframes speaker {
+  0% { transform: scale(.7); animation-timing-function: step-end; }
+  33.3% { transform: scale(.85); animation-timing-function: step-end; }
+  66.6% { transform: scale(1); animation-timing-function: step-end; }
+  100% { transform: scale(.7); }
+}
+@media (prefers-reduced-motion: reduce) { .sound { animation: none; } }
+/* a tab playing sound: the pulsing speaker sits left of its icon, where a pin would be */
+.tabsound { position: absolute; left: 0.1em; top: calc(50% - 0.5em); width: 1.1em; height: 1em; display: flex; align-items: center;
+  justify-content: center; font-size: .78em; line-height: 1; transform-origin: center; animation: speaker 1.2s infinite; }
+.tab.playing > .pin { display: none; }
+body.lay-compact .tabsound, body.lay-edge .tabsound { font-size: .7em; left: 0.05em; }
+@media (prefers-reduced-motion: reduce) { .tabsound { animation: none; } }
+
+/* ---------- drag and drop ---------- */
+.dropstrip { height: 0.55em; }
+.z-into { outline: 2px solid var(--dropline); outline-offset: -2px; border-radius: 5px; }
+/* one dashed line, placed in the gap between two rows */
+.dropline { position: fixed; z-index: 20; height: 0; border-top: 3px dashed var(--dropline); pointer-events: none; }
+/* windows and groups are dragged with a soft green hint, tabs with the blue one */
+body.dragsoft .dropline { border-top-color: var(--soft); }
+body.dragsoft .z-into { outline-color: var(--soft); }
+/* a window about to merge into a window or a group: the target fades and a label says what happens */
+.z-merge { opacity: .45; }
+.mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
+  white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
+  font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+
+/* ---------- menus ---------- */
+/* an invisible cover under an open menu: clicks outside only close the menu */
+.menushield { position: fixed; inset: 0; z-index: 11; }
+.menu { position: fixed; z-index: 12; min-width: min(15em, calc(100vw - 8px)); max-width: min(22em, calc(100vw - 8px)); box-sizing: border-box; background: var(--menu); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.3em; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.menu > button { display: flex; align-items: center; gap: 0.5em; width: 100%; text-align: left; background: transparent; padding: 0.45em 0.7em; }
+.menu > button:hover, .menu > button:focus-visible { background: var(--hover); }
+.menu hr { border: 0; border-top: 1px solid var(--line); margin: 0.3em 0; }
+.menu button:disabled { opacity: .45; cursor: default; }
+.menu button:disabled:hover { background: transparent; }
+.menu .ml { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu .mhead { padding: 0.25em 0.7em 0; color: var(--muted); font-size: .85em; }
+.menu .arrow { margin-left: auto; opacity: .6; }
+.menu .mi { display: inline-flex; align-items: center; justify-content: center; width: 1.1em; flex: none; color: var(--muted); }
+.menu .mi svg { display: block; width: 1.1em; height: 1.1em; }
+.meditor { padding: 0.3em 0.4em 0; display: grid; gap: 0.5em; }
+.meditor input { width: 100%; box-sizing: border-box; padding: 0.4em 0.5em; }
+/* the nine colours always fit on one line: they share the width and shrink a little if needed */
+.swatches { display: grid; grid-template-columns: repeat(9, minmax(0, 1.5em)); gap: 0.3em; justify-content: start; }
+.sw { width: 100%; height: auto; aspect-ratio: 1; padding: 0; border-radius: 50%; }
+.sw[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
+
+/* ---------- selection bar and messages ---------- */
+/* the count on top, three equal buttons below; long labels wrap inside */
+.bar { position: fixed; left: 0.6em; right: 0.6em; bottom: 0.6em; z-index: 11; display: flex; flex-direction: column; gap: 0.4em;
+  padding: 0.6em; border-radius: 8px; background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.bartext { color: var(--muted); font-size: .92em; }
+.barbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; }
+.barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
+.toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 0.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
+  background: var(--fg); color: var(--bg); }
+/* messages rise above the selection bar instead of covering it */
+#bar:not([hidden]) ~ #toast { bottom: 7.2em; }
+
+/* ---------- sheets: settings and tips ---------- */
+.sheet { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.35); display: flex;
+  align-items: flex-start; justify-content: center; padding: 1em 0.8em; overflow: auto; }
+.sheetbox { background: var(--menu); color: var(--fg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 0.8em 1em 1em; width: 100%; max-width: 34em; box-sizing: border-box; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.sheethead { display: flex; align-items: center; justify-content: space-between; }
+.sheethead h2 { font-size: 1.15em; margin: 0; }
+.sheethead button { background: transparent; font-size: 1.3em; padding: 0 0.3em; }
+.sheetbox h3 { font-size: 1em; margin: 0.9em 0 0.3em; }
+.sheetbox ul { margin: 0; padding-left: 1.2em; }
+.sheetbox li { margin: 0.25em 0; line-height: 1.4; }
+.opt { display: flex; align-items: center; gap: 0.5em; margin: 0.35em 0; }
+.opt.sub { padding-left: 1.6em; }
+.opt .grow { flex: 1; min-width: 0; }
+.opt input[type=checkbox] { margin: 0; width: 1.05em; height: 1.05em; }
+.opt input[type=color] { width: 2.4em; height: 1.8em; padding: 0.1em; cursor: pointer; }
+.opt .num { min-width: 3em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* air between the frame and the background, so the opacity clearly belongs to the background */
+.sample { color: var(--muted); }
+.samplev { color: var(--fg); background: var(--hover); border-radius: 5px; padding: 0.05em 0.45em; font-variant-numeric: tabular-nums; }
+.samplev.none { color: var(--muted); font-style: italic; }
+
+/* ---------- search results ---------- */
+/* the matching part of a name pulses: darker, bolder, a touch larger; drawn over the text,
+   so nothing around it moves */
+mark.hit { display: inline-block; background: none; color: inherit; transform-origin: center bottom;
+  animation: hitpulse 1s ease-in-out infinite; }
+@keyframes hitpulse {
+  0%, 100% { transform: scale(1); -webkit-text-stroke: 0 currentColor; }
+  50% { transform: scale(1.1); -webkit-text-stroke: 0.45px currentColor; }
+}
+.tab mark.hit { color: var(--fg); }
+/* a tab found inside its page or by its address: a dark frame fades in and out */
+.tab.hitframe::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--fg); border-radius: 5px;
+  pointer-events: none; animation: hitframe 1s ease-in-out infinite; }
+@keyframes hitframe { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  mark.hit { animation: none; -webkit-text-stroke: 0.45px currentColor; }
+  .tab.hitframe::after { animation: none; opacity: 0.6; }
+}
+
+/* ---------- memory alert ---------- */
+/* a number over the limit turns from grey to red and back once a second, a touch larger at the peak */
+.alarm { display: inline-block; transform-origin: center; animation: alarm 1s ease-in-out infinite; }
+@keyframes alarm {
+  0%, 100% { color: var(--muted); transform: scale(1); }
+  50% { color: var(--alarm); transform: scale(1.1); -webkit-text-stroke: 0.4px currentColor; }
+}
+.rowcount .alarm { padding: 0 0.1em; }
+/* on a coloured group header red text would vanish: there the number gets a red pill instead */
+.ghead .alarm { border-radius: 4px; padding: 0 0.2em; animation-name: alarmpill; }
+@keyframes alarmpill {
+  0%, 100% { background: transparent; transform: scale(1); }
+  50% { background: var(--alarm); color: #fff; transform: scale(1.1); }
+}
+#setAlertSample:not(.alarm) { color: var(--muted); }
+.opt input.mb { width: 5em; padding: 0.2em 0.3em; }
+.opt input.txt { padding: 0.25em 0.4em; }
+@media (prefers-reduced-motion: reduce) {
+  .alarm { animation: none; color: var(--alarm); }
+  .ghead .alarm { background: var(--alarm); color: #fff; }
+}
+
+/* ---------- layouts: Compact and Edge to edge (Classic is everything above) ---------- */
+body.lay-compact header, body.lay-edge header { padding: 0.45em 0.4em; }
+body.lay-compact .toolbar, body.lay-edge .toolbar { margin-top: 0.35em; gap: 0.2em; }
+body.lay-compact main { padding: 0.3em 0.25em 5em; }
+body.lay-compact .row { padding: 0.25em 0.3em; }
+body.lay-compact .wbox { margin-bottom: 0.3em; border-radius: 7px; }
+body.lay-compact .whead { padding: 0.4em 0.3em; }
+body.lay-compact .inner { padding: 0.1em; }
+body.lay-compact .gbox { margin: 0.15em 0; border-radius: 7px; }
+body.lay-compact .tab { padding: 0.15em 0.25em 0.15em 1.05em; gap: 0.4em; }
+body.lay-compact .dropstrip { height: 0.4em; }
+
+/* edge to edge: no outer margin; a window is a stripe down its left side and a line under it */
+body.lay-edge main { padding: 0 0 5em; }
+body.lay-edge .row { padding: 0.25em 0.3em; }
+body.lay-edge .wbox, body.lay-edge .wbox.open { margin: 0; border-radius: 0; border-width: 0 0 1px 3px;
+  border-color: var(--line); border-left-color: var(--wline); }
+body.lay-edge .winbox, body.lay-edge .winbox.open { border-left-color: var(--win-frame, var(--wline)); }
+body.lay-edge .wbox > .whead, body.lay-edge .wbox.open > .whead { margin: 0; border-radius: 0; }
+body.lay-edge .whead { padding: 0.4em 0.35em 0.4em 0.2em; }
+body.lay-edge .inner { padding: 0.1em 0; }
+body.lay-edge .secsep { margin: 0.8em 0 0; }
+body.lay-edge .secbox { margin-top: 0; }
+body.lay-edge .tab { padding: 0.15em 0.3em 0.15em 0.95em; gap: 0.4em; border-radius: 0; }
+body.lay-edge .dropstrip { height: 0.4em; }
+/* a group: a stripe of its colour down the left of its tabs, its name in a label of that colour */
+body.lay-edge .gbox, body.lay-edge .gbox.open { margin: 0.1em 0 0.1em 0.3em; border-width: 0 0 0 3px;
+  border-color: var(--gc); border-radius: 0; }
+body.lay-edge .gbox > .ghead, body.lay-edge .gbox.open > .ghead { margin: 0; border-radius: 0;
+  background: transparent !important; color: var(--fg); padding: 0.2em 0.3em 0.2em 0.15em; }
+body.lay-edge .gbox > .ghead:hover { background: var(--hover) !important; filter: none; }
+body.lay-edge .gbox > .inner { border-radius: 0; }
+body.lay-edge .ghead .name { width: fit-content; max-width: 100%; box-sizing: border-box; padding: 0 0.45em;
+  border-radius: 4px; background: var(--gc); color: #fff; }
+body.lay-edge .ghead.dark .name { color: #202124; }
+body.lay-edge .ghead.closed .name { background: transparent; color: var(--muted); padding: 0; }
+body.lay-edge .ghead .chev { color: var(--muted); opacity: 1; }
+body.lay-edge .ghead > .actions { background: var(--hover); }
+body.lay-edge .ghead .alarm { animation-name: alarm; }
+
+/* ---------- the Settings window ---------- */
+body.setpage { background: var(--menu); }
+.setpage .sheetbox { max-width: none; border: 0; border-radius: 0; box-shadow: none; padding: 0.8em 1em 1.6em; }
+.setpage h2.part { font-size: 1.05em; margin: 1.5em 0 0.5em; padding-top: 0.9em; border-top: 1px solid var(--line); }
+/* rows that belong together sit close; sections get room between them */
+.setpage .opt { margin: 0.22em 0; min-height: 1.9em; }
+.setpage h3 { margin: 1.25em 0 0.3em; }
+/* the window's own background and its opacity stand a little apart from its frame and header */
+.setpage .opt.apart { margin-top: 1.1em; }
+.setpage h2.part + .opt, .setpage h2.part + .presets { margin-top: 0.4em; }
+.opt button { flex: none; }
+/* "Same as header" sits on the colour's own row; in a narrow window the right-hand part
+   moves under the name, still lined up on the right */
+.opt.wrap { flex-wrap: wrap; row-gap: 0.15em; }
+.opt.wrap > .grow { flex: 1 0 auto; }
+.opt .tail { display: inline-flex; align-items: center; gap: 0.5em; margin-left: auto; }
+.opt .link { display: inline-flex; align-items: center; gap: 0.3em; color: var(--muted); font-size: .92em; white-space: nowrap; cursor: pointer; }
+.opt .link input { margin: 0; }
+.opt button.step { width: 1.9em; padding: 0.15em 0; font-size: 1.05em; line-height: 1.3; }
+.opt .step + .num, .opt .num + .step { margin-left: -0.2em; }
+.opt #setFontVal, .opt #setLhVal, .opt #setLwVal, .opt #setLhsVal { min-width: 2.8em; text-align: center; color: var(--fg); }
+/* the backup rows: more air between them */
+.setpage .roomy .opt { margin: 0.5em 0; }
+.setpage .roomy .opt.sub + .opt.sub { margin-top: 0.55em; }
+.opt input[type=color]:disabled, .opt button:disabled { opacity: .4; cursor: default; }
+.seg { display: flex; gap: 0.3em; }
+.seg button { flex: 1; }
+.seg button[aria-checked=true], .presets button.on { background: var(--sel); color: var(--accent); font-weight: 600; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; }
+.seedwrap { display: inline-flex; align-items: center; gap: 0.25em; }
+.seedwrap input[type=color] { width: 2em; height: 1.8em; padding: 0.1em; cursor: pointer; }
+/* five style slots: "Slot 1"… on top, light blue when it holds a style and faded while empty;
+   below, save on the left and apply on the right */
+.slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4em; margin: 0.6em 0 0.2em; }
+.slot { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.9em 1.9em;
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.slot.empty { border-style: dashed; }
+.slot.current { border: 2px solid var(--accent); }
+.slot button { display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 0;
+  background: transparent; color: var(--fg); border-top: 1px solid var(--line); }
+.slot button + button { border-left: 1px solid var(--line); }
+.slot button:hover:not(:disabled) { background: var(--hover); filter: none; }
+.slot button:disabled { opacity: .3; cursor: default; }
+.slot svg { width: 1.1em; height: 1.1em; }
+.slotname { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; justify-content: center; font-size: .85em;
+  white-space: nowrap; overflow: hidden; pointer-events: none; }
+.slot.saved .slotname { background: var(--sel); color: var(--accent); font-weight: 600; }
+.slot.empty .slotname { color: var(--muted); opacity: .6; }
+
+/* ---------- the sound view ---------- */
+/* the ♪ button wears the sound colour; it pulses gently, once every two seconds, while any
+   tab's sound differs from the default */
+#soundBtn svg { color: var(--sound, #ff7f50); transform-origin: center; }
+#soundBtn .tlabel { display: none; font-weight: 700; }
+#soundBtn.changed svg, .sndfold.changed svg { animation: notepulse 2s ease-in-out infinite; }
+@keyframes notepulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.22); } }
+body.audioview #soundBtn svg { display: none; }
+body.audioview #soundBtn .tlabel { display: inline; }
+/* the faded sound colour says at a glance that this is the other view */
+body.audioview, body.audioview header { background: linear-gradient(var(--sound-bg), var(--sound-bg)), var(--bg); }
+body.audioview #show, body.audioview #contentBtn { display: none !important; }
+/* with the window filter gone, the buttons go to the right edge */
+body.audioview .toolbar { justify-content: flex-end; }
+/* every button up here is the same height, the A− / A+ height */
+header .toolbar > button, header .sndtools > button, header .toolbar > select { height: 2.15em; box-sizing: border-box; }
+/* back to the tabs: a bigger grey button with a white T */
+body.audioview #soundBtn { background: #80868b; color: #fff; min-width: 2.8em; }
+body.audioview #soundBtn .tlabel { color: #fff; font-size: 1.1em; }
+/* the sound buttons sit on their own row, only in the sound view */
+.sndtools { display: none; gap: 0.3em; margin-top: 0.35em; align-items: center; }
+body.audioview .sndtools { display: flex; }
+.sndtop { flex: 1; min-width: 0; justify-content: center; background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.sndtools .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.sndtools button:disabled { opacity: .4; cursor: default; }
+#sndBypass[aria-pressed=false] { opacity: .55; }
+#sndBypass[aria-pressed=true] { background: var(--sound, #ff7f50); color: #fff; opacity: 1; font-weight: 600; }
+.soundempty { padding: 1.2em 0.5em; text-align: center; }
+
+/* a tab keeps the same place folded or open: the frame and its room are there all the time,
+   only invisible while folded, so opening it moves nothing in its row */
+.sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
+.sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
+/* an open tab: its title stands apart from its settings by a line and a soft shadow */
+.sndbox.open > .sndrow { border-radius: 6px 6px 0 0; border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 3px -2px rgba(0, 0, 0, .18); padding-bottom: 0.45em; }
+body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
+.sndrow { gap: 0.45em; padding: 0.3em 0.35em; }
+.sndrow img { width: 1.1em; height: 1.1em; flex: none; }
+.sndrow .text { flex: 1; min-width: 0; }
+.sndrow .tname { display: block; }
+.sndfold { padding: 0; background: transparent; color: var(--muted); align-self: center; height: auto; }
+.sndfold.note { color: var(--sound, #ff7f50); }
+.chev.note.open svg { transform: none; }
+.sndduck { flex: none; display: inline-flex; color: var(--sound, #ff7f50); }
+.sndduck svg { width: 1.05em; height: 1.05em; }
+/* play/pause: round and outlined, like a player's button */
+.sndplay { flex: none; width: 1.9em; height: 1.9em; padding: 0; border-radius: 50%; border: 1.5px solid currentColor;
+  background: transparent; color: var(--fg); display: inline-flex; align-items: center; justify-content: center; }
+.sndplay svg { width: 0.95em; height: 0.95em; }
+.sndplay.playing { color: var(--sound, #ff7f50); }
+.sndplay:hover { background: var(--hover); filter: none; }
+.sndplay.none { border: 0; }
+/* four corners: the video fills its tab; grey and only while the pointer is on the row, black while on */
+.sndfull { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--muted); border-radius: 5px; visibility: hidden; }
+.sndfull svg { width: 1.05em; height: 1.05em; }
+.sndrow:hover .sndfull:not(.none), .sndfull.on { visibility: visible; }
+.sndfull.on { color: var(--fg); }
+.sndfull:hover { background: var(--hover); filter: none; }
+/* S: solo; lit and pulsing while on */
+.sndsolo { flex: none; width: 1.6em; height: 1.6em; padding: 0; border-radius: 5px; border: 1.5px solid var(--line);
+  background: transparent; color: var(--muted); font-weight: 700; font-size: .85em; }
+.sndsolo.on { background: var(--sound, #ff7f50); border-color: var(--sound, #ff7f50); color: #fff; animation: notepulse 2s ease-in-out infinite; }
+.sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
+.sndx { opacity: .7; }
+.sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
+.sndopt, .sndbypass, .sndducker { margin: 0.35em 0; }
+.sndlabel { min-width: 4.6em; }
+/* a checkbox and its words sit on the same middle line */
+.sndcheck { display: inline-flex; align-items: center; gap: 0.4em; flex: none; }
+.sndcheck input { margin: 0; }
+.sndicon { display: inline-flex; color: var(--sound, #ff7f50); }
+.sndicon svg { width: 1.1em; height: 1.1em; }
+.sndaside { color: var(--muted); font-size: .85em; margin-left: 0.4em; }
+.snddimlabel { margin-left: 0.6em; color: var(--muted); white-space: nowrap; }
+.sndducker input[type=range] { min-width: 4.5em; }
+.sndctl .num.dimval { min-width: 1em; }
+/* thin tracks, filled in the sound colour up to a small round knob */
+.sndrange { -webkit-appearance: none; appearance: none; height: 1.1em; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; }
+.sndrange::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, var(--sound, #ff7f50) var(--p, 0%), var(--line) var(--p, 0%)); }
+.sndrange::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.85em; height: 0.85em; margin-top: calc(1.5px - 0.425em);
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--sound, #ff7f50); box-sizing: border-box; }
+.sndrange:disabled { cursor: default; }
+.sndrange:disabled::-webkit-slider-runnable-track { background: var(--line); }
+.sndrange:disabled::-webkit-slider-thumb { border-color: var(--muted); }
+.sndrange:focus-visible { outline: none; }
+.sndrange:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
+/* the keys Chrome wants pressed, right under the tab's Bypass */
+.sndcall { margin: 0.3em 0 0.4em; padding: 0.5em 0.7em; border-radius: 6px; background: var(--sound-bg, #fff2ec);
+  border: 1px solid var(--sound, #ff7f50); line-height: 1.35; }
+.sndcall strong { display: block; margin-bottom: 0.15em; }
+.sndroute { position: relative; }
+.sndroute.asleep > .opt { opacity: .4; }
+/* sleeping controls: one press on them is the same as unticking Bypass */
+.sndroute.asleep, .sndroute.asleep * { cursor: pointer; }
+/* the bar at the bottom: a message about a tab, and what the control under the pointer does */
+.soundbar { position: fixed; left: 0.6em; right: 0.6em; bottom: 0.6em; z-index: 10; padding: 0.5em 0.7em; border-radius: 8px;
+  background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); font-size: .92em; }
+.soundnotice { display: flex; gap: 0.5em; align-items: flex-start; }
+.soundnotice > span:first-child { flex: 1; }
+.soundnotebtns { display: inline-flex; gap: 0.3em; flex: none; }
+.soundnotebtns button { padding: 0.1em 0.5em; }
+.soundhint { color: var(--muted); }
+.soundhint:empty { display: none; }
+.soundnotice:not([hidden]) + .soundhint:not(:empty) { margin-top: 0.4em; padding-top: 0.4em; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { #soundBtn.changed svg, .sndfold.changed svg, .sndsolo.on { animation: none; } }
+
+/* ---------- closed lists as tabs ---------- */
+.ctstrip { gap: 0.2em; padding: 0.35em; align-items: center; flex-wrap: nowrap; overflow: hidden; cursor: default; }
+.ctstrip:hover { filter: none; }
+/* tabs keep their width until the last step, so the strip can tell when they stop fitting */
+/* the strip is a header like a window's; the picked list is a light tab on it */
+.cttab { flex: none; display: inline-flex; align-items: baseline; white-space: nowrap; overflow: hidden;
+  padding: 0.2em 0.5em; border-radius: 6px; background: transparent; color: var(--fg); font-weight: 500; }
+.cttab { color: inherit; }
+.cttab:hover { filter: none; background: color-mix(in srgb, var(--bg) 45%, transparent); }
+.cttab.on, .cttab.on:hover { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.ctcount { font-variant-numeric: tabular-nums; }
+.ctmore { margin-left: auto; flex: none; }
+/* short of room: the text gets smaller in steps and the tabs closer together; past the
+   smallest size the numbers go, then the names fade at their ends */
+.ctstrip.p1 .cttab { padding: 0.2em 0.4em; }
+.ctstrip.p2 { gap: 0.05em; }
+.ctstrip.p2 .cttab { padding: 0.2em 0.3em; }
+.ctstrip.z1 .cttab { font-size: .96em; }
+.ctstrip.z2 .cttab { font-size: .92em; }
+.ctstrip.z3 .cttab { font-size: .88em; }
+.ctstrip.z4 .cttab { font-size: .84em; padding: 0.2em 0.26em; }
+.ctstrip.z5 .cttab { font-size: .8em; }
+.ctstrip.z6 .cttab { font-size: .76em; }
+.ctstrip.sq2 .ctcount { display: none; }
+.ctstrip.sq3 .cttab { flex: 0 1 auto; min-width: 1.6em; }
+.ctstrip.sq3 .ctname { overflow: hidden; min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent); }
+.sesswin { gap: 0.6em; }
+.sesswin .preview { margin-left: auto; }
+
+/* ---------- auto-reload ---------- */
+/* on the tab: a green reload sign pulsing like the others; with the pointer on the row also the
+   time to the next reload and a green × that stops it */
+.arl { display: inline-flex; align-items: center; gap: 0.25em; flex: none; margin-left: 0.3em; color: var(--reload); }
+.arl .arlx, .arl .arltime { display: none; }
+.tab:hover .arl .arlx, .tab:hover .arl .arltime, .tab:focus-within .arl .arlx, .tab:focus-within .arl .arltime { display: inline-flex; }
+.arlx { color: var(--reload); font-weight: 700; padding: 0 0.2em; }
+.arltime { font-size: .82em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.arlicon { display: inline-flex; }
+.arlicon svg { width: 1em; height: 1em; animation: notepulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .arlicon svg { animation: none; } }
+/* the form */
+.menu.formhost { max-width: calc(100vw - 8px); }
+.arform { padding: 0.5em 0.7em 0.6em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55em; }
+.arhead { font-weight: 600; }
+.artab { color: var(--muted); font-size: .85em; margin-top: -0.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arrow2 { display: flex; align-items: center; gap: 0.5em; }
+.archeck { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; cursor: pointer; }
+.archeck input { margin: 0; }
+.arspread { flex: 1; min-width: 3em; }
+.arpct { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+.arpct.off { color: var(--muted); }
+.arevery { gap: 0.6em; }
+.arlabel { color: var(--muted); }
+.arspin { display: inline-flex; align-items: center; gap: 0.2em; }
+.arcol { display: inline-flex; flex-direction: column; align-items: center; }
+.arform .arstep { width: 2.2em; padding: 0; height: 1.1em; font-size: .7em; line-height: 1; background: transparent; color: var(--muted); }
+.arform .arstep:hover { background: var(--hover); filter: none; color: var(--fg); }
+.arnum { width: 2.2em; text-align: center; padding: 0.15em 0; font-variant-numeric: tabular-nums; font-size: 1.05em; }
+.arunit { color: var(--muted); }
+.arbtns { display: flex; gap: 0.4em; justify-content: flex-end; }
+.argo { background: var(--reload); color: #fff; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .argo { color: #202124; } }

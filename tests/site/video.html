@@ -1,0 +1,24 @@
+<!doctype html><title>Film with sound</title>
+<style>
+  body { font: 14px sans-serif; }
+  /* a box with a transform around the player, as many sites have: it must not trap the full-tab player */
+  .wrap { transform: translateZ(0); width: 500px; margin: 40px; }
+  .player { position: relative; width: 320px; height: 180px; }
+  .player video { width: 100%; height: 100%; display: block; background: #000; }
+  .ctl { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: rgba(0, 0, 0, .5); }
+</style>
+<div class="wrap">
+  <div class="player"><video id="v" muted playsinline></video><div class="ctl" id="ctl"></div></div>
+  <p>A page with a small video player, for the Full tab button.</p>
+</div>
+<script>
+// a moving picture drawn here, so the test needs no video file
+const c = document.createElement('canvas');
+c.width = 320; c.height = 180;
+const g = c.getContext('2d');
+let i = 0;
+setInterval(() => { g.fillStyle = `hsl(${i++ % 360}, 60%, 50%)`; g.fillRect(0, 0, 320, 180); }, 50);
+const v = document.getElementById('v');
+v.srcObject = c.captureStream(20);
+v.play().catch(() => {});
+</script>

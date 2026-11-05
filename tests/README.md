@@ -1,0 +1,50 @@
+# Tests
+
+Browser tests for Tab Group Window Manager. Each one starts a real Chromium with the extension
+loaded from the folder above, opens a few test pages from `site/`, opens the side panel as a page
+and works it with the mouse, the way a person would. Every check prints PASS or FAIL.
+
+## First time
+
+You need Node.js 18 or newer. In this `tests` folder:
+
+```
+npm install
+npx playwright install chromium
+```
+
+## Running
+
+```
+npm test
+```
+
+This runs every `*.test.mjs` file one after another and prints a total at the end.
+One file on its own: `node memory-alert.test.mjs`.
+
+Screenshots for looking at by eye are saved in `tests/output`.
+
+## Files
+
+| File | What it checks |
+| --- | --- |
+| `drag-and-layout.test.mjs` | Nesting and un-nesting groups by drag and drop, moving groups to the bottom, tab and window order, long names, window frames, the first Settings |
+| `search-and-settings.test.mjs` | Search highlighting, the counter sample, panel and window colours, group tint |
+| `memory-alert.test.mjs` | The memory alert: the setting and its sample, a heavy tab, its group, the group around it and the window pulsing, the limit field |
+| `look.test.mjs` | Counters order, centred arrows, folding animation, fading names, the three layouts, header / frame / buttons / group colours, style slots, line height, condensed letters and text size, Chrome styles |
+| `closed-and-windows.test.mjs` | Closed tabs and empty closed sections; a whole window dropped into a group, at a spot inside a group, between tabs and onto another window |
+| `export.test.mjs` | Export of everything, one window and one group; import back into Closed windows and Closed groups; an open menu keeping clicks off the list |
+| `sound.test.mjs` | The sound view: which tabs it lists (a stuck page open does not hold it up), play/pause, Solo, ×, Bypass on by default, hints, the ducker, Bypass all, Default, search, the way back |
+| `sessions-and-backup.test.mjs` | Backup thinning rules and fingerprint, closed lists as tabs, a big text size, a reopened window recognised, the last session after a Chrome restart |
+| `search-history-and-settings.test.mjs` | Recent searches (a click beside the list only closes it), the go-to dot on folded windows and groups, the speaker left of a playing tab's icon, the Settings sections and rows, the Settings window glued to the panel |
+| `video-and-reload.test.mjs` | Full tab (a video stretched over its own tab, back with the button or Esc), a sound tab's row staying put when it opens, Auto-reload: the form, the green mark and its time, the × that stops it, the random timing rule |
+| `lib.mjs` | Shared setup: test page server, Chromium with the extension, the Settings page, PASS and FAIL |
+| `site/` | The test pages. `heavy.html` holds about 160 MB of script memory, `media.html` plays a quiet tone (`?paused` stops it after a moment), `stuck.html?stuck` keeps its page busy for a minute, `video.html` plays a small video drawn on the page |
+
+Capturing a tab's sound (Bypass off) needs a real click on the extension and a permission
+prompt, which a test browser cannot give, so that part is checked by hand.
+
+## Before publishing to the Chrome Web Store
+
+Chrome ignores this folder when the extension runs. For the store upload, zip the extension
+without `tests`.

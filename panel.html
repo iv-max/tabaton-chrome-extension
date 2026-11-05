@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Group Window Manager</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="searchrow">
+      <svg class="sicon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+      <button id="contentBtn" class="content" aria-pressed="false" title="Also search the text inside open pages">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="contentLabel">Content</span>
+      </button>
+    </div>
+    <div class="toolbar">
+      <select id="show" aria-label="What to show">
+        <option value="all">Everywhere</option>
+        <option value="current">This window</option>
+        <option value="closed">Closed only</option>
+      </select>
+      <button id="expandBtn" class="ico" title="Expand all" aria-label="Expand all">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 5 4.5h6zM8 14.5l-3-3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="collapseBtn" class="ico" title="Collapse all" aria-label="Collapse all">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 6.5 5 3.5h6zM8 9.5l-3 3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="zoomOut" class="ico" aria-label="Smaller" title="Smaller">A−</button>
+      <button id="zoomIn" class="ico" aria-label="Larger" title="Larger">A+</button>
+      <button id="perfBtn" class="ico" aria-pressed="false" aria-label="Fast mode: every 5 s, with CPU" title="Fast mode: every 5 s, with CPU">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 11l2.6-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="1.1" fill="currentColor"/></svg>
+      </button>
+      <button id="soundBtn" class="ico" aria-pressed="false" aria-label="Sound view" title="Sound: tabs that play, or hold paused audio or video">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="4.4" cy="12.4" rx="2" ry="1.6" fill="currentColor"/><ellipse cx="11.4" cy="10.8" rx="2" ry="1.6" fill="currentColor"/></svg>
+        <span class="tlabel">T</span>
+      </button>
+      <button id="moreBtn" class="ico" aria-label="More actions" title="More actions">⋯</button>
+    </div>
+    <!-- the sound view's own buttons, on a row of their own -->
+    <div class="sndtools">
+      <button id="sndDefault" class="sndtop" type="button" title="Every tab back to normal">Default</button>
+      <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" title="Bypass all: every tab straight to the system">Bypass</button>
+      <button id="sndDuckOff" class="ico" type="button" title="Remove every ducker" aria-label="Remove every ducker">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/><circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/><path d="M2 2l12 12" stroke="var(--btn-bg, var(--btn))" stroke-width="3.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button id="sndSoloOff" class="ico" type="button" title="Take every S off" aria-label="Take every S off">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.3" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">S</text><path d="M2.5 2.5l11 11" stroke="var(--btn-bg, var(--btn))" stroke-width="3.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="sysline" class="sysline" hidden></div>
+  </header>
+  <main>
+    <div id="list"></div>
+    <div id="stats" class="stats"></div>
+  </main>
+  <div id="soundBar" class="soundbar" hidden>
+    <div class="soundnotice" hidden>
+      <span id="soundNote"></span>
+      <span class="soundnotebtns"><button id="soundGo" type="button" hidden>Go to tab</button><button id="soundNoteClose" type="button" aria-label="Hide this message">×</button></span>
+    </div>
+    <div id="soundHint" class="soundhint"></div>
+  </div>
+  <div id="bar" class="bar" hidden>
+    <div id="barText" class="bartext"></div>
+    <div class="barbtns">
+      <button id="barGroup">Add to new group</button>
+      <button id="barClose">Close</button>
+      <button id="barClear">Clear selection</button>
+    </div>
+  </div>
+  <div id="menu" class="menu" role="menu" hidden></div>
+  <div id="menu2" class="menu" role="menu" hidden></div>
+  <div id="tips" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tipsTitle" hidden>
+    <div class="sheetbox">
+      <div class="sheethead"><h2 id="tipsTitle">Tips</h2><button id="tipsClose" aria-label="Close tips">×</button></div>
+      <h3>Order and moving</h3>
+      <ul>
+        <li>Windows, groups and tabs follow the same order as Chrome.</li>
+        <li>Drag a group onto the top or bottom of another group to move it there.</li>
+        <li>Drag a group onto the middle of another group, or onto its open tab list, to nest it inside. Drop it on the gap under a group, or on a window header, to take it out again.</li>
+        <li>Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window.</li>
+        <li>Drag a whole window by its header: onto another window's header or a group's header to merge everything into it, or between rows to put its tabs and groups right there. Dropped inside a group, its own groups land nested in that group.</li>
+        <li>Cmd or Ctrl and click selects several tabs, Shift and click selects a range.</li>
+      </ul>
+      <h3>Menus and buttons</h3>
+      <ul>
+        <li>Right click any window, group or tab for its menu. The group menu starts with its name and colour. While a menu is open, a click anywhere else only closes it.</li>
+        <li>Export everything to file (⋯ menu) saves all windows, groups and closed tabs. A window's or a group's own menu exports just that one. Import puts windows back under Recently closed › Windows, ready to restore, and groups under Recently closed › Groups.</li>
+        <li>Hover a row to see its buttons: sleep, duplicate, reload, close.</li>
+        <li>The moon puts tabs to sleep, so they stop using memory until opened.</li>
+      </ul>
+      <h3>Recently closed</h3>
+      <ul>
+        <li>Under the line, Recently closed holds windows, groups, tabs and sessions. Sessions: the windows that were open when Chrome last closed, to bring back in one go. Windows Chrome reopens by itself are recognised and do not show up a second time.</li>
+        <li>Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs.</li>
+        <li>Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead.</li>
+        <li>Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list.</li>
+        <li>A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab.</li>
+      </ul>
+      <h3>Memory and CPU</h3>
+      <ul>
+        <li>Counters read tabs, groups, memory: 16t/2g/0.3G. G is memory in gigabytes: 0.1G is about 100 MB, refreshed every 30 seconds. Settings, in the ⋯ menu, choose which counters to show.</li>
+        <li>The speedometer turns on fast mode: readings every 5 seconds, with CPU as a share of the whole processor.</li>
+        <li>A tab's memory counts its scripts, pictures, video and the page itself. Tabs you have not looked at for a while are checked every few minutes, sleeping tabs not at all, so 100 tabs cost the computer next to nothing.</li>
+        <li>With the memory alert on, a tab over the limit pulses red, and so do its group and window, so the heavy tab is easy to track down.</li>
+      </ul>
+      <h3>Sound (♪)</h3>
+      <ul>
+        <li>♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. T takes you back. The note pulses while some tab's sound differs from normal.</li>
+        <li>Bypass, on by default, sends a tab's sound straight to your system with no delay. Untick it to set Volume, Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt+Shift+S, or right-click the page).</li>
+        <li>Ducker: while that tab plays, the others get quieter, down to "Dim others to" (9 barely, 0 silent). It works on Bypass too.</li>
+        <li>The four corners left of play (they show while the pointer is on the row) stretch the video over its own tab, edge to edge. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
+        <li>S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again.</li>
+        <li>The second row: Default puts every tab back to normal, Bypass sends them all straight to the system, the crossed duck removes all duckers, the crossed S takes every S off. Double-click Volume, Balance or Device to reset it.</li>
+      </ul>
+      <h3>Backup</h3>
+      <ul>
+        <li>Settings › Automatic backup saves the same file as "Export everything" into a folder in Downloads every few minutes, only when something changed, and keeps fewer files for older days.</li>
+      </ul>
+      <h3>Look</h3>
+      <ul>
+        <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
+        <li>Styles: Default, Chrome default (follows light and dark mode) and Chrome current (the same look in a colour you pick). Below them, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
+        <li>Styles › Text: font size, line height (lines closer or further apart), letter width (narrower letters fit more of a long name) and letter height (flatter letters).</li>
+      </ul>
+      <h3>Search and size</h3>
+      <ul>
+        <li>The Content button also searches the text inside open pages.</li>
+        <li>Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed. Hover the green sign on the tab for the time left; its × stops it.</li>
+        <li>Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it.</li>
+        <li>In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame.</li>
+        <li>A− and A+, or Cmd with + and −, change the text size of this panel.</li>
+      </ul>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <!-- one scope shared by plain scripts, loaded in this order; main.js starts everything -->
+  <script src="js/core.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/fold.js"></script>
+  <script src="js/closed.js"></script>
+  <script src="js/drag.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/perf.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/autoreload.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

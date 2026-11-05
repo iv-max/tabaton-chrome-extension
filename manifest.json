@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Group Window Manager",
+  "version": "1.33",
+  "description": "Windows, tab groups, nested groups and tabs in one side panel: drag between windows, rename tabs, reopen closed windows.",
+  "minimum_chrome_version": "137",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "sidePanel",
+    "favicon",
+    "bookmarks",
+    "scripting",
+    "browsingData",
+    "system.cpu",
+    "system.memory",
+    "alarms",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Tab Group Window Manager"
+  },
+  "optional_permissions": [
+    "tabCapture",
+    "offscreen",
+    "downloads",
+    "downloads.ui"
+  ],
+  "commands": {
+    "route-sound": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Send this tab's sound through the panel (volume, balance, output device)"
+    }
+  }
+}

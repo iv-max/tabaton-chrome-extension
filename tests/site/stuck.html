@@ -1,0 +1,6 @@
+<!doctype html><title>Stuck page</title><body><h1>stuck</h1>
+<p>A page whose scripts keep it busy for a minute, as a heavy site sometimes does: the panel must not wait for it.</p>
+<script>
+// opened with ?stuck the page locks itself up a moment after loading
+if (location.search.includes('stuck')) setTimeout(() => { const end = Date.now() + 60000; while (Date.now() < end); }, 500);
+</script>
