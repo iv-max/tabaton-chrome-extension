@@ -26,10 +26,10 @@ async function openSettingsWindow() {
   }
   const cur = await chrome.windows.getCurrent();
   await notePanelBox();
-  const { settingsWidth } = await chrome.storage.local.get('settingsWidth');
-  // between the panel's width and one and a half of it
+  const { settingsW } = await chrome.storage.local.get('settingsW');
+  // as wide as the panel, unless you made it wider (up to one and a half of it)
   const pw = window.innerWidth;
-  const width = Math.min(Math.round(pw * 1.5), Math.max(pw, settingsWidth || Math.round(420 * Math.max(1, ui.zoom / ZOOM_DEFAULT))));
+  const width = Math.min(Math.round(pw * 1.5), Math.max(pw, settingsW || pw));
   const height = Math.min(window.innerHeight, cur.height || window.innerHeight);
   // the side panel sits at the right edge of the browser window and runs to its bottom; Settings
   // stand 5 px left of it; a window too near the screen's edge for that gets Settings at the edge
@@ -58,7 +58,10 @@ function applyWindowStyle() {
   root.setProperty('--panel-tint', c.panelAlpha ? fade(c.panelBg, c.panelAlpha / 100) : 'transparent');
   const sc = /^#[0-9a-f]{6}$/i.test(settings.soundColor || '') ? settings.soundColor : DEFAULT_SETTINGS.soundColor;
   root.setProperty('--sound', sc);
-  set('--bm-bg', /^#[0-9a-f]{6}$/i.test(settings.bmBg || '') ? settings.bmBg : '');
+  // bookmarks: their own colour (or the theme's faint warm grey) at the opacity chosen
+  const bmA = Number.isFinite(Number(settings.bmAlpha)) ? Math.min(100, Math.max(0, Number(settings.bmAlpha))) : 100;
+  root.setProperty('--bm-bg', /^#[0-9a-f]{6}$/i.test(settings.bmBg || '') ? fade(settings.bmBg, bmA / 100)
+    : bmA === 100 ? 'var(--bm-base)' : `color-mix(in srgb, var(--bm-base) ${bmA}%, transparent)`);
   root.setProperty('--sound-bg', fade(sc, 0.14));
   root.setProperty('--lh', String(Math.round(lineSpacing(settings) * 1000) / 1000));
   const lw = letterWidthOf(settings), lhs = letterHeightOf(settings);

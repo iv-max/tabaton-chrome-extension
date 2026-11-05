@@ -62,17 +62,19 @@ $('collapseBtn').onclick = () => run(async () => {
 $('zoomIn').onclick = () => setZoom(ui.zoom + 1);
 $('zoomOut').onclick = () => setZoom(ui.zoom - 1);
 $('barGroup').onclick = () => run(async () => {
+  if (ui.bookmarks) { await openBookmarks(bmPicked().map((id) => bmFind(id)).filter(Boolean).map((n) => n.url), false); return; }
   if (!sel.size) { note('No tabs selected.'); return; }
   await groupTabs([...sel]);
 });
 $('barClose').onclick = () => run(async () => {
+  if (ui.bookmarks) { await deleteBookmarks(bmPicked().length ? bmPicked() : [...bm.sel]); return; }
   const ids = [...sel];
   if (!ids.length) { note('No tabs selected.'); return; }
   if (!confirm('Delete ' + ids.length + ' selected tabs?')) return;
   sel.clear();
   await chrome.tabs.remove(ids);
 });
-$('barClear').onclick = () => { sel.clear(); render(); };
+$('barClear').onclick = () => { (ui.bookmarks ? bm.sel : sel).clear(); render(); };
 
 let rt = null;
 let needSnapshot = false;
@@ -123,7 +125,7 @@ function redrawSoon() {
   }, 30);
 }
 chrome.storage.onChanged.addListener((changes, area) => {
-  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsWidth', 'installedAt', 'autoReloadLast'] : ['audio', 'tabCache', 'startedAt'];
+  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsW', 'installedAt', 'autoReloadLast'] : ['audio', 'tabCache', 'startedAt'];
   if (area === 'session' && changes.audio) soundStateChanged(changes.audio.newValue);
   if (changes.settings && area === 'local') {
     const was = measuring();

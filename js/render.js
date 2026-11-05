@@ -62,8 +62,12 @@ function render() {
   paintSoundBtn();
   paintSoundBar();
 
-  $('bar').hidden = sel.size === 0;
-  $('barText').textContent = sel.size + (sel.size === 1 ? ' tab' : ' tabs');
+  // the bar for what is picked: tabs, or in the bookmarks view the bookmarks
+  const picked = ui.bookmarks ? bm.sel.size : sel.size;
+  $('bar').hidden = picked === 0;
+  $('barText').textContent = picked + (ui.bookmarks ? (picked === 1 ? ' bookmark' : ' bookmarks') : (picked === 1 ? ' tab' : ' tabs'));
+  $('barGroup').textContent = ui.bookmarks ? 'Open' : 'Add to new group';
+  $('barClose').textContent = ui.bookmarks ? 'Delete' : 'Close';
 }
 
 // a plain heading between search results

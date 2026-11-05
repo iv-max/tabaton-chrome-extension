@@ -31,10 +31,13 @@
       <button id="zoomIn" class="ico" aria-label="Larger" title="Larger">A+</button>
       <button id="bmBtn" class="ico" aria-pressed="false" aria-label="Bookmarks" title="Bookmarks: Chrome's own, to open from here">
         <span class="blabel">B</span>
+        <!-- in the bookmarks view: the Tabaton T, back to all tabs -->
+        <svg class="tlogo" viewBox="1.7 2 12.6 12.6" aria-hidden="true"><path d="M2.2 7.2C3 7.2 3.4 6.8 3.4 6.1V4.6C3.4 3.6 4 3 5 3h6c1 0 1.6.6 1.6 1.6v1.5c0 .7.4 1.1 1.2 1.1z" fill="currentColor"/><path d="M7.3 7.2h1.4l.2 3.4H7.1z" fill="currentColor"/><circle cx="8" cy="11.8" r="1.8" fill="currentColor"/></svg>
       </button>
       <button id="soundBtn" class="ico" aria-pressed="false" aria-label="Sound view" title="Sound: tabs that play, or hold paused audio or video">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="4.4" cy="12.4" rx="2" ry="1.6" fill="currentColor"/><ellipse cx="11.4" cy="10.8" rx="2" ry="1.6" fill="currentColor"/></svg>
-        <span class="tlabel">T</span>
+        <svg class="notesvg" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="4.4" cy="12.4" rx="2" ry="1.6" fill="currentColor"/><ellipse cx="11.4" cy="10.8" rx="2" ry="1.6" fill="currentColor"/></svg>
+        <!-- in the sound view: the Tabaton T, back to all tabs -->
+        <svg class="tlogo tlabel" viewBox="1.7 2 12.6 12.6" aria-hidden="true"><path d="M2.2 7.2C3 7.2 3.4 6.8 3.4 6.1V4.6C3.4 3.6 4 3 5 3h6c1 0 1.6.6 1.6 1.6v1.5c0 .7.4 1.1 1.2 1.1z" fill="currentColor"/><path d="M7.3 7.2h1.4l.2 3.4H7.1z" fill="currentColor"/><circle cx="8" cy="11.8" r="1.8" fill="currentColor"/></svg>
       </button>
       <button id="moreBtn" class="ico" aria-label="More actions" title="More actions">⋯</button>
     </div>
@@ -44,10 +47,10 @@
       <button id="sndDefault" class="sndtop" type="button" title="Every tab back to normal">Default</button>
       <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" title="Bypass all: every tab straight to the system">Bypass</button>
       <button id="sndDuckOff" class="ico" type="button" title="Remove every ducker" aria-label="Remove every ducker">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/><circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/><path d="M2 2l12 12" stroke="var(--btn-bg, var(--btn))" stroke-width="3.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/><circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/><path d="M2 2l12 12" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
       <button id="sndSoloOff" class="ico" type="button" title="Take every S off" aria-label="Take every S off">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.3" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">S</text><path d="M2.5 2.5l11 11" stroke="var(--btn-bg, var(--btn))" stroke-width="3.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.3" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">S</text><path d="M2.5 2.5l11 11" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
     </div>
   </header>
@@ -115,9 +118,9 @@
       </ul>
       <h3>Sound (♪)</h3>
       <ul>
-        <li>♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. T takes you back. The note pulses while some tab's sound differs from normal.</li>
+        <li>♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal.</li>
         <li>A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left (Settings › Sound menu › Show time always keeps it in sight).</li>
-        <li>Open a tab (its arrow) for its player: previous, back 10 seconds, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it.</li>
+        <li>Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it.</li>
         <li>Volume works on Bypass too: it sets the player's own volume, so the site's own slider moves with it.</li>
         <li>Bypass, on by default, sends a tab's sound straight to your system with no delay. Untick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt+Shift+S, or right-click the page).</li>
         <li>Ducker: while that tab plays, the others get quieter, down to "Dim others to" (9 barely, 0 silent). It works on Bypass too.</li>
@@ -134,7 +137,8 @@
         <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
         <li>Styles: Default, Chrome default (follows light and dark mode) and Chrome current (the same look in a colour you pick). Below them, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
         <li>Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them).</li>
-        <li>B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Panel style › Bookmarks background). A click opens one in this window; search looks through them.</li>
+        <li>B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks). A click opens one in this window; search looks through them. The Tabaton T in its place takes you back.</li>
+        <li>Bookmarks and folders can be dragged: between rows to move them there, onto the middle of a folder to put them inside. Hold over a folded folder and it opens. Cmd or Ctrl and click picks several bookmarks, Shift and click a range; they move, open or go together. The trash can on a row deletes it, with Undo for a few seconds.</li>
       </ul>
       <h3>Search and size</h3>
       <ul>

@@ -1,9 +1,11 @@
 // The bookmarks view (B): Chrome's own bookmarks, nothing kept here. Its top folders (Bookmarks
 // bar, Other bookmarks…) look like windows, folders inside fold like groups, and bookmarks sit
-// on their own faint warm background (Settings › Bookmarks background) so they never pass for
-// open tabs. A click opens one; search looks through titles and addresses.
+// on their own faint warm background (Settings › Bookmarks) so they never pass for open tabs.
+// A click opens one; search looks through titles and addresses. Bookmarks and folders can be
+// dragged to another place or into a folder, a bookmark or a folder under the pointer shows a
+// trash can, and Cmd or Ctrl and click (Shift for a range) picks several to move, open or delete.
 
-const bm = { tree: null, open: new Set(), loaded: false, timer: 0 };
+const bm = { tree: null, open: new Set(), loaded: false, timer: 0, sel: new Set(), last: null, order: [] };
 
 const ICON_FOLDER = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 4.2c0-.7.5-1.2 1.2-1.2h3l1.4 1.5h5.6c.7 0 1.2.5 1.2 1.2v6.1c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2z" ' +
   'fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
@@ -14,6 +16,11 @@ async function loadBookmarks() {
     bm.tree = root;
     if (!bm.loaded) for (const top of root.children || []) bm.open.add(top.id);
     bm.loaded = true;
+    // picked bookmarks that are gone (deleted here or anywhere) are no longer picked
+    const alive = new Set();
+    const walk = (n) => { for (const c of n.children || []) { if (c.url) alive.add(c.id); else walk(c); } };
+    walk(root);
+    for (const id of [...bm.sel]) if (!alive.has(id)) bm.sel.delete(id);
   } catch (e) { bm.tree = null; }
 }
 
@@ -23,20 +30,27 @@ function setBookmarksView(on) {
   document.body.classList.toggle('bmview', on);
   $('bmBtn').setAttribute('aria-pressed', String(on));
   $('bmBtn').title = on ? 'Back to all tabs' : "Bookmarks: Chrome's own, to open from here";
+  $('bmBtn').setAttribute('aria-label', on ? 'Back to all tabs' : 'Bookmarks');
   if (on) loadBookmarks().then(render); else render();
 }
 
 const bmCount = (n) => (n.children || []).reduce((sum, c) => sum + (c.url ? 1 : bmCount(c)), 0);
+// Chrome's own top folders, and bookmarks an administrator put there, stay where they are
+const bmFixed = (n) => !n || !n.parentId || n.parentId === '0' || !!n.unmodifiable;
 
 function renderBookmarksView() {
+  bm.order = [];
   if (!bm.tree) return [el('div', 'empty', bm.loaded ? 'No bookmarks.' : 'Reading your bookmarks…')];
   if (ui.query) return renderBookmarkHits();
-  const tops = (bm.tree.children || []).filter((t) => (t.children || []).length);
+  // an empty Bookmarks bar or Other bookmarks still shows, to drop into; an empty Mobile one does not
+  const keep = (t) => (t.children || []).length || (t.folderType ? ['bookmarks-bar', 'other'].includes(t.folderType) : ['1', '2'].includes(t.id));
+  const tops = (bm.tree.children || []).filter(keep);
   if (!tops.length) return [el('div', 'empty', 'No bookmarks.')];
   return tops.map((top) => {
     const open = bm.open.has(top.id);
     const box = el('div', 'wbox bmbox' + (open ? ' open' : ''));
     box.dataset.fold = 'bm:' + top.id;
+    box.dataset.bfid = top.id;
     const head = el('div', 'row whead');
     head.tabIndex = 0;
     head.setAttribute('aria-expanded', String(open));
@@ -44,10 +58,23 @@ function renderBookmarksView() {
     const toggle = () => { open ? bm.open.delete(top.id) : bm.open.add(top.id); render(); };
     head.onclick = toggle;
     head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+    head.oncontextmenu = (e) => openMenu(e, [
+      ['New folder here', () => newBookmarkFolder(top)],
+      ['Open all ' + bmCount(top) + ' here', () => openBookmarks(bmLinks(top), false)]
+    ]);
+    // a top folder takes what is dropped on it at its end; folded, it opens after a moment
+    bmDropTarget(head, {
+      zones: () => (top.unmodifiable ? null : 'into'),
+      folder: top,
+      onDrop: (ids) => moveBookmarks(ids, top.id),
+      unfold: () => !bm.open.has(top.id),
+      unfoldNow: () => { bm.open.add(top.id); render(); }
+    });
     box.append(head);
     if (open) {
       const inner = el('div', 'inner');
       inner.append(...(top.children || []).map(bmNode));
+      if (!(top.children || []).length) inner.append(el('div', 'empty small', 'Empty'));
       box.append(inner);
     }
     return box;
@@ -62,19 +89,37 @@ function bmFolder(n) {
   const open = bm.open.has(n.id);
   const box = el('div', 'bmfolder' + (open ? ' open' : ''));
   box.dataset.fold = 'bm:' + n.id;
+  box.dataset.bfid = n.id;
   const row = el('div', 'row bmfrow');
   row.tabIndex = 0;
   row.setAttribute('aria-expanded', String(open));
   const icon = el('span', 'bmficon');
   icon.innerHTML = ICON_FOLDER;
   row.append(chevron(open), icon, highlighted('name', n.title || '(no name)'), el('span', 'rowcount', String(bmCount(n))));
+  if (!bmFixed(n)) row.append(bmActs('Delete folder', () => deleteBookmarks([n.id])));
   const toggle = () => { open ? bm.open.delete(n.id) : bm.open.add(n.id); render(); };
   row.onclick = toggle;
   row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   row.oncontextmenu = (e) => openMenu(e, [
     ['Open all ' + bmCount(n) + ' here', () => openBookmarks(bmLinks(n), false)],
-    ['Open all in a new window', () => openBookmarks(bmLinks(n), true)]
+    ['Open all in a new window', () => openBookmarks(bmLinks(n), true)],
+    null,
+    ['New folder inside', () => newBookmarkFolder(n)],
+    ...(bmFixed(n) ? [] : [['Delete folder', () => deleteBookmarks([n.id]), null, 'trash']])
   ]);
+  if (!bmFixed(n)) bmDrag(row, n, true);
+  // on its top edge: in front of it; in the middle: inside it, at the end; on the bottom edge of a
+  // folded folder: after it (an open one shows its first bookmark there, so it means inside)
+  bmDropTarget(row, {
+    zones: () => (n.unmodifiable ? null : open ? 'top-into' : 'edges'),
+    folder: n,
+    parent: n.parentId,
+    block: box,
+    onDrop: (ids, zone) => (zone === 'into' ? moveBookmarks(ids, n.id)
+      : moveBookmarks(ids, n.parentId, zone === 'before' ? n.index : n.index + 1)),
+    unfold: () => !bm.open.has(n.id),
+    unfoldNow: () => { bm.open.add(n.id); render(); }
+  });
   box.append(row);
   if (open) {
     const inner = el('div', 'inner');
@@ -87,29 +132,238 @@ function bmFolder(n) {
 
 const bmLinks = (n) => (n.children || []).flatMap((c) => (c.url ? [c.url] : bmLinks(c)));
 
+// path: the folder it is in, given only in search results (where rows are not moved about)
 function bmRow(n, path) {
-  const row = el('div', 'tab bmrow');
+  const row = el('div', 'tab bmrow' + (bm.sel.has(n.id) ? ' selected' : ''));
+  row.dataset.bid = n.id;
   row.title = (n.title || '') + '\n' + n.url;
+  bm.order.push(n.id);
   const img = el('img');
   img.src = favicon(n.url);
   img.alt = '';
   img.loading = 'lazy';
   row.append(img, highlighted('tname', n.title || n.url));
   if (path) row.append(el('span', 'bmpath', path));
-  row.onclick = (e) => run(() => openBookmark(n.url, e.ctrlKey || e.metaKey));
+  const found = path !== undefined;
+  if (!n.unmodifiable) row.append(bmActs('Delete bookmark', () => deleteBookmarks([n.id])));
+  row.onclick = (e) => bmClick(e, n);
   row.onauxclick = (e) => { if (e.button === 1) run(() => openBookmark(n.url, true)); };
-  row.oncontextmenu = (e) => openMenu(e, [
+  row.oncontextmenu = (e) => openMenu(e, bmMenu(n));
+  if (!found && !n.unmodifiable) {
+    bmDrag(row, n, false);
+    bmDropTarget(row, {
+      zones: () => 'split',
+      parent: n.parentId,
+      onDrop: (ids, zone) => moveBookmarks(ids, n.parentId, zone === 'before' ? n.index : n.index + 1)
+    });
+  }
+  return row;
+}
+
+// the trash can that shows on a row under the pointer (in the place of the count on a folder)
+function bmActs(title, fn) {
+  const acts = el('span', 'tabacts');
+  acts.append(iconBtn('trash', title, fn));
+  return acts;
+}
+
+// a click opens the bookmark; Cmd or Ctrl picks it, Shift picks a range, as with tabs
+function bmClick(e, n) {
+  if (e.ctrlKey || e.metaKey) {
+    bm.sel.has(n.id) ? bm.sel.delete(n.id) : bm.sel.add(n.id);
+    bm.last = n.id;
+    render();
+    return;
+  }
+  if (e.shiftKey) {
+    const a = bm.order.indexOf(bm.last);
+    const b = bm.order.indexOf(n.id);
+    if (a >= 0 && b >= 0) for (let i = Math.min(a, b); i <= Math.max(a, b); i++) bm.sel.add(bm.order[i]);
+    else bm.sel.add(n.id);
+    bm.last = n.id;
+    render();
+    return;
+  }
+  if (bm.sel.size) { bm.sel.clear(); render(); }
+  run(() => openBookmark(n.url, false));
+}
+
+// the picked bookmarks, in the order they are shown
+const bmPicked = () => bm.order.filter((id) => bm.sel.has(id));
+
+function bmMenu(n) {
+  const many = bm.sel.has(n.id) && bm.sel.size > 1;
+  if (many) {
+    const ids = bmPicked();
+    const urls = ids.map((id) => bmFind(id)).filter(Boolean).map((b) => b.url);
+    return [
+      [`Open ${ids.length} here`, () => openBookmarks(urls, false)],
+      [`Open ${ids.length} in a new window`, () => openBookmarks(urls, true)],
+      null,
+      [`Delete ${ids.length} bookmarks`, () => deleteBookmarks(ids), null, 'trash']
+    ];
+  }
+  return [
     ['Open', () => openBookmark(n.url, false)],
     ['Open in the background', () => openBookmark(n.url, true)],
     ['Open in a new window', () => chrome.windows.create({ url: n.url })],
     null,
     ['Copy link', () => navigator.clipboard.writeText(n.url)],
-    ['Delete bookmark', async () => {
-      if (!confirm(`Delete the bookmark "${n.title || n.url}"?\n\nIt is removed from Chrome's bookmarks.`)) return;
-      await chrome.bookmarks.remove(n.id);
-    }, null, 'trash']
-  ]);
-  return row;
+    ...(n.unmodifiable ? [] : [['Delete bookmark', () => deleteBookmarks([n.id]), null, 'trash']])
+  ];
+}
+
+function bmFind(id, node = bm.tree) {
+  if (!node) return null;
+  if (node.id === id) return node;
+  for (const c of node.children || []) { const f = bmFind(id, c); if (f) return f; }
+  return null;
+}
+// is `id` the folder `anc` itself, or somewhere inside it?
+function bmInside(id, anc) {
+  for (let n = bmFind(id); n; n = n.parentId ? bmFind(n.parentId) : null) if (n.id === anc) return true;
+  return false;
+}
+
+// ---- moving: a bookmark (or the picked ones) or a folder, dragged like a tab or a group ----
+
+function bmDrag(row, n, isFolder) {
+  row.draggable = true;
+  row.addEventListener('dragstart', (e) => {
+    e.stopPropagation();
+    const ids = !isFolder && bm.sel.has(n.id) && bm.sel.size > 1 ? bmPicked() : [n.id];
+    e.dataTransfer.setData('text/bm-ids', JSON.stringify(ids));
+    // dropped outside the panel (the tab strip, the address bar) they open there, as from Chrome's bar
+    if (!isFolder) {
+      const urls = ids.map((id) => bmFind(id)).filter(Boolean).map((b) => b.url);
+      e.dataTransfer.setData('text/uri-list', urls.join('\r\n'));
+      e.dataTransfer.setData('text/plain', urls.join('\n'));
+    }
+    startDrag(e, { bm: ids });
+    // a folder travels with the soft green hint, like a group; bookmarks with the blue one, like tabs
+    document.body.classList.toggle('dragsoft', isFolder);
+  });
+}
+
+// where a bookmark drag can land: a line before or after a row, or a frame around a folder that
+// takes it in; held over a folded folder, it opens after a moment, as windows and groups do
+function bmDropTarget(node, cfg) {
+  let zone = null;
+  let framed = null;
+  const clear = () => { if (framed) clearZone(framed); framed = null; hideLine(); };
+  const accepts = () => {
+    if (!drag || !drag.bm) return false;
+    // a folder never goes into itself or into a folder inside it, nor next to something inside it
+    if (cfg.folder && drag.bm.some((id) => bmInside(cfg.folder.id, id))) return false;
+    if (cfg.parent && drag.bm.some((id) => bmInside(cfg.parent, id))) return false;
+    // a row does not take itself
+    if (node.dataset.bid && drag.bm.includes(node.dataset.bid)) return false;
+    if (cfg.block && drag.bm.includes(cfg.block.dataset.bfid)) return false;
+    return true;
+  };
+  node.addEventListener('dragover', (e) => {
+    if (!e.dataTransfer.types.includes('text/bm-ids')) return;
+    zone = null;
+    const mode = accepts() ? cfg.zones() : null;
+    if (mode) {
+      const r = node.getBoundingClientRect();
+      const y = (e.clientY - r.top) / r.height;
+      if (mode === 'into') zone = 'into';
+      else if (mode === 'split') zone = y < 0.5 ? 'before' : 'after';
+      else if (mode === 'edges') zone = y < 0.3 ? 'before' : y > 0.7 ? 'after' : 'into';
+      else if (mode === 'top-into') zone = y < 0.3 ? 'before' : 'into';
+    }
+    clear();
+    if (accepts() && cfg.unfold && cfg.unfold()) startSpring(node, cfg.unfoldNow);
+    if (!zone) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = 'move';
+    if (zone === 'into') { framed = node; node.classList.add('z-into'); }
+    else showLine(cfg.block || node, zone);
+  });
+  node.addEventListener('dragleave', (e) => {
+    if (node.contains(e.relatedTarget)) return;
+    clear();
+    if (spring.node === node && !(e.relatedTarget && e.relatedTarget.closest && springKey(e.relatedTarget) === spring.key)) stopSpring();
+  });
+  node.addEventListener('drop', (e) => {
+    clear();
+    stopSpring();
+    if (!zone) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const z = zone;
+    let ids = [];
+    try { ids = JSON.parse(e.dataTransfer.getData('text/bm-ids') || '[]'); } catch (err) { return; }
+    if (ids.length) setTimeout(() => run(() => cfg.onDrop(ids, z)), 30);
+  });
+}
+
+// moves bookmarks or folders to a folder, at a place in it (Chrome's own count, before the move)
+// or at its end; several keep their order, each right after the one before it
+async function moveBookmarks(ids, parentId, index) {
+  let prev = null;
+  for (const id of ids) {
+    if (bmInside(parentId, id)) continue;
+    if (prev) {
+      const [p] = await chrome.bookmarks.get(prev);
+      await chrome.bookmarks.move(id, { parentId: p.parentId, index: p.index + 1 });
+    } else {
+      await chrome.bookmarks.move(id, index == null ? { parentId } : { parentId, index });
+    }
+    prev = id;
+  }
+  if (!bm.open.has(parentId)) bm.open.add(parentId);
+  await loadBookmarks();
+}
+
+// ---- deleting, with a way back for a few seconds ----
+
+async function deleteBookmarks(ids) {
+  const trees = [];
+  for (const id of ids) {
+    try { const [n] = await chrome.bookmarks.getSubTree(id); if (n) trees.push(n); } catch (e) { /* gone already */ }
+  }
+  if (!trees.length) return;
+  // a folder with bookmarks in it asks first
+  const inFolders = trees.filter((n) => !n.url).reduce((s, n) => s + bmCount(n), 0);
+  if (inFolders) {
+    const f = trees.find((n) => !n.url);
+    const what = trees.length === 1 ? `the folder "${f.title || 'no name'}" and the ${inFolders} bookmark${inFolders === 1 ? '' : 's'} in it`
+      : `${trees.length} items, ${inFolders} bookmark${inFolders === 1 ? '' : 's'} in folders among them`;
+    if (!confirm(`Delete ${what}?\n\nThey are removed from Chrome's bookmarks.`)) return;
+  }
+  for (const n of trees) {
+    if (n.url) await chrome.bookmarks.remove(n.id); else await chrome.bookmarks.removeTree(n.id);
+    bm.sel.delete(n.id);
+  }
+  await loadBookmarks();
+  render();
+  const one = trees.length === 1 ? trees[0] : null;
+  const text = one ? (one.url ? 'Bookmark deleted.' : 'Folder deleted.') : trees.length + ' deleted.';
+  noteUndo(text, () => restoreBookmarks(trees));
+}
+
+// puts deleted bookmarks and folders back where they were, folders with all they held
+async function restoreBookmarks(trees) {
+  const put = async (n, parentId, index) => {
+    let made;
+    try { made = await chrome.bookmarks.create({ parentId, index, title: n.title, url: n.url }); }
+    catch (e) { made = await chrome.bookmarks.create({ parentId, title: n.title, url: n.url }); }
+    for (const c of n.children || []) await put(c, made.id);
+  };
+  const sorted = [...trees].sort((a, b) => (a.parentId === b.parentId ? a.index - b.index : 0));
+  for (const n of sorted) await put(n, n.parentId, n.index);
+  await loadBookmarks();
+}
+
+async function newBookmarkFolder(parent) {
+  const name = prompt('Name of the new folder', 'New folder');
+  if (name == null) return;
+  await chrome.bookmarks.create({ parentId: parent.id, title: name.trim() || 'New folder' });
+  bm.open.add(parent.id);
+  await loadBookmarks();
 }
 
 // a bookmark opens in a new tab of the window this panel belongs to
@@ -157,11 +411,22 @@ function bmAllFolders(n, out = []) {
 
 $('bmBtn').onclick = () => setBookmarksView(!ui.bookmarks);
 
+// Delete takes away the picked bookmarks
+document.addEventListener('keydown', (e) => {
+  if (!ui.bookmarks || !bm.sel.size || (e.key !== 'Delete' && e.key !== 'Backspace')) return;
+  if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+  e.preventDefault();
+  run(() => deleteBookmarks(bmPicked().length ? bmPicked() : [...bm.sel]));
+});
+
 // Chrome's bookmarks changed (here or anywhere): read them again while the view is open
 function bookmarksChanged() {
   if (!ui.bookmarks) return;
   clearTimeout(bm.timer);
-  bm.timer = setTimeout(() => loadBookmarks().then(render), 150);
+  bm.timer = setTimeout(() => loadBookmarks().then(() => {
+    if (drag) { renderWaiting = true; return; }
+    render();
+  }), 150);
 }
 for (const ev of ['onCreated', 'onRemoved', 'onChanged', 'onMoved', 'onChildrenReordered', 'onImportEnded']) {
   if (chrome.bookmarks[ev]) chrome.bookmarks[ev].addListener(bookmarksChanged);

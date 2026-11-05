@@ -22,14 +22,14 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
   groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
   chromeMode: 'off', chromeSeed: '#1a73e8',
-  soundColor: '#ff7f50', soundHints: true, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmButton: true,
+  soundColor: '#ff7f50', soundHints: true, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmAlpha: 100, bmButton: true,
   backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
 // the settings a colour style holds: presets set them, the five style slots save and restore them
 const COLOR_KEYS = ['panelBg', 'panelAlpha', 'btnBg', 'btnLink', 'frame', 'frameLink', 'headBg', 'bg', 'bgAlpha',
   'groupBg', 'groupAlpha', 'groupTint', 'tintLevel', 'chromeMode', 'chromeSeed'];
 // a style slot holds the colours, the sound view's look and the text: line height, letter width
 // and height, and the text size (zoom)
-const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'linePct', 'letterWidth', 'letterHeight'];
+const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'bmAlpha', 'linePct', 'letterWidth', 'letterHeight'];
 // line height in percent: 100% is the usual spacing (1.45 lines) for the letter height chosen,
 // so lower letters bring the lines closer by themselves (versions up to 1.33 kept 1.45 itself)
 const LH_BASE = 1.45, LINE_MIN = 70, LINE_MAX = 150, LINE_STEP = 5;
@@ -72,6 +72,18 @@ function note(msg) {
   t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (t.hidden = true), 5000);
+}
+
+// a message with a way back: Undo next to it, for a few seconds longer than a plain message
+function noteUndo(msg, undo) {
+  const t = $('toast');
+  const b = el('button', 'toastbtn', 'Undo');
+  b.type = 'button';
+  b.onclick = () => { t.hidden = true; run(undo); };
+  t.replaceChildren(el('span', null, msg), b);
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 8000);
 }
 
 async function send(msg) {

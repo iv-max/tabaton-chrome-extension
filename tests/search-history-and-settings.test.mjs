@@ -142,7 +142,7 @@ const lay = await sp.evaluate(() => {
     linkText: document.getElementById('setBtnLink').parentElement.textContent.trim(),
     every: every.title, everyText: every.textContent.replace(/\s+/g, ' ').trim(), tall };
 });
-ok('Settings: Automatic backup, Styles, and Sound menu at the very bottom, each under a line', JSON.stringify(lay.parts) === '["Automatic backup","Styles","Sound menu"]', JSON.stringify(lay.parts));
+ok('Settings: Automatic backup, Styles, Sound menu and Bookmarks at the bottom, each under a line', JSON.stringify(lay.parts) === '["Automatic backup","Styles","Sound menu","Bookmarks"]', JSON.stringify(lay.parts));
 ok('  ...the text controls under Styles; hints, Show time always and the music button colour in Sound menu', lay.font && lay.soundMenu, JSON.stringify(lay));
 ok('  ..."Same as header" sits on the Frame colour and Buttons background rows', lay.frame && lay.btn && lay.linkText === 'Same as header', JSON.stringify(lay));
 ok('  ..."only if something changed" is a hint on the minutes', lay.every === 'A backup is saved only if something changed' && lay.everyText === 'Every minutes', lay.everyText);
@@ -164,7 +164,7 @@ await wait(1500);
 const popInfo = () => panel.evaluate(async (host) => {
   const [w] = await chrome.windows.getAll({ windowTypes: ['popup'], populate: true });
   const h = await chrome.windows.get(host);
-  const st = await chrome.storage.local.get(['panelBox', 'settingsWidth']);
+  const st = await chrome.storage.local.get(['panelBox', 'settingsW']);
   return w && { id: w.id, left: w.left, top: w.top, width: w.width, height: w.height, state: w.state, url: w.tabs[0].url,
     hostLeft: h.left, hostTop: h.top, hostWidth: h.width, hostHeight: h.height, ...st };
 }, host);
@@ -172,18 +172,19 @@ let pop = await popInfo();
 ok('Settings open in a small window that knows the panel it belongs to', pop && /settings\.html\?host=\d+$/.test(pop.url) &&
   pop.panelBox && pop.panelBox.w === 360 && pop.panelBox.h === 800, JSON.stringify(pop));
 const glued = (p) => p.left === p.hostLeft + p.hostWidth - 360 - 5 - p.width && p.top === p.hostTop + p.hostHeight - 800 && p.height <= 800;
+ok('  ...at first as wide as the panel, and that width is not taken for a choice of yours', pop.width === 360 && glued(pop) && !pop.settingsW, JSON.stringify(pop));
 await panel.evaluate((id) => chrome.windows.update(id, { width: 300 }), pop.id);
 await wait(1500);
 pop = await popInfo();
-ok('  ...never narrower than the panel, glued 5 px left of it', pop.width === 360 && pop.settingsWidth === 360 && glued(pop), JSON.stringify(pop));
+ok('  ...never narrower than the panel, glued 5 px left of it', pop.width === 360 && pop.settingsW === 360 && glued(pop), JSON.stringify(pop));
 await panel.evaluate((id) => chrome.windows.update(id, { left: 0, width: 700 }), pop.id);
 await wait(1500);
 pop = await popInfo();
-ok('  ...never wider than one and a half panels', pop.width === 540 && pop.settingsWidth === 540 && glued(pop), JSON.stringify(pop));
+ok('  ...never wider than one and a half panels', pop.width === 540 && pop.settingsW === 540 && glued(pop), JSON.stringify(pop));
 await panel.evaluate((id) => chrome.windows.update(id, { width: 420 }), pop.id);
 await wait(1500);
 pop = await popInfo();
-ok('  ...a width in between is kept', pop.width === 420 && pop.settingsWidth === 420 && glued(pop), JSON.stringify(pop));
+ok('  ...a width in between is kept', pop.width === 420 && pop.settingsW === 420 && glued(pop), JSON.stringify(pop));
 await panel.evaluate((id) => chrome.windows.update(id, { left: 40, top: 40 }), pop.id);
 await wait(1500);
 pop = await popInfo();
