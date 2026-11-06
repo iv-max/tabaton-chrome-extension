@@ -1,6 +1,6 @@
 // Version 1.38: the zoom of a tab is always the rightmost thing on its row and stays put on hover
-// (the memory sits left of it and turns into the buttons); a sleeping tab's 💤 sits left of its
-// icon (a pinned one keeps its pin there and its 💤 on the right); in the sound view the whole tab
+// (the memory sits left of it and turns into the buttons); a sleeping tab's 💤 stays on the right
+// (since 1.39 again: the space left of the icon is the speaker's); in the sound view the whole tab
 // lights up wherever the pointer is on it; and sound is three modules (Playing Tabs, Playing Tabs
 // Plus, audio routing), each one bringing its own part of the view.
 
@@ -63,9 +63,10 @@ const sleep = await panel.evaluate(() => {
   };
   return { plain: look(find('alpha')), pinned: look(find('gamma')) };
 });
-ok('a sleeping tab shows 💤 left of its icon', sleep.plain && sleep.plain.asleep && sleep.plain.left && !sleep.plain.right, JSON.stringify(sleep.plain));
-ok('  ...a pinned sleeping tab keeps its pin there and its 💤 on the right', sleep.pinned && sleep.pinned.asleep && sleep.pinned.pin && !sleep.pinned.left && sleep.pinned.right, JSON.stringify(sleep.pinned));
-await shot(panel, 'sleep-left');
+// (1.38 put it left of the icon; 1.39 puts it back on the right: that space is the speaker's)
+ok('a sleeping tab shows 💤 at the right end, the space left of its icon stays free', sleep.plain && sleep.plain.asleep && !sleep.plain.left && sleep.plain.right, JSON.stringify(sleep.plain));
+ok('  ...a pinned sleeping tab too, its pin on the left', sleep.pinned && sleep.pinned.asleep && sleep.pinned.pin && !sleep.pinned.left && sleep.pinned.right, JSON.stringify(sleep.pinned));
+await shot(panel, 'sleep-right');
 
 // ---- the sound view: the whole tab lights up under the pointer ----
 await panel.click('#soundBtn');
