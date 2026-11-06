@@ -464,7 +464,8 @@ function tabButtons(t) {
   return acts;
 }
 
-// the selected tabs travel together; a tab takes tabs dropped above or below it
+// the selected tabs travel together; a tab takes tabs dropped above or below it, and a loose tab
+// (in any window) takes a whole group above or below it
 function tabDrag(row, t) {
   row.draggable = true;
   row.addEventListener('dragstart', (e) => {
@@ -477,12 +478,21 @@ function tabDrag(row, t) {
     accepts: (kind) => {
       // a whole window from elsewhere lands at this spot (pinned tabs keep their own row)
       if (kind === 'win') return drag && drag.win && drag.win !== t.windowId && !t.pinned ? 'split' : null;
+      // a group goes between loose tabs; over a tab inside a group, the group around it takes it
+      if (kind === 'group') {
+        const g = drag && drag.uid ? data.items[drag.uid] : null;
+        return g && g.live && t.groupId === -1 && !t.pinned ? 'split' : null;
+      }
       if (kind !== 'tabs' || !drag || !drag.ids || drag.ids.includes(t.id)) return null;
       return 'split';
     },
-    // the dragged tab sitting right above or below: dropping there changes nothing
-    skip: (zone) => isOnlyDragged(blockSibling(row, zone === 'before' ? -1 : 1)),
+    // the dragged tab, or the dragged group, sitting right above or below: dropping there changes nothing
+    skip: (zone) => {
+      const sib = blockSibling(row, zone === 'before' ? -1 : 1);
+      return isOnlyDragged(sib) || !!(drag && drag.uid && isGroupBox(sib, drag.uid) && !data.parents[drag.uid]);
+    },
     onTabs: (ids, zone) => moveTabsNear(ids, t, zone),
+    onGroup: (uid, zone) => moveGroupNear(uid, t, zone),
     onWin: (id, zone) => (t.groupId !== -1 ? insertWindowInGroup(id, t, zone) : insertWindowAt(id, { tab: t }, zone))
   });
 }
