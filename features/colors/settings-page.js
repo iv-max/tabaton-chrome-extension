@@ -112,6 +112,11 @@ function fill() {
   $('setShowVolume').checked = s.soundShowVolume !== false;
   $('setShowDucker').checked = !!s.soundShowDucker;
   // @end
+  for (const r of document.querySelectorAll('input[name=homeView]')) r.checked = r.value === (s.homeView || 'tabs');
+  $('setRememberView').checked = !!s.rememberView;
+  // @feature zoom
+  $('setZoomButton').checked = s.zoomButton !== false;
+  // @end
   // @feature bookmarks
   $('setBmButton').checked = s.bmButton !== false;
   $('setBmBg').value = hexOr(s.bmBg, '--bm-base');
@@ -182,7 +187,9 @@ function fill() {
   $('setActiveAlphaVal').textContent = aa + '%';
   $('setActiveFrame').checked = !!c.activeFrame;
   $('setActiveFrameColor').value = hexOr(c.activeFrameColor, '--accent');
-  $('setActivePulse').checked = !!c.activePulse;
+  $('setPulseText').checked = !!c.activePulseText;
+  $('setPulseBg').checked = c.activePulseBg != null ? !!c.activePulseBg : !!c.activePulse;
+  $('setPulseFrame').checked = !!c.activePulseFrame;
   for (const r of document.querySelectorAll('input[type=range]')) paintRange(r);
   // @feature styles
   fillSlots();
@@ -316,6 +323,13 @@ $('setShowVolume').onchange = (e) => save({ soundShowVolume: e.target.checked })
 $('setShowDucker').onchange = (e) => save({ soundShowDucker: e.target.checked });
 // @end
 
+// ---- the view the panel opens on, and the magnifier ----
+for (const r of document.querySelectorAll('input[name=homeView]')) r.onchange = () => { if (r.checked) save({ homeView: r.value }); };
+$('setRememberView').onchange = (e) => save({ rememberView: e.target.checked });
+// @feature zoom
+$('setZoomButton').onchange = (e) => save({ zoomButton: e.target.checked });
+// @end
+
 // @feature bookmarks
 // ---- bookmarks ----
 $('setBmButton').onchange = (e) => save({ bmButton: e.target.checked });
@@ -435,7 +449,9 @@ $('setActiveBgReset').onclick = () => save({ activeBg: '', activeAlpha: 100 }, t
 $('setActiveFrame').onchange = (e) => save({ activeFrame: e.target.checked }, true);
 $('setActiveFrameColor').oninput = (e) => save({ activeFrameColor: e.target.value, activeFrame: true }, true);
 $('setActiveFrameReset').onclick = () => save({ activeFrameColor: '', activeFrame: false }, true);
-$('setActivePulse').onchange = (e) => save({ activePulse: e.target.checked }, true);
+$('setPulseText').onchange = (e) => save({ activePulseText: e.target.checked }, true);
+$('setPulseBg').onchange = (e) => save({ activePulseBg: e.target.checked, activePulse: e.target.checked }, true);
+$('setPulseFrame').onchange = (e) => save({ activePulseFrame: e.target.checked }, true);
 
 $('setClose').onclick = () => window.close();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.close(); });

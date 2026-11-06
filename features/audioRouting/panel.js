@@ -3,7 +3,7 @@
 // An open tab gets Bypass (on by default: the sound goes straight to the system with no delay)
 // and, below it, Balance and Device, asleep while on Bypass. Unticking Bypass sends the tab's
 // sound through the panel: Chrome asks for the permissions the first time (only then), and may
-// want the extension called on that tab once (Alt+Shift+S, or the page's right-click menu).
+// want the extension called on that tab once (Alt (Option)+Shift+S, or the page's right-click menu).
 // The view's own row gets Default (every tab back to normal) and Bypass all.
 //
 // The background does the work (audioRouting/bg.js, and the engine page offscreen.html).
@@ -41,7 +41,7 @@ function routeRows(t, st) {
   // Chrome wants the extension called on that tab first: say exactly what to do, right here
   if (sound.notice && sound.notice.tab === t.id && sound.notice.callout) {
     const call = el('div', 'sndcall');
-    call.append(el('strong', null, 'Now press Alt+Shift+S'), el('span', null,
+    call.append(el('strong', null, 'Now press Alt (Option)+Shift+S'), el('span', null,
       ' on this tab (it is open now). Or right-click the page → "Send this tab\'s sound through the panel". ' +
       'If the keys do nothing, set them at chrome://extensions/shortcuts.'));
     out.push(call);
@@ -104,7 +104,7 @@ function capture(t, patch) {
   const fail = () => {
     sound.open.add(t.id);
     setNotice({ tab: t.id, go: true, callout: true,
-      text: 'Now press Alt+Shift+S on that tab — it is open now. Chrome asks for this once per tab.' });
+      text: 'Now press Alt (Option)+Shift+S on that tab — it is open now. Chrome asks for this once per tab.' });
     render();
     run(async () => {
       await chrome.tabs.update(t.id, { active: true });
@@ -143,7 +143,7 @@ $('sndBypass').onclick = () => {
     const restart = (await Promise.all(asks)).filter(Boolean);
     const r = await send({ type: 'audioBypassAll', on: false, restart });
     const missed = ids.length - restart.length + ((r && r.failed) || 0);
-    if (missed) note(`${missed} tab${missed > 1 ? 's' : ''} stayed on Bypass: Chrome wants the extension called on them again (Alt+Shift+S).`);
+    if (missed) note(`${missed} tab${missed > 1 ? 's' : ''} stayed on Bypass: Chrome wants the extension called on them again (Alt (Option)+Shift+S).`);
   });
 };
 soundTopHint('sndDefault', 'defaults');

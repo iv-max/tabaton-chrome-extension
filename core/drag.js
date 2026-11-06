@@ -24,6 +24,8 @@ let renderWaiting = false;
 function startDrag(e, d) {
   drag = d;
   e.dataTransfer.effectAllowed = 'move';
+  // a tab, group or window is carried as a card of its own (Chrome's picture of it is left out)
+  if (d.ids || d.uid || d.win) liftCard(e, d);
   // the list may be redrawn under the drag (a folded header opening): the row the drag started
   // from is then gone from the page, so it tells us itself when the drag ends
   e.target.addEventListener('dragend', endDrag, { once: true });
@@ -33,6 +35,7 @@ function startDrag(e, d) {
 
 function endDrag() {
   stopSpring();
+  dropCard();
   if (!drag) return;
   drag = null;
   document.body.classList.remove('dragsoft');
@@ -43,6 +46,70 @@ function endDrag() {
 }
 document.addEventListener('dragend', endDrag, true);
 document.addEventListener('drop', () => setTimeout(endDrag, 0), true);
+
+// ---- the carried card: what is dragged lifts off the list, as on the Tabaton website: a little
+// narrower, lighter, tilted, with a shadow under it, a little below the pointer so the place it
+// would land shows; only its icon and name (and how many tabs, for several) ----
+
+const blankDrag = new Image();
+blankDrag.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const card = { node: null, src: null, grab: 0, inset: 0, h: 0, x: 0, y: 0, frame: 0 };
+
+function liftCard(e, d) {
+  const src = e.currentTarget;
+  if (!src || !src.getBoundingClientRect) return;
+  dropCard();
+  e.dataTransfer.setDragImage(blankDrag, 0, 0);
+  const r = src.getBoundingClientRect();
+  const cs = getComputedStyle(src);
+  const node = el('div', 'carried-card' + (d.uid ? ' group' : d.win ? ' window' : ''));
+  const icon = src.querySelector(':scope > img, :scope > .dot');
+  if (icon && !d.win) node.append(icon.cloneNode(true));
+  const name = src.querySelector('.tname, .name');
+  node.append(el('span', 'cname', name ? name.textContent : ''));
+  if (d.ids && d.ids.length > 1) node.append(el('span', 'ccount', '+' + (d.ids.length - 1)));
+  const bg = cs.backgroundColor;
+  const solid = bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg);
+  node.style.setProperty('--card-bg', solid ? bg : 'var(--bg)');
+  node.style.color = cs.color;
+  card.inset = Math.round(r.width * 0.05);
+  node.style.width = Math.round(r.width - card.inset * 2) + 'px';
+  node.style.height = Math.round(r.height) + 'px';
+  card.grab = e.clientX - r.left;
+  card.h = r.height;
+  // it starts where the row is, then lifts to the pointer
+  node.style.transform = `translate(${Math.round(r.left + card.inset)}px, ${Math.round(r.top)}px)`;
+  document.body.append(node);
+  card.node = node;
+  card.src = src;
+  src.classList.add('carried');
+  card.x = e.clientX;
+  card.y = e.clientY;
+  requestAnimationFrame(() => { node.classList.add('lifting'); placeCard(); setTimeout(() => node.classList.remove('lifting'), 200); });
+}
+
+function placeCard() {
+  card.frame = 0;
+  if (!card.node) return;
+  const x = Math.round(card.x - card.grab + card.inset + 8);
+  // below the pointer; at the bottom of the panel, above it
+  let y = Math.round(card.y + 12);
+  if (y + card.h > innerHeight - 4) y = Math.round(card.y - card.h - 12);
+  card.node.style.transform = `translate(${x}px, ${y}px) rotate(var(--card-tilt, -1.5deg))`;
+}
+
+function dropCard() {
+  if (card.node) card.node.remove();
+  if (card.src) card.src.classList.remove('carried');
+  card.node = card.src = null;
+}
+
+document.addEventListener('dragover', (e) => {
+  if (!card.node) return;
+  card.x = e.clientX;
+  card.y = e.clientY;
+  if (!card.frame) card.frame = requestAnimationFrame(placeCard);
+}, true);
 
 const dropLine = el('div', 'dropline');
 dropLine.hidden = true;

@@ -128,7 +128,7 @@ function redrawSoon() {
   }, 30);
 }
 chrome.storage.onChanged.addListener((changes, area) => {
-  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsW', 'installedAt', 'autoReloadLast'] : ['audio', 'tabCache', 'startedAt'];
+  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsW', 'installedAt', 'autoReloadLast', 'lastView'] : ['audio', 'tabCache', 'startedAt'];
   if (area === 'session') callHooks('sessionChanged', changes);
   if (changes.settings && area === 'local') {
     const old = settings;
@@ -148,4 +148,26 @@ chrome.storage.local.get('settings').then(({ settings: saved }) => {
   settings = { ...DEFAULT_SETTINGS, ...(saved || {}) };
   applyWindowStyle();
   callHooks('start');
+  openHomeView();
 });
+
+// ---- the view the panel opens on (Settings › Home view): Tabs, Music or Bookmarks, each from its
+// feature (openView); with Remember last view, the view it was left in, in any window, for an
+// hour after it was left. The features tell the core which view is open (noteView). ----
+const LAST_VIEW_MS = 60 * 60 * 1000;
+let viewNow = 'tabs';
+function noteView(name) {
+  viewNow = name;
+  chrome.storage.local.set({ lastView: { view: name, at: Date.now() } }).catch(() => {});
+}
+// the hour counts from when the panel was left
+hook('hidden', () => noteView(viewNow));
+addEventListener('pagehide', () => noteView(viewNow));
+async function openHomeView() {
+  let want = settings.homeView || 'tabs';
+  if (settings.rememberView) {
+    const { lastView } = await chrome.storage.local.get('lastView');
+    if (lastView && Date.now() - lastView.at < LAST_VIEW_MS) want = lastView.view;
+  }
+  if (want !== 'tabs') callHooks('openView', want);
+}

@@ -28,18 +28,19 @@ const sp = await run.settingsPage();
 await sp.evaluate(() => { const c = document.getElementById('setActiveBg'); c.value = '#ffcc00'; c.dispatchEvent(new Event('input', { bubbles: true })); });
 await sp.evaluate(() => { const r = document.getElementById('setActiveAlpha'); r.value = '50'; r.dispatchEvent(new Event('input', { bubbles: true })); });
 await sp.check('#setActiveFrame');
-await sp.check('#setActivePulse');
+await sp.check('#setPulseBg');
 await wait(600);
 const styled = await panel.evaluate(() => {
-  const b = getComputedStyle(document.querySelector('.tab.active'), '::before');
-  return { bg: b.backgroundColor, frame: b.borderTopWidth, pulse: b.animationName };
+  const r = document.querySelector('.tab.active');
+  const b = getComputedStyle(r, '::before'), f = getComputedStyle(r, '::after');
+  return { bg: b.backgroundColor, frame: f.borderTopWidth, pulse: b.animationName };
 });
 ok('Settings › Active tab: your colour at its opacity, a frame, a pulse', styled.bg === 'rgba(255, 204, 0, 0.5)' && parseFloat(styled.frame) >= 1 && styled.pulse === 'activepulse', JSON.stringify(styled));
 await sp.click('#setActiveBgReset');
 await sp.click('#setActiveFrameReset');
-await sp.uncheck('#setActivePulse');
+await sp.uncheck('#setPulseBg');
 await wait(400);
-const back = await panel.evaluate(() => { const b = getComputedStyle(document.querySelector('.tab.active'), '::before'); return { frame: b.borderTopWidth, pulse: b.animationName }; });
+const back = await panel.evaluate(() => { const r = document.querySelector('.tab.active'); return { frame: getComputedStyle(r, '::after').borderTopWidth, pulse: getComputedStyle(r, '::before').animationName }; });
 ok('  ...Default takes them back', back.frame === '0px' && back.pulse === 'none', JSON.stringify(back));
 // Sound menu: the rows always shown
 const soundMenu = await sp.evaluate(() => ['setShowPlayer', 'setShowVolume', 'setShowDucker'].map((id) => document.getElementById(id).checked));

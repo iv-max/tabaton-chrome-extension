@@ -28,6 +28,7 @@ function setBookmarksView(on) {
   // one feature view at a time: the others close
   if (on) callHooks('viewOpening', 'bookmarks');
   ui.bookmarks = on;
+  noteView(on ? 'bookmarks' : 'tabs');
   document.body.classList.toggle('bmview', on);
   $('bmBtn').setAttribute('aria-pressed', String(on));
   $('bmBtn').title = on ? 'Back to all tabs' : "Bookmarks: Chrome's own, to open from here";
@@ -446,6 +447,8 @@ hook('style', (root) => {
 
 // ---- the bookmarks view in the panel's hooks ----
 hook('view', () => (ui.bookmarks ? renderBookmarksView() : null));
+// the panel opens on the bookmarks (Settings › Home view › Bookmarks), unless the B button is off
+hook('openView', (v) => { if (v === 'bookmarks' && !ui.bookmarks && settings.bmButton !== false) setBookmarksView(true); });
 hook('viewOpening', (who) => {
   if (who === 'bookmarks' || !ui.bookmarks) return;
   ui.bookmarks = false;

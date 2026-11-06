@@ -376,7 +376,7 @@ function renderTab(t, ctx) {
   rendered.push(t.id);
 
   // the buttons and the memory share one slot before the status marks:
-  // on hover the number hides and the buttons take its place, so ✎ (and a pinned tab's 💤) never move
+  // on hover the number hides and the buttons take its place, so 💤 / ✎ never move
   const firstMark = row.querySelector('.state, .renamed');
   for (const part of [...callHooks('tabMarks', t), tabButtons(t), ...callHooks('tabTail', t)]) {
     if (!part) continue;
@@ -418,13 +418,12 @@ function tabRowBase(t, ctx) {
   if (hit && (hit.content || !hit.title)) row.classList.add('hitframe');
   if (!ctx.live) return row;
 
-  const mark = (cls, text, title) => { const m = el('span', cls, text); m.title = title; row.append(m); return m; };
+  const mark = (cls, text, title) => { const m = el('span', cls, text); m.title = title; row.append(m); };
   if (t.discarded) {
     row.classList.add('discarded');
-    // asleep: 💤 in the empty space left of the icon; a pinned tab keeps its pin there, and its
-    // 💤 stays at the right end
-    const zzz = mark(t.pinned ? 'state' : 'sleepmark', '💤', 'Unloaded from memory, Chrome will load it again when you open it');
-    if (!t.pinned) row.prepend(zzz);
+    // asleep: 💤 at the right end (the space left of the icon stays for the speaker, so a tab that
+    // plays stands out)
+    mark('state', '💤', 'Unloaded from memory, Chrome will load it again when you open it');
   } else if (t.status === 'loading') mark('state', '•••', 'Loading');
   // playing: a speaker in the space left of the icon (in place of a pin), so the name stays put
   if (t.audible) {
