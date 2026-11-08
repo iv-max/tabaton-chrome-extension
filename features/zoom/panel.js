@@ -52,6 +52,12 @@ function paintZooms() {
 }
 
 $('zoomBtn').onclick = () => setZoomMode(!zoomUi.on);
+// the magnifier can be left out (Settings › Zoom › Add Zoom button): gone, its zooms hide too
+hook('style', () => {
+  const zb = $('zoomBtn');
+  zb.hidden = settings.zoomButton === false;
+  if (zb.hidden && zoomUi.on) setTimeout(() => setZoomMode(false));
+});
 // always the rightmost thing on a tab's row: the memory and, on hover, the buttons sit left of it
 hook('tabRight', zoomRow);
 // zoomed anywhere (the panel, the keys, Chrome's menu): the number follows, in place

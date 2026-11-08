@@ -58,8 +58,15 @@ hook('style', (root) => {
     : tinted ? `rgba(255, 255, 255, ${Math.round(60 * a) / 100})`
     : a !== 1 ? `color-mix(in srgb, var(--fg) ${Math.round(8 * a * 10) / 10}%, transparent)` : '');
   set('--active-frame-w', c.activeFrame ? '1.5px' : '');
-  set('--active-frame', c.activeFrame ? (/^#[0-9a-f]{6}$/i.test(c.activeFrameColor || '') ? c.activeFrameColor : 'var(--accent)') : '');
-  document.body.classList.toggle('activepulse', !!c.activePulse);
+  const frameColor = /^#[0-9a-f]{6}$/i.test(c.activeFrameColor || '') ? c.activeFrameColor : 'var(--accent)';
+  set('--active-frame', c.activeFrame ? frameColor : '');
+  set('--active-frame-c', frameColor);
+  // the pulse (Settings › Active tab › Add pulsation): the text, the background, the frame, or
+  // several; a background pulse set before 1.39 (one Pulse box) carries on
+  document.body.classList.toggle('activepulse', c.activePulseBg != null ? !!c.activePulseBg : !!c.activePulse);
+  document.body.classList.toggle('pulsetext', !!c.activePulseText);
+  document.body.classList.toggle('pulseframe', !!c.activePulseFrame);
+  document.body.classList.toggle('activeframe', !!c.activeFrame);
   // the picked list among the closed ones: on a white header, light grey instead of a lighter shade
   const head = /^#[0-9a-f]{6}$/i.test(c.headBg || '') ? parseInt(c.headBg.slice(1), 16) : null;
   const white = head != null && [16, 8, 0].every((sh) => ((head >> sh) & 255) >= 240);

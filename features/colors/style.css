@@ -52,6 +52,12 @@ body.setpage { background: var(--menu); }
 
 /* ---------- Settings: a colour row with its opacity in it, thin flat sliders ---------- */
 .opt.crow .lbl { flex: none; }
+/* one line of choices under a heading: a word, then the boxes side by side (Add pulsation, Home view) */
+.opt.pulserow, .opt.homerow { gap: 0.7em; white-space: nowrap; }
+.opt.pulserow .lbl { flex: none; color: var(--muted); }
+.opt.pulserow label, .opt.homerow label { display: inline-flex; align-items: center; gap: 0.25em; flex: none; }
+.opt.pulserow input, .opt.homerow input { margin: 0; }
+.opt.homerow .remember { margin-left: auto; }
 .opt.crow .alpha { flex: 1; min-width: 3em; margin-left: 0.9em; }
 .opt.crow .num { min-width: 2.6em; }
 .opt.tree .branch { flex: none; width: 0.8em; height: 1.05em; margin: -0.55em 0 0 0.4em; align-self: flex-start;

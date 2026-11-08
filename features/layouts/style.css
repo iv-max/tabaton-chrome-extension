@@ -39,4 +39,3 @@ body.lay-edge .ghead > .actions { background: var(--hover); }
 body.lay-edge .ghead .alarm { animation-name: alarm; }
 body.lay-edge .closedhead { margin: 0.5em 0.5em 0.3em; }
 body.lay-compact .tabsound, body.lay-edge .tabsound { font-size: .7em; left: 0.05em; }
-body.lay-compact .sleepmark, body.lay-edge .sleepmark { font-size: .66em; left: 0.05em; }

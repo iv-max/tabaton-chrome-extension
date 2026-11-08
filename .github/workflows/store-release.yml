@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -40,3 +41,22 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes "Chrome Web Store build $GITHUB_REF_NAME"
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # Upload to the Chrome Web Store and submit for review. No key is stored anywhere: GitHub vouches
+      # for this run (id-token) and Google lets in only this repository and only store-* tags
+      # (Workload Identity Federation, project tabaton-publish-4821), as cws-publisher for one hour.
+      # PUBLISH_TYPE: DEFAULT_PUBLISH goes live after approval; STAGED_PUBLISH waits for Publish in the dashboard.
+      - name: Sign in to Google without a key
+        id: google
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/603691179015/locations/global/workloadIdentityPools/github/providers/tabaton-repo
+          service_account: cws-publisher@tabaton-publish-4821.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 900s
+      - name: Upload to the Chrome Web Store and submit for review
+        env:
+          TOKEN: ${{ steps.google.outputs.access_token }}
+          PUBLISH_TYPE: DEFAULT_PUBLISH
+        run: node tools/publish-store.mjs dist/*.zip

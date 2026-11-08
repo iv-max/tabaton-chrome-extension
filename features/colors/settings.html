@@ -13,6 +13,22 @@
   <main class="sheetbox">
     <div class="sheethead"><h2 id="setTitle">Settings</h2><button id="setClose" aria-label="Close settings">×</button></div>
 
+    <h3>Home view</h3>
+    <div class="opt homerow" role="radiogroup" aria-label="The view the panel opens on">
+      <label><input type="radio" name="homeView" value="tabs"> Tabs</label>
+      <!-- @feature playingTabs -->
+      <label><input type="radio" name="homeView" value="sound"> Music</label>
+      <!-- @end -->
+      <!-- @feature bookmarks -->
+      <label><input type="radio" name="homeView" value="bookmarks"> Bookmarks</label>
+      <!-- @end -->
+      <label class="remember" title="The panel opens on the view it was left in, for an hour; after that, on the home view again"><input type="checkbox" id="setRememberView"> Remember last view</label>
+    </div>
+    <!-- @feature zoom -->
+    <h3>Zoom</h3>
+    <label class="opt"><input type="checkbox" id="setZoomButton"> Add Zoom button</label>
+    <!-- @end -->
+
     <!-- @feature layouts -->
     <h3>Layout</h3>
     <div class="seg" role="radiogroup" aria-label="Layout">
@@ -195,7 +211,12 @@
       <input type="color" id="setActiveFrameColor" aria-label="Colour of the frame around the open tab">
       <button type="button" id="setActiveFrameReset">Default</button>
     </div>
-    <label class="opt" title="About half a second every two seconds"><input type="checkbox" id="setActivePulse"> Pulse</label>
+    <div class="opt pulserow" title="About half a second every two seconds">
+      <span class="lbl">Add pulsation</span>
+      <label><input type="checkbox" id="setPulseText"> Text</label>
+      <label><input type="checkbox" id="setPulseBg"> Background</label>
+      <label><input type="checkbox" id="setPulseFrame"> Frame</label>
+    </div>
 
     <!-- @feature playingTabs -->
     <h2 class="part">Sound menu</h2>

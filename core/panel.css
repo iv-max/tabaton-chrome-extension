@@ -3,7 +3,7 @@
   --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
   --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
   --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
-  font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+  font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
 }
 /* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
@@ -167,12 +167,20 @@ main { padding: 0.5em 0.8em 6.5em; }
    (a lighter shade where the window has a colour, light grey on white; Settings › Active tab can
    change it, add a frame and make it pulse) */
 .tab.active { isolation: isolate; }
-.tab.active::before { content: ''; position: absolute; inset: 1px 3px; border-radius: 6px; z-index: -1; pointer-events: none;
-  background: var(--active-bg, color-mix(in srgb, var(--fg) 8%, transparent));
-  border: var(--active-frame-w, 0px) solid var(--active-frame, transparent); }
-body.activepulse .tab.active::before { animation: activepulse 2s ease-in-out infinite; }
+.tab.active::before, .tab.active::after { content: ''; position: absolute; inset: 1px 3px; border-radius: 6px; z-index: -1; pointer-events: none; }
+.tab.active::before { background: var(--active-bg, color-mix(in srgb, var(--fg) 8%, transparent)); }
+.tab.active::after { border: var(--active-frame-w, 0px) solid var(--active-frame, transparent); }
+/* the pulse, about half a second every two seconds, on what Settings › Active tab › Add pulsation
+   picks: the background dims, the frame dims (or, while the frame is off, shows), the name grows a
+   little (drawn bigger, the row keeps its size) */
+body.activepulse .tab.active::before, body.pulseframe.activeframe .tab.active::after { animation: activepulse 2s ease-in-out infinite; }
+body.pulseframe:not(.activeframe) .tab.active::after { border: 1.5px solid var(--active-frame-c, var(--accent)); animation: framein 2s ease-in-out infinite; }
+body.pulsetext .tab.active .tname { transform-origin: left center; animation: textpulse 2s ease-in-out infinite; }
 @keyframes activepulse { 0%, 75%, 100% { opacity: 1; } 87.5% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { body.activepulse .tab.active::before { animation: none; } }
+@keyframes framein { 0%, 75%, 100% { opacity: 0; } 87.5% { opacity: 1; } }
+@keyframes textpulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  body.activepulse .tab.active::before, body.pulseframe .tab.active::after, body.pulsetext .tab.active .tname { animation: none; } }
 /* buttons, toolbars and rows are pressed, not read: a quick double press never selects their text */
 button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -webkit-user-select: none; user-select: none; }
 .tab[draggable=true] { cursor: grab; }
@@ -213,9 +221,6 @@ button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -web
 .tabsound { position: absolute; left: 0.1em; top: calc(50% - 0.5em); width: 1.1em; height: 1em; display: flex; align-items: center;
   justify-content: center; font-size: .78em; line-height: 1; transform-origin: center; animation: speaker 1.2s infinite; }
 .tab.playing > .pin { display: none; }
-/* asleep: 💤 in that same space left of the icon (a pinned tab keeps its pin there, and its 💤 on the right) */
-.sleepmark { position: absolute; left: 0.1em; top: calc(50% - 0.5em); width: 1.1em; height: 1em; display: flex; align-items: center;
-  justify-content: center; font-size: .72em; line-height: 1; opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .tabsound { animation: none; } }
 
 /* ---------- drag and drop ---------- */
@@ -238,6 +243,21 @@ body.dragsoft .z-into { outline-color: var(--soft); }
   animation: springdraw var(--spring-ms, 2s) linear var(--spring-delay, 0ms) forwards; }
 body.dragsoft .springing::after { border-color: var(--soft); }
 @keyframes springdraw { to { --spring: 360deg; } }
+/* the carried card (core/drag.js): lifted off the list, narrower, lighter, tilted, with a shadow;
+   drawn out of sight once (with room for the tilt and the shadow) as the picture Chrome carries;
+   the row it came from stays behind, faded */
+.carried { opacity: .4; }
+.dragpic { position: fixed; left: -10000px; top: 0; padding: 14px 30px 36px; pointer-events: none; background: transparent; }
+.carried-card { box-sizing: border-box; display: flex; align-items: center; gap: 0.5em; padding: 0 0.6em; border-radius: 7px;
+  white-space: nowrap; overflow: hidden; background: color-mix(in srgb, var(--card-bg, var(--bg)) 84%, #fff);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .22), 0 1px 3px rgba(0, 0, 0, .12);
+  transform: rotate(var(--card-tilt, -1.5deg)); transform-origin: 30% 50%; }
+.carried-card img { width: 16px; height: 16px; flex: none; }
+.carried-card .cname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.carried-card.group .cname, .carried-card.window .cname { font-weight: 600; }
+.carried-card .ccount { flex: none; font-size: .8em; font-weight: 600; padding: 0 0.4em; border-radius: 8px;
+  background: color-mix(in srgb, currentColor 14%, transparent); }
+@media (prefers-reduced-motion: reduce) { .carried-card { --card-tilt: 0deg; } }
 .mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
   white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
   font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }

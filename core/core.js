@@ -10,7 +10,7 @@ const BM_ROOT = 'Tabaton';
 const BM_ROOT_OLD = 'Tab groups backup';
 const CHROME_HINT = 'This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes.';
 const DAY = 86400000;
-const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 13;
+const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 14;
 const $ = (id) => document.getElementById(id);
 const isTmp = (uid) => uid.startsWith('tmp:');
 
@@ -25,6 +25,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
   groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
   activeBg: '', activeAlpha: 100, activeFrame: false, activeFrameColor: '', activePulse: false,
+  activePulseText: false, activePulseBg: null, activePulseFrame: false, homeView: 'tabs', rememberView: false, zoomButton: true,
   chromeMode: 'off', chromeSeed: '#1a73e8',
   soundColor: '#ff7f50', soundHints: true, soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmAlpha: 100, bmButton: true,
   backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
@@ -41,7 +42,7 @@ let settings = { ...DEFAULT_SETTINGS };
 //   counts(kind, id) → nodes after a counter · foot() → { parts, tips } · footView() → its own line
 //   expandAll() / collapseAll() → true when a view handled it · moreMenu() → ⋯ items
 //   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()
-//   sessionChanged(changes) → session storage changed
+//   sessionChanged(changes) → session storage changed · openView(name) → open that view ('sound', 'bookmarks')
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }
 function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }

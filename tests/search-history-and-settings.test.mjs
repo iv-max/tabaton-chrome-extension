@@ -48,8 +48,14 @@ const before = await panel.evaluate(async () => {
   const [t] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   return t.id;
 });
-const tabRow = await panel.locator('.tab', { hasText: 'Alpha' }).first().boundingBox();
-await panel.mouse.click(tabRow.x + tabRow.width / 2, tabRow.y + tabRow.height / 2);
+// a tab row below the list (at a bigger text size the list covers the first rows), left half, away
+// from the buttons that appear on hover
+const tabRow = await panel.evaluate(() => {
+  const bottom = document.getElementById('menu').getBoundingClientRect().bottom;
+  const row = [...document.querySelectorAll('.tab')].map((t) => t.getBoundingClientRect()).find((r) => r.top > bottom + 4);
+  return row && { x: row.x, y: row.y, width: row.width, height: row.height };
+});
+await panel.mouse.click(tabRow.x + Math.min(60, tabRow.width / 3), tabRow.y + tabRow.height / 2);
 await wait(500);
 const after = await panel.evaluate(async () => {
   const [t] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
@@ -210,7 +216,7 @@ ok('  ...as tall as its settings, no empty space under them (at most the panel\'
 await popPage.setViewportSize({ width: 220, height: 800 });
 await wait(500);
 const size = await popPage.evaluate(() => getComputedStyle(document.documentElement).fontSize);
-ok('  ...its text stays the panel\'s size', size === '13px', size);
+ok('  ...its text stays the panel\'s size', size === '14px', size);
 await panel.evaluate((id) => chrome.windows.remove(id), pop.id);
 await wait(500);
 

@@ -24,6 +24,8 @@ let renderWaiting = false;
 function startDrag(e, d) {
   drag = d;
   e.dataTransfer.effectAllowed = 'move';
+  // a tab, group or window is carried as a card of its own (Chrome's picture of it is left out)
+  if (d.ids || d.uid || d.win) liftCard(e, d);
   // the list may be redrawn under the drag (a folded header opening): the row the drag started
   // from is then gone from the page, so it tells us itself when the drag ends
   e.target.addEventListener('dragend', endDrag, { once: true });
@@ -33,6 +35,7 @@ function startDrag(e, d) {
 
 function endDrag() {
   stopSpring();
+  dropCard();
   if (!drag) return;
   drag = null;
   document.body.classList.remove('dragsoft');
@@ -43,6 +46,52 @@ function endDrag() {
 }
 document.addEventListener('dragend', endDrag, true);
 document.addEventListener('drop', () => setTimeout(endDrag, 0), true);
+
+// ---- the carried card: what is dragged lifts off the list, as on the Tabaton website: a little
+// narrower, lighter, tilted, with a shadow under it, a little below the pointer so the place it
+// would land shows; only its icon and name (and how many tabs, for several). The card is drawn
+// once, out of sight, and handed to Chrome as the picture it carries: Chrome moves it with the
+// pointer itself, as smoothly as its own picture, whatever the panel is busy with. ----
+
+const card = { src: null };
+
+function liftCard(e, d) {
+  const src = e.currentTarget;
+  if (!src || !src.getBoundingClientRect) return;
+  dropCard();
+  const r = src.getBoundingClientRect();
+  const cs = getComputedStyle(src);
+  const node = el('div', 'carried-card' + (d.uid ? ' group' : d.win ? ' window' : ''));
+  const icon = src.querySelector(':scope > img, :scope > .dot');
+  if (icon && !d.win) node.append(icon.cloneNode(true));
+  const name = src.querySelector('.tname, .name');
+  node.append(el('span', 'cname', name ? name.textContent : ''));
+  if (d.ids && d.ids.length > 1) node.append(el('span', 'ccount', '+' + (d.ids.length - 1)));
+  const bg = cs.backgroundColor;
+  const solid = bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg);
+  node.style.setProperty('--card-bg', solid ? bg : 'var(--bg)');
+  node.style.color = cs.color;
+  const inset = Math.round(r.width * 0.05);
+  const w = Math.round(r.width - inset * 2);
+  node.style.width = w + 'px';
+  node.style.height = Math.round(r.height) + 'px';
+  // the picture: the card with room around it for its tilt and shadow; the pointer sits just
+  // above it, where it was grabbed along the row
+  const pic = el('div', 'dragpic');
+  pic.append(node);
+  document.body.append(pic);
+  const pad = 30;
+  const x = pad + Math.min(Math.max(e.clientX - r.left - inset, 8), w - 8);
+  e.dataTransfer.setDragImage(pic, x, 2);
+  setTimeout(() => pic.remove(), 0);
+  card.src = src;
+  src.classList.add('carried');
+}
+
+function dropCard() {
+  if (card.src) card.src.classList.remove('carried');
+  card.src = null;
+}
 
 const dropLine = el('div', 'dropline');
 dropLine.hidden = true;
@@ -293,6 +342,38 @@ async function sendGroupToWindow(uid, winId) {
     await saveParents();
   }
   await chrome.tabGroups.move(it.live.id, { windowId: winId, index: -1 });
+}
+
+// a group dropped above or below a loose tab, in its own window or another: it goes right there
+// as a whole and leaves the group it was nested in; moving to another window, the groups nested
+// in it come along, right after it
+async function moveGroupNear(uid, target, zone) {
+  const it = data.items[uid];
+  if (!it || !it.live) throw new Error('Only open groups can be placed between tabs.');
+  const tgt = await chrome.tabs.get(target.id);
+  if (tgt.pinned) throw new Error('Pinned tabs live in their own row; a group cannot go there.');
+  if (tgt.groupId !== -1) return;
+  const ofGroup = async (id) => (await chrome.tabs.query({ groupId: id })).sort((a, b) => a.index - b.index);
+  const own = await ofGroup(it.live.id);
+  if (!own.length) return;
+  const same = own[0].windowId === tgt.windowId;
+  let index = zone === 'before' ? tgt.index : tgt.index + 1;
+  if (same && own[0].index < tgt.index) index -= own.length;
+  await tabOp(() => chrome.tabGroups.move(it.live.id, same ? { index } : { windowId: tgt.windowId, index }));
+  if (data.parents[uid]) {
+    delete data.parents[uid];
+    await saveParents();
+  }
+  if (same) return;
+  let last = it.live.id;
+  for (const k of Object.keys(data.parents).filter((k) => isDescendant(k, uid))) {
+    const c = data.items[k];
+    if (!c || !c.live || c.live.windowId === tgt.windowId) continue;
+    const prev = await ofGroup(last);
+    if (!prev.length) continue;
+    await tabOp(() => chrome.tabGroups.move(c.live.id, { windowId: tgt.windowId, index: prev[prev.length - 1].index + 1 }));
+    last = c.live.id;
+  }
 }
 
 async function dropGroup(dragUid, target, zone) {
