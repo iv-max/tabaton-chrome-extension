@@ -1,11 +1,15 @@
-# A tag store-x.y.z (pushed from main) builds that store release from store/release.json, after
-# the tests, and attaches the zip to a GitHub Release, ready to upload to the Chrome Web Store.
-# The tag is taken only from a commit that is in main, and only when its number is the one in
-# store/release.json; which features go in follows from that number (features/<id>/feature.json).
+# Builds the store release named in store/release.json, after the tests, attaches the zip to a
+# GitHub Release and sends it to the Chrome Web Store for review.
+# Two ways to start it:
+#   - the Run workflow button (Actions › Store release, branch main): it puts the tag store-x.y.z
+#     on main itself;
+#   - pushing a tag store-x.y.z that is on a commit in main.
+# Which features go in follows from the release number (features/<id>/feature.json).
 name: Store release
 on:
   push:
     tags: ['store-*']
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -22,29 +26,55 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: tests/package-lock.json
-      - name: The tag is on a commit in main
+      - name: Release number from store/release.json
+        id: rel
+        run: echo "tag=store-$(node -p "require('./store/release.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Started from main, for a release not made yet
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
         run: |
           git fetch --no-tags origin main:refs/remotes/origin/main
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::$GITHUB_REF_NAME is not on a commit in main: store releases are built only from main."
+            echo "::error::Store releases are built only from main."
             exit 1
           fi
-      - name: The release named in the tag is the one in store/release.json
-        run: test "store-$(node -p "require('./store/release.json').version")" = "$GITHUB_REF_NAME"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            test "$TAG" = "$GITHUB_REF_NAME" || { echo "::error::The tag $GITHUB_REF_NAME is not the release in store/release.json ($TAG)."; exit 1; }
+          else
+            test "$GITHUB_REF" = "refs/heads/main" || { echo "::error::Run it on main."; exit 1; }
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+              echo "::error::$TAG is already released: raise the number in store/release.json first."
+              exit 1
+            fi
+          fi
       - name: Install the test browser
         run: cd tests && npm ci && npx playwright install --with-deps chromium
       - name: Browser tests
         run: cd tests && npm test
       - name: Build
         run: node tools/build-store.mjs
+      - name: Tag the release (Run workflow button)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ steps.rel.outputs.tag }}
+        run: |
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+      # a release made by hand on GitHub (which also makes the tag) just gets the zip added
       - name: Attach the zip to a release
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --notes "Chrome Web Store build $GITHUB_REF_NAME"
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --title "$TAG" --notes "Chrome Web Store build $TAG"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
 
       # Upload to the Chrome Web Store and submit for review. No key is stored anywhere: GitHub vouches
-      # for this run (id-token) and Google lets in only this repository and only store-* tags
-      # (Workload Identity Federation, project tabaton-publish-4821), as cws-publisher for one hour.
+      # for this run (id-token) and Google lets in only this repository, and only store-* tags or this
+      # workflow on main (Workload Identity Federation, project tabaton-publish-4821), as cws-publisher.
       # PUBLISH_TYPE: DEFAULT_PUBLISH goes live after approval; STAGED_PUBLISH waits for Publish in the dashboard.
       - name: Sign in to Google without a key
         id: google
