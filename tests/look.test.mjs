@@ -197,12 +197,12 @@ ok('Letter height 90%: letters flatter', cond.h < ht0 * 0.95 && shown[1] === '90
 await sp.click('#setFontUp');
 await wait(600);
 const fz = await panel.evaluate(() => getComputedStyle(document.documentElement).fontSize);
-ok('Font size + in Settings: the panel text grows (same as A+)', fz === '14px', fz);
+ok('Font size + in Settings: the panel text grows (same as A+)', fz === '15px', fz);
 await sp.click('.slot:nth-child(2) .slotsave');
 await wait(300);
 const s2 = (await panel.evaluate(async () => (await chrome.storage.local.get('styleSlots')).styleSlots))[1];
 ok('a style slot keeps the text as well as the colours', s2 && s2.linePct === 85 && s2.letterWidth === 80 && s2.letterHeight === 90 &&
-  s2.zoom === 14 && s2.headBg === '#203a80', JSON.stringify(s2));
+  s2.zoom === 15 && s2.headBg === '#203a80', JSON.stringify(s2));
 await sp.click('#setLhReset');
 await sp.click('#setLwReset');
 await sp.click('#setLhsReset');
@@ -210,12 +210,12 @@ await sp.click('#setFontReset');
 await wait(500);
 const reset = await panel.evaluate(() => ({ lh: getComputedStyle(document.documentElement).getPropertyValue('--lh').trim(),
   c: document.body.classList.contains('squash') || !!document.querySelector('.ti'), fz: getComputedStyle(document.documentElement).fontSize }));
-ok('Default buttons put the text back', reset.lh === '1.45' && !reset.c && reset.fz === '13px', JSON.stringify(reset));
+ok('Default buttons put the text back', reset.lh === '1.45' && !reset.c && reset.fz === '14px', JSON.stringify(reset));
 await sp.click('.slot:nth-child(2) .slotuse');
 await wait(600);
 const back2 = await panel.evaluate(() => ({ lh: getComputedStyle(document.documentElement).getPropertyValue('--lh').trim(),
   c: getComputedStyle(document.documentElement).getPropertyValue('--lw').trim(), fz: getComputedStyle(document.documentElement).fontSize }));
-ok('  ...and style 2 brings its text back', back2.lh === '1.233' && back2.c === '0.8' && back2.fz === '14px', JSON.stringify(back2));
+ok('  ...and style 2 brings its text back', back2.lh === '1.233' && back2.c === '0.8' && back2.fz === '15px', JSON.stringify(back2));
 await shot(panel, 'text-squashed');
 await sp.click('#setLhReset');
 await sp.click('#setLwReset');
