@@ -10,7 +10,7 @@ const BM_ROOT = 'Tabaton';
 const BM_ROOT_OLD = 'Tab groups backup';
 const CHROME_HINT = 'This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes.';
 const DAY = 86400000;
-const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 13;
+const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 14;
 const $ = (id) => document.getElementById(id);
 const isTmp = (uid) => uid.startsWith('tmp:');
 

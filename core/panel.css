@@ -3,7 +3,7 @@
   --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
   --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
   --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
-  font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+  font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
 }
 /* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
