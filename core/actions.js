@@ -57,19 +57,22 @@ async function groupTabs(ids) {
   }
   if (foreign.length) await chrome.tabs.move(foreign, { windowId: first.windowId, index: -1 });
   const gid = await chrome.tabs.group({ tabIds: ids, createProperties: { windowId: first.windowId } });
-  const name = prompt('Name for the new group', '');
+  const name = await askText('Name for the new group', '', { ok: 'Name it', cancel: 'No name' });
   if (name) await chrome.tabGroups.update(gid, { title: name.trim() });
   sel.clear();
 }
 
 async function setGroupsCollapsed(w, collapsed) {
+  // all of them at once: Chrome folds twenty groups as fast as one
+  const jobs = [];
   for (const e of w.seq) {
     if (e.type !== 'group') continue;
     const it = data.items[e.uid];
     if (!it || !it.live) continue;
     collapsed ? ui.expanded.delete(e.uid) : ui.expanded.add(e.uid);
-    await chrome.tabGroups.update(it.live.id, { collapsed });
+    if (it.live.collapsed !== collapsed) jobs.push(chrome.tabGroups.update(it.live.id, { collapsed }).catch(() => {}));
   }
+  await Promise.all(jobs);
 }
 
 async function sleepWindow(w) {
@@ -78,7 +81,7 @@ async function sleepWindow(w) {
 }
 
 async function closeWindow(w) {
-  if (w.tabCount > 1 && !confirm(`Close ${windowName(w)} with ${w.tabCount} tabs?\n\nYou can bring it back from Closed windows.`)) return;
+  if (w.tabCount > 1 && !(await ask(`Close ${windowName(w)} with ${w.tabCount} tabs?\n\nYou can bring it back from Closed windows.`, { ok: 'Close window', danger: true }))) return;
   // make sure the saved copy is up to date before the window goes
   await send({ type: 'snapshot' });
   await chrome.windows.remove(w.id);
@@ -158,7 +161,7 @@ async function storedGroup(it) {
 async function mergeWindow(srcId, dst) {
   const src = data.windows.find((w) => w.id === srcId);
   if (!src || src.id === dst.id) return;
-  if (!confirm(`Move all ${src.tabCount} tabs from ${windowName(src)} into ${windowName(dst)}?`)) return;
+  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into ${windowName(dst)}?`, { ok: 'Move' }))) return;
   const wuid = await wuidOf(src.id);
   for (const e of src.seq) {
     if (e.type === 'tab') {
@@ -180,7 +183,7 @@ async function mergeWindowIntoGroup(srcId, target) {
   const { pinned, parts } = windowParts(src);
   const dissolve = parts.filter((p) => p.group).map((p) => p.group);
   const extra = dissolve.length ? `\n\nIts ${dissolve.length} group${dissolve.length > 1 ? 's merge' : ' merges'} into this one.` : '';
-  if (!confirm(`Move all ${src.tabCount} tabs from ${windowName(src)} into the group ${gname(target)}?${extra}`)) return;
+  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into the group ${gname(target)}?${extra}`, { ok: 'Move' }))) return;
   const wuid = await wuidOf(src.id);
   await movePinned(pinned, target.live.windowId);
   const ids = parts.flatMap((p) => (p.tab ? [p.tab] : p.group.tabs.map((t) => t.id)));
@@ -208,7 +211,7 @@ async function insertWindowInGroup(srcId, tab, zone) {
   const { pinned, parts } = windowParts(src);
   const groups = parts.filter((p) => p.group).map((p) => p.group);
   const extra = groups.length ? `\n\nIts ${groups.length} group${groups.length > 1 ? 's go' : ' goes'} right after this one, nested inside it.` : '';
-  if (!confirm(`Move all ${src.tabCount} tabs from ${windowName(src)} into the group ${gname(target)}, at this spot?${extra}`)) return;
+  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into the group ${gname(target)}, at this spot?${extra}`, { ok: 'Move' }))) return;
   const wuid = await wuidOf(src.id);
   const winId = tab.windowId;
   await movePinned(pinned, winId);
@@ -237,7 +240,7 @@ async function insertWindowAt(srcId, anchor, zone) {
   const src = data.windows.find((w) => w.id === srcId);
   const dst = data.windows.find((w) => w.id === winId);
   if (!src || !dst || src.id === winId) return;
-  if (!confirm(`Move all ${src.tabCount} tabs from ${windowName(src)} into ${windowName(dst)}, at this spot?`)) return;
+  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into ${windowName(dst)}, at this spot?`, { ok: 'Move' }))) return;
   const wuid = await wuidOf(src.id);
   const { pinned, parts } = windowParts(src);
   await movePinned(pinned, winId);
@@ -271,13 +274,13 @@ async function reopenClosedTab(rec) {
 
 async function clearClosedTabs() {
   if (!data.closedTabs.length) { note('No closed tabs in the list.'); return; }
-  if (!confirm(`Remove all ${data.closedTabs.length} closed tabs from the list?`)) return;
+  if (!(await ask(`Remove all ${data.closedTabs.length} closed tabs from the list?`, { ok: 'Remove', danger: true }))) return;
   await send({ type: 'deleteClosedTabs', all: true });
 }
 
 async function clearClosedWindows() {
   if (!data.closedWindows.length) { note('No closed windows in the list.'); return; }
-  if (!confirm(`Remove all ${data.closedWindows.length} closed windows from the list?`)) return;
+  if (!(await ask(`Remove all ${data.closedWindows.length} closed windows from the list?`, { ok: 'Remove', danger: true }))) return;
   await send({ type: 'deleteWindowRec', all: true });
 }
 
@@ -287,12 +290,12 @@ function windowMenu(w) {
     ['New tab here', () => chrome.tabs.create({ windowId: w.id })],
     ['Sleep this window', () => sleepWindow(w)],
     ['Duplicate window', async () => {
-      if (!confirm(`Open a copy of this window with ${w.tabCount} tabs?`)) return;
+      if (!(await ask(`Open a copy of this window with ${w.tabCount} tabs?`, { ok: 'Duplicate' }))) return;
       await duplicateWindow(w);
     }],
     null,
     ['Rename window', async () => {
-      const name = prompt('Window name (panel only, resets when Chrome restarts)', windowName(w));
+      const name = await askText('Window name\n\nShown in this panel only; it resets when Chrome restarts.', windowName(w), { ok: 'Rename' });
       if (name === null) return;
       await setWindowName(w.id, name.trim());
     }],
@@ -355,11 +358,11 @@ function groupMenu(it) {
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id, keepTabs: true });
     }]);
     items.push(['Close group', async () => {
-      if (!confirm(`Close "${it.title || 'no name'}" (${it.tabs.length} tabs)?`)) return;
+      if (!(await ask(`Close "${it.title || 'no name'}" (${it.tabs.length} tabs)?`, { ok: 'Close group', danger: true }))) return;
       await chrome.tabs.remove(it.tabs.map((t) => t.id));
     }]);
     items.push(['Delete group', async () => {
-      if (!confirm(`Close "${it.title || 'no name'}" and drop it from this panel?\n\nIf Chrome has the group saved, delete it there too — the panel cannot do that.`)) return;
+      if (!(await ask(`Close "${it.title || 'no name'}" and drop it from this panel?\n\nIf Chrome has the group saved, delete it there too — the panel cannot do that.`, { ok: 'Delete group', danger: true }))) return;
       unlinkGroup(it.uid);
       await saveParents();
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id });
@@ -367,7 +370,7 @@ function groupMenu(it) {
   } else {
     items.push(['Remove from this list', () => forgetClosedGroup(it), null, 'trash']);
     items.push(['Open a copy in this window', async () => {
-      if (!confirm('If Chrome still has this group saved, a second copy will appear there.\n\nOnly do this if the group is gone from Chrome. Continue?')) return;
+      if (!(await ask('Open a copy of this group?\n\nIf Chrome still has this group saved, a second copy will appear there. Only do this if the group is gone from Chrome.', { ok: 'Open a copy' }))) return;
       await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
     }]);
   }
@@ -406,7 +409,7 @@ async function saveToBookmarks(uids) {
 }
 
 async function saveAllToBookmarks() {
-  if (!confirm(`The folder "${BM_ROOT}" in Other bookmarks will be replaced. Continue?`)) return;
+  if (!(await ask(`Save everything to bookmarks?\n\nThe folder "${BM_ROOT}" in Other bookmarks will be replaced.`, { ok: 'Save' }))) return;
   const root = await bookmarksRoot();
   for (const k of await chrome.bookmarks.getChildren(root.id)) {
     if (k.url) await chrome.bookmarks.remove(k.id); else await chrome.bookmarks.removeTree(k.id);
@@ -429,7 +432,7 @@ async function purgeClosed(olderThanDays) {
   const what = olderThanDays
     ? `Remove ${stale.length} closed groups not seen for over ${olderThanDays} days?`
     : `Remove all ${stale.length} closed groups from the list?`;
-  if (!confirm(what + '\n\nNothing is deleted in Chrome.')) return;
+  if (!(await ask(what + '\n\nNothing is deleted in Chrome.', { ok: 'Remove', danger: true }))) return;
   for (const it of stale) unlinkGroup(it.uid);
   await saveParents();
   await send({ type: 'deleteGroups', uids: stale.map((it) => it.uid) });

@@ -1,5 +1,6 @@
 /* ---------- per-tab zoom ---------- */
 :root { --zoom: #1a73e8; --zoom-bg: #e8f0fe; }
+:root.dark { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; }
 @media (prefers-color-scheme: dark) { :root { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; } }
 #zoomBtn[aria-pressed=true] { background: var(--zoom-bg); color: var(--zoom); }
 #zoomBtn svg { width: 1.1em; height: 1.1em; }

@@ -37,6 +37,17 @@ export async function launch({ pages = [], height = 900, colorScheme = 'light', 
     channel: 'chromium', headless: true, viewport: { width: 360, height }, screen: { width: 1600, height: 1000 }, colorScheme,
     args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--autoplay-policy=no-user-gesture-required']
   });
+  // the panel's own questions (core/dialog.js) are answered yes at once, as the browser's
+  // confirm and prompt boxes are below; a test that wants to answer itself sets
+  // window.__askByHand = true in the page first
+  await ctx.addInitScript(() => {
+    const yes = () => {
+      if (window.__askByHand) return;
+      const b = document.querySelector('#ask:not([hidden]) #askOk');
+      if (b) b.click();
+    };
+    new MutationObserver(yes).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
+  });
   let [sw] = ctx.serviceWorkers();
   if (!sw) sw = await ctx.waitForEvent('serviceworker');
   const id = sw.url().split('/')[2];

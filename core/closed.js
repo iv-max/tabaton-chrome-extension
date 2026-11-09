@@ -32,8 +32,8 @@ CLOSED_KINDS.forEach(withMenu);
 async function clearAllClosed() {
   const parts = CLOSED_KINDS.map((k) => [k.count(), k.name.toLowerCase()]).filter(([n]) => n);
   if (!parts.length) { note('The closed lists are empty.'); return; }
-  if (!confirm('Clear all closed lists?\n\n' + parts.map(([n, w]) => n + ' ' + w).join(', ') +
-    ' will be removed from these lists. Nothing is deleted in Chrome.')) return;
+  if (!(await ask('Clear all closed lists?\n\n' + parts.map(([n, w]) => n + ' ' + w).join(', ') +
+    ' will be removed from these lists. Nothing is deleted in Chrome.', { ok: 'Clear', danger: true }))) return;
   if (data.closedWindows.length) await send({ type: 'deleteWindowRec', all: true });
   if (data.closed.length) {
     for (const it of data.closed) unlinkGroup(it.uid);

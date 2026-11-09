@@ -14,6 +14,11 @@ body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% /
   mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent); }
 /* the names' lines follow the letter height: lower letters, lower rows */
 .tname, .name { line-height: calc(var(--lh, 1.45) * var(--lhs, 1)); }
+/* the dark look: with the system in dark mode, or picked in Settings › Styles › Dark (the "dark"
+   class), since Chrome's own Light / Dark switch is not told to extensions */
+:root.dark { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
+          --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
+          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
           --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
@@ -185,6 +190,11 @@ body.pulsetext .tab.active .tname { transform-origin: left center; animation: te
 button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -webkit-user-select: none; user-select: none; }
 .tab[draggable=true] { cursor: grab; }
 .tab.locked { cursor: default; color: var(--muted); }
+/* a tab that has just opened slides into the list (core/render.js keeps the moment it came, so
+   a redraw in the middle carries on instead of starting over) */
+.tab.enter { animation: tabenter .22s cubic-bezier(.2, .7, .3, 1) both; animation-delay: var(--enter-at, 0ms); }
+@keyframes tabenter { from { opacity: 0; transform: translateX(-0.6em); } }
+@media (prefers-reduced-motion: reduce) { .tab.enter { animation: none; } }
 .tab img { width: 1.1em; height: 1.1em; flex: none; }
 .tab.locked img, .tab.discarded img { filter: grayscale(1); opacity: .6; }
 .tab.discarded .tname { opacity: .6; }
@@ -313,6 +323,19 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .sheetbox h3 { font-size: 1em; margin: 0.9em 0 0.3em; }
 .sheetbox ul { margin: 0; padding-left: 1.2em; }
 .sheetbox li { margin: 0.25em 0; line-height: 1.4; }
+/* a question of the panel's own (core/dialog.js), in place of the browser's confirm and prompt */
+.askback { z-index: 40; align-items: center; animation: askfade .12s ease-out; }
+.askbox { max-width: 24em; padding: 1em 1em 0.8em; animation: askrise .16s cubic-bezier(.2, .7, .3, 1); }
+.asktitle { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.askmore { margin-top: 0.5em; color: var(--muted); line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.askinput { display: block; width: 100%; box-sizing: border-box; margin-top: 0.7em; padding: 0.4em 0.5em; }
+.askrow { display: flex; justify-content: flex-end; gap: 0.5em; margin-top: 0.9em; }
+.askrow button { min-width: 5em; }
+.askyes { background: var(--accent); color: var(--bg); font-weight: 600; }
+.askyes.danger { background: var(--alarm); }
+@keyframes askfade { from { opacity: 0; } }
+@keyframes askrise { from { opacity: 0; transform: translateY(0.5em) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .askback, .askbox { animation: none; } }
 .opt { display: flex; align-items: center; gap: 0.5em; margin: 0.35em 0; }
 .opt.sub { padding-left: 1.6em; }
 .opt .grow { flex: 1; min-width: 0; }
