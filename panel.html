@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="features/audioRouting/style.css">
 <link rel="stylesheet" href="features/memory/style.css">
 <link rel="stylesheet" href="features/zoom/style.css">
+<link rel="stylesheet" href="features/splitView/style.css">
 </head>
 <body>
   <header>
@@ -125,6 +126,10 @@
         <li>Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window.</li>
         <li>Drag a whole window by its header: onto another window's header or a group's header to merge everything into it, or between rows to put its tabs and groups right there. Dropped inside a group, its own groups land nested in that group.</li>
         <li>Cmd or Ctrl and click selects several tabs, Shift and click selects a range.</li>
+        <!-- @feature splitView -->
+        <li>Two tabs Chrome shows side by side (split view) are one row, split in half. Point at a half: the other one shrinks to its icon, and this one shows its name and buttons. Drag the row to move the pair; drag ✋ among a half's buttons to pull that tab out. ⇄ in the middle swaps the halves.</li>
+        <li>From Chrome 155: drop a tab on the middle of a half to put it in that half's place (the tab that was there goes right under the pair), or hold a tab over another one until the row splits, then drop it to make a pair.</li>
+        <!-- @end -->
       </ul>
       <h3>Menus and buttons</h3>
       <ul>
@@ -144,6 +149,9 @@
         <li>Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs.</li>
         <!-- @end -->
         <li>Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead.</li>
+        <!-- @feature closedSelect -->
+        <li>Cmd or Ctrl and click picks several closed tabs, Shift and click a run. The bar at the bottom opens them together in a new group, or deletes them from the list (Undo brings them back).</li>
+        <!-- @end -->
         <li>Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list.</li>
         <li>A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab.</li>
       </ul>
@@ -163,7 +171,7 @@
         <li>A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left.</li>
         <li>Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it.</li>
         <li>Volume sets the player's own volume, so the site's own slider moves with it. Double-click it to put it back to 100%.</li>
-        <li>The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
+        <li>The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Top right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
         <li>A tab whose video fills it shows the four corners at the end of its row in the tab list too; a press there puts the video back.</li>
         <li>The play/pause on the second row pauses everything that plays and, pressed again, plays the same tabs again.</li>
         <!-- @end -->
@@ -220,6 +228,30 @@
   <div id="news" class="sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
     <div class="sheetbox">
       <div class="sheethead"><h2 id="newsTitle">What's new</h2><button id="newsClose" aria-label="Close what's new">×</button></div>
+      <!-- @feature splitView -->
+      <h3>Split view</h3>
+      <ul>
+        <li>Two tabs Chrome shows side by side are one row, split in half. Point at a half to see its name and buttons.</li>
+        <li>Drag the row to move the pair, drag ✋ to pull one tab out, and ⇄ in the middle swaps the halves.</li>
+        <li>With Chrome 155 or newer: drop a tab on a half to take its place, or hold a tab over another one to make a pair.</li>
+      </ul>
+      <!-- @end -->
+      <!-- @feature closedSelect -->
+      <h3>Recently closed</h3>
+      <ul>
+        <li>Cmd or Ctrl and click picks several closed tabs. Open them together in a new group, or delete them from the list.</li>
+      </ul>
+      <!-- @end -->
+      <!-- @feature playingTabs -->
+      <h3>Full tab</h3>
+      <ul>
+        <li>Play / pause and the speed sit right on the video, next to the button that puts it back.</li>
+      </ul>
+      <!-- @end -->
+      <h3>Dragging</h3>
+      <ul>
+        <li>Held over a folded window or group, a drag opens it half a second sooner, and the outline starts and stops softly.</li>
+      </ul>
       <h3>Smoother and lighter</h3>
       <ul>
         <li>Questions such as "Close this window?" now appear inside the panel, in its own look. Enter answers yes, Esc no.</li>
@@ -267,6 +299,7 @@
   <script src="features/styles/styles.js"></script>
   <script src="features/styles/panel.js"></script>
   <script src="features/closedView/panel.js"></script>
+  <script src="features/closedSelect/panel.js"></script>
   <script src="features/backup/panel.js"></script>
   <script src="features/reload/panel.js"></script>
   <script src="features/bookmarks/panel.js"></script>
@@ -275,6 +308,7 @@
   <script src="features/audioRouting/panel.js"></script>
   <script src="features/memory/panel.js"></script>
   <script src="features/zoom/panel.js"></script>
+  <script src="features/splitView/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>
 </body>

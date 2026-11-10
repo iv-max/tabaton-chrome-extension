@@ -40,7 +40,7 @@ const ICON_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.6
 const HINTS = {
   fold: 'Sound settings of this tab. A pulsing note means something here differs from the default.',
   play: 'Play or pause the audio or video on this page.',
-  full: 'Full tab: the video fills its own tab, edge to edge, with its player\'s buttons. Press again, or Esc in the tab, to go back. A reload of the page also puts it back.',
+  full: 'Full tab: the video fills its own tab, edge to edge, with its player\'s buttons. Top right on the video: play / pause, the speed, and the way back. Press again, or Esc in the tab, to go back. A reload of the page also puts it back.',
   close: 'Close this tab.',
   volume: 'Volume of this tab: the player\'s own, so its slider moves too. Double-click: back to 100%.',
   volumeNone: 'This page plays sound without a player the panel can reach.',
@@ -107,80 +107,87 @@ function soundProbe() {
       prev: (ytOk && playlist) || !!keys.previoustrack, yt: ytOk } };
 }
 
-// a command for the player: seek, speed, next or previous (the page's own world, the frame that plays)
+// a command for the player: seek, speed, next or previous (the page's own world, the frame that plays).
+// It stays in the frame afterwards (window.__tgpMediaAct), so the speed picked on a full tab's own
+// buttons holds the same way as the speed picked in the panel ('keep' only leaves it there)
 function pageMedia(cmd, arg) {
-  const out = [];
-  const walk = (r) => { for (const x of r.querySelectorAll('video, audio')) out.push(x); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
-  walk(document);
-  const els = out.filter((x) => x.readyState > 0);
-  const m = els.sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || ((b.duration || 0) - (a.duration || 0)))[0];
-  const yt = /(^|\.)youtube\.com$/.test(location.hostname) && document.getElementById('movie_player');
-  const ytOk = !!(yt && typeof yt.getCurrentTime === 'function');
-  const keys = (navigator.mediaSession && navigator.mediaSession.__tgp) || {};
-  const end = m && Number.isFinite(m.duration) ? m.duration : Infinity;
-  if (cmd === 'seek') {
-    if (ytOk) yt.seekTo(Math.max(0, yt.getCurrentTime() + arg), true);
-    else if (m) m.currentTime = Math.max(0, Math.min(end, m.currentTime + arg));
-  } else if (cmd === 'seekTo') {
-    if (ytOk) yt.seekTo(arg, true);
-    else if (m) m.currentTime = Math.max(0, Math.min(end, arg));
-  } else if (cmd === 'rate') {
-    const rates = ytOk && yt.getAvailablePlaybackRates ? yt.getAvailablePlaybackRates() : [];
-    if (ytOk && rates.includes(arg)) yt.setPlaybackRate(arg);
-    else if (m) {
-      // a player that puts its own speed back (Panopto does) cannot: while the speed picked here
-      // holds, the player's own setting of it is let through only when the person just pressed
-      // something in the page (its speed menu), and that ends the hold. The next video of the
-      // page gets the same speed.
-      const H = window.__tgpRate || (window.__tgpRate = { rate: 0, touched: 0, seen: new WeakSet() });
-      H.rate = arg;
-      const native = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'playbackRate');
-      const hold = (x) => {
-        if (H.seen.has(x)) return;
-        H.seen.add(x);
+  const act = (cmd, arg) => {
+    if (cmd === 'keep') return true;
+    const out = [];
+    const walk = (r) => { for (const x of r.querySelectorAll('video, audio')) out.push(x); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
+    walk(document);
+    const els = out.filter((x) => x.readyState > 0);
+    const m = els.sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || ((b.duration || 0) - (a.duration || 0)))[0];
+    const yt = /(^|\.)youtube\.com$/.test(location.hostname) && document.getElementById('movie_player');
+    const ytOk = !!(yt && typeof yt.getCurrentTime === 'function');
+    const keys = (navigator.mediaSession && navigator.mediaSession.__tgp) || {};
+    const end = m && Number.isFinite(m.duration) ? m.duration : Infinity;
+    if (cmd === 'seek') {
+      if (ytOk) yt.seekTo(Math.max(0, yt.getCurrentTime() + arg), true);
+      else if (m) m.currentTime = Math.max(0, Math.min(end, m.currentTime + arg));
+    } else if (cmd === 'seekTo') {
+      if (ytOk) yt.seekTo(arg, true);
+      else if (m) m.currentTime = Math.max(0, Math.min(end, arg));
+    } else if (cmd === 'rate') {
+      const rates = ytOk && yt.getAvailablePlaybackRates ? yt.getAvailablePlaybackRates() : [];
+      if (ytOk && rates.includes(arg)) yt.setPlaybackRate(arg);
+      else if (m) {
+        // a player that puts its own speed back (Panopto does) cannot: while the speed picked here
+        // holds, the player's own setting of it is let through only when the person just pressed
+        // something in the page (its speed menu), and that ends the hold. The next video of the
+        // page gets the same speed.
+        const H = window.__tgpRate || (window.__tgpRate = { rate: 0, touched: 0, seen: new WeakSet() });
+        H.rate = arg;
+        const native = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'playbackRate');
+        const hold = (x) => {
+          if (H.seen.has(x)) return;
+          H.seen.add(x);
+          try {
+            Object.defineProperty(x, 'playbackRate', { configurable: true, get() { return native.get.call(this); },
+              set(val) {
+                if (H.rate && val !== H.rate) {
+                  if (Date.now() - H.touched > 1500) return;
+                  H.rate = 0;
+                }
+                native.set.call(this, val);
+              } });
+          } catch (e) {}
+        };
+        hold(m);
+        // the page's own player first, where it has a known way to set the speed (its menu then
+        // shows the new speed too): Plyr, video.js, JW Player, Kaltura
         try {
-          Object.defineProperty(x, 'playbackRate', { configurable: true, get() { return native.get.call(this); },
-            set(val) {
-              if (H.rate && val !== H.rate) {
-                if (Date.now() - H.touched > 1500) return;
-                H.rate = 0;
-              }
-              native.set.call(this, val);
-            } });
+          if (m.plyr) m.plyr.speed = arg;
+          const vjs = window.videojs && window.videojs.getPlayers ? Object.values(window.videojs.getPlayers())
+            .find((p) => p && typeof p.el === 'function' && p.el() && p.el().contains(m)) : null;
+          if (vjs) vjs.playbackRate(arg);
+          const jw = typeof window.jwplayer === 'function' ? window.jwplayer() : null;
+          if (jw && jw.setPlaybackRate && jw.getContainer && jw.getContainer() && jw.getContainer().contains(m)) jw.setPlaybackRate(arg);
+          if (window.KalturaPlayer && window.KalturaPlayer.getPlayers) for (const p of Object.values(window.KalturaPlayer.getPlayers())) if (p) p.playbackRate = arg;
         } catch (e) {}
-      };
-      hold(m);
-      // the page's own player first, where it has a known way to set the speed (its menu then
-      // shows the new speed too): Plyr, video.js, JW Player, Kaltura
-      try {
-        if (m.plyr) m.plyr.speed = arg;
-        const vjs = window.videojs && window.videojs.getPlayers ? Object.values(window.videojs.getPlayers())
-          .find((p) => p && typeof p.el === 'function' && p.el() && p.el().contains(m)) : null;
-        if (vjs) vjs.playbackRate(arg);
-        const jw = typeof window.jwplayer === 'function' ? window.jwplayer() : null;
-        if (jw && jw.setPlaybackRate && jw.getContainer && jw.getContainer() && jw.getContainer().contains(m)) jw.setPlaybackRate(arg);
-        if (window.KalturaPlayer && window.KalturaPlayer.getPlayers) for (const p of Object.values(window.KalturaPlayer.getPlayers())) if (p) p.playbackRate = arg;
-      } catch (e) {}
-      m.playbackRate = arg;
-      if (!H.wired) {
-        H.wired = true;
-        const touch = () => { H.touched = Date.now(); };
-        addEventListener('pointerdown', touch, true);
-        addEventListener('keydown', touch, true);
-        document.addEventListener('play', (e) => {
-          const x = e.target;
-          if (!H.rate || !x || !('playbackRate' in x)) return;
-          hold(x);
-          if (native.get.call(x) !== H.rate) native.set.call(x, H.rate);
-        }, true);
+        m.playbackRate = arg;
+        if (!H.wired) {
+          H.wired = true;
+          const touch = () => { H.touched = Date.now(); };
+          addEventListener('pointerdown', touch, true);
+          addEventListener('keydown', touch, true);
+          document.addEventListener('play', (e) => {
+            const x = e.target;
+            if (!H.rate || !x || !('playbackRate' in x)) return;
+            hold(x);
+            if (native.get.call(x) !== H.rate) native.set.call(x, H.rate);
+          }, true);
+        }
       }
+    } else if (cmd === 'next') {
+      if (ytOk) yt.nextVideo(); else if (keys.nexttrack) keys.nexttrack({ action: 'nexttrack' }); else return false;
+    } else if (cmd === 'prev') {
+      if (ytOk) yt.previousVideo(); else if (keys.previoustrack) keys.previoustrack({ action: 'previoustrack' }); else return false;
     }
-  } else if (cmd === 'next') {
-    if (ytOk) yt.nextVideo(); else if (keys.nexttrack) keys.nexttrack({ action: 'nexttrack' }); else return false;
-  } else if (cmd === 'prev') {
-    if (ytOk) yt.previousVideo(); else if (keys.previoustrack) keys.previoustrack({ action: 'previoustrack' }); else return false;
-  }
-  return true;
+    return true;
+  };
+  window.__tgpMediaAct = act;
+  return act(cmd, arg);
 }
 
 // ---- Full tab: a video player stretched edge to edge inside its own tab ----
@@ -198,14 +205,16 @@ function pageVideoInfo() {
 
 // Full tab inside the page; every frame of the tab runs this same code:
 //   'arm'   gets a frame ready to stretch the frame (iframe) its video sits in, for a few seconds
-//   'video' stretches this frame's player, adds our button to put it back, and asks the frame
-//           around it (if any) to stretch this frame, which asks the one around it, up to the top
+//   'video' stretches this frame's player, adds our buttons (play / pause, the speed, and the one
+//           that puts it back), and asks the frame around it (if any) to stretch this frame, which
+//           asks the one around it, up to the top
 //   'off'   puts this frame back
+// speeds: the speeds the speed button offers (the panel's own list)
 // What is stretched goes into the page's top layer (where Chrome draws full-screen elements and
 // popovers): nothing of the page is drawn over it then, however the page stacks its own parts.
 // Esc anywhere in the tab, or our button, tells the top frame, which tells every frame, so the
 // whole tab goes back at once. Nothing is kept: a reload of the page also puts it back.
-function pageFull(mode) {
+function pageFull(mode, speeds) {
   const W = window;
   const kept = W.__tgpFullEls || (W.__tgpFullEls = []);
   const set = (el, props) => {
@@ -251,6 +260,8 @@ function pageFull(mode) {
       W.__tgpExit.remove();
       W.__tgpExit = null;
       removeEventListener('pointermove', W.__tgpExitMove, true);
+      if (W.__tgpExitUnwatch) W.__tgpExitUnwatch();
+      W.__tgpExitUnwatch = null;
     }
     const was = W.__tgpFull;
     W.__tgpFull = false;
@@ -314,25 +325,70 @@ function pageFull(mode) {
   lift(box);
   W.__tgpFull = true;
 
-  // our button, top right: shown while the pointer moves, gone a moment after it stops; its own
-  // little world, so the page's styles cannot touch it, and in the top layer after the player
+  // our buttons, top right: play / pause, the speed, and the one that puts the video back; shown
+  // while the pointer moves, gone a moment after it stops; their own little world, so the page's
+  // styles cannot touch them, and in the top layer after the player. A page that has no buttons of
+  // its own over the video (a course's player, say) can be paused and sped up right there.
   const host = document.createElement('tabaton-exit');
   const root = host.attachShadow({ mode: 'closed' });
-  root.innerHTML = '<style>button{all:initial;box-sizing:border-box;width:36px;height:36px;border-radius:8px;cursor:pointer;' +
-    'display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff;opacity:0;transition:opacity .25s}' +
-    'button.on,button:hover,button:focus-visible{opacity:1}svg{width:20px;height:20px;display:block}</style>' +
-    '<button type="button" title="Put the video back (Esc)" aria-label="Put the video back"><svg viewBox="0 0 24 24" fill="none" ' +
-    'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button>';
-  host.setAttribute('style', 'position:fixed!important;inset:12px 12px auto auto!important;width:36px!important;height:36px!important;' +
+  const ICON = { play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
+    pause: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/>' };
+  root.innerHTML = '<style>.bar{display:flex;gap:6px;opacity:0;transition:opacity .25s}' +
+    '.bar.on,.bar:hover,.bar:focus-within{opacity:1}' +
+    'button,select{all:initial;box-sizing:border-box;height:36px;border-radius:8px;cursor:pointer;' +
+    'background:rgba(0,0,0,.55);color:#fff;font:600 14px/36px system-ui,sans-serif}' +
+    'button{width:36px;display:grid;place-items:center}select{padding:0 10px;text-align:center}' +
+    'button:hover,select:hover{background:rgba(0,0,0,.75)}option{color:#000;background:#fff}' +
+    'button:focus-visible,select:focus-visible{outline:2px solid #fff}svg{width:20px;height:20px;display:block}</style>' +
+    '<div class="bar"><button type="button" class="pp"></button><select title="Playback speed" aria-label="Playback speed"></select>' +
+    '<button type="button" class="out" title="Put the video back (Esc)" aria-label="Put the video back"><svg viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button></div>';
+  host.setAttribute('style', 'position:fixed!important;inset:12px 12px auto auto!important;width:auto!important;height:36px!important;' +
     'margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;' +
     'z-index:2147483647!important;display:block!important;opacity:1!important;visibility:visible!important');
-  const btn = root.querySelector('button');
+  const bar = root.querySelector('.bar');
+  const btn = root.querySelector('.out');
   btn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); offEverywhere(); };
+  // play / pause: the stretched video itself
+  const pp = root.querySelector('.pp');
+  const showPlay = () => {
+    const on = !v.paused && !v.ended;
+    pp.innerHTML = '<svg viewBox="0 0 24 24">' + (on ? ICON.pause : ICON.play) + '</svg>';
+    pp.title = on ? 'Pause' : 'Play';
+    pp.setAttribute('aria-label', pp.title);
+  };
+  pp.onclick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (v.paused || v.ended) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  };
+  // the speed: through the same command as the panel's speed, so a player that puts its own speed
+  // back keeps this one too (the press on our button is not taken for the player's own menu)
+  const sp = root.querySelector('select');
+  const showRate = () => {
+    const now = Math.round(v.playbackRate * 100) / 100;
+    const list = [...new Set([...(speeds && speeds.length ? speeds : [1]), now])].sort((a, b) => a - b);
+    sp.replaceChildren(...list.map((r) => { const o = document.createElement('option'); o.value = String(r); o.textContent = r + '×'; return o; }));
+    sp.value = String(now);
+  };
+  sp.onchange = (e) => {
+    e.stopPropagation();
+    const r = Number(sp.value);
+    if (W.__tgpRate) W.__tgpRate.touched = 0;
+    if (typeof W.__tgpMediaAct === 'function') W.__tgpMediaAct('rate', r); else v.playbackRate = r;
+    if (W.__tgpRate) W.__tgpRate.touched = 0;
+  };
+  for (const ev of ['click', 'pointerdown', 'keydown']) sp.addEventListener(ev, (e) => e.stopPropagation());
+  showPlay();
+  showRate();
+  const evs = [['play', showPlay], ['pause', showPlay], ['ended', showPlay], ['ratechange', showRate]];
+  for (const [ev, fn] of evs) v.addEventListener(ev, fn);
+  W.__tgpExitUnwatch = () => { for (const [ev, fn] of evs) v.removeEventListener(ev, fn); };
   let hideAt = 0;
   W.__tgpExitMove = () => {
-    btn.classList.add('on');
+    bar.classList.add('on');
     const at = (hideAt = Date.now() + 2500);
-    setTimeout(() => { if (hideAt === at) btn.classList.remove('on'); }, 2600);
+    setTimeout(() => { if (hideAt === at) bar.classList.remove('on'); }, 2600);
   };
   addEventListener('pointermove', W.__tgpExitMove, true);
   document.documentElement.append(host);
@@ -353,7 +409,9 @@ async function fullTab(t, on) {
     if (!best) { note('No video to stretch on this page.'); return; }
     // a video inside frames: every frame gets ready to stretch the one that holds it
     if (best.frameId !== 0) await visitPage({ tabId: t.id, allFrames: true }, pageFull, ['arm'], 2500, 'MAIN');
-    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFull, ['video'], 2500, 'MAIN');
+    // the player's commands stay in its frame first, for the speed button on the video
+    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageMedia, ['keep'], 2500, 'MAIN').catch(() => {});
+    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFull, ['video', SPEEDS], 2500, 'MAIN');
   }
   sound.touched.set(t.id, Date.now());
   sound.found[t.id] = { ...(sound.found[t.id] || { media: true, playing: false }), video: true, full: on };

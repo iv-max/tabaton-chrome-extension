@@ -161,7 +161,7 @@ chrome.storage.local.get('settings').then(({ settings: saved }) => {
 });
 
 // ---- the view the panel opens on (Settings › Home view): Tabs, Music or Bookmarks, each from its
-// feature (openView); with Remember last view, the view it was left in, in any window, for an
+// feature (openView); with Use last view, the view it was left in, in any window, for an
 // hour after it was left. The features tell the core which view is open (noteView). ----
 const LAST_VIEW_MS = 60 * 60 * 1000;
 let viewNow = 'tabs';
