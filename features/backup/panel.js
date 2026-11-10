@@ -53,7 +53,7 @@ function renderSession(s) {
 
 async function clearSessions() {
   if (!data.sessions.length) { note('No sessions in the list.'); return; }
-  if (!confirm(`Remove all ${data.sessions.length} sessions from the list?`)) return;
+  if (!(await ask(`Remove all ${data.sessions.length} sessions from the list?`, { ok: 'Remove', danger: true }))) return;
   await send({ type: 'deleteSessions', all: true });
 }
 

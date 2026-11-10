@@ -45,17 +45,16 @@ $('expandBtn').onclick = () => run(async () => {
   Object.keys(data.items).forEach((u) => ui.expanded.add(u));
   data.windows.forEach((w) => ui.expanded.add('w:' + w.id));
   render();
-  for (const it of Object.values(data.items)) {
-    if (it.live && it.live.collapsed) await chrome.tabGroups.update(it.live.id, { collapsed: false });
-  }
+  // all at once: Chrome unfolds twenty groups as fast as one
+  await Promise.all(Object.values(data.items).filter((it) => it.live && it.live.collapsed)
+    .map((it) => chrome.tabGroups.update(it.live.id, { collapsed: false }).catch(() => {})));
 });
 $('collapseBtn').onclick = () => run(async () => {
   if (callHooks('collapseAll').some(Boolean)) return;
   ui.expanded.clear();
   render();
-  for (const it of Object.values(data.items)) {
-    if (it.live && !it.live.collapsed) await chrome.tabGroups.update(it.live.id, { collapsed: true });
-  }
+  await Promise.all(Object.values(data.items).filter((it) => it.live && !it.live.collapsed)
+    .map((it) => chrome.tabGroups.update(it.live.id, { collapsed: true }).catch(() => {})));
 });
 $('zoomIn').onclick = () => setZoom(ui.zoom + 1);
 $('zoomOut').onclick = () => setZoom(ui.zoom - 1);
@@ -70,7 +69,7 @@ $('barClose').onclick = () => run(async () => {
   if (own) { await own.del(); return; }
   const ids = [...sel];
   if (!ids.length) { note('No tabs selected.'); return; }
-  if (!confirm('Delete ' + ids.length + ' selected tabs?')) return;
+  if (!(await ask('Close ' + ids.length + ' selected tabs?', { ok: 'Close tabs', danger: true }))) return;
   sel.clear();
   await chrome.tabs.remove(ids);
 });
@@ -82,13 +81,22 @@ $('barClear').onclick = () => {
 
 let rt = null;
 let needSnapshot = false;
+// until when the snapshot's own writes are not news, and which stored things those are
+let snapQuiet = 0;
+const SNAP_KEYS = ['groups', 'windows', 'lastOpen', 'idToUid', 'idToWuid'];
 function refresh(withSnapshot) {
   needSnapshot = needSnapshot || withSnapshot;
   clearTimeout(rt);
   rt = setTimeout(async () => {
     const snap = needSnapshot;
     needSnapshot = false;
-    if (snap) { try { await send({ type: 'snapshot' }); } catch (e) { /* not critical */ } }
+    // what the snapshot itself stores is read right below, so its own writes need no second
+    // reload of the list (they used to cause one, a moment later, after every change in Chrome)
+    if (snap) {
+      snapQuiet = Infinity;
+      try { await send({ type: 'snapshot' }); } catch (e) { /* not critical */ }
+      snapQuiet = Date.now() + 150;
+    }
     data = await load();
     if (!ui.started) {
       ui.started = true;
@@ -128,7 +136,7 @@ function redrawSoon() {
   }, 30);
 }
 chrome.storage.onChanged.addListener((changes, area) => {
-  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsW', 'installedAt', 'autoReloadLast', 'lastView'] : ['audio', 'tabCache', 'startedAt'];
+  const own = area === 'local' ? ['settings', 'styleSlots', 'backups', 'backupState', 'searches', 'panelBox', 'settingsW', 'installedAt', 'autoReloadLast', 'lastView'] : ['audio', 'tabCache', 'startedAt', 'styleHistory'];
   if (area === 'session') callHooks('sessionChanged', changes);
   if (changes.settings && area === 'local') {
     const old = settings;
@@ -137,7 +145,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
     callHooks('settingsChanged', old);
     redrawSoon();
   }
-  if (Object.keys(changes).some((k) => !own.includes(k))) refresh(false);
+  const quiet = Date.now() < snapQuiet;
+  if (Object.keys(changes).some((k) => !own.includes(k) && !(quiet && SNAP_KEYS.includes(k)))) refresh(false);
 });
 // light or dark mode changed: a Chrome style and the group washes follow it
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyWindowStyle(); redrawSoon(); });

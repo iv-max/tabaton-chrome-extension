@@ -59,9 +59,9 @@
       <!-- @end -->
       <button id="moreBtn" class="ico" aria-label="More actions" title="More actions">⋯</button>
     </div>
+    <!-- @feature playingTabs -->
     <!-- the sound view's own buttons, on a row of their own (the three sound modules each bring
          theirs; the marks stay flat, one after another, so a build can cut any of them) -->
-    <!-- @feature playingTabs -->
     <div class="sndtools">
     <!-- @end -->
       <!-- @feature audioRouting -->
@@ -86,7 +86,7 @@
   <main>
     <div id="list"></div>
   </main>
-  <!-- the counts at the very bottom; the speedometer adds the load -->
+  <!-- the counts at the very bottom (a feature may add to them) -->
   <footer id="foot" class="foot">
     <span id="stats" class="stats"></span>
     <!-- @feature memory -->
@@ -188,7 +188,8 @@
       <ul>
         <!-- @feature colors -->
         <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
-        <li>Styles: Default, Chrome default (follows light and dark mode) and Chrome current (the same look in a colour you pick). Below them, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
+        <li>Styles: Default (Tabaton's own colours; dark when your system is dark), Follow Chrome (Chrome's soft look, light or dark with the system), Dark (always dark, for when only Chrome itself is set to Dark) and Color (Chrome's look tinted by the colour in the box). The arrows next to the heading step back and forward through your last 20 changes.</li>
+        <li>Below the styles, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
         <li>Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse.</li>
         <!-- @end -->
         <!-- @feature styles -->
@@ -215,11 +216,40 @@
       </ul>
     </div>
   </div>
+  <!-- What's new (⋯ menu): the latest changes, newest first; a feature's lines come and go with it -->
+  <div id="news" class="sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
+    <div class="sheetbox">
+      <div class="sheethead"><h2 id="newsTitle">What's new</h2><button id="newsClose" aria-label="Close what's new">×</button></div>
+      <h3>Smoother and lighter</h3>
+      <ul>
+        <li>Questions such as "Close this window?" now appear inside the panel, in its own look. Enter answers yes, Esc no.</li>
+        <li>A tab that has just opened slides into the list.</li>
+        <li>The panel does less work on every change in Chrome, so it stays light with many tabs open.</li>
+        <li>A tab renamed a second time now keeps the new name.</li>
+        <li>New in the ⋯ menu: What's new, Report a bug and Rate Tabaton.</li>
+      </ul>
+      <!-- @feature colors -->
+      <h3>Styles</h3>
+      <ul>
+        <li>Four styles in Settings: Default, Follow Chrome, Dark and Color.</li>
+        <li>Default turns dark by itself when your system is in dark mode. If only Chrome is set to Dark, pick Dark.</li>
+        <li>The arrows next to Styles step back and forward through your last 20 changes, so nothing asks "are you sure" any more.</li>
+      </ul>
+      <!-- @end -->
+      <h3>Earlier</h3>
+      <ul>
+        <li>What you drag lifts off the list as a card: a tab, a group or a whole window.</li>
+        <li>A group can be dropped between loose tabs, in its own window or another one.</li>
+        <li>Larger text by default; A− and A+ change it.</li>
+      </ul>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status" hidden></div>
   <input id="importFile" type="file" accept="application/json,.json" hidden>
   <!-- one scope shared by plain scripts, loaded in this order; main.js starts everything -->
   <script src="core/core.js"></script>
   <script src="core/pieces.js"></script>
+  <script src="core/dialog.js"></script>
   <script src="core/data.js"></script>
   <script src="core/search.js"></script>
   <script src="core/render.js"></script>

@@ -100,13 +100,25 @@
     </div>
     <!-- @end -->
 
-    <h2 class="part">Styles</h2>
+    <div class="parthead">
+      <h2 class="part">Styles</h2>
+      <!-- back and forward through the last 20 changes of the look, in place of "are you sure?" -->
+      <span class="histbtns">
+        <button type="button" id="histBack" class="step" aria-label="Undo the last change of the look" title="Back: undo the last change of the look (up to 20)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M3 6.5h6a3.5 3.5 0 0 1 0 7H7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="histFwd" class="step" aria-label="Redo the change you undid" title="Forward: put back the change you undid">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H7a3.5 3.5 0 0 0 0 7h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </span>
+    </div>
     <div class="presets">
-      <button type="button" id="preDefault">Default</button>
-      <button type="button" id="preChrome" title="Chrome's own look, light or dark with the system">Chrome default</button>
-      <span class="seedwrap">
-        <button type="button" id="preSeed" title="Chrome's look in the colour you picked in Customize Chrome">Chrome current</button>
-        <input type="color" id="setSeed" aria-label="The colour you use in Chrome">
+      <button type="button" id="preDefault" title="Tabaton's own colours; dark when your system is dark">Default</button>
+      <button type="button" id="preChrome" title="Chrome's soft look, light or dark with your system">Follow Chrome</button>
+      <button type="button" id="preDark" title="Always dark: for when Chrome itself is set to Dark and your system is not">Dark</button>
+      <span class="seedwrap" id="seedWrap" title="Chrome's look tinted by the colour in the box">
+        <button type="button" id="preSeed">Color</button>
+        <input type="color" id="setSeed" aria-label="The colour of the Color style">
       </span>
     </div>
     <!-- @feature styles -->
@@ -250,6 +262,7 @@
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
   <script src="../../core/core.js"></script>
+  <script src="../../core/dialog.js"></script>
   <script src="colors.js"></script>
   <!-- @feature styles -->
   <script src="../styles/styles.js"></script>

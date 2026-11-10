@@ -123,7 +123,7 @@ function capture(t, patch) {
 // ---- Default and Bypass all on the view's own row ----
 
 $('sndDefault').onclick = () => run(async () => {
-  if (!confirm('Put every tab back to normal?\n\nFull volume, centre, system device, Bypass, no duckers, no solo.')) return;
+  if (!(await ask('Put every tab back to normal?\n\nFull volume, centre, system device, Bypass, no duckers, no solo.', { ok: 'Reset' }))) return;
   sound.state = EMPTY_SOUND();
   await send({ type: 'audioDefaults' });
 });

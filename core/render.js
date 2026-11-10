@@ -15,6 +15,28 @@ document.addEventListener('pointerup', letGo, true);
 document.addEventListener('pointercancel', letGo, true);
 window.addEventListener('blur', letGo);
 
+// tabs that have just opened slide in. The list is rebuilt on every change, and a new tab brings
+// several changes within its first moments (loading, its name, its icon), so the moment a tab was
+// first drawn is kept: a row rebuilt in the middle of its entrance carries on from where it was.
+const ENTER_MS = 220;
+const enter = { known: null, at: new Map() };
+function markEntering(list) {
+  const now = performance.now();
+  const ids = new Set(rendered);
+  const fresh = enter.known ? rendered.filter((id) => !enter.known.has(id)) : [];
+  // many at once (a window restored, a search cleared, the first draw) come in as they are
+  if (fresh.length <= 6 && !ui.query && !reducedMotion.matches) for (const id of fresh) enter.at.set(id, now);
+  enter.known = ids;
+  for (const [id, at] of enter.at) {
+    if (now - at >= ENTER_MS || !ids.has(id)) { enter.at.delete(id); continue; }
+    const row = list.querySelector(`.tab[data-tid="${id}"]`);
+    if (!row) continue;
+    row.style.setProperty('--enter-at', -Math.round(now - at) + 'ms');
+    row.classList.add('enter');
+    row.addEventListener('animationend', () => row.classList.remove('enter'), { once: true });
+  }
+}
+
 function render() {
   if (!data) return;
   if (hold.on) { hold.waiting = true; return; }
@@ -55,6 +77,7 @@ function render() {
   list.replaceChildren(...nodes);
   foldPlay(folds);
   if (!nodes.length) list.append(el('div', 'empty', 'Nothing found.'));
+  if (!view) markEntering(list); else enter.known = null;
 
   paintFoot();
   callHooks('rendered');
@@ -524,7 +547,7 @@ function tabMenu(t, ctx, go) {
   const items = [];
   if (!many) items.push(['Go to tab', go]);
   items.push([many ? `Rename first of ${ids.length}` : 'Rename tab', async () => {
-    const name = prompt('New tab name', tabTitle(t));
+    const name = await askText('New tab name', tabTitle(t), { ok: 'Rename' });
     if (name === null) return;
     await send({ type: 'renameTab', tabId: ids[0], title: name.trim() });
   }]);

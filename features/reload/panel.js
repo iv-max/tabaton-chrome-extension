@@ -140,7 +140,7 @@ function startAutoReloadTicker() {
 
 async function wipeAndReload(t) {
   const host = t.url ? new URL(t.url).hostname : 'this site';
-  if (!confirm(`Clear cookies and stored data for ${host} and reload the tab?\n\nYou will be signed out of that site.`)) return;
+  if (!(await ask(`Clear cookies and stored data for ${host} and reload the tab?\n\nYou will be signed out of that site.`, { ok: 'Clear and reload', danger: true }))) return;
   const origin = await send({ type: 'clearSiteAndReload', tabId: t.id });
   note('Cleared site data for ' + origin);
 }

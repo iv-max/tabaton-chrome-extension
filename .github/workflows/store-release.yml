@@ -1,5 +1,13 @@
-# Builds the store release named in store/release.json, after the tests, attaches the zip to a
-# GitHub Release and sends it to the Chrome Web Store for review.
+# Builds the store release named in store/release.json, after the tests, sends it to the Chrome
+# Web Store for review and attaches the zip to a GitHub Release.
+#
+# Two jobs, on purpose:
+#   build    runs the tests and makes the zip. It installs the test tools from npm, so it gets no
+#            rights at all: it can read the code and nothing else.
+#   publish  takes the finished zip and is the only one that may sign in to Google and write to
+#            this repository. It installs nothing.
+# The tag store-x.y.z is put on main only after the store has taken the zip: when the upload
+# fails, nothing is marked as released and the same run can simply be started again.
 # Two ways to start it:
 #   - the Run workflow button (Actions › Store release, branch main): it puts the tag store-x.y.z
 #     on main itself;
@@ -12,11 +20,13 @@ on:
   workflow_dispatch:
 jobs:
   build:
+    name: Test and build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
-      contents: write
-      id-token: write
+      contents: read
+    outputs:
+      tag: ${{ steps.rel.outputs.tag }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -53,10 +63,56 @@ jobs:
         run: cd tests && npm test
       - name: Build
         run: node tools/build-store.mjs
+      - name: Hand the zip to the publish job
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-zip
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: Send to the Chrome Web Store
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      TAG: ${{ needs.build.outputs.tag }}
+    steps:
+      # only for tools/publish-store.mjs and to put the tag on this commit; nothing is installed
+      - uses: actions/checkout@v6
+      - name: The zip from the build job
+        uses: actions/download-artifact@v8
+        with:
+          name: store-zip
+          path: dist
+
+      # Upload to the Chrome Web Store and submit for review. No key is stored anywhere: GitHub vouches
+      # for this run (id-token) and Google lets in only this repository, and only store-* tags or this
+      # workflow on main (Workload Identity Federation, project tabaton-publish-4821), as cws-publisher.
+      # PUBLISH_TYPE: DEFAULT_PUBLISH goes live after approval; STAGED_PUBLISH waits for Publish in the dashboard.
+      # The action is named by its exact commit (v3.0.0), so a moved tag cannot change what signs in.
+      - name: Sign in to Google without a key
+        id: google
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/603691179015/locations/global/workloadIdentityPools/github/providers/tabaton-repo
+          service_account: cws-publisher@tabaton-publish-4821.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 900s
+      - name: Upload to the Chrome Web Store and submit for review
+        env:
+          TOKEN: ${{ steps.google.outputs.access_token }}
+          PUBLISH_TYPE: DEFAULT_PUBLISH
+        run: node tools/publish-store.mjs dist/*.zip
+
+      # only now is the release marked: the store has the zip
       - name: Tag the release (Run workflow button)
         if: github.event_name == 'workflow_dispatch'
-        env:
-          TAG: ${{ steps.rel.outputs.tag }}
         run: |
           git tag "$TAG" "$GITHUB_SHA"
           git push origin "refs/tags/$TAG"
@@ -70,23 +126,3 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.rel.outputs.tag }}
-
-      # Upload to the Chrome Web Store and submit for review. No key is stored anywhere: GitHub vouches
-      # for this run (id-token) and Google lets in only this repository, and only store-* tags or this
-      # workflow on main (Workload Identity Federation, project tabaton-publish-4821), as cws-publisher.
-      # PUBLISH_TYPE: DEFAULT_PUBLISH goes live after approval; STAGED_PUBLISH waits for Publish in the dashboard.
-      - name: Sign in to Google without a key
-        id: google
-        uses: google-github-actions/auth@v3
-        with:
-          workload_identity_provider: projects/603691179015/locations/global/workloadIdentityPools/github/providers/tabaton-repo
-          service_account: cws-publisher@tabaton-publish-4821.iam.gserviceaccount.com
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
-          access_token_lifetime: 900s
-      - name: Upload to the Chrome Web Store and submit for review
-        env:
-          TOKEN: ${{ steps.google.outputs.access_token }}
-          PUBLISH_TYPE: DEFAULT_PUBLISH
-        run: node tools/publish-store.mjs dist/*.zip

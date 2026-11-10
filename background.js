@@ -15,10 +15,21 @@ const BG = { wake: [], tabRemoved: [] };
 
 // ---- snapshot of open groups --------------------------------------------
 
+// A snapshot runs after every change in Chrome, and most of them change nothing that is stored (a
+// tab finished loading, another tab was picked). So it writes only what is different: a record
+// whose name, colour and tabs are the same keeps its "last seen" time until that is a minute old.
+// Without this every snapshot rewrote all groups and all windows, and each write woke the panel.
+const SEEN_FRESH_MS = 60000;
+const sameTabs = (a, b) => !!a && !!b && a.length === b.length && a.every((t, i) => t.title === b[i].title && t.url === b[i].url &&
+  !!t.pinned === !!b[i].pinned && (t.group ? !!b[i].group && t.group.title === b[i].group.title && t.group.color === b[i].group.color : !b[i].group));
+const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
 async function snapshot() {
   const [live, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
   const { groups = {} } = await chrome.storage.local.get('groups');
   const { idToUid = {} } = await chrome.storage.session.get('idToUid');
+  const idsBefore = JSON.stringify(idToUid);
+  let dirty = false;
 
   const liveIds = new Set(live.map((g) => String(g.id)));
   for (const id of Object.keys(idToUid)) if (!liveIds.has(id)) delete idToUid[id];
@@ -40,11 +51,15 @@ async function snapshot() {
       .sort((a, b) => a.index - b.index)
       .map((t) => ({ title: t.title || t.url || t.pendingUrl || '', url: t.url || t.pendingUrl || '' }))
       .filter((t) => t.url);
-    const prev = groups[uid] || {};
-    groups[uid] = { uid, title: g.title || '', color: g.color, tabs: list.length ? list : (prev.tabs || []), lastSeen: now };
+    const prev = groups[uid];
+    const next = { uid, title: g.title || '', color: g.color, tabs: list.length ? list : ((prev && prev.tabs) || []), lastSeen: now };
+    if (prev && prev.title === next.title && prev.color === next.color && sameTabs(prev.tabs, next.tabs) &&
+        now - prev.lastSeen < SEEN_FRESH_MS) continue;
+    groups[uid] = next;
+    dirty = true;
   }
-  await chrome.storage.session.set({ idToUid });
-  await chrome.storage.local.set({ groups });
+  if (JSON.stringify(idToUid) !== idsBefore) await chrome.storage.session.set({ idToUid });
+  if (dirty) await chrome.storage.local.set({ groups });
   await snapshotWindows(tabs, live);
 }
 
@@ -68,8 +83,14 @@ async function noteTabs(tabs, liveGroups) {
     tabCache[t.id] = { title: t.title || url, url, groupId: t.groupId,
       group: g ? { title: g.title || '', color: g.color } : null };
   }
+  // the same note as last time is not written again (the worker's own memory; after it has slept
+  // the first note is simply written once more)
+  const json = JSON.stringify(tabCache);
+  if (json === lastTabCache) return;
+  lastTabCache = json;
   await chrome.storage.session.set({ tabCache });
 }
+let lastTabCache = '';
 
 // groups that just closed as a whole, by id: their tabs are not "closed tabs"
 const groupsGone = new Map();
@@ -86,10 +107,26 @@ async function tabClosed(rec) {
 // a whole group just closed: its tabs belong to Closed groups, not to Closed tabs
 async function groupClosed(group) {
   groupsGone.set(group.id, Date.now());
-  const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   const now = Date.now();
+  // its record says when it was last open: now (snapshots refresh that time only once a minute)
+  const { idToUid = {} } = await chrome.storage.session.get('idToUid');
+  const uid = idToUid[group.id];
+  if (uid) {
+    const { groups = {} } = await chrome.storage.local.get('groups');
+    if (groups[uid]) { groups[uid].lastSeen = now; await chrome.storage.local.set({ groups }); }
+  }
+  const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   const keep = closedTabs.filter((r) => !(r.groupId === group.id && now - r.closedAt < 5000));
   if (keep.length !== closedTabs.length) await chrome.storage.local.set({ closedTabs: keep });
+}
+
+// a window just closed: its record says when it was last open
+async function windowClosed(winId) {
+  const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
+  const wuid = idToWuid[winId];
+  if (!wuid) return;
+  const { windows = {} } = await chrome.storage.local.get('windows');
+  if (windows[wuid]) { windows[wuid].lastSeen = Date.now(); await chrome.storage.local.set({ windows }); }
 }
 
 async function restoreClosedTab({ cid, windowId }) {
@@ -113,8 +150,11 @@ const MAX_CLOSED_WINDOWS = 40;
 // remembers what every open window holds, so a closed one can be brought back
 async function snapshotWindows(tabs, liveGroups) {
   const wins = await chrome.windows.getAll({ windowTypes: ['normal'] });
-  const { windows: store = {} } = await chrome.storage.local.get('windows');
+  const { windows: store = {}, lastOpen: openBefore } = await chrome.storage.local.get(['windows', 'lastOpen']);
   const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
+  const idsBefore = JSON.stringify(idToWuid);
+  const countBefore = Object.keys(store).length;
+  let dirty = false;
   const byId = {};
   for (const g of liveGroups) byId[g.id] = g;
 
@@ -123,6 +163,7 @@ async function snapshotWindows(tabs, liveGroups) {
   const taken = new Set(Object.values(idToWuid));
   const lastRun = await firstLook();
   const fresh = !!lastRun || await freshStart();
+  const now = Date.now();
 
   for (const w of wins) {
     const own = tabs
@@ -144,7 +185,10 @@ async function snapshotWindows(tabs, liveGroups) {
       taken.add(wuid);
     }
     if (!own.length) continue;
-    store[wuid] = { wuid, tabs: own, lastSeen: Date.now() };
+    const prev = store[wuid];
+    if (prev && !prev.name && sameTabs(prev.tabs, own) && now - prev.lastSeen < SEEN_FRESH_MS) continue;
+    store[wuid] = { wuid, tabs: own, lastSeen: now };
+    dirty = true;
   }
 
   const keep = {};
@@ -152,11 +196,13 @@ async function snapshotWindows(tabs, liveGroups) {
     keep[rec.wuid] = rec;
   }
   if (lastRun) await endSession(lastRun, store, taken);
-  await chrome.storage.session.set({ idToWuid });
-  await chrome.storage.local.set({ windows: keep });
+  if (JSON.stringify(idToWuid) !== idsBefore) await chrome.storage.session.set({ idToWuid });
+  if (dirty || Object.keys(keep).length !== countBefore) await chrome.storage.local.set({ windows: keep });
   // which windows are open: when Chrome starts again, these become the last session
   const openNow = wins.map((w) => idToWuid[w.id]).filter((u) => keep[u]);
-  if (openNow.length) await chrome.storage.local.set({ lastOpen: { at: Date.now(), wuids: openNow } });
+  if (openNow.length && !(openBefore && sameJson(openBefore.wuids, openNow) && now - openBefore.at < SEEN_FRESH_MS)) {
+    await chrome.storage.local.set({ lastOpen: { at: now, wuids: openNow } });
+  }
   const own = new Set(wins.map((w) => w.id));
   await noteTabs(tabs.filter((t) => own.has(t.windowId)), liveGroups);
 }
@@ -342,9 +388,12 @@ async function importClosedTabs({ tabs: incoming }) {
 
 function applyTitleInPage(title) {
   try {
+    // a name given before is no longer watched for: without this the old watcher would put the
+    // first name back as soon as a second one is set
+    if (window.__tgpObserver) { window.__tgpObserver.disconnect(); window.__tgpObserver = null; }
     document.title = title;
     const node = document.querySelector('title');
-    if (!node || window.__tgpObserver) return;
+    if (!node) return;
     window.__tgpObserver = new MutationObserver(() => {
       if (document.title !== title) document.title = title;
     });
@@ -398,6 +447,9 @@ const HANDLERS = { snapshot, restore, deleteGroups, deleteLiveGroup, forgetGroup
 chrome.runtime.onMessage.addListener((msg, sender, send) => {
   const fn = HANDLERS[msg && msg.type];
   if (!fn) return false;
+  // the panel asks for a snapshot after every change it sees; the one this worker planned for the
+  // same change is then not needed
+  if (msg.type === 'snapshot') clearTimeout(timer);
   serial(() => fn(msg)).then(
     (result) => send({ ok: true, result }),
     (e) => send({ error: e.message || String(e) })
@@ -429,6 +481,7 @@ chrome.tabs.onAttached.addListener(schedule);
 chrome.tabGroups.onCreated.addListener(schedule);
 chrome.tabGroups.onUpdated.addListener(schedule);
 chrome.tabGroups.onMoved.addListener(schedule);
+chrome.windows.onRemoved.addListener((winId) => { serial(() => windowClosed(winId)).catch(() => {}); });
 chrome.tabGroups.onRemoved.addListener((group) => {
   groupsGone.set(group.id, Date.now());
   serial(() => groupClosed(group));

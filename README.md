@@ -54,9 +54,23 @@ features switched on, and stops if:
 - anything of a feature left out is still there;
 - a script does not parse.
 
+The package then loses what only the build needs: every `feature.json` and the icons' SVG drawings.
+
+A feature's default settings and icons live in the core's lists (`DEFAULT_SETTINGS` in
+`core/core.js`, `ICONS` in `core/pieces.js`) between that feature's marks, so a build without the
+feature does not carry them. A new setting of a feature goes between its marks there.
+
 `node tools/build-roadmap.mjs --each-off` builds every store release of the roadmap in order
 (each feature comes with the store version in its `feature.json`), and every set with one feature
 left out (with the features that require it), and stops at the first that fails.
+
+## Questions and the look of things
+
+- The panel asks in its own box: `await ask('Close this window?\n\nSmall print', { ok: 'Close', danger: true })`
+  and `await askText('Name', 'value')` (`core/dialog.js`). The browser's `confirm()`, `prompt()`
+  and `alert()` are not used anywhere; a test checks that.
+- Dark is the system's dark mode or the Dark style of Settings (the class `dark` on the page).
+  A rule under `@media (prefers-color-scheme: dark)` needs its twin under `:root.dark`.
 
 ## GitHub Actions
 
@@ -64,9 +78,12 @@ left out (with the features that require it), and stops at the first that fails.
   then all the browser tests run (the store builds are loaded and checked too). Content that
   already passed (the same tree, say a feature branch merged into `develop`) is not tested again;
   a newer push to the same branch cancels the run still going.
-- `.github/workflows/store-release.yml` — a tag `store-x.y.z` on a commit in `main` (matching
-  `store/release.json`) runs the tests, builds that store release and attaches the zip to a GitHub
-  Release. A tag anywhere else is refused.
+- `.github/workflows/store-release.yml` — the Run workflow button on `main`, or a tag `store-x.y.z`
+  on a commit in `main` (matching `store/release.json`). Two jobs: `build` runs the tests and makes
+  the zip with no rights at all (it installs the test tools from npm); `publish` takes the zip and
+  is the only one that signs in to Google and writes to the repository. The store gets the zip
+  first; the tag and the GitHub Release come after, so a failed upload leaves nothing marked as
+  released and the run can simply be started again.
 - Both run on `ubuntu-24.04` and install the Playwright pinned in `tests/package-lock.json` (`npm ci`).
 
 ## Tests
