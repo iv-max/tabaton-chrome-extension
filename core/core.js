@@ -73,6 +73,11 @@ let settings = { ...DEFAULT_SETTINGS };
 //   expandAll() / collapseAll() → true when a view handled it · moreMenu() → ⋯ items
 //   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()
 //   sessionChanged(changes) → session storage changed · openView(name) → open that view ('sound', 'bookmarks')
+//   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
+//   tabsPicked() → tabs were picked in the list (Cmd / Ctrl / Shift + click)
+//   tabPair(a, b, ctx) → one node for two neighbouring tabs drawn as one row (a split view), else null
+//   dragIds(ids) → the tabs that travel with these when dragged · tabsDropped(ids) → after they landed
+//   tabHold(t) → true when one tab held over t can become one with it · tabsInto(ids, t) → that drop
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }
 function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }

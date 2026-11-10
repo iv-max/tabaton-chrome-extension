@@ -1,6 +1,6 @@
 // Version 1.39 (1.40: Chrome carries the card as its picture; groups between loose tabs): a tab, group or window being dragged lifts off the list as a card of its own (as on
 // the Tabaton website): narrower, lighter, tilted, with a shadow, a little below the pointer, only
-// its icon and name; Settings › Home view (Tabs, Music, Bookmarks, Remember last view for an hour)
+// its icon and name; Settings › Home view (Tabs, Music, Bookmarks, Use last view for an hour)
 // and Add pulsation (Text, Background, Frame), each on one line; Add Zoom button.
 
 import { launch, ok, shot, finish } from './lib.mjs';
@@ -95,7 +95,7 @@ const lines = await sp.evaluate(() => ['.homerow', '.pulserow'].map((s) => {
   const tops = [...row.querySelectorAll('label, .lbl')].map((l) => Math.round(l.getBoundingClientRect().top));
   return { one: Math.max(...tops) - Math.min(...tops) <= 2, fits: row.scrollWidth <= row.clientWidth + 1, n: tops.length };
 }));
-ok('Settings: Home view (Tabs, Music, Bookmarks, Remember last view) and Add pulsation (Text, Background, Frame) each on one line',
+ok('Settings: Home view (Tabs, Music, Bookmarks, Use last view) and Add pulsation (Text, Background, Frame) each on one line',
   lines.every((l) => l.one && l.fits) && lines[0].n === 4 && lines[1].n === 4, JSON.stringify(lines));
 await shot(sp, 'settings-home-view');
 
@@ -145,7 +145,7 @@ await wait(300);
 await panel.click('#bmBtn');
 await wait(600);
 const v2 = await viewAfterReload();
-ok('Remember last view: the panel opens on the view it was left in (Bookmarks)', v2 === 'bookmarks', v2);
+ok('Use last view: the panel opens on the view it was left in (Bookmarks)', v2 === 'bookmarks', v2);
 // left more than an hour ago: the home view again
 await panel.evaluate(async () => {
   window.noteView = () => {};

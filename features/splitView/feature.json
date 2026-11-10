@@ -1,0 +1,9 @@
+{
+  "id": "splitView",
+  "name": "Split view: two tabs side by side as one row",
+  "store": "1.4.2",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["splitRow", "splitGrip", "splitSwap", "splitDrop", "splitReplace", "splitMake", "splitKeep", "splitMate", "splitrow"]
+}

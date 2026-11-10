@@ -21,8 +21,8 @@ Keep the folder in the same place: Chrome ties the extension's saved data to the
 - `core/` — what store version 1.0.0 is made of: windows, groups and tabs, drag and drop, search,
   Recently closed, files, sleeping tabs. `core/feature.json` lists the permissions it uses.
 - `features/<id>/` — one folder per feature of the store roadmap (`colors`, `layouts`, `styles`,
-  `closedView`, `backup`, `reload`, `zoom`, `bookmarks`, `playingTabs`, `playingTabsPlus`,
-  `audioRouting`, `memory`). Each has a `feature.json` (its permissions, which store version brings
+  `closedView`, `closedSelect`, `backup`, `reload`, `zoom`, `splitView`, `bookmarks`, `playingTabs`,
+  `playingTabsPlus`, `audioRouting`, `memory`). Each has a `feature.json` (its permissions, which store version brings
   it, and the features it `requires`), its panel script, background script and styles. The core
   never calls a feature by name: features plug in through hooks (`hook(...)` in `core/core.js`,
   `HANDLERS` and `BG` in `background.js`). Where a page holds a feature's part inline, it is marked
@@ -31,6 +31,11 @@ Keep the folder in the same place: Chrome ties the extension's saved data to the
   player, Full tab), `playingTabsPlus` (solo, the ducker, Always show) and `audioRouting` (Bypass,
   balance, device, the engine page). The last two plug into the first through `soundHook(...)` in
   its panel script and `SOUND_BG` in its background script, so either can be left out.
+- Split view (`splitView`) draws two tabs Chrome shows side by side as one row through the core's
+  `tabPair` hook, takes the drops on its halves itself (`ownDrop`), sends the other half along in a
+  drag (`dragIds`) and puts a pair back together after a move (`tabsDropped`); a tab held over a tab
+  makes a pair through `tabHold` / `tabsInto`. Chrome lets an extension read the pairs from 140,
+  make and part them from 155; the feature offers only what the running Chrome can do.
 - Loaded as it is (Load unpacked), the folder has every feature on: this is the working version.
 
 ## The Chrome Web Store build

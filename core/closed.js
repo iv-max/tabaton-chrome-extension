@@ -167,7 +167,14 @@ function renderClosedTab(rec) {
     iconBtn('close', 'Remove from this list', () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
   );
   row.append(acts);
-  row.addEventListener('click', (e) => { e.stopPropagation(); run(() => reopenClosedTab(rec)); });
+  row.dataset.cid = rec.cid;
+  // a feature may pick closed tabs (Cmd / Ctrl + click) instead of opening them
+  callHooks('closedTabRow', row, rec);
+  row.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (callHooks('closedTabClick', e, rec).some(Boolean)) return;
+    run(() => reopenClosedTab(rec));
+  });
   row.oncontextmenu = (e) => openMenu(e, [
     ['Open again', () => reopenClosedTab(rec), null, 'restore'],
     ['Copy link', () => navigator.clipboard.writeText(rec.url)],

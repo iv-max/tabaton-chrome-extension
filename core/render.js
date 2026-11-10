@@ -90,6 +90,7 @@ function render() {
   $('barText').textContent = picked + ' ' + noun[picked === 1 ? 0 : 1];
   $('barGroup').textContent = own ? own.openLabel : 'Add to new group';
   $('barClose').textContent = own ? own.delLabel : 'Close';
+  $('barClose').classList.toggle('danger', !!(own && own.danger));
 }
 
 // a plain heading between search results
@@ -190,11 +191,20 @@ function windowHeadDrag(head, box, w) {
   });
 }
 
+// two neighbouring tabs a feature draws as one row (a split view), or null
+function tabPair(a, b, ctx) {
+  return b ? callHooks('tabPair', a, b, ctx).find(Boolean) || null : null;
+}
+
 function windowBody(w) {
   const inner = el('div', 'inner');
-  for (const e of w.seq) {
-    if (e.type === 'tab') inner.append(renderTab(e.tab, { live: true }));
-    else if (!nestedUnder(e.uid, w.id)) {
+  for (let i = 0; i < w.seq.length; i++) {
+    const e = w.seq[i];
+    if (e.type === 'tab') {
+      const next = w.seq[i + 1];
+      const pair = tabPair(e.tab, next && next.type === 'tab' ? next.tab : null, { live: true });
+      if (pair) { inner.append(pair); i++; } else inner.append(renderTab(e.tab, { live: true }));
+    } else if (!nestedUnder(e.uid, w.id)) {
       const it = data.items[e.uid];
       const gEl = renderGroup(it, { winId: w.id });
       inner.append(gEl, afterGroupStrip(it, gEl));
@@ -367,7 +377,11 @@ function groupBody(it, { flat, color, winId }) {
     const kids = it.live ? childGroupsOf(it.uid, winId) : closedChildren(it.uid);
     for (const c of kids) inner.append(renderGroup(data.items[c], { winId }));
   }
-  for (const t of it.tabs) inner.append(renderTab(t, { live: !!it.live, group: it }));
+  for (let i = 0; i < it.tabs.length; i++) {
+    const ctx = { live: !!it.live, group: it };
+    const pair = it.live ? tabPair(it.tabs[i], it.tabs[i + 1], ctx) : null;
+    if (pair) { inner.append(pair); i++; } else inner.append(renderTab(it.tabs[i], ctx));
+  }
   if (!it.tabs.length) inner.append(el('div', 'empty', 'No tabs'));
   const wash = groupWash(color, !!it.live);
   if (wash) inner.style.background = wash;
@@ -410,7 +424,7 @@ function renderTab(t, ctx) {
   // and the very right edge, last of all: it never moves when the buttons take the memory's
   // place on hover (the zoom of the tab)
   for (const n of callHooks('tabRight', t)) if (n) row.append(n);
-  tabDrag(row, t);
+  tabDrag(row, t, ctx);
   const go = async () => {
     await chrome.tabs.update(t.id, { active: true });
     await chrome.windows.update(t.windowId, { focused: true });
@@ -488,15 +502,22 @@ function tabButtons(t) {
 }
 
 // the selected tabs travel together; a tab takes tabs dropped above or below it, and a loose tab
-// (in any window) takes a whole group above or below it
-function tabDrag(row, t) {
+// (in any window) takes a whole group above or below it. ctx.ownDrop: a feature that draws the row
+// (half of a split view) takes the drops itself.
+function tabDrag(row, t, ctx = {}) {
   row.draggable = true;
   row.addEventListener('dragstart', (e) => {
     e.stopPropagation();
-    const ids = sel.has(t.id) && sel.size > 1 ? [...sel] : [t.id];
+    let ids = sel.has(t.id) && sel.size > 1 ? [...sel] : [t.id];
+    // a feature may send other tabs along (the other half of a split view)
+    for (const more of callHooks('dragIds', ids)) if (more) ids = more;
     e.dataTransfer.setData('text/tab-ids', JSON.stringify(ids));
     startDrag(e, { ids });
   });
+  if (ctx.ownDrop) return;
+  // held over the middle of this tab for a moment, one tab may become one with it (a split view,
+  // when a feature can make one): the row says so, and the whole row then takes the drop
+  const held = () => !!(drag && drag.heldOn === t.id);
   dropTarget(row, {
     accepts: (kind) => {
       // a whole window from elsewhere lands at this spot (pinned tabs keep their own row)
@@ -507,14 +528,24 @@ function tabDrag(row, t) {
         return g && g.live && t.groupId === -1 && !t.pinned ? 'split' : null;
       }
       if (kind !== 'tabs' || !drag || !drag.ids || drag.ids.includes(t.id)) return null;
-      return 'split';
+      return held() ? 'into' : 'split';
     },
     // the dragged tab, or the dragged group, sitting right above or below: dropping there changes nothing
     skip: (zone) => {
+      if (zone === 'into') return false;
       const sib = blockSibling(row, zone === 'before' ? -1 : 1);
       return isOnlyDragged(sib) || !!(drag && drag.uid && isGroupBox(sib, drag.uid) && !data.parents[drag.uid]);
     },
-    onTabs: (ids, zone) => moveTabsNear(ids, t, zone),
+    unfold: (y) => !!(drag && drag.ids && y > 0.25 && y < 0.75 && !held() && callHooks('tabHold', t).some(Boolean)),
+    unfoldNow: () => {
+      if (!drag) return;
+      drag.heldOn = t.id;
+      // at once, without waiting for the pointer to move: the whole row takes it now
+      hideLine();
+      row.classList.add('held', 'z-into');
+    },
+    leave: () => { if (held()) drag.heldOn = null; row.classList.remove('held', 'z-into'); },
+    onTabs: (ids, zone) => (zone === 'into' ? Promise.all(callHooks('tabsInto', ids, t)) : moveTabsNear(ids, t, zone)),
     onGroup: (uid, zone) => moveGroupNear(uid, t, zone),
     onWin: (id, zone) => (t.groupId !== -1 ? insertWindowInGroup(id, t, zone) : insertWindowAt(id, { tab: t }, zone))
   });
@@ -522,6 +553,7 @@ function tabDrag(row, t) {
 
 // a click opens the tab; Cmd or Ctrl picks it, Shift picks a range
 function tabClick(e, t, go) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) callHooks('tabsPicked');
   if (e.ctrlKey || e.metaKey) {
     sel.has(t.id) ? sel.delete(t.id) : sel.add(t.id);
     lastTabClick = t.id;

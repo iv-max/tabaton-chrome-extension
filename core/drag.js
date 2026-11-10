@@ -41,6 +41,7 @@ function endDrag() {
   document.body.classList.remove('dragsoft');
   hideLine();
   for (const n of document.querySelectorAll('.z-into, .z-merge')) clearZone(n);
+  for (const n of document.querySelectorAll('.held')) n.classList.remove('held');
   mergeLabel.hidden = true;
   if (renderWaiting) { renderWaiting = false; render(); callHooks('refreshed'); }
 }
@@ -114,10 +115,18 @@ function showMerge(node, text) {
 }
 
 // held over a folded window or group while dragging: an outline draws itself around the header
-// for two seconds, then it opens, so the drop can go to a spot inside it
-const SPRING_MS = 2000;
+// (a second and a half, starting slowly, quickest in the middle, slowing down at the end), then it
+// opens, so the drop can go to a spot inside it
+const SPRING_MS = 1500;
 const spring = { node: null, key: null, timer: 0, at: 0 };
-const springKey = (node) => { const box = node.closest('[data-fold]'); return box ? box.dataset.fold : null; };
+// what is held over: a tab row is itself (moving to the next tab starts over), a header is its box
+// (drawn again under the pointer, the same header carries on)
+const springKey = (node) => {
+  const row = node.closest('.tab[data-tid]');
+  if (row) return 'tab:' + row.dataset.tid;
+  const box = node.closest('[data-fold]');
+  return box ? box.dataset.fold : null;
+};
 function startSpring(node, open) {
   if (spring.node === node) return;
   const key = springKey(node);
@@ -185,18 +194,19 @@ function dropTarget(node, cfg) {
   let zone = null;
   let framed = null;
   const clear = () => { if (framed) clearZone(framed); framed = null; hideLine(); };
-  // a folded header that can open while something is held over it
-  const springy = () => drag && cfg.unfold && cfg.unfold();
+  // a folded header that can open while something is held over it (or a tab that can pair up);
+  // y: where the pointer is, from the top (0) to the bottom (1)
+  const springy = (y) => drag && cfg.unfold && cfg.unfold(y);
   node.addEventListener('dragover', (e) => {
     const types = e.dataTransfer.types;
     const kind = types.includes('text/tab-ids') ? 'tabs'
       : types.includes('text/group-uid') ? 'group'
       : types.includes('text/win-id') ? 'win' : null;
     zone = null;
+    const r = node.getBoundingClientRect();
+    const y = (e.clientY - r.top) / r.height;
     if (kind && drag) {
       const mode = cfg.accepts(kind);
-      const r = node.getBoundingClientRect();
-      const y = (e.clientY - r.top) / r.height;
       if (mode === 'into') zone = 'into';
       else if (mode === 'split') zone = y < 0.5 ? 'before' : 'after';
       else if (mode === 'edges') zone = y < 0.3 ? 'before' : y > 0.7 ? 'after' : 'into';
@@ -204,7 +214,9 @@ function dropTarget(node, cfg) {
       if (zone && cfg.skip && cfg.skip(zone)) zone = null;
     }
     clear();
-    if (springy()) startSpring(node, cfg.unfoldNow);
+    if (springy(y)) startSpring(node, cfg.unfoldNow);
+    // moved off the part that holds (a tab's middle): the outline stops
+    else if (spring.node === node) stopSpring();
     if (!zone) return;
     e.preventDefault();
     e.stopPropagation();
@@ -221,6 +233,7 @@ function dropTarget(node, cfg) {
   node.addEventListener('dragleave', (e) => {
     if (node.contains(e.relatedTarget)) return;
     clear();
+    if (cfg.leave) cfg.leave();
     // left for good (not just drawn again): the outline stops
     if (spring.node === node && !(e.relatedTarget && e.relatedTarget.closest && springKey(e.relatedTarget) === spring.key)) stopSpring();
   });
@@ -238,7 +251,12 @@ function dropTarget(node, cfg) {
     if (rawTabs && cfg.onTabs) {
       let ids = [];
       try { ids = JSON.parse(rawTabs); } catch (err) { return; }
-      if (ids.length) setTimeout(() => run(() => tabOp(() => cfg.onTabs(ids, z))), 60);
+      // once they landed, a feature may put back what the move undid (a split view)
+      if (ids.length) {
+        setTimeout(() => run(async () => {
+          try { await tabOp(() => cfg.onTabs(ids, z)); } finally { await Promise.all(callHooks('tabsDropped', ids)); }
+        }), 60);
+      }
     } else if (uid && cfg.onGroup) {
       setTimeout(() => run(() => tabOp(() => cfg.onGroup(uid, z))), 60);
     } else if (win && cfg.onWin) {

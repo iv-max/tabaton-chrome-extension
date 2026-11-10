@@ -1,0 +1,50 @@
+/* ---------- split view: two tabs Chrome shows side by side, one row split in half ---------- */
+/* each half is a tab row of its own (icon, name, marks, buttons); the row holds them and the
+   middle between them. --split-stub: what a half keeps while the other one is pointed at: its
+   icon and a couple of letters, the third fading */
+.splitrow { --split-stub: 4.4em; position: relative; display: flex; align-items: stretch; border-radius: 4px; }
+.splitrow > .half { flex: 1 1 0; min-width: 0; box-sizing: border-box; padding-right: 0.25em;
+  transition: flex-grow .3s var(--ease-move), flex-basis .3s var(--ease-move); }
+.splitrow > .righthalf { padding-left: 1.1em; }
+/* the pointer on a half (or a tab carried over its middle): the divider slides towards the other */
+.splitrow[data-on=l] > .righthalf, .splitrow:has(> .lefthalf.z-into) > .righthalf,
+.splitrow[data-on=r] > .lefthalf, .splitrow:has(> .righthalf.z-into) > .lefthalf { flex: 0 0 var(--split-stub); }
+/* the half left small: only its icon and the start of its name, which fades out early */
+.splitrow[data-on=l] > .righthalf > :not(img, .tname, .tabsound, .pin),
+.splitrow[data-on=r] > .lefthalf > :not(img, .tname, .tabsound, .pin) { display: none !important; }
+.splitrow[data-on=l] > .righthalf .tname, .splitrow[data-on=r] > .lefthalf .tname {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent); }
+/* nobody on the row: no buttons at all; 💤 stays, and the memory only while it blinks too heavy */
+.splitrow:not([data-on]) > .half > .perfval:not(:has(.alarm)),
+.splitrow:not([data-on]) > .half > :is(.zoomrow, .tabfull, .arl) { display: none; }
+/* a tab carried over the middle of a half: only that half lights up */
+.splitrow > .half.z-into { outline: none; background: color-mix(in srgb, var(--dropline) 14%, transparent); }
+body.dragsoft .splitrow > .half.z-into { background: color-mix(in srgb, var(--soft) 18%, transparent); }
+
+/* the middle: a thin divider; pointed at, ⇄ swaps the halves (it floats over them, so nothing moves) */
+.splitmid { position: relative; flex: none; width: 0.55em; cursor: default; }
+.splitmid::before { content: ''; position: absolute; left: 50%; top: 22%; bottom: 22%; width: 1px; background: var(--wline); }
+.splitswap { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  width: 1.6em; height: 1.6em; padding: 0; place-items: center; border-radius: 999px;
+  background: var(--menu); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.splitswap svg { width: 1em; height: 1em; display: block; }
+.splitmid:hover .splitswap, .splitswap:focus-visible { display: grid; }
+.splitmid:hover::before { background: var(--accent); }
+
+/* ✋ among a half's buttons, next to the moon: dragged, it pulls that one tab out of the pair */
+.tab .splitgrip { cursor: grab; }
+
+/* a tab held over another one while dragging (core adds "held" once the outline has drawn itself):
+   the row splits, a divider comes from the right end to the middle and the right half lights up,
+   where the carried tab will go */
+@property --split-at { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+.tab.held { --split-at: 50%; animation: splitopen .35s var(--ease-move) both;
+  background: linear-gradient(to right, transparent calc(var(--split-at) - 1px), var(--dropline) calc(var(--split-at) - 1px),
+    var(--dropline) calc(var(--split-at) + 1px), color-mix(in srgb, var(--dropline) 16%, transparent) calc(var(--split-at) + 1px)); }
+@keyframes splitopen { from { --split-at: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splitrow > .half { transition: none; }
+  .tab.held { animation: none; }
+}

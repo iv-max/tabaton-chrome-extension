@@ -5,6 +5,9 @@
   --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
   font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
+  /* things that travel (the outline that draws itself, a split row's divider, a pair forming):
+     a short start, then quicker, then a soft stop */
+  --ease-move: cubic-bezier(.45, 0, .55, 1);
 }
 /* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
    same place: the inner box is wider by as much as it is then squeezed */
@@ -250,7 +253,7 @@ body.dragsoft .z-into { outline-color: var(--soft); }
   border: 2px solid var(--dropline); --spring: 0deg;
   -webkit-mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
   mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
-  animation: springdraw var(--spring-ms, 2s) linear var(--spring-delay, 0ms) forwards; }
+  animation: springdraw var(--spring-ms, 1.5s) var(--ease-move) var(--spring-delay, 0ms) forwards; }
 body.dragsoft .springing::after { border-color: var(--soft); }
 @keyframes springdraw { to { --spring: 360deg; } }
 /* the carried card (core/drag.js): lifted off the list, narrower, lighter, tilted, with a shadow;
@@ -301,6 +304,8 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .bartext { color: var(--muted); font-size: .92em; }
 .barbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; }
 .barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
+/* a button that takes things away for good (Delete from list): red */
+.barbtns button.danger { background: var(--alarm); color: var(--bg); font-weight: 600; }
 .toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
   background: var(--fg); color: var(--bg); }
 /* Undo, inside a message */
