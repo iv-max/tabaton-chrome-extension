@@ -76,7 +76,8 @@ let settings = { ...DEFAULT_SETTINGS };
 //   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
 //   tabsPicked() → tabs were picked in the list (Cmd / Ctrl / Shift + click)
 //   tabPair(a, b, ctx) → one node for two neighbouring tabs drawn as one row (a split view), else null
-//   dragIds(ids) → the tabs that travel with these when dragged · tabsDropped(ids) → after they landed
+//   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before
+//   they move (a drop) · tabsDropped(ids) → after they landed
 //   tabHold(t) → true when one tab held over t can become one with it · tabsInto(ids, t) → that drop
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }

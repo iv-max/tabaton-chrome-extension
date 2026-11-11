@@ -1,7 +1,7 @@
 {
   "id": "closedView",
   "name": "Recently closed as Tab view",
-  "store": "1.2.1",
+  "store": "1.2.0",
   "symbols": [
     "renderClosedTabs",
     "squeezeStrip"
