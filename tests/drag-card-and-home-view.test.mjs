@@ -111,7 +111,10 @@ ok('Add Zoom button takes the magnifier away and back', zoomOff && zoomOn, JSON.
 // Add pulsation
 const pulse = () => panel.evaluate(() => {
   const r = document.querySelector('.tab.active');
-  return { text: getComputedStyle(r.querySelector('.tname')).animationName, bg: getComputedStyle(r, '::before').animationName,
+  // the text pulses as a wave along its letters (1.45): the animation of its letters
+  const n = r.querySelector('.tname');
+  const letter = n.querySelector('.wl');
+  return { text: letter ? getComputedStyle(letter).animationName : getComputedStyle(n).animationName, bg: getComputedStyle(r, '::before').animationName,
     frame: getComputedStyle(r, '::after').animationName };
 });
 await sp.check('#setPulseText');
@@ -122,7 +125,7 @@ await sp.check('#setPulseBg');
 await wait(400);
 const p2 = await pulse();
 ok('Add pulsation: the text alone, then the frame (shown with each pulse while Frame is off) and the background too',
-  p1.text === 'textpulse' && p1.bg === 'none' && p1.frame === 'none' && p2.text === 'textpulse' && p2.bg === 'activepulse' && p2.frame === 'framein', JSON.stringify({ p1, p2 }));
+  p1.text === 'letterwave' && p1.bg === 'none' && p1.frame === 'none' && p2.text === 'letterwave' && p2.bg === 'activepulse' && p2.frame === 'framein', JSON.stringify({ p1, p2 }));
 const size = await panel.evaluate(() => { const n = document.querySelector('.tab.active .tname'); return [n.offsetWidth, n.offsetHeight, document.querySelector('.tab.active').offsetHeight]; });
 await wait(900);
 const size2 = await panel.evaluate(() => { const n = document.querySelector('.tab.active .tname'); return [n.offsetWidth, n.offsetHeight, document.querySelector('.tab.active').offsetHeight]; });

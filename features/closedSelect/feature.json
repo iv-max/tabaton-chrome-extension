@@ -1,7 +1,7 @@
 {
   "id": "closedSelect",
   "name": "Recently closed: several tabs picked at once",
-  "store": "1.2.1",
+  "store": "1.2.0",
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],

@@ -32,7 +32,7 @@ await panel.mouse.down();
 await panel.mouse.move(tb.x + 50, tb.y + tb.height / 2 - 8, { steps: 4 });
 await panel.mouse.move(fb.x + 60, fb.y + fb.height / 2, { steps: 12 });
 await wait(300);
-const look = await panel.evaluate(() => { const s = document.querySelector('.springing'); return s ? getComputedStyle(s, '::after').animationTimingFunction + ' ' + getComputedStyle(s, '::after').animationDuration : null; });
+const look = await panel.evaluate(() => { const s = document.querySelector('.springing > .springring'); return s ? getComputedStyle(s).animationTimingFunction + ' ' + getComputedStyle(s).animationDuration : null; });
 await wait(800);
 const at11 = await panel.evaluate((id) => document.querySelector(`.winbox[data-win="${id}"]`).classList.contains('open'), await panel.evaluate(() => window.__w2));
 await wait(700);
@@ -125,7 +125,7 @@ const onLeft = await panel.evaluate(() => {
 });
 ok('the pointer on a half: the divider slides over, the other half keeps its icon and a couple of letters',
   onLeft.on === 'l' && onLeft.right < 5 && onLeft.left > 200 && onLeft.stubIcon, JSON.stringify(onLeft));
-ok('  ...and this half shows its buttons, ✋ right after the moon', onLeft.buttons && onLeft.grip[1] === 'splitgrip', JSON.stringify(onLeft.grip));
+ok('  ...and this half shows its buttons, ✋ first, before the moon', onLeft.buttons && onLeft.grip[0] === 'splitgrip', JSON.stringify(onLeft.grip));
 await shot(panel, 'split-row-left', { clip: { x: 0, y: 0, width: 360, height: 260 } });
 const rb = await row.locator('.righthalf').boundingBox();
 await panel.mouse.move(rb.x + rb.width - 20, rb.y + rb.height / 2, { steps: 4 });

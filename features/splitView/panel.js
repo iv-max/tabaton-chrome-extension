@@ -4,7 +4,8 @@
 // no buttons at all: only 💤 and, on a half that weighs too much, its blinking memory.
 //
 //   drag a half          the pair goes together (between windows, groups, spots)
-//   ✋ in a half's buttons drag it to pull that one tab out: the pair comes apart (a click on it, too)
+//   ✋ first of a half's buttons: drag it to pull that one tab out (anywhere, also right above or
+//                         below its own pair): the pair comes apart (a click on it, too)
 //   ⇄ in the middle       the two halves change places
 //   a tab onto a half     it takes that half's place; the tab that was there goes right under the pair
 //   a tab held on a tab   the outline draws itself, the row splits, the right half lights up: drop,
@@ -17,8 +18,9 @@
 // extension cannot change or see.
 
 const split = {
-  // the tab pulled out by its ✋ (it travels alone), and the pairs carried in the drag now
-  single: null, carried: [],
+  // the tab pulled out by its ✋ (it travels alone; pulled, while it is carried), and the pairs
+  // carried in the drag now
+  single: null, pulled: null, carried: [],
   // what this Chrome lets an extension do with pairs (asked each time: cheap, and always current)
   get canCreate() { return typeof chrome.tabs.createSplit === 'function'; },
   get canUnsplit() { return typeof chrome.tabs.unsplit === 'function'; }
@@ -61,6 +63,12 @@ function splitRow(a, b, ctx) {
   swap.onclick = (e) => { e.stopPropagation(); run(() => splitSwap(l, r)); };
   mid.append(swap);
   mid.addEventListener('click', (e) => e.stopPropagation());
+  // tabs carried over the middle go above or below the pair, like over the halves' edges
+  dropTarget(mid, {
+    accepts: (kind) => (kind === 'tabs' && drag && drag.ids && !(drag.ids.includes(l.id) && drag.ids.includes(r.id)) ? 'split' : null),
+    line: (zone) => [row, zone],
+    onTabs: (ids, zone) => splitBeside(ids, zone, l, r)
+  });
   row.append(halves[0], mid, halves[1]);
   // which half the pointer is on: it keeps that side until it reaches the other half (the middle
   // keeps it too), so the divider never runs away from the pointer
@@ -69,7 +77,8 @@ function splitRow(a, b, ctx) {
   return row;
 }
 
-// ✋ next to the moon: dragged, it pulls this one tab out of the pair; pressed, it parts the pair
+// ✋ first of the half's buttons, before the moon, a size larger than they are: dragged, it pulls this
+// one tab out of the pair; pressed, it parts the pair
 function splitGrip(half, t) {
   const acts = half.querySelector('.tabacts');
   if (!acts) return;
@@ -85,18 +94,20 @@ function splitGrip(half, t) {
     if (split.canUnsplit) run(() => chrome.tabs.unsplit(splitIdOf(t)));
     else note('Drag ✋ to pull the tab out of the pair.');
   };
-  const sleep = acts.querySelector('.act');
-  acts.insertBefore(grip, sleep ? sleep.nextSibling : acts.firstChild);
+  acts.prepend(grip);
 }
 addEventListener('pointerup', () => { split.single = null; }, true);
 
 // a half takes drops of its own: above or below the row puts things above or below the pair; a
-// single tab in the middle of a half takes that half's place (Chrome 155+)
+// single tab in the middle of a half takes that half's place (Chrome 155+). One of the pair's own
+// tabs pulled out by ✋: the upper half of the row puts it above the pair, the lower half below.
 function splitDrop(half, row, t, other, isLeft) {
   const [l, r] = isLeft ? [t, other] : [other, t];
   const edge = (zone) => (zone === 'before' ? l : r);
+  const ownPulled = () => !!(drag && drag.ids && drag.ids.length === 1 && split.pulled === drag.ids[0] && (drag.ids[0] === t.id || drag.ids[0] === other.id));
   dropTarget(half, {
     accepts: (kind) => {
+      if (kind === 'tabs' && ownPulled()) return 'split';
       if (!drag) return null;
       if (kind === 'win') return drag.win && drag.win !== t.windowId && !t.pinned ? 'split' : null;
       if (kind === 'group') {
@@ -107,13 +118,20 @@ function splitDrop(half, row, t, other, isLeft) {
       return split.canCreate && split.canUnsplit && drag.ids.length === 1 ? 'edges' : 'split';
     },
     line: (zone) => (zone === 'into' ? null : [row, zone]),
-    onTabs: (ids, zone) => (zone === 'into' ? splitReplace(ids[0], t, other, isLeft) : moveTabsNear(ids, edge(zone), zone)),
+    onTabs: (ids, zone) => (zone === 'into' ? splitReplace(ids[0], t, other, isLeft) : splitBeside(ids, zone, l, r)),
     onGroup: (uid, zone) => moveGroupNear(uid, edge(zone), zone),
     onWin: (id, zone) => (t.groupId !== -1 ? insertWindowInGroup(id, edge(zone), zone) : insertWindowAt(id, { tab: edge(zone) }, zone))
   });
 }
 
 // ---- what the panel does with pairs ----
+
+// tabs dropped above or below the pair (l, r); one of its own tabs, pulled out by ✋ (freed from the
+// pair already, in tabsDropping), goes right beside the other half
+function splitBeside(ids, zone, l, r) {
+  if (ids.length === 1 && (ids[0] === l.id || ids[0] === r.id)) return moveTabsNear(ids, ids[0] === l.id ? r : l, zone);
+  return moveTabsNear(ids, zone === 'before' ? l : r, zone);
+}
 
 // the halves change places: both tabs moved together, in the other order, stay a pair
 async function splitSwap(a, b) {
@@ -148,6 +166,18 @@ async function splitMake(id, target) {
   await chrome.tabs.createSplit([target.id, id]);
 }
 
+// a tab pulled out by ✋ leaves its pair before it moves: Chrome keeps a tab that is set right beside
+// its other half in the pair (it only swaps them). From Chrome 155 the pair is parted; before that
+// the tab first goes to the far end of the window, which parts it, and then to its spot.
+async function splitFree(id) {
+  const t = await chrome.tabs.get(id).catch(() => null);
+  if (!t || !inSplit(t)) return;
+  if (split.canUnsplit) { await chrome.tabs.unsplit(splitIdOf(t)); return; }
+  const all = await chrome.tabs.query({ windowId: t.windowId });
+  const last = Math.max(...all.map((x) => x.index));
+  await chrome.tabs.move(id, { index: t.index === last ? 0 : -1 });
+}
+
 // pairs that a move took apart are put back together where they still sit side by side
 async function splitKeep(pairs) {
   if (!split.canCreate) return;
@@ -169,7 +199,8 @@ hook('tabPair', (a, b, ctx) => (ctx.live && splitPaired(a, b) ? splitRow(a, b, c
 // a half dragged takes its mate along, unless it was pulled out by ✋
 hook('dragIds', (ids) => {
   split.carried = [];
-  if (split.single != null && ids.length === 1 && ids[0] === split.single) { split.single = null; return null; }
+  split.pulled = null;
+  if (split.single != null && ids.length === 1 && ids[0] === split.single) { split.pulled = split.single; split.single = null; return null; }
   split.single = null;
   const out = [];
   for (const id of ids) {
@@ -182,9 +213,11 @@ hook('dragIds', (ids) => {
   }
   return split.carried.length ? out : null;
 });
+hook('tabsDropping', (ids) => (split.pulled != null && ids.includes(split.pulled) ? splitFree(split.pulled) : null));
 hook('tabsDropped', () => {
   const pairs = split.carried;
   split.carried = [];
+  split.pulled = null;
   return pairs.length ? splitKeep(pairs) : null;
 });
 

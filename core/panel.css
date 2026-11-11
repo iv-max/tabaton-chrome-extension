@@ -179,16 +179,22 @@ main { padding: 0.5em 0.8em 6.5em; }
 .tab.active::before { background: var(--active-bg, color-mix(in srgb, var(--fg) 8%, transparent)); }
 .tab.active::after { border: var(--active-frame-w, 0px) solid var(--active-frame, transparent); }
 /* the pulse, about half a second every two seconds, on what Settings › Active tab › Add pulsation
-   picks: the background dims, the frame dims (or, while the frame is off, shows), the name grows a
-   little (drawn bigger, the row keeps its size) */
+   picks: the background dims, the frame dims (or, while the frame is off, shows), and a wave runs
+   along the name, left to right, like a magnifier: each letter grows a little and settles, the
+   next one a moment later (drawn bigger, the row keeps its size) */
 body.activepulse .tab.active::before, body.pulseframe.activeframe .tab.active::after { animation: activepulse 2s ease-in-out infinite; }
 body.pulseframe:not(.activeframe) .tab.active::after { border: 1.5px solid var(--active-frame-c, var(--accent)); animation: framein 2s ease-in-out infinite; }
-body.pulsetext .tab.active .tname { transform-origin: left center; animation: textpulse 2s ease-in-out infinite; }
+body.pulsetext .tab.active .tname:not(.wave) { transform-origin: left center; animation: textpulse 2s ease-in-out infinite; }
+.tname .wl { display: inline-block; white-space: pre; }
+body.pulsetext .tab.active .tname .wl { transform-origin: 50% 75%; animation: letterwave 2s var(--ease-move) infinite;
+  animation-delay: calc(var(--i, 0) * 14ms); }
 @keyframes activepulse { 0%, 75%, 100% { opacity: 1; } 87.5% { opacity: .35; } }
 @keyframes framein { 0%, 75%, 100% { opacity: 0; } 87.5% { opacity: 1; } }
 @keyframes textpulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.06); } }
+@keyframes letterwave { 0%, 76%, 94%, 100% { transform: none; } 85% { transform: scale(1.22); } }
 @media (prefers-reduced-motion: reduce) {
-  body.activepulse .tab.active::before, body.pulseframe .tab.active::after, body.pulsetext .tab.active .tname { animation: none; } }
+  body.activepulse .tab.active::before, body.pulseframe .tab.active::after, body.pulsetext .tab.active .tname,
+  body.pulsetext .tab.active .tname .wl { animation: none; } }
 /* buttons, toolbars and rows are pressed, not read: a quick double press never selects their text */
 button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -webkit-user-select: none; user-select: none; }
 .tab[draggable=true] { cursor: grab; }
@@ -249,12 +255,14 @@ body.dragsoft .z-into { outline-color: var(--soft); }
 /* held over a folded header while dragging: an outline draws itself around it, then it opens */
 .springing { position: relative; }
 @property --spring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.springing::after { content: ''; position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; z-index: 1;
-  border: 2px solid var(--dropline); --spring: 0deg;
+/* an element of its own over the row (core/drag.js), so it never shares a layer with what the row
+   draws itself: the open tab's background and frame */
+.springring { position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; z-index: 2;
+  border: 2px solid var(--dropline); --spring: 0deg; display: block !important;
   -webkit-mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
   mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
   animation: springdraw var(--spring-ms, 1.5s) var(--ease-move) var(--spring-delay, 0ms) forwards; }
-body.dragsoft .springing::after { border-color: var(--soft); }
+body.dragsoft .springring { border-color: var(--soft); }
 @keyframes springdraw { to { --spring: 360deg; } }
 /* the carried card (core/drag.js): lifted off the list, narrower, lighter, tilted, with a shadow;
    drawn out of sight once (with room for the tilt and the shadow) as the picture Chrome carries;
@@ -271,6 +279,8 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .carried-card .ccount { flex: none; font-size: .8em; font-weight: 600; padding: 0 0.4em; border-radius: 8px;
   background: color-mix(in srgb, currentColor 14%, transparent); }
 @media (prefers-reduced-motion: reduce) { .carried-card { --card-tilt: 0deg; } }
+/* let go where nothing changes: the card glides back onto its row and fades there */
+.carried-card.cardback { position: fixed; z-index: 30; margin: 0; pointer-events: none; transform-origin: 30% 50%; }
 .mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
   white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
   font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }

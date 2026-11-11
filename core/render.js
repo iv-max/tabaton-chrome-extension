@@ -366,7 +366,7 @@ function groupHeadDrag(head, box, it, flat) {
       chrome.tabGroups.update(it.live.id, { collapsed: false }).catch(() => {});
     },
     onTabs: (ids, zone) => (zone === 'into' ? dropTabs(ids, it) : moveTabsBesideGroup(ids, it, zone)),
-    onGroup: (uid, zone) => dropGroup(uid, it, zone),
+    onGroup: (uid, zone) => (zone === 'into' && it.live ? nestLast(uid, it) : dropGroup(uid, it, zone)),
     onWin: (id, zone) => (zone === 'into' ? mergeWindowIntoGroup(id, it) : insertWindowAt(id, { group: it }, zone))
   });
 }
@@ -385,16 +385,53 @@ function groupBody(it, { flat, color, winId }) {
   if (!it.tabs.length) inner.append(el('div', 'empty', 'No tabs'));
   const wash = groupWash(color, !!it.live);
   if (wash) inner.style.background = wash;
-  // dropping a group anywhere on the open tab list nests it here
+  // a group carried over the open list (its tabs, the room around them) goes inside, after the
+  // groups already nested here, and the line shows that very spot: nested groups are drawn above
+  // the group's own tabs. Over a nested group's header its edges place it before or after that one.
   dropTarget(inner, {
     accepts: (kind) => {
       if (kind !== 'group' || !it.live || !drag || !drag.uid) return null;
-      if (drag.uid === it.uid || isDescendant(it.uid, drag.uid) || data.parents[drag.uid] === it.uid) return null;
-      return 'into';
+      if (drag.uid === it.uid || isDescendant(it.uid, drag.uid)) return null;
+      const dragged = data.items[drag.uid];
+      return dragged && dragged.live ? 'split' : null;
     },
-    onGroup: (uid) => dropGroup(uid, it, 'into')
+    // already the last group nested here: nothing would change
+    skip: () => {
+      const kids = childGroupsOf(it.uid, it.live.windowId);
+      return data.parents[drag.uid] === it.uid && kids[kids.length - 1] === drag.uid;
+    },
+    line: () => nestSpot(inner),
+    onGroup: (uid) => nestLast(uid, it)
   });
   return inner;
+}
+
+// Settings › Active tab › Add pulsation › Text: the open tab's name, letter by letter, so a wave
+// can run along it like a magnifier (only that one row, only while this pulse is on; a name with
+// a search hit in it keeps the whole-name pulse). The first 60 letters are enough: the rest fades.
+const WAVE_LETTERS = 60;
+function waveLetters(name) {
+  if (!name) return;
+  const box = name.querySelector(':scope > .ti') || name;
+  if (box.children.length || !box.textContent) return;
+  const chars = [...box.textContent];
+  box.textContent = '';
+  chars.slice(0, WAVE_LETTERS).forEach((c, i) => {
+    const s = el('span', 'wl', c);
+    s.style.setProperty('--i', String(i));
+    box.append(s);
+  });
+  if (chars.length > WAVE_LETTERS) box.append(chars.slice(WAVE_LETTERS).join(''));
+  name.classList.add('wave');
+}
+
+// where a group dropped on an open list lands: under the last group nested there, or above the
+// group's first tab when none is
+function nestSpot(inner) {
+  const kids = [...inner.children].filter((n) => n.classList.contains('gbox'));
+  const last = kids[kids.length - 1];
+  if (last) return [last, 'after'];
+  return inner.firstElementChild ? [inner.firstElementChild, 'before'] : null;
 }
 
 // what lies under a group's tabs comes from Settings (colours), when they are part of this build
@@ -408,7 +445,10 @@ function renderTab(t, ctx) {
   const row = tabRowBase(t, ctx);
   if (!ctx.live) return lockTab(row, t);
 
-  if (t.active) row.classList.add('active');
+  if (t.active) {
+    row.classList.add('active');
+    if (document.body.classList.contains('pulsetext')) waveLetters(row.querySelector('.tname'));
+  }
   if (sel.has(t.id)) row.classList.add('selected');
   rendered.push(t.id);
 

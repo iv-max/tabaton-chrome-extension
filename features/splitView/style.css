@@ -23,17 +23,19 @@
 body.dragsoft .splitrow > .half.z-into { background: color-mix(in srgb, var(--soft) 18%, transparent); }
 
 /* the middle: a thin divider; pointed at, ⇄ swaps the halves (it floats over them, so nothing moves) */
-.splitmid { position: relative; flex: none; width: 0.55em; cursor: default; }
+.splitmid { position: relative; flex: none; width: 1.3em; cursor: default; }
 .splitmid::before { content: ''; position: absolute; left: 50%; top: 22%; bottom: 22%; width: 1px; background: var(--wline); }
 .splitswap { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
-  width: 1.6em; height: 1.6em; padding: 0; place-items: center; border-radius: 999px;
+  width: 1.75em; height: 1.75em; padding: 0; place-items: center; border-radius: 999px;
   background: var(--menu); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.25); }
 .splitswap svg { width: 1em; height: 1em; display: block; }
 .splitmid:hover .splitswap, .splitswap:focus-visible { display: grid; }
 .splitmid:hover::before { background: var(--accent); }
 
-/* ✋ among a half's buttons, next to the moon: dragged, it pulls that one tab out of the pair */
-.tab .splitgrip { cursor: grab; }
+/* ✋ first of a half's buttons, before the moon, a size larger than they are (it belongs to this
+   half: dragged, it pulls this tab out of the pair) */
+.tab .splitgrip { cursor: grab; color: var(--fg); padding: 0 0.15em 0 0; }
+.tab .act.ico.splitgrip svg { width: 1.4em; height: 1.4em; margin: -0.12em 0; }
 
 /* a tab held over another one while dragging (core adds "held" once the outline has drawn itself):
    the row splits, a divider comes from the right end to the middle and the right half lights up,
