@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="features/audioRouting/style.css">
 <link rel="stylesheet" href="features/memory/style.css">
 <link rel="stylesheet" href="features/zoom/style.css">
+<link rel="stylesheet" href="features/splitView/style.css">
 </head>
 <body>
   <header>
@@ -59,9 +60,9 @@
       <!-- @end -->
       <button id="moreBtn" class="ico" aria-label="More actions" title="More actions">⋯</button>
     </div>
+    <!-- @feature playingTabs -->
     <!-- the sound view's own buttons, on a row of their own (the three sound modules each bring
          theirs; the marks stay flat, one after another, so a build can cut any of them) -->
-    <!-- @feature playingTabs -->
     <div class="sndtools">
     <!-- @end -->
       <!-- @feature audioRouting -->
@@ -86,7 +87,7 @@
   <main>
     <div id="list"></div>
   </main>
-  <!-- the counts at the very bottom; the speedometer adds the load -->
+  <!-- the counts at the very bottom (a feature may add to them) -->
   <footer id="foot" class="foot">
     <span id="stats" class="stats"></span>
     <!-- @feature memory -->
@@ -121,10 +122,14 @@
       <ul>
         <li>Windows, groups and tabs follow the same order as Chrome.</li>
         <li>Drag a group onto the top or bottom of another group to move it there.</li>
-        <li>Drag a group onto the middle of another group, or onto its open tab list, to nest it inside. Drop it on the gap under a group, or on a window header, to take it out again.</li>
+        <li>Drag a group onto the middle of another group, or onto its open tab list, to nest it inside: the line shows where it lands, after the groups already nested there. The top or bottom edge of a nested group puts it right before or after that one, also to reorder the groups inside. Drop it on the gap under a group, or on a window header, to take it out again.</li>
         <li>Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window.</li>
         <li>Drag a whole window by its header: onto another window's header or a group's header to merge everything into it, or between rows to put its tabs and groups right there. Dropped inside a group, its own groups land nested in that group.</li>
         <li>Cmd or Ctrl and click selects several tabs, Shift and click selects a range.</li>
+        <!-- @feature splitView -->
+        <li>Two tabs Chrome shows side by side (split view) are one row, split in half. Point at a half: the other one shrinks to its icon, and this one shows its name and buttons. Drag the row to move the pair; drag ✋, the first of a half's buttons, to pull that tab out, anywhere, also right above or below the pair. ⇄ in the middle swaps the halves.</li>
+        <li>From Chrome 155: drop a tab on the middle of a half to put it in that half's place (the tab that was there goes right under the pair), or hold a tab over another one until the row splits, then drop it to make a pair.</li>
+        <!-- @end -->
       </ul>
       <h3>Menus and buttons</h3>
       <ul>
@@ -144,6 +149,9 @@
         <li>Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs.</li>
         <!-- @end -->
         <li>Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead.</li>
+        <!-- @feature closedSelect -->
+        <li>Cmd or Ctrl and click picks several closed tabs, Shift and click a run. The bar at the bottom opens them together in a new group, or deletes them from the list (Undo brings them back).</li>
+        <!-- @end -->
         <li>Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list.</li>
         <li>A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab.</li>
       </ul>
@@ -163,7 +171,7 @@
         <li>A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left.</li>
         <li>Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it.</li>
         <li>Volume sets the player's own volume, so the site's own slider moves with it. Double-click it to put it back to 100%.</li>
-        <li>The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
+        <li>The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Top right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
         <li>A tab whose video fills it shows the four corners at the end of its row in the tab list too; a press there puts the video back.</li>
         <li>The play/pause on the second row pauses everything that plays and, pressed again, plays the same tabs again.</li>
         <!-- @end -->
@@ -188,8 +196,9 @@
       <ul>
         <!-- @feature colors -->
         <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
-        <li>Styles: Default, Chrome default (follows light and dark mode) and Chrome current (the same look in a colour you pick). Below them, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
-        <li>Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse.</li>
+        <li>Styles: Default (Tabaton's own colours; dark when your system is dark), Follow Chrome (Chrome's soft look, light or dark with the system), Dark (always dark, for when only Chrome itself is set to Dark) and Color (Chrome's look tinted by the colour in the box). The arrows next to the heading step back and forward through your last 20 changes.</li>
+        <li>Below the styles, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
+        <li>Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse (Text sends a wave along its name, letter by letter, like a magnifier).</li>
         <!-- @end -->
         <!-- @feature styles -->
         <li>Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them).</li>
@@ -205,7 +214,7 @@
         <!-- @feature reload -->
         <li>Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed. Hover the green sign on the tab for the time left; its × stops it.</li>
         <!-- @end -->
-        <li>While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside.</li>
+        <li>While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside. Let go where nothing changes, and the row glides back to its place.</li>
         <li>Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it.</li>
         <li>In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame.</li>
         <!-- @feature zoom -->
@@ -215,11 +224,60 @@
       </ul>
     </div>
   </div>
+  <!-- What's new (⋯ menu): the latest changes, newest first; a feature's lines come and go with it -->
+  <div id="news" class="sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
+    <div class="sheetbox">
+      <div class="sheethead"><h2 id="newsTitle">What's new</h2><button id="newsClose" aria-label="Close what's new">×</button></div>
+      <h3>What's new in 1.2</h3>
+      <ul>
+        <!-- @feature colors -->
+        <li>Make it yours: a Settings window with colors for the header, frame, buttons, groups and background, each with its own opacity.</li>
+        <li>Four looks in one click (Default, Follow Chrome, Dark and your own Color) and back / forward arrows to undo any change.</li>
+        <!-- @end -->
+        <!-- @feature layouts -->
+        <li>Three layouts: Classic, Compact and Edge to edge.</li>
+        <!-- @end -->
+        <!-- @feature styles -->
+        <li>Text size, line height and letter width, saved in five style slots.</li>
+        <!-- @end -->
+        <!-- @feature splitView -->
+        <li>Split view: two tabs side by side show as one row; swap the halves or pull a tab out. Making and parting pairs from the panel needs Chrome 155 or newer.</li>
+        <!-- @end -->
+        <!-- @feature closedView -->
+        <li>Recently closed as a list or as tabs.</li>
+        <!-- @end -->
+        <!-- @feature closedSelect -->
+        <li>Pick several closed tabs at once and reopen them as a new group.</li>
+        <!-- @end -->
+      </ul>
+      <h3>Smoother</h3>
+      <ul>
+        <li>Questions such as "Close this window?" now appear inside the panel, in its own look. Enter answers yes, Esc no.</li>
+        <li>A tab that has just opened slides into the list. New in the ⋯ menu: What's new, Report a bug and Rate Tabaton.</li>
+        <li>Held over a folded window or group, a drag opens it sooner. A group dropped into an open group shows exactly where it will go, and can be moved among the groups nested there.</li>
+        <li>Let go where nothing changes, a dragged row glides back to its place.</li>
+        <li>The panel does less work on every change in Chrome, so it stays light with many tabs open.</li>
+      </ul>
+      <!-- @feature playingTabs -->
+      <h3>Full tab</h3>
+      <ul>
+        <li>Play / pause and the speed sit right on the video, next to the button that puts it back.</li>
+      </ul>
+      <!-- @end -->
+      <h3>Earlier</h3>
+      <ul>
+        <li>What you drag lifts off the list as a card: a tab, a group or a whole window.</li>
+        <li>A group can be dropped between loose tabs, in its own window or another one.</li>
+        <li>Larger text by default; A− and A+ change it.</li>
+      </ul>
+    </div>
+  </div>
   <div id="toast" class="toast" role="status" hidden></div>
   <input id="importFile" type="file" accept="application/json,.json" hidden>
   <!-- one scope shared by plain scripts, loaded in this order; main.js starts everything -->
   <script src="core/core.js"></script>
   <script src="core/pieces.js"></script>
+  <script src="core/dialog.js"></script>
   <script src="core/data.js"></script>
   <script src="core/search.js"></script>
   <script src="core/render.js"></script>
@@ -237,6 +295,7 @@
   <script src="features/styles/styles.js"></script>
   <script src="features/styles/panel.js"></script>
   <script src="features/closedView/panel.js"></script>
+  <script src="features/closedSelect/panel.js"></script>
   <script src="features/backup/panel.js"></script>
   <script src="features/reload/panel.js"></script>
   <script src="features/bookmarks/panel.js"></script>
@@ -245,6 +304,7 @@
   <script src="features/audioRouting/panel.js"></script>
   <script src="features/memory/panel.js"></script>
   <script src="features/zoom/panel.js"></script>
+  <script src="features/splitView/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>
 </body>

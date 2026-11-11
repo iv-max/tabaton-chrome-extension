@@ -33,14 +33,19 @@ function startDrag(e, d) {
   document.body.classList.toggle('dragsoft', !!(d.uid || d.win));
 }
 
-function endDrag() {
+function endDrag(e) {
   stopSpring();
+  // let go where nothing changes (on itself, its own spot, outside the list, Esc): the card goes
+  // back to its row and fades out there, instead of fading where the pointer was
+  if (e && e.type === 'dragend' && card.src && e.dataTransfer && e.dataTransfer.dropEffect === 'none') settleCard(e);
   dropCard();
   if (!drag) return;
   drag = null;
   document.body.classList.remove('dragsoft');
   hideLine();
   for (const n of document.querySelectorAll('.z-into, .z-merge')) clearZone(n);
+  for (const n of document.querySelectorAll('.held')) n.classList.remove('held');
+  zoneOwner = null;
   mergeLabel.hidden = true;
   if (renderWaiting) { renderWaiting = false; render(); callHooks('refreshed'); }
 }
@@ -53,7 +58,10 @@ document.addEventListener('drop', () => setTimeout(endDrag, 0), true);
 // once, out of sight, and handed to Chrome as the picture it carries: Chrome moves it with the
 // pointer itself, as smoothly as its own picture, whatever the panel is busy with. ----
 
-const card = { src: null };
+const card = { src: null, node: null, offX: 0, offY: 0, key: null };
+// where the pointer was during the drag (Chrome does not always say where it was let go)
+let dragAt = null;
+document.addEventListener('dragover', (e) => { if (drag) dragAt = [e.clientX, e.clientY]; }, true);
 
 function liftCard(e, d) {
   const src = e.currentTarget;
@@ -85,12 +93,46 @@ function liftCard(e, d) {
   e.dataTransfer.setDragImage(pic, x, 2);
   setTimeout(() => pic.remove(), 0);
   card.src = src;
+  card.node = node;
+  // where the card sits against the pointer: Chrome draws the picture with the pointer at (x, 2)
+  card.offX = x - pad;
+  card.offY = 14 - 2;
+  card.key = d.ids ? '.tab[data-tid="' + d.ids[0] + '"]' : d.uid ? '.gbox[data-uid="' + d.uid + '"] > .ghead' : '.winbox[data-win="' + d.win + '"] > .whead';
+  dragAt = [e.clientX, e.clientY];
   src.classList.add('carried');
 }
 
 function dropCard() {
   if (card.src) card.src.classList.remove('carried');
   card.src = null;
+  card.node = null;
+}
+
+// the card, let go where nothing changes, glides back onto its row (straightening as it goes) and
+// fades out there: a quarter of a second, with a soft start and stop
+function settleCard(e) {
+  if (!card.node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const row = card.src.isConnected ? card.src : document.querySelector(card.key);
+  if (!row) return;
+  const has = e.clientX || e.clientY;
+  const [px, py] = has && e.clientX >= 0 && e.clientY >= 0 && e.clientX <= innerWidth && e.clientY <= innerHeight ? [e.clientX, e.clientY] : (dragAt || [0, 0]);
+  const r = row.getBoundingClientRect();
+  const w = parseFloat(card.node.style.width) || r.width;
+  const from = { x: px - card.offX, y: py + card.offY };
+  const to = { x: r.left + (r.width - w) / 2, y: r.top };
+  const ghost = card.node.cloneNode(true);
+  ghost.classList.add('cardback');
+  ghost.style.left = from.x + 'px';
+  ghost.style.top = from.y + 'px';
+  document.body.append(ghost);
+  const tilt = getComputedStyle(ghost).getPropertyValue('--card-tilt').trim() || '-1.5deg';
+  const anim = ghost.animate([
+    { transform: `translate(0, 0) rotate(${tilt})`, opacity: 1 },
+    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) rotate(0deg)`, opacity: 0.85, offset: 0.7 },
+    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) rotate(0deg)`, opacity: 0 }
+  ], { duration: 260, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'forwards' });
+  anim.onfinish = () => ghost.remove();
+  setTimeout(() => ghost.remove(), 600);
 }
 
 const dropLine = el('div', 'dropline');
@@ -114,35 +156,55 @@ function showMerge(node, text) {
 }
 
 // held over a folded window or group while dragging: an outline draws itself around the header
-// for two seconds, then it opens, so the drop can go to a spot inside it
-const SPRING_MS = 2000;
+// (a second and a half, starting slowly, quickest in the middle, slowing down at the end), then it
+// opens, so the drop can go to a spot inside it
+const SPRING_MS = 1500;
 const spring = { node: null, key: null, timer: 0, at: 0 };
-const springKey = (node) => { const box = node.closest('[data-fold]'); return box ? box.dataset.fold : null; };
+// what is held over: a tab row is itself (moving to the next tab starts over), a header is its box
+// (drawn again under the pointer, the same header carries on)
+const springKey = (node) => {
+  const row = node.closest('.tab[data-tid]');
+  if (row) return 'tab:' + row.dataset.tid;
+  const box = node.closest('[data-fold]');
+  return box ? box.dataset.fold : null;
+};
+// the outline is an element of its own laid over the row (not one of the row's own layers), so a
+// row that draws something there itself (the open tab: its background and frame) still shows it
+function springRing(node, delay) {
+  node.classList.add('springing');
+  const ring = document.createElement('i');
+  ring.className = 'springring';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.style.setProperty('--spring-ms', SPRING_MS + 'ms');
+  ring.style.setProperty('--spring-delay', delay + 'ms');
+  node.append(ring);
+}
+function springOff(node) {
+  if (!node) return;
+  node.classList.remove('springing');
+  for (const r of node.querySelectorAll(':scope > .springring')) r.remove();
+}
 function startSpring(node, open) {
   if (spring.node === node) return;
   const key = springKey(node);
   // the list was drawn again under the pointer: the same header, a new element; the outline
   // carries on where it was
   if (key && key === spring.key) {
-    if (spring.node) spring.node.classList.remove('springing');
+    springOff(spring.node);
     spring.node = node;
-    node.style.setProperty('--spring-ms', SPRING_MS + 'ms');
-    node.style.setProperty('--spring-delay', -(Date.now() - spring.at) + 'ms');
-    node.classList.add('springing');
+    springRing(node, -(Date.now() - spring.at));
     return;
   }
   stopSpring();
   spring.node = node;
   spring.key = key;
   spring.at = Date.now();
-  node.classList.add('springing');
-  node.style.setProperty('--spring-ms', SPRING_MS + 'ms');
-  node.style.setProperty('--spring-delay', '0ms');
+  springRing(node, 0);
   spring.timer = setTimeout(() => { stopSpring(); open(); }, SPRING_MS);
 }
 function stopSpring() {
   clearTimeout(spring.timer);
-  if (spring.node) spring.node.classList.remove('springing');
+  springOff(spring.node);
   spring.node = null;
   spring.key = null;
 }
@@ -181,22 +243,27 @@ function showLine(block, zone) {
 }
 function hideLine() { dropLine.hidden = true; }
 
+// the drop target showing its line or frame now: only one shows at a time, so a list around a
+// row (an open group's tab list, say) never stays lit while a row inside it shows its own line
+let zoneOwner = null;
+
 function dropTarget(node, cfg) {
   let zone = null;
   let framed = null;
   const clear = () => { if (framed) clearZone(framed); framed = null; hideLine(); };
-  // a folded header that can open while something is held over it
-  const springy = () => drag && cfg.unfold && cfg.unfold();
+  // a folded header that can open while something is held over it (or a tab that can pair up);
+  // y: where the pointer is, from the top (0) to the bottom (1)
+  const springy = (y) => drag && cfg.unfold && cfg.unfold(y);
   node.addEventListener('dragover', (e) => {
     const types = e.dataTransfer.types;
     const kind = types.includes('text/tab-ids') ? 'tabs'
       : types.includes('text/group-uid') ? 'group'
       : types.includes('text/win-id') ? 'win' : null;
     zone = null;
+    const r = node.getBoundingClientRect();
+    const y = (e.clientY - r.top) / r.height;
     if (kind && drag) {
       const mode = cfg.accepts(kind);
-      const r = node.getBoundingClientRect();
-      const y = (e.clientY - r.top) / r.height;
       if (mode === 'into') zone = 'into';
       else if (mode === 'split') zone = y < 0.5 ? 'before' : 'after';
       else if (mode === 'edges') zone = y < 0.3 ? 'before' : y > 0.7 ? 'after' : 'into';
@@ -204,11 +271,15 @@ function dropTarget(node, cfg) {
       if (zone && cfg.skip && cfg.skip(zone)) zone = null;
     }
     clear();
-    if (springy()) startSpring(node, cfg.unfoldNow);
+    if (springy(y)) startSpring(node, cfg.unfoldNow);
+    // moved off the part that holds (a tab's middle): the outline stops
+    else if (spring.node === node) stopSpring();
     if (!zone) return;
     e.preventDefault();
     e.stopPropagation();
     e.dataTransfer.dropEffect = 'move';
+    if (zoneOwner && zoneOwner !== clear) zoneOwner();
+    zoneOwner = clear;
     const line = cfg.line ? cfg.line(zone) : (zone === 'into' ? null : [node, zone]);
     if (line) showLine(line[0], line[1]);
     else {
@@ -220,7 +291,9 @@ function dropTarget(node, cfg) {
   });
   node.addEventListener('dragleave', (e) => {
     if (node.contains(e.relatedTarget)) return;
-    clear();
+    // the line is shared: leaving, a target takes away only what it shows itself
+    if (zoneOwner === clear) { clear(); zoneOwner = null; } else { if (framed) clearZone(framed); framed = null; }
+    if (cfg.leave) cfg.leave();
     // left for good (not just drawn again): the outline stops
     if (spring.node === node && !(e.relatedTarget && e.relatedTarget.closest && springKey(e.relatedTarget) === spring.key)) stopSpring();
   });
@@ -238,7 +311,17 @@ function dropTarget(node, cfg) {
     if (rawTabs && cfg.onTabs) {
       let ids = [];
       try { ids = JSON.parse(rawTabs); } catch (err) { return; }
-      if (ids.length) setTimeout(() => run(() => tabOp(() => cfg.onTabs(ids, z))), 60);
+      // once they landed, a feature may put back what the move undid (a split view)
+      // before they move, a feature may free them first (a tab pulled out of a split view: Chrome
+      // keeps a tab set right beside its other half in the pair)
+      if (ids.length) {
+        setTimeout(() => run(async () => {
+          try {
+            await Promise.all(callHooks('tabsDropping', ids));
+            await tabOp(() => cfg.onTabs(ids, z));
+          } finally { await Promise.all(callHooks('tabsDropped', ids)); }
+        }), 60);
+      }
     } else if (uid && cfg.onGroup) {
       setTimeout(() => run(() => tabOp(() => cfg.onGroup(uid, z))), 60);
     } else if (win && cfg.onWin) {
@@ -374,6 +457,22 @@ async function moveGroupNear(uid, target, zone) {
     await tabOp(() => chrome.tabGroups.move(c.live.id, { windowId: tgt.windowId, index: prev[prev.length - 1].index + 1 }));
     last = c.live.id;
   }
+}
+
+// a group dropped into an open group (its header's middle, or its open list): inside it, after the
+// groups already nested there, which is where the panel draws it and where the line showed it
+async function nestLast(uid, parent) {
+  if (!parent.live) return dropGroup(uid, parent, 'into');
+  const kids = childGroupsOf(parent.uid, parent.live.windowId).filter((k) => k !== uid);
+  const last = kids.length ? data.items[kids[kids.length - 1]] : null;
+  const moving = data.items[uid];
+  if (last && last.live && moving && moving.live) {
+    await dropGroup(uid, last, 'after');
+    ui.expanded.add(parent.uid);
+    note(`"${moving.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+    return;
+  }
+  return dropGroup(uid, parent, 'into');
 }
 
 async function dropGroup(dragUid, target, zone) {

@@ -135,7 +135,13 @@ document.addEventListener('wheel', (e) => { if (!insideMenu(e.target)) closeMenu
 document.addEventListener('touchmove', (e) => { if (!insideMenu(e.target)) closeMenu(); }, { passive: true, capture: true });
 window.addEventListener('blur', closeMenu);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeMenu(); closeSheets(); if (sel.size) { sel.clear(); render(); } }
+  if (e.key === 'Escape') {
+    closeMenu();
+    closeSheets();
+    // what is picked lets go: tabs, or what a feature has picked (closed tabs, bookmarks)
+    const own = callHooks('selection').find(Boolean);
+    if (own) { own.clear(); render(); } else if (sel.size) { sel.clear(); render(); }
+  }
   if ((e.ctrlKey || e.metaKey) && (e.key === '=' || e.key === '+')) { e.preventDefault(); setZoom(ui.zoom + 1); }
   if ((e.ctrlKey || e.metaKey) && e.key === '-') { e.preventDefault(); setZoom(ui.zoom - 1); }
   if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); setZoom(ZOOM_DEFAULT); }

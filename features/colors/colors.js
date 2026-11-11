@@ -4,7 +4,7 @@
 
 // the settings a colour style holds: presets set them, the five style slots save and restore them
 const COLOR_KEYS = ['panelBg', 'panelAlpha', 'btnBg', 'btnLink', 'frame', 'frameLink', 'headBg', 'bg', 'bgAlpha',
-  'groupBg', 'groupAlpha', 'groupTint', 'tintLevel', 'chromeMode', 'chromeSeed',
+  'groupBg', 'groupAlpha', 'groupTint', 'tintLevel', 'chromeMode', 'chromeSeed', 'scheme',
   'activeBg', 'activeAlpha', 'activeFrame', 'activeFrameColor', 'activePulse',
   'activePulseText', 'activePulseBg', 'activePulseFrame'];
 
@@ -13,7 +13,26 @@ const TINT = [0, 0.04, 0.06, 0.09, 0.13, 0.18];
 
 // ---- colours shared by the panel and the Settings window ----
 
-const isDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+// Dark is the system's dark mode, or the Dark style picked in Settings (scheme 'dark'). Chrome's
+// own Light / Dark switch (Customize Chrome) is not told to extensions: their pages only hear the
+// system's mode, so a person with only Chrome set to Dark picks the Dark style.
+const systemDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+const isDark = (s = settings) => s.scheme === 'dark' || systemDark();
+// the class the dark colours hang on (core/panel.css), for the panel and the Settings window
+const applyScheme = (s = settings) => document.documentElement.classList.toggle('dark', s.scheme === 'dark');
+
+// the four styles of Settings › Styles:
+//   Default        your own colours left at Tabaton's defaults; in dark it takes Chrome's dark look
+//   Follow Chrome  chromeMode 'default': Chrome's soft look, light or dark with the system
+//   Dark           the same look, always dark (scheme 'dark')
+//   Color          chromeMode 'seed': Chrome's look tinted by the colour in the box
+// Anything else is a look of your own (chromeMode 'off' with your colours).
+const LOOK_KEYS = ['panelBg', 'panelAlpha', 'btnBg', 'btnLink', 'frame', 'frameLink', 'headBg', 'bg', 'bgAlpha',
+  'groupBg', 'groupAlpha', 'groupTint', 'tintLevel'];
+const ownMode = (s) => !s.chromeMode || s.chromeMode === 'off';
+const isDefaultLook = (s) => ownMode(s) && LOOK_KEYS.every((k) => s[k] === DEFAULT_SETTINGS[k]);
+// the colours on screen are worked out, not the stored ones
+const lookDerived = (s) => !ownMode(s) || (isDefaultLook(s) && isDark(s));
 
 function hexToHsl(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -46,6 +65,6 @@ function chromePalette(seed, dark) {
 
 // the colours in force right now: your own, or a Chrome style worked out for light or dark
 function colorsNow(s = settings) {
-  if (!s.chromeMode || s.chromeMode === 'off') return s;
-  return { ...s, ...chromePalette(s.chromeMode === 'seed' ? s.chromeSeed : null, isDark()) };
+  if (!lookDerived(s)) return s;
+  return { ...s, ...chromePalette(s.chromeMode === 'seed' ? s.chromeSeed : null, isDark(s)) };
 }

@@ -34,17 +34,78 @@ function persist() {
 // while a Chrome style is on, its colours are worked out, not stored; touching any colour turns
 // the look into your own, starting from exactly what is on screen
 function colourPatch(patch) {
-  if (!settings.chromeMode || settings.chromeMode === 'off') return patch;
+  if (!lookDerived(settings)) return patch;
   const shown = colorsNow();
   const mine = {};
   for (const k of COLOR_KEYS) mine[k] = shown[k];
-  return { ...mine, chromeMode: 'off', chromeSeed: settings.chromeSeed, ...patch };
+  return { ...mine, chromeMode: 'off', chromeSeed: settings.chromeSeed, scheme: settings.scheme, ...patch };
 }
 
 function save(patch, colour) {
   settings = { ...settings, ...(colour ? colourPatch(patch) : patch) };
   fill();
   persist();
+  histNote(Object.keys(patch).sort().join());
+}
+
+// ---- back and forward: the last 20 changes of the look ----
+// Every change of the look (a style button, a colour, a slider, a slot, the text) is a step. The
+// arrows by the Styles heading walk back and forward through the steps, so a style pressed by
+// accident costs one click on the back arrow and nothing has to ask "are you sure?". A slider or
+// a colour box dragged about is one step, not a hundred. The steps live as long as Chrome runs.
+const HIST_MAX = 20;
+const HIST_KEYS = [...COLOR_KEYS, 'linePct', 'letterWidth', 'letterHeight', 'soundColor', 'bmBg', 'bmAlpha'];
+const hist = { list: [], at: -1, stamp: 0, key: '', join: 0, ready: false };
+const histShot = () => ({ ...Object.fromEntries(HIST_KEYS.filter((k) => settings[k] !== undefined).map((k) => [k, settings[k]])), zoom: zoomNow });
+// (the same look whatever order its settings are listed in: a stored look comes back reordered)
+const histSame = (a, b) => !!a && !!b && Object.keys({ ...a, ...b }).every((k) => a[k] === b[k]);
+// key: which control changed; the same control again within a moment is the same drag
+function histNote(key = '') {
+  if (!hist.ready) return;
+  const shot = histShot();
+  if (histSame(shot, hist.list[hist.at])) return;
+  const now = Date.now();
+  const sameDrag = (!!key && key === hist.key && now - hist.stamp < 700) || now < hist.join;
+  hist.key = key;
+  // a drag replaces its own last step, unless that would lose where it started
+  if (sameDrag && hist.at > 0 && hist.at === hist.list.length - 1) hist.list[hist.at] = shot;
+  else {
+    hist.list = [...hist.list.slice(0, hist.at + 1), shot].slice(-(HIST_MAX + 1));
+    hist.at = hist.list.length - 1;
+  }
+  hist.stamp = now;
+  histSaved();
+}
+function histSaved() {
+  chrome.storage.session.set({ styleHistory: { list: hist.list, at: hist.at } }).catch(() => {});
+  $('histBack').disabled = hist.at <= 0;
+  $('histFwd').disabled = hist.at >= hist.list.length - 1;
+}
+function histGo(d) {
+  const to = hist.at + d;
+  if (to < 0 || to >= hist.list.length) return;
+  hist.at = to;
+  hist.stamp = 0;
+  hist.key = '';
+  const { zoom, ...look } = hist.list[to];
+  settings = { ...settings, ...look };
+  if (zoom && zoom !== zoomNow) { zoomNow = zoom; chrome.storage.local.set({ zoom }); }
+  fill();
+  persist();
+  histSaved();
+}
+$('histBack').onclick = () => histGo(-1);
+$('histFwd').onclick = () => histGo(1);
+// the steps kept from before this window opened carry on, as long as they end at today's look
+async function histStart() {
+  const { styleHistory } = await chrome.storage.session.get('styleHistory');
+  const kept = styleHistory && Array.isArray(styleHistory.list) ? styleHistory : null;
+  const shot = histShot();
+  if (kept && histSame(kept.list[kept.at], shot)) { hist.list = kept.list; hist.at = kept.at; }
+  else if (kept && kept.list.length) { hist.list = [...kept.list.slice(0, kept.at + 1), shot].slice(-(HIST_MAX + 1)); hist.at = hist.list.length - 1; }
+  else { hist.list = [shot]; hist.at = 0; }
+  hist.ready = true;
+  histSaved();
 }
 
 const pick = (s) => Object.fromEntries(COLOR_KEYS.map((k) => [k, s[k]]));
@@ -151,12 +212,15 @@ function fill() {
   $('setAlertSample').classList.toggle('alarm', s.memAlert);
   // @end
 
-  const preset = s.chromeMode === 'default' ? 'preChrome' : s.chromeMode === 'seed' ? 'preSeed'
-    : sameColours(s, { ...s, ...pick(DEFAULT_SETTINGS), chromeSeed: s.chromeSeed }) ? 'preDefault' : '';
-  for (const id of ['preDefault', 'preChrome', 'preSeed']) {
+  applyScheme(s);
+  const preset = s.chromeMode === 'seed' ? 'preSeed' : s.chromeMode === 'default' ? (s.scheme === 'dark' ? 'preDark' : 'preChrome')
+    : s.scheme !== 'dark' && sameColours(s, { ...s, ...pick(DEFAULT_SETTINGS), chromeSeed: s.chromeSeed }) ? 'preDefault' : '';
+  for (const id of ['preDefault', 'preChrome', 'preDark', 'preSeed']) {
     $(id).classList.toggle('on', id === preset);
     $(id).setAttribute('aria-pressed', String(id === preset));
   }
+  // Color is picked together with its colour box
+  $('seedWrap').classList.toggle('on', preset === 'preSeed');
   $('setSeed').value = hexOr(s.chromeSeed, '--accent');
 
   $('setPanelBg').value = hexOr(c.panelBg, '--bg');
@@ -250,8 +314,9 @@ function fillSlots() {
 
 async function saveSlot(i) {
   const n = i + 1;
-  const ask = slots[i] ? `Replace style ${n} with the style you have now?` : `Save the style you have now as style ${n}?`;
-  if (!confirm(ask + '\n\nA style keeps the colours, the sound view\'s look, the text size, the line height and the letter width and height.')) return;
+  // an empty slot is simply filled; a slot that holds a style asks, since the arrows cannot bring
+  // a replaced slot back
+  if (slots[i] && !(await ask(`Replace style ${n} with the style you have now?\n\nA style keeps the colours, the sound view's look, the text size, the line height and the letter width and height.`, { ok: 'Replace' }))) return;
   slots[i] = pickSlot(settings);
   await chrome.storage.local.set({ styleSlots: slots });
   fillSlots();
@@ -261,21 +326,24 @@ async function saveSlot(i) {
 function useSlot(i) {
   const slot = slots[i];
   if (!slot) return;
-  if (!confirm(`Apply style ${i + 1}?\n\nThe style you have now is replaced. Save it to a free slot first if you want to keep it.`)) return;
   const { zoom, condensed, lineHeight, ...rest } = slot;
   // a slot saved by version 1.31 knows only "condensed", one saved up to 1.33 the line height as 1.45
   if (condensed != null && rest.letterWidth == null) rest.letterWidth = condensed ? 90 : 100;
   if (lineHeight != null && rest.linePct == null) rest.linePct = linePctOf({ lineHeight });
+  // one step for the whole slot, its text size included
+  hist.key = '';
   save(rest);
+  hist.key = '';
+  hist.join = Date.now() + 700;
   if (zoom) setFontSize(zoom);
 }
 
 // @end
-// presets replace your colours too, so they ask first, unless that preset is already on
-function preset(id, patch, label) {
-  if (!$(id).classList.contains('on') &&
-      !confirm(`Switch to ${label}?\n\nThe colours you have now are replaced. Save them to a free slot first if you want to keep them.`)) return;
+// a style replaces your colours at once; the back arrow by the heading brings them back
+function preset(id, patch) {
+  hist.key = '';
   save(patch);
+  hist.key = '';
 }
 
 // ---- controls ----
@@ -417,10 +485,12 @@ $('setAlertMb').onchange = (e) => {
 };
 // @end
 
-$('preDefault').onclick = () => preset('preDefault', { ...pick(DEFAULT_SETTINGS), chromeSeed: settings.chromeSeed }, 'the default colours');
-$('preChrome').onclick = () => preset('preChrome', { chromeMode: 'default' }, "Chrome's default look");
-$('preSeed').onclick = () => preset('preSeed', { chromeMode: 'seed', chromeSeed: $('setSeed').value }, "Chrome's look in your colour");
-$('setSeed').oninput = (e) => save({ chromeSeed: e.target.value });
+$('preDefault').onclick = () => preset('preDefault', { ...pick(DEFAULT_SETTINGS), chromeSeed: settings.chromeSeed });
+$('preChrome').onclick = () => preset('preChrome', { chromeMode: 'default', scheme: 'auto' });
+$('preDark').onclick = () => preset('preDark', { chromeMode: 'default', scheme: 'dark' });
+$('preSeed').onclick = () => preset('preSeed', { chromeMode: 'seed', scheme: 'auto', chromeSeed: $('setSeed').value });
+// picking a colour in the box is picking the Color style
+$('setSeed').oninput = (e) => save({ chromeMode: 'seed', scheme: 'auto', chromeSeed: e.target.value });
 
 $('setPanelBg').oninput = (e) => save({ panelBg: e.target.value, panelAlpha: colorsNow().panelAlpha || 15 }, true);
 $('setPanelAlpha').oninput = (e) => save({ panelAlpha: Number(e.target.value) }, true);
@@ -464,6 +534,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   // @end
   if (changes.settings && !writing) settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
   if (changes.styleSlots || changes.settings) fill();
+  if (changes.settings && !writing) histNote();
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fill);
 
@@ -473,8 +544,8 @@ const applyPageZoom = (z) => {
   zoomNow = z || ZOOM_DEFAULT;
   document.documentElement.style.fontSize = zoomNow + 'px';
   fill();
+  histNote();
 };
-chrome.storage.local.get('zoom').then(({ zoom }) => applyPageZoom(zoom));
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.zoom) applyPageZoom(changes.zoom.newValue);
   if (area === 'local' && changes.panelBox) placeSoon();
@@ -568,8 +639,10 @@ addEventListener('resize', () => {
 // the settings grow or shrink (a bigger text size): the window follows their height
 new ResizeObserver(() => { if (glue.me) placeSoon(); }).observe(document.querySelector('main'));
 
-chrome.storage.local.get(['settings', 'styleSlots']).then(({ settings: saved, styleSlots }) => {
+chrome.storage.local.get(['settings', 'styleSlots', 'zoom']).then(({ settings: saved, styleSlots, zoom }) => {
   settings = { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  applyPageZoom(zoom);
+  histStart();
   // @feature styles
   slots = Array.from({ length: SLOTS }, (_, i) => (styleSlots && styleSlots[i]) || null);
   // @end

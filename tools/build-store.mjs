@@ -23,7 +23,8 @@
 //        extension off for everyone until they accept it);
 //      - nothing of a feature left out remains (its files, marks or names);
 //      - every script still parses;
-//   5. zips it: dist/tabaton-store-<version>.zip.
+//   5. leaves out what only the build needs (feature.json files, the icons' SVG drawings);
+//   6. zips it: dist/tabaton-store-<version>.zip.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -184,6 +185,20 @@ if (fs.existsSync(baselinePath)) {
   console.log('store/warnings.json written: the install warnings of ' + release.version);
 }
 
+// ---- what only the build needs stays out of the package: the features' build notes
+// (feature.json) and the drawings the PNG icons were made from ----
+const strip = [];
+(function walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p);
+    else if (e.name === 'feature.json' || (path.basename(dir) === 'icons' && e.name.endsWith('.svg'))) strip.push(p);
+  }
+})(OUT);
+for (const p of strip) {
+  if (code.includes(path.relative(OUT, p).split(path.sep).join('/'))) fail(`${path.relative(OUT, p)} is used by the build and cannot be left out`);
+  fs.rmSync(p);
+}
 
 // ---- zip ----
 const zip = path.join(path.dirname(OUT), `tabaton-store-${release.version}.zip`);

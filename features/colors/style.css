@@ -26,12 +26,24 @@ body.setpage { background: var(--menu); }
 .seg { display: flex; gap: 0.3em; }
 .seg button { flex: 1; }
 .seg button[aria-checked=true], .presets button.on { background: var(--sel); color: var(--accent); font-weight: 600; }
-.presets { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; }
-/* Default, Chrome default, Chrome current and the colour stay on one line: past the width they
-   need (about 25.8 of their own em) their text stops growing */
-.setpage .presets { font-size: min(1em, calc((100vw - 2.2em - 2px) / 25.8)); }
-.seedwrap { display: inline-flex; align-items: center; gap: 0.25em; }
-.seedwrap input[type=color] { width: 2em; height: 1.8em; padding: 0.1em; cursor: pointer; }
+/* Default, Follow Chrome, Dark and Color: four equal places on one line, always (a grid cannot
+   wrap; before, the row took one line or two at the same width, depending on a scroll bar).
+   A name that does not fit its place gets smaller letters rather than a second line. */
+.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3em; align-items: stretch; container-type: inline-size; }
+.presets button { min-width: 0; padding: 0.3em 0.1em; white-space: nowrap; overflow: hidden; font-size: min(1em, 3.1cqw); }
+/* Color is one thing: the word and its colour box share one button-like place, picked together */
+.seedwrap { display: flex; align-items: stretch; min-width: 0; border-radius: 6px; background: var(--btn); overflow: hidden; }
+.seedwrap button { flex: 1; background: transparent; border-radius: 0; }
+.seedwrap input[type=color] { flex: none; width: 1.7em; height: auto; min-height: 1.6em; padding: 0.15em 0.2em 0.15em 0; border: 0; background: transparent; cursor: pointer; }
+.seedwrap.on { background: var(--sel); }
+/* the heading with the back and forward arrows at its right end */
+.parthead { display: flex; align-items: center; gap: 0.5em; margin: 1.5em 0 0.5em; padding-top: 0.9em; border-top: 1px solid var(--line); }
+.setpage .parthead h2.part { flex: 1; margin: 0; padding: 0; border: 0; }
+.parthead + .presets { margin-top: 0.4em; }
+.histbtns { display: inline-flex; gap: 0.25em; }
+.histbtns button { display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.7em; padding: 0; }
+.histbtns svg { width: 1.05em; height: 1.05em; }
+.histbtns button:disabled { opacity: .35; cursor: default; filter: none; }
 /* five style slots: "Slot 1"… on top, light blue when it holds a style and faded while empty;
    below, save on the left and apply on the right */
 .slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4em; margin: 0.6em 0 0.2em; }
@@ -54,6 +66,9 @@ body.setpage { background: var(--menu); }
 .opt.crow .lbl { flex: none; }
 /* one line of choices under a heading: a word, then the boxes side by side (Add pulsation, Home view) */
 .opt.pulserow, .opt.homerow { gap: 0.7em; white-space: nowrap; }
+/* Home view: when Settings are too narrow for the whole line, Use last view goes to a line of its
+   own, whole, instead of being cut */
+.opt.homerow { flex-wrap: wrap; row-gap: 0.35em; }
 .opt.pulserow .lbl { flex: none; color: var(--muted); }
 .opt.pulserow label, .opt.homerow label { display: inline-flex; align-items: center; gap: 0.25em; flex: none; }
 .opt.pulserow input, .opt.homerow input { margin: 0; }

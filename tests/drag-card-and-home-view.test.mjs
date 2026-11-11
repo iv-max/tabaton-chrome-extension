@@ -1,6 +1,6 @@
 // Version 1.39 (1.40: Chrome carries the card as its picture; groups between loose tabs): a tab, group or window being dragged lifts off the list as a card of its own (as on
 // the Tabaton website): narrower, lighter, tilted, with a shadow, a little below the pointer, only
-// its icon and name; Settings › Home view (Tabs, Music, Bookmarks, Remember last view for an hour)
+// its icon and name; Settings › Home view (Tabs, Music, Bookmarks, Use last view for an hour)
 // and Add pulsation (Text, Background, Frame), each on one line; Add Zoom button.
 
 import { launch, ok, shot, finish } from './lib.mjs';
@@ -95,7 +95,7 @@ const lines = await sp.evaluate(() => ['.homerow', '.pulserow'].map((s) => {
   const tops = [...row.querySelectorAll('label, .lbl')].map((l) => Math.round(l.getBoundingClientRect().top));
   return { one: Math.max(...tops) - Math.min(...tops) <= 2, fits: row.scrollWidth <= row.clientWidth + 1, n: tops.length };
 }));
-ok('Settings: Home view (Tabs, Music, Bookmarks, Remember last view) and Add pulsation (Text, Background, Frame) each on one line',
+ok('Settings: Home view (Tabs, Music, Bookmarks, Use last view) and Add pulsation (Text, Background, Frame) each on one line',
   lines.every((l) => l.one && l.fits) && lines[0].n === 4 && lines[1].n === 4, JSON.stringify(lines));
 await shot(sp, 'settings-home-view');
 
@@ -111,7 +111,10 @@ ok('Add Zoom button takes the magnifier away and back', zoomOff && zoomOn, JSON.
 // Add pulsation
 const pulse = () => panel.evaluate(() => {
   const r = document.querySelector('.tab.active');
-  return { text: getComputedStyle(r.querySelector('.tname')).animationName, bg: getComputedStyle(r, '::before').animationName,
+  // the text pulses as a wave along its letters (1.45): the animation of its letters
+  const n = r.querySelector('.tname');
+  const letter = n.querySelector('.wl');
+  return { text: letter ? getComputedStyle(letter).animationName : getComputedStyle(n).animationName, bg: getComputedStyle(r, '::before').animationName,
     frame: getComputedStyle(r, '::after').animationName };
 });
 await sp.check('#setPulseText');
@@ -122,7 +125,7 @@ await sp.check('#setPulseBg');
 await wait(400);
 const p2 = await pulse();
 ok('Add pulsation: the text alone, then the frame (shown with each pulse while Frame is off) and the background too',
-  p1.text === 'textpulse' && p1.bg === 'none' && p1.frame === 'none' && p2.text === 'textpulse' && p2.bg === 'activepulse' && p2.frame === 'framein', JSON.stringify({ p1, p2 }));
+  p1.text === 'letterwave' && p1.bg === 'none' && p1.frame === 'none' && p2.text === 'letterwave' && p2.bg === 'activepulse' && p2.frame === 'framein', JSON.stringify({ p1, p2 }));
 const size = await panel.evaluate(() => { const n = document.querySelector('.tab.active .tname'); return [n.offsetWidth, n.offsetHeight, document.querySelector('.tab.active').offsetHeight]; });
 await wait(900);
 const size2 = await panel.evaluate(() => { const n = document.querySelector('.tab.active .tname'); return [n.offsetWidth, n.offsetHeight, document.querySelector('.tab.active').offsetHeight]; });
@@ -145,7 +148,7 @@ await wait(300);
 await panel.click('#bmBtn');
 await wait(600);
 const v2 = await viewAfterReload();
-ok('Remember last view: the panel opens on the view it was left in (Bookmarks)', v2 === 'bookmarks', v2);
+ok('Use last view: the panel opens on the view it was left in (Bookmarks)', v2 === 'bookmarks', v2);
 // left more than an hour ago: the home view again
 await panel.evaluate(async () => {
   window.noteView = () => {};

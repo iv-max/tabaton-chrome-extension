@@ -37,6 +37,7 @@ async function openSettingsWindow() {
 
 // the panel's colours: header, frame, buttons, window background and the panel's own tint
 hook('style', (root) => {
+  applyScheme();
   const c = colorsNow();
   const set = (k, v) => (v ? root.setProperty(k, v) : root.removeProperty(k));
   const ink = (hex) => (needsDarkText(hex) ? '#202124' : '#ffffff');

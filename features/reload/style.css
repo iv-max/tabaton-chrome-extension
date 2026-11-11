@@ -30,4 +30,5 @@
 .arunit { color: var(--muted); }
 .arbtns { display: flex; gap: 0.4em; justify-content: flex-end; }
 .argo { background: var(--reload); color: #fff; font-weight: 600; }
+:root.dark .argo { color: #202124; }
 @media (prefers-color-scheme: dark) { .argo { color: #202124; } }

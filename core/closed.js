@@ -32,8 +32,8 @@ CLOSED_KINDS.forEach(withMenu);
 async function clearAllClosed() {
   const parts = CLOSED_KINDS.map((k) => [k.count(), k.name.toLowerCase()]).filter(([n]) => n);
   if (!parts.length) { note('The closed lists are empty.'); return; }
-  if (!confirm('Clear all closed lists?\n\n' + parts.map(([n, w]) => n + ' ' + w).join(', ') +
-    ' will be removed from these lists. Nothing is deleted in Chrome.')) return;
+  if (!(await ask('Clear all closed lists?\n\n' + parts.map(([n, w]) => n + ' ' + w).join(', ') +
+    ' will be removed from these lists. Nothing is deleted in Chrome.', { ok: 'Clear', danger: true }))) return;
   if (data.closedWindows.length) await send({ type: 'deleteWindowRec', all: true });
   if (data.closed.length) {
     for (const it of data.closed) unlinkGroup(it.uid);
@@ -167,7 +167,14 @@ function renderClosedTab(rec) {
     iconBtn('close', 'Remove from this list', () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
   );
   row.append(acts);
-  row.addEventListener('click', (e) => { e.stopPropagation(); run(() => reopenClosedTab(rec)); });
+  row.dataset.cid = rec.cid;
+  // a feature may pick closed tabs (Cmd / Ctrl + click) instead of opening them
+  callHooks('closedTabRow', row, rec);
+  row.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (callHooks('closedTabClick', e, rec).some(Boolean)) return;
+    run(() => reopenClosedTab(rec));
+  });
   row.oncontextmenu = (e) => openMenu(e, [
     ['Open again', () => reopenClosedTab(rec), null, 'restore'],
     ['Copy link', () => navigator.clipboard.writeText(rec.url)],

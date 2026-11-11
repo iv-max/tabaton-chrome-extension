@@ -19,16 +19,46 @@ const ui = { query: '', show: 'all', expanded: new Set(), started: false,
 const deep = { query: '', ids: new Set(), scanned: 0, total: 0, running: false };
 
 // what the person chose in Settings; an empty colour means the theme's own
-const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, showTabs: true, showMem: true,
-  memAlert: false, memAlertMb: 500, layout: 'classic',
+// (each feature's own settings sit between its marks, so a store build without the feature does
+// not carry them)
+const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, showTabs: true,
+  homeView: 'tabs', rememberView: false,
+  // @feature memory
+  showMem: true, memAlert: false, memAlertMb: 500,
+  // @end
+  // @feature layouts
+  layout: 'classic',
+  // @end
+  // @feature colors
   panelBg: '#808080', panelAlpha: 0, btnBg: '', btnLink: false,
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
   groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
   activeBg: '', activeAlpha: 100, activeFrame: false, activeFrameColor: '', activePulse: false,
-  activePulseText: false, activePulseBg: null, activePulseFrame: false, homeView: 'tabs', rememberView: false, zoomButton: true,
-  chromeMode: 'off', chromeSeed: '#1a73e8',
-  soundColor: '#ff7f50', soundHints: true, soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, closedView: 'separate', linePct: 100, letterWidth: 100, letterHeight: 100, showTime: false, bmBg: '', bmAlpha: 100, bmButton: true,
-  backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1 };
+  activePulseText: false, activePulseBg: null, activePulseFrame: false,
+  chromeMode: 'off', chromeSeed: '#1a73e8', scheme: 'auto',
+  // @end
+  // @feature zoom
+  zoomButton: true,
+  // @end
+  // @feature playingTabs
+  soundHints: true, soundColor: '#ff7f50',
+  // @end
+  // @feature playingTabsPlus
+  soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false,
+  // @end
+  // @feature closedView
+  closedView: 'separate',
+  // @end
+  // @feature styles
+  linePct: 100, letterWidth: 100, letterHeight: 100,
+  // @end
+  // @feature bookmarks
+  bmBg: '', bmAlpha: 100, bmButton: true,
+  // @end
+  // @feature backup
+  backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1,
+  // @end
+};
 let settings = { ...DEFAULT_SETTINGS };
 
 // Features (in features/, one folder each) plug into the panel through these hooks; the core calls
@@ -43,6 +73,12 @@ let settings = { ...DEFAULT_SETTINGS };
 //   expandAll() / collapseAll() → true when a view handled it · moreMenu() → ⋯ items
 //   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()
 //   sessionChanged(changes) → session storage changed · openView(name) → open that view ('sound', 'bookmarks')
+//   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
+//   tabsPicked() → tabs were picked in the list (Cmd / Ctrl / Shift + click)
+//   tabPair(a, b, ctx) → one node for two neighbouring tabs drawn as one row (a split view), else null
+//   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before
+//   they move (a drop) · tabsDropped(ids) → after they landed
+//   tabHold(t) → true when one tab held over t can become one with it · tabsInto(ids, t) → that drop
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }
 function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }

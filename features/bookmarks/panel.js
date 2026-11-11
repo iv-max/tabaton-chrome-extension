@@ -334,7 +334,7 @@ async function deleteBookmarks(ids) {
     const f = trees.find((n) => !n.url);
     const what = trees.length === 1 ? `the folder "${f.title || 'no name'}" and the ${inFolders} bookmark${inFolders === 1 ? '' : 's'} in it`
       : `${trees.length} items, ${inFolders} bookmark${inFolders === 1 ? '' : 's'} in folders among them`;
-    if (!confirm(`Delete ${what}?\n\nThey are removed from Chrome's bookmarks.`)) return;
+    if (!(await ask(`Delete ${what}?\n\nThey are removed from Chrome's bookmarks.`, { ok: 'Delete', danger: true }))) return;
   }
   for (const n of trees) {
     if (n.url) await chrome.bookmarks.remove(n.id); else await chrome.bookmarks.removeTree(n.id);
@@ -361,7 +361,7 @@ async function restoreBookmarks(trees) {
 }
 
 async function newBookmarkFolder(parent) {
-  const name = prompt('Name of the new folder', 'New folder');
+  const name = await askText('Name of the new folder', 'New folder', { ok: 'Create' });
   if (name == null) return;
   await chrome.bookmarks.create({ parentId: parent.id, title: name.trim() || 'New folder' });
   bm.open.add(parent.id);
@@ -375,7 +375,7 @@ async function openBookmark(url, background) {
 }
 async function openBookmarks(urls, newWindow) {
   if (!urls.length) return;
-  if (urls.length > 15 && !confirm(`Open ${urls.length} bookmarks?`)) return;
+  if (urls.length > 15 && !(await ask(`Open ${urls.length} bookmarks?`, { ok: 'Open' }))) return;
   if (newWindow) {
     const w = await chrome.windows.create({ url: urls[0] });
     for (const u of urls.slice(1)) await chrome.tabs.create({ windowId: w.id, url: u, active: false });

@@ -5,6 +5,9 @@
   --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
   font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
+  /* things that travel (the outline that draws itself, a split row's divider, a pair forming):
+     a short start, then quicker, then a soft stop */
+  --ease-move: cubic-bezier(.45, 0, .55, 1);
 }
 /* Styles › Letter width / height: the letters of a name are drawn narrower or flatter in the
    same place: the inner box is wider by as much as it is then squeezed */
@@ -14,6 +17,11 @@ body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% /
   mask-image: linear-gradient(to right, #000 calc(100% - 1.8em), transparent); }
 /* the names' lines follow the letter height: lower letters, lower rows */
 .tname, .name { line-height: calc(var(--lh, 1.45) * var(--lhs, 1)); }
+/* the dark look: with the system in dark mode, or picked in Settings › Styles › Dark (the "dark"
+   class), since Chrome's own Light / Dark switch is not told to extensions */
+:root.dark { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
+          --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
+          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
           --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
@@ -171,20 +179,31 @@ main { padding: 0.5em 0.8em 6.5em; }
 .tab.active::before { background: var(--active-bg, color-mix(in srgb, var(--fg) 8%, transparent)); }
 .tab.active::after { border: var(--active-frame-w, 0px) solid var(--active-frame, transparent); }
 /* the pulse, about half a second every two seconds, on what Settings › Active tab › Add pulsation
-   picks: the background dims, the frame dims (or, while the frame is off, shows), the name grows a
-   little (drawn bigger, the row keeps its size) */
+   picks: the background dims, the frame dims (or, while the frame is off, shows), and a wave runs
+   along the name, left to right, like a magnifier: each letter grows a little and settles, the
+   next one a moment later (drawn bigger, the row keeps its size) */
 body.activepulse .tab.active::before, body.pulseframe.activeframe .tab.active::after { animation: activepulse 2s ease-in-out infinite; }
 body.pulseframe:not(.activeframe) .tab.active::after { border: 1.5px solid var(--active-frame-c, var(--accent)); animation: framein 2s ease-in-out infinite; }
-body.pulsetext .tab.active .tname { transform-origin: left center; animation: textpulse 2s ease-in-out infinite; }
+body.pulsetext .tab.active .tname:not(.wave) { transform-origin: left center; animation: textpulse 2s ease-in-out infinite; }
+.tname .wl { display: inline-block; white-space: pre; }
+body.pulsetext .tab.active .tname .wl { transform-origin: 50% 75%; animation: letterwave 2s var(--ease-move) infinite;
+  animation-delay: calc(var(--i, 0) * 14ms); }
 @keyframes activepulse { 0%, 75%, 100% { opacity: 1; } 87.5% { opacity: .35; } }
 @keyframes framein { 0%, 75%, 100% { opacity: 0; } 87.5% { opacity: 1; } }
 @keyframes textpulse { 0%, 75%, 100% { transform: scale(1); } 87.5% { transform: scale(1.06); } }
+@keyframes letterwave { 0%, 76%, 94%, 100% { transform: none; } 85% { transform: scale(1.22); } }
 @media (prefers-reduced-motion: reduce) {
-  body.activepulse .tab.active::before, body.pulseframe .tab.active::after, body.pulsetext .tab.active .tname { animation: none; } }
+  body.activepulse .tab.active::before, body.pulseframe .tab.active::after, body.pulsetext .tab.active .tname,
+  body.pulsetext .tab.active .tname .wl { animation: none; } }
 /* buttons, toolbars and rows are pressed, not read: a quick double press never selects their text */
 button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -webkit-user-select: none; user-select: none; }
 .tab[draggable=true] { cursor: grab; }
 .tab.locked { cursor: default; color: var(--muted); }
+/* a tab that has just opened slides into the list (core/render.js keeps the moment it came, so
+   a redraw in the middle carries on instead of starting over) */
+.tab.enter { animation: tabenter .22s cubic-bezier(.2, .7, .3, 1) both; animation-delay: var(--enter-at, 0ms); }
+@keyframes tabenter { from { opacity: 0; transform: translateX(-0.6em); } }
+@media (prefers-reduced-motion: reduce) { .tab.enter { animation: none; } }
 .tab img { width: 1.1em; height: 1.1em; flex: none; }
 .tab.locked img, .tab.discarded img { filter: grayscale(1); opacity: .6; }
 .tab.discarded .tname { opacity: .6; }
@@ -236,12 +255,14 @@ body.dragsoft .z-into { outline-color: var(--soft); }
 /* held over a folded header while dragging: an outline draws itself around it, then it opens */
 .springing { position: relative; }
 @property --spring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.springing::after { content: ''; position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; z-index: 1;
-  border: 2px solid var(--dropline); --spring: 0deg;
+/* an element of its own over the row (core/drag.js), so it never shares a layer with what the row
+   draws itself: the open tab's background and frame */
+.springring { position: absolute; inset: -2px; border-radius: 8px; pointer-events: none; z-index: 2;
+  border: 2px solid var(--dropline); --spring: 0deg; display: block !important;
   -webkit-mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
   mask: conic-gradient(from 0deg, #000 var(--spring), transparent 0);
-  animation: springdraw var(--spring-ms, 2s) linear var(--spring-delay, 0ms) forwards; }
-body.dragsoft .springing::after { border-color: var(--soft); }
+  animation: springdraw var(--spring-ms, 1.5s) var(--ease-move) var(--spring-delay, 0ms) forwards; }
+body.dragsoft .springring { border-color: var(--soft); }
 @keyframes springdraw { to { --spring: 360deg; } }
 /* the carried card (core/drag.js): lifted off the list, narrower, lighter, tilted, with a shadow;
    drawn out of sight once (with room for the tilt and the shadow) as the picture Chrome carries;
@@ -258,6 +279,8 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .carried-card .ccount { flex: none; font-size: .8em; font-weight: 600; padding: 0 0.4em; border-radius: 8px;
   background: color-mix(in srgb, currentColor 14%, transparent); }
 @media (prefers-reduced-motion: reduce) { .carried-card { --card-tilt: 0deg; } }
+/* let go where nothing changes: the card glides back onto its row and fades there */
+.carried-card.cardback { position: fixed; z-index: 30; margin: 0; pointer-events: none; transform-origin: 30% 50%; }
 .mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
   white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
   font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
@@ -291,6 +314,8 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .bartext { color: var(--muted); font-size: .92em; }
 .barbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; }
 .barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
+/* a button that takes things away for good (Delete from list): red */
+.barbtns button.danger { background: var(--alarm); color: var(--bg); font-weight: 600; }
 .toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
   background: var(--fg); color: var(--bg); }
 /* Undo, inside a message */
@@ -313,6 +338,19 @@ body.dragsoft .springing::after { border-color: var(--soft); }
 .sheetbox h3 { font-size: 1em; margin: 0.9em 0 0.3em; }
 .sheetbox ul { margin: 0; padding-left: 1.2em; }
 .sheetbox li { margin: 0.25em 0; line-height: 1.4; }
+/* a question of the panel's own (core/dialog.js), in place of the browser's confirm and prompt */
+.askback { z-index: 40; align-items: center; animation: askfade .12s ease-out; }
+.askbox { max-width: 24em; padding: 1em 1em 0.8em; animation: askrise .16s cubic-bezier(.2, .7, .3, 1); }
+.asktitle { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.askmore { margin-top: 0.5em; color: var(--muted); line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.askinput { display: block; width: 100%; box-sizing: border-box; margin-top: 0.7em; padding: 0.4em 0.5em; }
+.askrow { display: flex; justify-content: flex-end; gap: 0.5em; margin-top: 0.9em; }
+.askrow button { min-width: 5em; }
+.askyes { background: var(--accent); color: var(--bg); font-weight: 600; }
+.askyes.danger { background: var(--alarm); }
+@keyframes askfade { from { opacity: 0; } }
+@keyframes askrise { from { opacity: 0; transform: translateY(0.5em) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .askback, .askbox { animation: none; } }
 .opt { display: flex; align-items: center; gap: 0.5em; margin: 0.35em 0; }
 .opt.sub { padding-left: 1.6em; }
 .opt .grow { flex: 1; min-width: 0; }
