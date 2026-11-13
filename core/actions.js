@@ -478,20 +478,22 @@ function windowRecord(w, wuid) {
   return { wuid: wuid || null, name: windowName(w), open: true, lastSeen: Date.now(), tabs: tabs.filter((t) => t.url) };
 }
 
-// stored copies of these groups, and only the nesting between them
-function groupsSubset(groups, parents, uids) {
+// stored copies of these groups, and only the nesting between them (with the nested groups'
+// spots among their parents' tabs)
+function groupsSubset(groups, parents, uids, nestAt) {
   const keep = new Set(uids.filter((u) => groups[u]));
-  const out = {}, nest = {};
+  const out = {}, nest = {}, at = {};
   for (const u of keep) out[u] = groups[u];
   for (const [c, p] of Object.entries(parents || {})) if (keep.has(c) && keep.has(p)) nest[c] = p;
-  return { groups: out, parents: nest };
+  for (const [c, a] of Object.entries(nestAt || {})) if (nest[c] && a && a.p === nest[c]) at[c] = a;
+  return { groups: out, parents: nest, nestAt: at };
 }
 
 // the stored copies are brought up to date first, so the file holds what is on screen now
 async function freshStore() {
   await send({ type: 'snapshot' });
   data = await load();
-  const local = await chrome.storage.local.get(['groups', 'parents', 'closedTabs', 'sessions']);
+  const local = await chrome.storage.local.get(['groups', 'parents', 'nestAt', 'closedTabs', 'sessions']);
   const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
   return { ...local, idToWuid };
 }
@@ -503,7 +505,8 @@ async function exportAll() {
     ...data.closedWindows.map((r) => ({ ...r, open: false }))
   ];
   download('tabaton-session-' + today() + '.json', {
-    kind: 'everything', windows, groups: st.groups || {}, parents: st.parents || {}, closedTabs: st.closedTabs || [],
+    kind: 'everything', windows, groups: st.groups || {}, parents: st.parents || {}, nestAt: st.nestAt || {},
+    closedTabs: st.closedTabs || [],
     sessions: st.sessions || []
   });
   note(`Session exported: ${data.windows.length} open windows, ${Object.keys(st.groups || {}).length} groups, ` +
@@ -516,7 +519,7 @@ async function exportWindow(w) {
   if (!win) throw new Error('That window is gone.');
   const uids = win.seq.filter((e) => e.type === 'group').map((e) => e.uid);
   download('window-' + fileSafe(windowName(win)) + '-' + today() + '.json', {
-    kind: 'window', windows: [windowRecord(win, st.idToWuid[win.id])], ...groupsSubset(st.groups || {}, st.parents, uids)
+    kind: 'window', windows: [windowRecord(win, st.idToWuid[win.id])], ...groupsSubset(st.groups || {}, st.parents, uids, st.nestAt)
   });
   note(`Exported ${windowName(win)}: ${win.tabCount} tabs, ${uids.length} groups.`);
 }
@@ -526,7 +529,7 @@ async function exportGroup(it) {
   const found = (it.live && Object.values(data.items).find((x) => x.live && x.live.id === it.live.id)) || data.items[it.uid];
   if (!found || isTmp(found.uid)) throw new Error('That group is brand new, try again in a second.');
   const uids = [found.uid, ...Object.keys(data.items).filter((u) => isDescendant(u, found.uid))];
-  const subset = groupsSubset(st.groups || {}, st.parents, uids);
+  const subset = groupsSubset(st.groups || {}, st.parents, uids, st.nestAt);
   download('group-' + fileSafe(found.title) + '-' + today() + '.json', { kind: 'group', ...subset });
   const inside = Object.keys(subset.groups).length - 1;
   note(`Exported ${gname(found)}` + (inside ? ` with ${inside} nested group${inside > 1 ? 's' : ''}.` : '.'));
@@ -640,9 +643,20 @@ async function importOpen(d, mode) {
   // nested from the file, the window's own groups keep their nesting inside the window group
   for (const [c, p] of Object.entries(fileParents)) if (extraParents[c] && fileParents[c] && Object.values(uidFor).includes(p)) delete extraParents[c];
 
+  // and where the nested ones sit among their parents' tabs (by address: tab ids do not travel)
+  const fileNestAt = {};
+  for (const [c, a] of Object.entries(d.nestAt || {})) {
+    if (a && typeof a === 'object' && typeof a.p === 'string' && Number.isFinite(a.n)) {
+      fileNestAt[uidFor[c] || c] = { p: uidFor[a.p] || a.p, n: a.n, ...(typeof a.url === 'string' ? { url: a.url } : {}) };
+    }
+  }
+
   const groups = await send({ type: 'importGroups', groups: { ...fileGroups, ...extraGroups } });
-  const local = await chrome.storage.local.get('parents');
-  await chrome.storage.local.set({ parents: { ...fileParents, ...extraParents, ...(local.parents || {}) } });
+  const local = await chrome.storage.local.get(['parents', 'nestAt']);
+  await chrome.storage.local.set({
+    parents: { ...fileParents, ...extraParents, ...(local.parents || {}) },
+    nestAt: { ...fileNestAt, ...(local.nestAt || {}) }
+  });
   const opened = lists.length ? await send({ type: 'openTabLists', lists }) : 0;
   const closed = closedWins.length ? await send({ type: 'importWindows', windows: closedWins }) : 0;
   const tabs = Array.isArray(d.closedTabs) ? await send({ type: 'importClosedTabs', tabs: d.closedTabs }) : 0;

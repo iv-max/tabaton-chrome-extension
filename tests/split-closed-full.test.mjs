@@ -242,6 +242,9 @@ await panel.evaluate(async () => {
   }
 });
 await wait(2000);
+// Recently closed shows as tabs on a fresh install (1.46): the Tabs list
+if (await panel.locator('.cttab', { hasText: 'Tabs' }).count()) await panel.locator('.cttab', { hasText: 'Tabs' }).click();
+await wait(300);
 const closedRow = (name) => panel.locator('.closedtab', { hasText: name }).first();
 const mod = process.platform === 'darwin' ? 'Meta' : 'Control';
 await closedRow('Page eta').click({ modifiers: [mod] });

@@ -29,6 +29,8 @@ const ids = await panel.evaluate(async (base) => {
   const me = await chrome.windows.getCurrent();
   return { w1: me.id, w2: w2.id, w3: w3.id, w4: w4.id, w5: w5.id };
 }, base);
+// the closed lists one under another (a fresh install shows them as tabs since 1.46)
+await panel.evaluate(() => chrome.storage.local.set({ settings: { ...settings, closedView: 'separate' } }));
 await panel.bringToFront();
 await panel.waitForTimeout(3000);
 const wait = (ms) => panel.waitForTimeout(ms);

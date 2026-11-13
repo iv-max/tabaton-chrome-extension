@@ -110,16 +110,13 @@ function splitDrop(half, row, t, other, isLeft) {
       if (kind === 'tabs' && ownPulled()) return 'split';
       if (!drag) return null;
       if (kind === 'win') return drag.win && drag.win !== t.windowId && !t.pinned ? 'split' : null;
-      if (kind === 'group') {
-        const g = drag.uid ? data.items[drag.uid] : null;
-        return g && g.live && t.groupId === -1 && !t.pinned ? 'split' : null;
-      }
+      if (kind === 'group') return tabTakesGroup(t) ? 'split' : null;
       if (kind !== 'tabs' || !drag.ids || drag.ids.includes(t.id) || drag.ids.includes(other.id)) return null;
       return split.canCreate && split.canUnsplit && drag.ids.length === 1 ? 'edges' : 'split';
     },
     line: (zone) => (zone === 'into' ? null : [row, zone]),
     onTabs: (ids, zone) => (zone === 'into' ? splitReplace(ids[0], t, other, isLeft) : splitBeside(ids, zone, l, r)),
-    onGroup: (uid, zone) => moveGroupNear(uid, edge(zone), zone),
+    onGroup: (uid, zone) => groupToTab(uid, edge(zone), zone),
     onWin: (id, zone) => (t.groupId !== -1 ? insertWindowInGroup(id, edge(zone), zone) : insertWindowAt(id, { tab: edge(zone) }, zone))
   });
 }

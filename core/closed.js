@@ -119,6 +119,8 @@ function renderClosedWindow(rec) {
     null,
     ['Remove from this list', () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
   ]);
+  // a feature may pick closed windows (Cmd / Ctrl + click) instead of folding them
+  callHooks('closedHead', head, 'windows', rec.wuid);
   box.append(head);
 
   if (open) {

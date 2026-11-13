@@ -51,7 +51,7 @@ async function buildBackup() {
   const [wins, tabs, live] = await Promise.all([
     chrome.windows.getAll({ windowTypes: ['normal'] }), chrome.tabs.query({}), chrome.tabGroups.query({})
   ]);
-  const local = await chrome.storage.local.get(['groups', 'parents', 'windows', 'closedTabs', 'sessions']);
+  const local = await chrome.storage.local.get(['groups', 'parents', 'nestAt', 'windows', 'closedTabs', 'sessions']);
   const sess = await chrome.storage.session.get(['idToWuid', 'winNames', 'renames']);
   const idToWuid = sess.idToWuid || {}, names = sess.winNames || {}, renames = sess.renames || {};
   const byId = {};
@@ -67,7 +67,7 @@ async function buildBackup() {
   }));
   const openWuids = new Set(Object.values(idToWuid));
   const closed = Object.values(local.windows || {}).filter((r) => r && !openWuids.has(r.wuid)).map((r) => ({ ...r, open: false }));
-  return { kind: 'everything', windows: [...open, ...closed], groups: local.groups || {}, parents: local.parents || {},
+  return { kind: 'everything', windows: [...open, ...closed], groups: local.groups || {}, parents: local.parents || {}, nestAt: local.nestAt || {},
     closedTabs: local.closedTabs || [], sessions: local.sessions || [] };
 }
 

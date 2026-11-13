@@ -388,6 +388,7 @@ async function moveTabsOutOfGroups(ids, winId) {
 
 async function moveTabsNear(ids, target, zone) {
   if (ids.includes(target.id)) return;
+  await keepNestSpots(ids, target, zone);
   const tgt = await chrome.tabs.get(target.id);
   const moving = [];
   for (const id of ids) moving.push(await chrome.tabs.get(id));
@@ -408,9 +409,11 @@ async function moveTabsNear(ids, target, zone) {
     await tabOp(() => chrome.tabs.move(ids, { windowId: tgt.windowId, index: -1 }));
   }
 
-  // the moved tabs now sit after the target, so the index needs no correction
+  // the moved tabs usually sit after the target now; those Chrome put before it (a tab that sat
+  // right above the group joins it at its start) leave their places empty first
   const fresh = await chrome.tabs.get(target.id);
-  const index = zone === 'before' ? fresh.index : fresh.index + 1;
+  let index = zone === 'before' ? fresh.index : fresh.index + 1;
+  for (const id of ids) if ((await chrome.tabs.get(id)).index < fresh.index) index--;
   await tabOp(() => chrome.tabs.move(ids, { windowId: tgt.windowId, index }));
 }
 
@@ -459,20 +462,83 @@ async function moveGroupNear(uid, target, zone) {
   }
 }
 
-// a group dropped into an open group (its header's middle, or its open list): inside it, after the
-// groups already nested there, which is where the panel draws it and where the line showed it
-async function nestLast(uid, parent) {
-  if (!parent.live) return dropGroup(uid, parent, 'into');
-  const kids = childGroupsOf(parent.uid, parent.live.windowId).filter((k) => k !== uid);
-  const last = kids.length ? data.items[kids[kids.length - 1]] : null;
-  const moving = data.items[uid];
-  if (last && last.live && moving && moving.live) {
-    await dropGroup(uid, last, 'after');
-    ui.expanded.add(parent.uid);
-    note(`"${moving.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
-    return;
+// a group dropped on an open group's header (its middle): inside it, at the top of its list,
+// after the groups already nested there
+const nestTop = (uid, parent) => nestAtSlot(uid, parent, 0, 'last');
+
+// a group put inside an open group, right above or below one of the rows drawn there: a tab (or a
+// split view pair), or a group nested there already
+function nestNear(uid, parent, node, zone) {
+  if (node.classList.contains('gbox')) {
+    const kid = data.items[node.dataset.uid];
+    return kid ? dropGroup(uid, kid, zone) : null;
   }
-  return dropGroup(uid, parent, 'into');
+  const ids = [...(node.dataset.tid ? [node] : node.querySelectorAll('[data-tid]'))].map((n) => Number(n.dataset.tid));
+  const t = data.tabById[zone === 'before' ? ids[0] : ids[ids.length - 1]];
+  return t ? nestBesideTab(uid, t, zone) : null;
+}
+
+// a group dropped above or below a tab of an open group: inside that group, right there. Above a
+// tab it goes after the nested groups drawn above that tab, below a tab before the ones under it,
+// so it lands exactly where the line was.
+function nestBesideTab(uid, t, zone) {
+  const parent = groupOfTab(t);
+  if (!parent) return null;
+  const i = parent.tabs.findIndex((x) => x.id === t.id);
+  if (i < 0) return null;
+  return zone === 'before' ? nestAtSlot(uid, parent, i, 'last') : nestAtSlot(uid, parent, i + 1, 'first');
+}
+
+const groupOfTab = (t) => (t.groupId === -1 ? null
+  : Object.values(data.items).find((x) => x.live && x.live.id === t.groupId) || null);
+
+// a group nested in an open group under the first `slot` of its tabs (0: above them all); where
+// other nested groups share that spot, it goes first or last among them (in Chrome's order, which
+// is how the panel orders them there). From another window it comes over to the parent's window.
+async function nestAtSlot(uid, parent, slot, end) {
+  const moving = data.items[uid];
+  if (!moving || !moving.live || !parent.live || uid === parent.uid || isDescendant(parent.uid, uid)) return;
+  const tabs = parent.tabs;
+  const anchor = nestAnchor(parent.uid, tabs, slot);
+  const kids = childGroupsOf(parent.uid, parent.live.windowId).filter((k) => k !== uid);
+  const at = kids.filter((k) => nestSlot(k, tabs) === slot);
+  const ref = at.length ? data.items[end === 'first' ? at[0] : at[at.length - 1]] : null;
+  if (ref && ref.live) {
+    await dropGroup(uid, ref, end === 'first' ? 'before' : 'after');
+    note(`"${moving.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+  } else {
+    await dropGroup(uid, parent, 'into');
+  }
+  // the parent may have just got its record (a brand-new group): its uid is the one now
+  const p = data.parents[uid];
+  if (!p) return;
+  data.nestAt[uid] = { ...anchor, p };
+  await saveParents();
+  ui.expanded.add(p);
+}
+
+// nested groups keep their spots when tabs move by a drop: a group drawn right under the line goes
+// under the tabs that land there, and one drawn under a tab that leaves stays where it was (under
+// the tab that was above that one)
+async function keepNestSpots(ids, target, zone) {
+  const moved = new Set(ids);
+  let changed = false;
+  for (const [c, a] of Object.entries(data.nestAt || {})) {
+    const parent = data.items[a.p];
+    if (!parent || !parent.live || data.parents[c] !== a.p) continue;
+    const tabs = parent.tabs;
+    let s = nestSlot(c, tabs);
+    if (s && moved.has(tabs[s - 1].id)) {
+      while (s > 0 && moved.has(tabs[s - 1].id)) s--;
+      data.nestAt[c] = nestAnchor(a.p, tabs, s);
+      changed = true;
+    }
+    if (zone === 'after' && target.groupId === parent.live.id && s > 0 && tabs[s - 1].id === target.id) {
+      const last = data.tabById[ids[ids.length - 1]];
+      if (last) { data.nestAt[c] = { p: a.p, n: s + ids.length, id: last.id, url: tabUrl(last) }; changed = true; }
+    }
+  }
+  if (changed) await saveParents();
 }
 
 async function dropGroup(dragUid, target, zone) {
@@ -489,6 +555,7 @@ async function dropGroup(dragUid, target, zone) {
       throw new Error('An open group can only go inside an open group, and a closed one inside a closed one.');
     }
     data.parents[dragUid] = parent.uid;
+    delete data.nestAt[dragUid];
     await saveParents();
     // open the parent, otherwise the nested group seems to vanish inside it
     ui.expanded.add(parent.uid);
@@ -509,7 +576,11 @@ async function dropGroup(dragUid, target, zone) {
   else if (moving.tabs[0].index < tFirst) props.index -= moving.tabs.length;
   await chrome.tabGroups.move(a.id, props);
 
+  // it joins the target's parent (or none), at the target's spot among the parent's tabs
   const tp = data.parents[target.uid];
   if (tp) data.parents[dragUid] = tp; else delete data.parents[dragUid];
+  const pt = tp && data.items[tp];
+  if (pt) data.nestAt[dragUid] = nestAnchor(tp, pt.tabs, nestSlot(target.uid, pt.tabs));
+  else delete data.nestAt[dragUid];
   await saveParents();
 }

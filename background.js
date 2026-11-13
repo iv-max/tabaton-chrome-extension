@@ -354,9 +354,11 @@ async function importWindows({ windows: incoming }) {
   let added = 0;
   for (const r of incoming || []) {
     if (!r || !Array.isArray(r.tabs) || (r.wuid && windows[r.wuid])) continue;
+    // (a group keeps its record's uid, so a window put back by Undo reopens its groups nested as before)
     const tabs = r.tabs.filter((t) => t && t.url).map((t) => ({
       title: String(t.title || t.url), url: String(t.url), pinned: !!t.pinned,
-      group: t.group && t.group.color ? { title: String(t.group.title || ''), color: String(t.group.color) } : null
+      group: t.group && t.group.color ? { title: String(t.group.title || ''), color: String(t.group.color),
+        ...(typeof t.group.uid === 'string' && t.group.uid ? { uid: t.group.uid } : {}) } : null
     }));
     if (!tabs.length) continue;
     const wuid = typeof r.wuid === 'string' && r.wuid ? r.wuid : crypto.randomUUID();
@@ -490,4 +492,4 @@ chrome.tabGroups.onRemoved.addListener((group) => {
 
 // ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
 // (one line: a store build takes out the files of the features it leaves out)
-importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js');
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/startFont/bg.js');
