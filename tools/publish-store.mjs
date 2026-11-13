@@ -2,7 +2,9 @@
 //   node tools/publish-store.mjs dist/tabaton-store-1.0.1.zip
 // Needs TOKEN (an access token with the chromewebstore scope; in Actions it comes from
 // google-github-actions/auth without any stored key). PUBLISH_TYPE: DEFAULT_PUBLISH (live after
-// approval, the default) or STAGED_PUBLISH (waits for Publish in the dashboard).
+// approval, the default) or STAGED_PUBLISH (waits for Publish in the dashboard). SUBMIT=false only
+// uploads: the dashboard then shows the new package (and the justification boxes of any new
+// permission), and a second run with SUBMIT on uploads the same zip again and submits it.
 // Store texts, screenshots and permission justifications are not touched: they stay in the
 // dashboard, and whatever is saved there as a draft goes for review together with the zip.
 import { readFileSync } from 'node:fs';
@@ -47,6 +49,11 @@ for (let i = 0; /IN_PROGRESS/.test(state) && i < 60; i++) {
 }
 if (/FAIL|NOT_FOUND|IN_PROGRESS/.test(state) || (up.crxVersion && want && up.crxVersion !== want)) {
   throw new Error(`The upload did not go through (state ${state || 'unknown'}, version ${up.crxVersion || '?'})`);
+}
+
+if (process.env.SUBMIT === 'false') {
+  console.log('Uploaded only, not submitted for review (SUBMIT=false).');
+  process.exit(0);
 }
 
 // 3. submit for review

@@ -229,6 +229,20 @@
   <div id="news" class="sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
     <div class="sheetbox">
       <div class="sheethead"><h2 id="newsTitle">What's new</h2><button id="newsClose" aria-label="Close what's new">×</button></div>
+      <!-- a heading whose list the build leaves empty is dropped with it (tools/build-store.mjs) -->
+      <h3>What's new in 1.2.1</h3>
+      <ul>
+        <!-- @feature backup -->
+        <li>Automatic backup: Settings › Automatic backup saves your windows, groups and tabs to a file in a folder in Downloads every few minutes, only when something changed. Older days keep fewer files; Back up now saves one at once.</li>
+        <li>Sessions: under Recently closed, the windows of your last session that did not come back, to restore in one go.</li>
+        <!-- @end -->
+        <!-- @feature reload -->
+        <li>More reloads in a tab's menu: Reload (ignore cache), Hard reload (clear site data) and Auto-reload, every so often, also with the panel closed.</li>
+        <!-- @end -->
+        <!-- @feature memory -->
+        <li>Memory: how much each tab, group and window uses, and an alert that makes a heavy tab pulse red (Settings). The speedometer at the bottom shows the computer's memory and CPU, and the tabs' share.</li>
+        <!-- @end -->
+      </ul>
       <h3>What's new in 1.2</h3>
       <ul>
         <!-- @feature colors -->

@@ -1,7 +1,7 @@
 {
   "id": "reload",
   "name": "Reload kinds and auto-reload",
-  "store": "1.4.0",
+  "store": "1.2.1",
   "permissions": [
     "alarms",
     "browsingData"

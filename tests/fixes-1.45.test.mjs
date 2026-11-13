@@ -249,18 +249,21 @@ ok('  ...off again: the name is plain text', await panel.evaluate(() => document
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-120-'));
 let built = '', err = '';
-try { built = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), path.join(ROOT, 'store/release.json'), path.join(tmp, 'b')], { encoding: 'utf8' }); }
+// (1.46: store/release.json moved on to 1.2.1, so 1.2.0 is built from a release file of its own)
+const rel120 = path.join(tmp, 'release-1.2.0.json');
+fs.writeFileSync(rel120, JSON.stringify({ version: '1.2.0' }));
+try { built = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), rel120, path.join(tmp, 'b')], { encoding: 'utf8' }); }
 catch (e) { err = String(e.stderr || e.message); }
 const withList = (built.match(/^Built [^:]+: (.*)$/m) || [])[1] || err;
-const rel = JSON.parse(fs.readFileSync(path.join(ROOT, 'store/release.json'), 'utf8'));
-ok('store/release.json is 1.2.0, and its build brings colors, layouts, styles, both closed-list modules and split view, nothing later',
-  rel.version === '1.2.0' && !err && ['colors', 'layouts', 'styles', 'closedView', 'closedSelect', 'splitView'].every((f) => new RegExp('\\b' + f + '\\b').test(withList)) &&
+ok('the store build 1.2.0 brings colors, layouts, styles, both closed-list modules and split view, nothing later',
+  !err && ['colors', 'layouts', 'styles', 'closedView', 'closedSelect', 'splitView'].every((f) => new RegExp('\\b' + f + '\\b').test(withList)) &&
   !/backup|reload|zoom|bookmarks|playingTabs|memory/.test(withList), withList);
 const m120 = !err && JSON.parse(fs.readFileSync(path.join(tmp, 'b', 'manifest.json'), 'utf8'));
 ok('  ...with the permissions of 1.0 and nothing more', m120 && JSON.stringify(m120.permissions) === JSON.stringify(['tabs', 'tabGroups', 'storage', 'sidePanel', 'favicon', 'bookmarks', 'scripting']) &&
   !m120.optional_permissions, JSON.stringify(m120 && m120.permissions));
 const news = !err && fs.readFileSync(path.join(tmp, 'b', 'panel.html'), 'utf8');
-ok('  ...What\'s new opens with "What\'s new in 1.2", and says nothing of what is not in it (Full tab)',
-  news && /<h3>What's new in 1.2<\/h3>/.test(news) && !/Full tab/.test(news.slice(news.indexOf('id="news"'))), '');
+const newsPart = news ? news.slice(news.indexOf('id="news"')) : '';
+ok('  ...What\'s new has the section "What\'s new in 1.2" with its lines; the 1.2.1 section is left out, and nothing of Full tab',
+  news && /<h3>What's new in 1.2<\/h3>/.test(newsPart) && !/What's new in 1\.2\.1/.test(newsPart) && !/Full tab/.test(newsPart), '');
 
 await finish(run);
