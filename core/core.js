@@ -34,7 +34,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
   groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
   activeBg: '', activeAlpha: 100, activeFrame: false, activeFrameColor: '', activePulse: false,
-  activePulseText: false, activePulseBg: null, activePulseFrame: false,
+  activePulseText: true, activePulseBg: null, activePulseFrame: false,
   chromeMode: 'off', chromeSeed: '#1a73e8', scheme: 'auto',
   // @end
   // @feature zoom
@@ -47,7 +47,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false,
   // @end
   // @feature closedView
-  closedView: 'separate',
+  closedView: 'tabs',
   // @end
   // @feature styles
   linePct: 100, letterWidth: 100, letterHeight: 100,
@@ -74,6 +74,7 @@ let settings = { ...DEFAULT_SETTINGS };
 //   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()
 //   sessionChanged(changes) → session storage changed · openView(name) → open that view ('sound', 'bookmarks')
 //   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
+//   closedHead(head, kind, key) → the header of a closed window, group or session ('windows', 'groups', 'sessions')
 //   tabsPicked() → tabs were picked in the list (Cmd / Ctrl / Shift + click)
 //   tabPair(a, b, ctx) → one node for two neighbouring tabs drawn as one row (a split view), else null
 //   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before

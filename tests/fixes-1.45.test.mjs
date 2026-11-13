@@ -65,7 +65,6 @@ async function dragTo(src, dst, frac, { hold = 150, from, release = true } = {})
 }
 const head = (t) => panel.locator('.ghead', { hasText: t }).first();
 const tabRow = (t) => panel.locator('.tab[data-tid]', { hasText: t }).first();
-const boxBottom = (t) => panel.evaluate((t) => { const b = [...document.querySelectorAll('.gbox')].find((x) => x.querySelector(':scope > .ghead .name').textContent.startsWith(t)); return Math.round(b.getBoundingClientRect().bottom); }, t);
 
 // ---- a group into a group ----
 ok('start: Study and Read nested in Work', (await tree()) === 'Work -Study -Read Play', await tree());
@@ -73,17 +72,18 @@ let h = await dragTo(head('Play'), head('Study'), 0.1, { release: false });
 await panel.mouse.up(); await wait(1200);
 ok('a group over the top edge of a nested group: the line, and the list around is not lit', h.line != null && !h.lit.some((c) => /inner/.test(c)), JSON.stringify(h));
 await panel.click('#expandBtn'); await wait(600);
-const readBottom = await boxBottom('Read');
-h = await dragTo(head('Play'), tabRow('Page beta'), 0.5);
-ok('a group over the open group\'s own tabs: a line right under the groups nested there (not the whole list lit)',
-  h.line != null && Math.abs(h.line - readBottom) <= 4 && !h.lit.length, JSON.stringify({ h, readBottom }));
-ok('  ...dropped, it is inside, after them', (await tree()) === 'Work -Study -Read -Play', await tree());
+// (since 1.46 the line is at the very spot over the parent's tabs: here right under beta)
+const betaBottom = await panel.evaluate(() => Math.round([...document.querySelectorAll('.tab[data-tid]')].find((r) => r.textContent.includes('Page beta')).getBoundingClientRect().bottom));
+h = await dragTo(head('Play'), tabRow('Page beta'), 0.75);
+ok('a group over the open group\'s own tabs: a line right where it lands (not the whole list lit)',
+  h.line != null && Math.abs(h.line - betaBottom) <= 4 && !h.lit.length, JSON.stringify({ h, betaBottom }));
+ok('  ...dropped, it is inside, after the groups nested above', (await tree()) === 'Work -Study -Read -Play', await tree());
 await dragTo(head('Play'), head('Study'), 0.1);
 ok('a nested group moves to the top edge of another nested group: before it, still inside', (await tree()) === 'Work -Play -Study -Read', await tree());
-h = await dragTo(head('Study'), tabRow('Page gamma'), 0.5);
-ok('a nested group carried onto its parent\'s tabs goes last among the nested ones', (await tree()) === 'Work -Play -Read -Study', JSON.stringify({ t: await tree(), h }));
-h = await dragTo(head('Study'), tabRow('Page beta'), 0.5);
-ok('  ...already last: no line, nothing moves', h.line == null && (await tree()) === 'Work -Play -Read -Study', JSON.stringify({ t: await tree(), h }));
+h = await dragTo(head('Study'), tabRow('Page gamma'), 0.75);
+ok('a nested group carried under its parent\'s last tab goes last', (await tree()) === 'Work -Play -Read -Study', JSON.stringify({ t: await tree(), h }));
+h = await dragTo(head('Study'), tabRow('Page gamma'), 0.8);
+ok('  ...already there: no line, nothing moves', h.line == null && (await tree()) === 'Work -Play -Read -Study', JSON.stringify({ t: await tree(), h }));
 await dragTo(head('Read'), head('Study'), 0.9);
 ok('  ...and the bottom edge of a nested group puts it after that one', (await tree()) === 'Work -Play -Study -Read', await tree());
 const kept = await panel.evaluate(async ([w]) => Object.values((await chrome.storage.local.get('parents')).parents).filter((p) => p === w).length, [work]);
@@ -249,18 +249,21 @@ ok('  ...off again: the name is plain text', await panel.evaluate(() => document
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-120-'));
 let built = '', err = '';
-try { built = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), path.join(ROOT, 'store/release.json'), path.join(tmp, 'b')], { encoding: 'utf8' }); }
+// (1.46: store/release.json moved on to 1.2.1, so 1.2.0 is built from a release file of its own)
+const rel120 = path.join(tmp, 'release-1.2.0.json');
+fs.writeFileSync(rel120, JSON.stringify({ version: '1.2.0' }));
+try { built = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), rel120, path.join(tmp, 'b')], { encoding: 'utf8' }); }
 catch (e) { err = String(e.stderr || e.message); }
 const withList = (built.match(/^Built [^:]+: (.*)$/m) || [])[1] || err;
-const rel = JSON.parse(fs.readFileSync(path.join(ROOT, 'store/release.json'), 'utf8'));
-ok('store/release.json is 1.2.0, and its build brings colors, layouts, styles, both closed-list modules and split view, nothing later',
-  rel.version === '1.2.0' && !err && ['colors', 'layouts', 'styles', 'closedView', 'closedSelect', 'splitView'].every((f) => new RegExp('\\b' + f + '\\b').test(withList)) &&
+ok('the store build 1.2.0 brings colors, layouts, styles, both closed-list modules and split view, nothing later',
+  !err && ['colors', 'layouts', 'styles', 'closedView', 'closedSelect', 'splitView'].every((f) => new RegExp('\\b' + f + '\\b').test(withList)) &&
   !/backup|reload|zoom|bookmarks|playingTabs|memory/.test(withList), withList);
 const m120 = !err && JSON.parse(fs.readFileSync(path.join(tmp, 'b', 'manifest.json'), 'utf8'));
 ok('  ...with the permissions of 1.0 and nothing more', m120 && JSON.stringify(m120.permissions) === JSON.stringify(['tabs', 'tabGroups', 'storage', 'sidePanel', 'favicon', 'bookmarks', 'scripting']) &&
   !m120.optional_permissions, JSON.stringify(m120 && m120.permissions));
 const news = !err && fs.readFileSync(path.join(tmp, 'b', 'panel.html'), 'utf8');
-ok('  ...What\'s new opens with "What\'s new in 1.2", and says nothing of what is not in it (Full tab)',
-  news && /<h3>What's new in 1.2<\/h3>/.test(news) && !/Full tab/.test(news.slice(news.indexOf('id="news"'))), '');
+const newsPart = news ? news.slice(news.indexOf('id="news"')) : '';
+ok('  ...What\'s new has the section "What\'s new in 1.2" with its lines; the 1.2.1 section is left out, and nothing of Full tab',
+  news && /<h3>What's new in 1.2<\/h3>/.test(newsPart) && !/What's new in 1\.2\.1/.test(newsPart) && !/Full tab/.test(newsPart), '');
 
 await finish(run);

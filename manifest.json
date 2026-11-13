@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Tabaton",
-  "version": "1.45",
-  "description": "All your windows, tab groups and tabs in one side panel: drag & merge, nested groups, search page text, reopen closed, sleep tabs.",
+  "version": "1.46",
+  "description": "Tabaton is built to conduct hundreds of tabs, dozens of groups and many windows: one side panel to drag, merge, search and restore.",
   "minimum_chrome_version": "137",
   "icons": {
     "16": "icons/icon16.png",

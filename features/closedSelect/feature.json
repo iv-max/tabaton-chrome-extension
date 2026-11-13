@@ -1,9 +1,19 @@
 {
   "id": "closedSelect",
-  "name": "Recently closed: several tabs picked at once",
+  "name": "Recently closed: several tabs, windows, groups or sessions picked at once",
   "store": "1.2.0",
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["closedPick", "closedPickClick", "openPickedClosed", "dropPickedClosed"]
+  "symbols": [
+    "closedPick",
+    "closedPickClick",
+    "closedPickClear",
+    "closedPickable",
+    "PICK_KINDS",
+    "pickedClosed",
+    "openPicked",
+    "openPickedClosed",
+    "dropPickedClosed"
+  ]
 }

@@ -285,6 +285,8 @@ function groupHead(it, box, { flat, open, color, winId }) {
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, groupMenu(it), it.live ? menuEditor(it) : null);
   groupHeadDrag(head, box, it, flat);
+  // a feature may pick closed groups (Cmd / Ctrl + click) instead of folding them
+  if (closed) callHooks('closedHead', head, 'groups', it.uid);
   return head;
 }
 
@@ -366,28 +368,33 @@ function groupHeadDrag(head, box, it, flat) {
       chrome.tabGroups.update(it.live.id, { collapsed: false }).catch(() => {});
     },
     onTabs: (ids, zone) => (zone === 'into' ? dropTabs(ids, it) : moveTabsBesideGroup(ids, it, zone)),
-    onGroup: (uid, zone) => (zone === 'into' && it.live ? nestLast(uid, it) : dropGroup(uid, it, zone)),
+    onGroup: (uid, zone) => (zone === 'into' && it.live ? nestTop(uid, it) : dropGroup(uid, it, zone)),
     onWin: (id, zone) => (zone === 'into' ? mergeWindowIntoGroup(id, it) : insertWindowAt(id, { group: it }, zone))
   });
 }
 
 function groupBody(it, { flat, color, winId }) {
   const inner = el('div', 'inner');
-  if (!flat) {
-    const kids = it.live ? childGroupsOf(it.uid, winId) : closedChildren(it.uid);
-    for (const c of kids) inner.append(renderGroup(data.items[c], { winId }));
-  }
+  // the groups nested here, each at its own spot among the tabs (in Chrome's order where several
+  // share one)
+  const kids = flat ? [] : (it.live ? childGroupsOf(it.uid, winId) : closedChildren(it.uid))
+    .map((c) => ({ c, s: nestSlot(c, it.tabs) })).sort((a, b) => a.s - b.s);
+  let k = 0;
+  const kidsUpTo = (i) => { for (; k < kids.length && kids[k].s <= i; k++) inner.append(renderGroup(data.items[kids[k].c], { winId })); };
   for (let i = 0; i < it.tabs.length; i++) {
+    kidsUpTo(i);
     const ctx = { live: !!it.live, group: it };
     const pair = it.live ? tabPair(it.tabs[i], it.tabs[i + 1], ctx) : null;
     if (pair) { inner.append(pair); i++; } else inner.append(renderTab(it.tabs[i], ctx));
   }
+  kidsUpTo(Infinity);
   if (!it.tabs.length) inner.append(el('div', 'empty', 'No tabs'));
   const wash = groupWash(color, !!it.live);
   if (wash) inner.style.background = wash;
-  // a group carried over the open list (its tabs, the room around them) goes inside, after the
-  // groups already nested here, and the line shows that very spot: nested groups are drawn above
-  // the group's own tabs. Over a nested group's header its edges place it before or after that one.
+  let spot = [null, null];
+  // a group carried over the open list goes inside at the spot the line shows: the tabs and the
+  // nested groups' headers take it above or below themselves; in the room around them (its top
+  // and bottom edge, the gaps beside nested groups) it goes to the nearest gap
   dropTarget(inner, {
     accepts: (kind) => {
       if (kind !== 'group' || !it.live || !drag || !drag.uid) return null;
@@ -395,15 +402,29 @@ function groupBody(it, { flat, color, winId }) {
       const dragged = data.items[drag.uid];
       return dragged && dragged.live ? 'split' : null;
     },
-    // already the last group nested here: nothing would change
+    // right beside where it already is: nothing would change (the spot is kept as it was shown:
+    // by the time the drop is carried out, the list may have been drawn again)
     skip: () => {
-      const kids = childGroupsOf(it.uid, it.live.windowId);
-      return data.parents[drag.uid] === it.uid && kids[kids.length - 1] === drag.uid;
+      spot = roomSpot(inner);
+      const [node, zone] = spot;
+      return !node || isGroupBox(node, drag.uid) || isGroupBox(blockSibling(node, zone === 'before' ? -1 : 1), drag.uid);
     },
-    line: () => nestSpot(inner),
-    onGroup: (uid) => nestLast(uid, it)
+    line: () => spot,
+    onGroup: (uid) => (spot[0] ? nestNear(uid, it, spot[0], spot[1]) : nestTop(uid, it))
   });
   return inner;
+}
+
+// the gap of an open group's list nearest to the pointer: [row or nested group, 'before' | 'after']
+function roomSpot(inner) {
+  const rows = [...inner.children].filter((n) => !n.classList.contains('dropstrip') && !n.classList.contains('empty'));
+  if (!rows.length) return [null, null];
+  const y = dragAt ? dragAt[1] : 0;
+  for (const n of rows) {
+    const r = n.getBoundingClientRect();
+    if (y < r.top + r.height / 2) return [n, 'before'];
+  }
+  return [rows[rows.length - 1], 'after'];
 }
 
 // Settings › Active tab › Add pulsation › Text: the open tab's name, letter by letter, so a wave
@@ -423,15 +444,6 @@ function waveLetters(name) {
   });
   if (chars.length > WAVE_LETTERS) box.append(chars.slice(WAVE_LETTERS).join(''));
   name.classList.add('wave');
-}
-
-// where a group dropped on an open list lands: under the last group nested there, or above the
-// group's first tab when none is
-function nestSpot(inner) {
-  const kids = [...inner.children].filter((n) => n.classList.contains('gbox'));
-  const last = kids[kids.length - 1];
-  if (last) return [last, 'after'];
-  return inner.firstElementChild ? [inner.firstElementChild, 'before'] : null;
 }
 
 // what lies under a group's tabs comes from Settings (colours), when they are part of this build
@@ -562,11 +574,8 @@ function tabDrag(row, t, ctx = {}) {
     accepts: (kind) => {
       // a whole window from elsewhere lands at this spot (pinned tabs keep their own row)
       if (kind === 'win') return drag && drag.win && drag.win !== t.windowId && !t.pinned ? 'split' : null;
-      // a group goes between loose tabs; over a tab inside a group, the group around it takes it
-      if (kind === 'group') {
-        const g = drag && drag.uid ? data.items[drag.uid] : null;
-        return g && g.live && t.groupId === -1 && !t.pinned ? 'split' : null;
-      }
+      // a group goes between loose tabs, or between the tabs of an open group (nested in it)
+      if (kind === 'group') return tabTakesGroup(t) ? 'split' : null;
       if (kind !== 'tabs' || !drag || !drag.ids || drag.ids.includes(t.id)) return null;
       return held() ? 'into' : 'split';
     },
@@ -574,7 +583,7 @@ function tabDrag(row, t, ctx = {}) {
     skip: (zone) => {
       if (zone === 'into') return false;
       const sib = blockSibling(row, zone === 'before' ? -1 : 1);
-      return isOnlyDragged(sib) || !!(drag && drag.uid && isGroupBox(sib, drag.uid) && !data.parents[drag.uid]);
+      return isOnlyDragged(sib) || !!(drag && drag.uid && isGroupBox(sib, drag.uid) && groupStaysBeside(t));
     },
     unfold: (y) => !!(drag && drag.ids && y > 0.25 && y < 0.75 && !held() && callHooks('tabHold', t).some(Boolean)),
     unfoldNow: () => {
@@ -586,9 +595,26 @@ function tabDrag(row, t, ctx = {}) {
     },
     leave: () => { if (held()) drag.heldOn = null; row.classList.remove('held', 'z-into'); },
     onTabs: (ids, zone) => (zone === 'into' ? Promise.all(callHooks('tabsInto', ids, t)) : moveTabsNear(ids, t, zone)),
-    onGroup: (uid, zone) => moveGroupNear(uid, t, zone),
+    onGroup: (uid, zone) => groupToTab(uid, t, zone),
     onWin: (id, zone) => (t.groupId !== -1 ? insertWindowInGroup(id, t, zone) : insertWindowAt(id, { tab: t }, zone))
   });
+}
+
+// a group carried over a tab: between loose tabs it goes right there, between the tabs of an open
+// group it nests in that group right there (not into itself or a group inside it)
+function tabTakesGroup(t) {
+  const g = drag && drag.uid ? data.items[drag.uid] : null;
+  if (!g || !g.live || t.pinned) return false;
+  if (t.groupId === -1) return true;
+  if (ui.query) return false;
+  const p = groupOfTab(t);
+  return !!p && p.uid !== g.uid && !isDescendant(p.uid, g.uid);
+}
+const groupToTab = (uid, t, zone) => (t.groupId === -1 ? moveGroupNear(uid, t, zone) : nestBesideTab(uid, t, zone));
+// the dragged group, drawn right beside this tab, already sits in the same place (the same parent)
+function groupStaysBeside(t) {
+  const p = groupOfTab(t);
+  return (data.parents[drag.uid] || null) === (p ? p.uid : null);
 }
 
 // a click opens the tab; Cmd or Ctrl picks it, Shift picks a range
