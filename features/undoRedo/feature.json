@@ -1,0 +1,9 @@
+{
+  "id": "undoRedo",
+  "name": "Undo / Redo of what was done to tabs, groups and windows",
+  "store": "1.2.2",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["undoSteps", "redoSteps", "undoLook", "undoStepOf", "undoGo", "undoShow", "undoFlash", "placeTabs", "closeAgain", "UNDO_ICONS"]
+}

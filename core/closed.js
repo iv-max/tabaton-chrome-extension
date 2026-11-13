@@ -5,24 +5,24 @@
 // a list's own menu: clearing that list (greyed out while it is empty), and below it clearing
 // all four at once
 const CLOSED_KINDS = [
-  { key: 'windows', name: 'Windows', count: () => data.closedWindows.length,
+  { key: 'windows', name: tx('closed_windows'), count: () => data.closedWindows.length,
     list: () => data.closedWindows.map((rec) => renderClosedWindow(rec)),
-    own: (n) => [['Clear closed windows list', clearClosedWindows, null, 'trash', !n]] },
-  { key: 'groups', name: 'Groups', count: () => closedTop().length,
+    own: (n) => [[tx('closed_clear_closed_windows_list'), clearClosedWindows, null, 'trash', !n]] },
+  { key: 'groups', name: tx('closed_groups'), count: () => closedTop().length,
     list: () => closedTop().map((u) => renderGroup(data.items[u], {})),
     own: (n) => [
-      ['Clear closed groups list', () => purgeClosed(0), null, 'trash', !n],
-      ['Remove closed groups older than 30 days', () => purgeClosed(30), null, null, !n]
+      [tx('closed_clear_closed_groups_list'), () => purgeClosed(0), null, 'trash', !n],
+      [tx('closed_remove_closed_groups_older_than_30'), () => purgeClosed(30), null, null, !n]
     ] },
-  { key: 'tabs', name: 'Tabs', count: () => data.closedTabs.length,
+  { key: 'tabs', name: tx('closed_tabs'), count: () => data.closedTabs.length,
     list: () => data.closedTabs.map((rec) => renderClosedTab(rec)),
-    own: (n) => [['Clear closed tabs list', clearClosedTabs, null, 'trash', !n]] }
+    own: (n) => [[tx('closed_clear_closed_tabs_list'), clearClosedTabs, null, 'trash', !n]] }
 ];
 // (a feature adds its own list here with withMenu: previous sessions come with the backup)
 function withMenu(k) {
   k.menu = () => {
     const total = CLOSED_KINDS.reduce((sum, x) => sum + x.count(), 0);
-    return [...k.own(k.count()), null, ['Clear all closed lists', clearAllClosed, null, 'trash', !total]];
+    return [...k.own(k.count()), null, [tx('closed_clear_all_closed_lists'), clearAllClosed, null, 'trash', !total]];
   };
   return k;
 }
@@ -31,9 +31,8 @@ CLOSED_KINDS.forEach(withMenu);
 // everything under Recently closed, after one question
 async function clearAllClosed() {
   const parts = CLOSED_KINDS.map((k) => [k.count(), k.name.toLowerCase()]).filter(([n]) => n);
-  if (!parts.length) { note('The closed lists are empty.'); return; }
-  if (!(await ask('Clear all closed lists?\n\n' + parts.map(([n, w]) => n + ' ' + w).join(', ') +
-    ' will be removed from these lists. Nothing is deleted in Chrome.', { ok: 'Clear', danger: true }))) return;
+  if (!parts.length) { note(tx('closed_the_closed_lists_are_empty')); return; }
+  if (!(await ask(tx('closed_clear_all_ask', parts.map(([n, w]) => tx('closed_count_of', n, w)).join(', ')), { ok: tx('closed_clear'), danger: true }))) return;
   if (data.closedWindows.length) await send({ type: 'deleteWindowRec', all: true });
   if (data.closed.length) {
     for (const it of data.closed) unlinkGroup(it.uid);
@@ -42,11 +41,11 @@ async function clearAllClosed() {
   }
   if (data.closedTabs.length) await send({ type: 'deleteClosedTabs', all: true });
   for (const k of CLOSED_KINDS) if (k.clearAll && k.count()) await k.clearAll();
-  note('The closed lists are cleared.');
+  note(tx('closed_the_closed_lists_are_cleared'));
 }
 
 function renderClosedArea() {
-  const heading = el('div', 'closedhead', 'Recently closed');
+  const heading = el('div', 'closedhead', tx('closed_recently_closed'));
   // Tab view (Settings › Closed lists), when that feature is part of this build
   const tabbed = callHooks('closedArea').find(Boolean);
   if (tabbed) return [heading, tabbed];
@@ -96,7 +95,7 @@ function renderClosedWindow(rec) {
   const head = el('div', 'row whead closed');
   head.tabIndex = 0;
   head.setAttribute('aria-expanded', String(open));
-  head.title = 'Last seen open ' + new Date(rec.lastSeen).toLocaleString();
+  head.title = tx('closed_last_seen_open', new Date(rec.lastSeen).toLocaleString());
 
   const groups = new Set(rec.tabs.filter((t) => t.group).map((t) => t.group.title + '|' + t.group.color));
   const date = new Date(rec.lastSeen).toLocaleDateString();
@@ -105,8 +104,8 @@ function renderClosedWindow(rec) {
 
   const actions = el('span', 'actions');
   actions.append(
-    iconBtn('restore', 'Restore this window', () => send({ type: 'restoreWindow', wuid: rec.wuid })),
-    iconBtn('close', 'Remove from this list', () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
+    iconBtn('restore', tx('closed_restore_this_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })),
+    iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
   );
 
   headLayout(head, open, name, [count, el('span', 'spacer'), open ? '' : previewBox(rec.tabs), actions]);
@@ -115,9 +114,10 @@ function renderClosedWindow(rec) {
   head.onclick = toggle;
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
-    ['Restore this window', () => send({ type: 'restoreWindow', wuid: rec.wuid })],
+    [tx('closed_restore_this_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })],
+    [tx('closed_open_window_as_a_group'), () => openRecordsAsGroups([{ title: rec.name || '', tabs: rec.tabs }], data.currentWindowId)],
     null,
-    ['Remove from this list', () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
   ]);
   // a feature may pick closed windows (Cmd / Ctrl + click) instead of folding them
   callHooks('closedHead', head, 'windows', rec.wuid);
@@ -131,8 +131,55 @@ function renderClosedWindow(rec) {
   return box;
 }
 
+// Records of windows (a closed window, the windows of a session) opened as groups: each one's
+// loose tabs become a group named after it, its own groups nested inside that one. In the given
+// window, or (none) together in one new window. parts: [{ title, tabs }]
+function openRecordsAsGroups(parts, windowId) {
+  return run(() => send({ type: 'openAsGroups', windowId: windowId || null, parts }));
+}
+
+// the tabs of a window record, as the window had them: a run of tabs that shared a group shows as
+// that group (folding open, in its colour, closed-style), the others as tabs
+function recordTabs(tabs, keyBase) {
+  const inner = el('div', 'inner');
+  let i = 0;
+  while (i < tabs.length) {
+    const g = tabs[i].group;
+    if (!g) { inner.append(renderSavedTab(tabs[i], true)); i++; continue; }
+    let j = i;
+    while (j < tabs.length && tabs[j].group && tabs[j].group.title === g.title && tabs[j].group.color === g.color) j++;
+    inner.append(recordGroup(g, tabs.slice(i, j), keyBase + ':' + i));
+    i = j;
+  }
+  return inner;
+}
+
+function recordGroup(g, tabs, key) {
+  const open = ui.expanded.has(key);
+  const color = COLORS[g.color] || COLORS.grey;
+  const box = el('div', 'gbox closedbox recgroup' + (open ? ' open' : ''));
+  box.style.borderColor = fade(color, 0.45);
+  const head = el('div', 'row ghead closed');
+  head.tabIndex = 0;
+  head.setAttribute('aria-expanded', String(open));
+  head.style.boxShadow = 'inset 0 0 0 2px ' + fade(color, 0.45);
+  const dot = el('span', 'dot');
+  dot.style.color = color;
+  head.append(chevron(open), dot, el('span', 'name', g.title || tx('panel_no_name_paren')), el('span', 'rowcount', tabs.length + 't'));
+  const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
+  head.onclick = (e) => { e.stopPropagation(); toggle(); };
+  head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  box.append(head);
+  if (open) {
+    const inner = el('div', 'inner');
+    for (const t of tabs) inner.append(renderSavedTab(t, true));
+    box.append(inner);
+  }
+  return box;
+}
+
 // one tab of a closed window: a click just opens it, nothing to keep in sync
-function renderSavedTab(t) {
+function renderSavedTab(t, noChip) {
   const row = el('div', 'tab');
   row.title = (t.title || t.url) + '\n' + (t.url || '');
   const img = el('img');
@@ -141,11 +188,11 @@ function renderSavedTab(t) {
   img.loading = 'lazy';
   if (t.pinned) {
     const pin = el('span', 'pin', '📌');
-    pin.title = 'Was pinned';
+    pin.title = tx('closed_was_pinned');
     row.append(pin);
   }
   row.append(img, highlighted('tname', t.title || t.url));
-  if (t.group) row.append(groupChip(t.group.title, t.group.color, 'Was in group ' + (t.group.title || '(no name)')));
+  if (t.group && !noChip) row.append(groupChip(t.group.title, t.group.color, tx('closed_was_in_group', t.group.title || tx('panel_no_name_paren'))));
   row.addEventListener('click', (e) => {
     e.stopPropagation();
     run(() => chrome.tabs.create({ url: t.url }));
@@ -156,17 +203,17 @@ function renderSavedTab(t) {
 // a tab closed on its own, not with its window: a click opens it again and takes it off the list
 function renderClosedTab(rec) {
   const row = el('div', 'tab closedtab');
-  row.title = (rec.title || rec.url) + '\n' + rec.url + '\nClosed ' + new Date(rec.closedAt).toLocaleString();
+  row.title = (rec.title || rec.url) + '\n' + rec.url + '\n' + tx('closed_closed_at', new Date(rec.closedAt).toLocaleString());
   const img = el('img');
   img.src = favicon(rec.url);
   img.alt = '';
   img.loading = 'lazy';
   row.append(img, highlighted('tname', rec.title || rec.url));
-  if (rec.group) row.append(groupChip(rec.group.title, rec.group.color, 'Was in group ' + (rec.group.title || '(no name)')));
+  if (rec.group) row.append(groupChip(rec.group.title, rec.group.color, tx('closed_was_in_group', rec.group.title || tx('panel_no_name_paren'))));
   const acts = el('span', 'tabacts');
   acts.append(
-    iconBtn('restore', 'Open again', () => reopenClosedTab(rec)),
-    iconBtn('close', 'Remove from this list', () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
+    iconBtn('restore', tx('closed_open_again'), () => reopenClosedTab(rec)),
+    iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
   );
   row.append(acts);
   row.dataset.cid = rec.cid;
@@ -175,13 +222,13 @@ function renderClosedTab(rec) {
   row.addEventListener('click', (e) => {
     e.stopPropagation();
     if (callHooks('closedTabClick', e, rec).some(Boolean)) return;
-    run(() => reopenClosedTab(rec));
+    run(() => undoable(() => reopenClosedTab(rec)));
   });
   row.oncontextmenu = (e) => openMenu(e, [
-    ['Open again', () => reopenClosedTab(rec), null, 'restore'],
-    ['Copy link', () => navigator.clipboard.writeText(rec.url)],
+    [tx('closed_open_again'), () => reopenClosedTab(rec), null, 'restore'],
+    [tx('closed_copy_link'), () => navigator.clipboard.writeText(rec.url)],
     null,
-    ['Remove from this list', () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
   ]);
   return row;
 }

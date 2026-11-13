@@ -109,10 +109,10 @@ function paintPerf() {
       const n = perfNums(kind, id);
       const lines = [row.dataset.tip];
       const tab = data && data.tabById[id];
-      if (tab && tab.discarded) lines.push('Sleeping, uses no memory');
+      if (tab && tab.discarded) lines.push(tx('memory_sleeping_uses_no_memory'));
       else if (n.mem != null) {
-        lines.push('Memory ' + fmtMem(n.mem) + (ui.perf && n.cpu != null ? ' · CPU ' + fmtCpu(n.cpu) : '') +
-          (tabAlarmed(id) ? ' · over the ' + fmtMem(alarmBytes()) + ' alert' : ''));
+        lines.push(tx('memory_tip_memory', fmtMem(n.mem)) + (ui.perf && n.cpu != null ? tx('memory_tip_cpu', fmtCpu(n.cpu)) : '') +
+          (tabAlarmed(id) ? tx('memory_tip_over', fmtMem(alarmBytes())) : ''));
       }
       row.title = lines.join('\n');
     }
@@ -259,7 +259,7 @@ function stopPerf() {
 async function setPerf(on, save = true) {
   ui.perf = on;
   $('perfBtn').setAttribute('aria-pressed', String(on));
-  $('perfBtn').title = on ? 'The load is shown, read every 5 s: press to hide it' : 'Show the load: CPU of the computer and of the tabs, every 5 s';
+  $('perfBtn').title = on ? tx('memory_the_load_is_shown_read_every') : tx('memory_show_the_load_cpu_of_the');
   if (!on) { perf.sys = null; perf.cpuPrev = null; }
   if (save) await chrome.storage.local.set({ perf: on });
   startPerf();
@@ -277,20 +277,20 @@ hook('counts', (kind, id) => perfParts(kind, id));
 hook('foot', () => {
   const parts = [], tips = [];
   if (perf.ram) {
-    parts.push(`RAM ${gb(perf.ram.used)} of ${gb(perf.ram.total)}G`);
-    tips.push('RAM: memory in use on the whole computer, of all it has.');
+    parts.push(tx('memory_ram_of_g', gb(perf.ram.used), gb(perf.ram.total)));
+    tips.push(tx('memory_ram_memory_in_use_on_the'));
     let tabMem = 0, known = false;
     for (const v of Object.values(perf.tabs)) if (v.mem != null) { tabMem += v.mem; known = true; }
     if (known) {
-      parts.push(`tabs ${gb(tabMem)}G`);
-      tips.push('tabs: how much of that memory the open tabs take.');
+      parts.push(tx('memory_tabs_g', gb(tabMem)));
+      tips.push(tx('memory_tabs_how_much_of_that_memory'));
     }
   }
   if (ui.perf && perf.sys) {
     let tabCpu = 0;
     for (const v of Object.values(perf.tabs)) tabCpu += v.cpu || 0;
-    if (perf.sys.cpu != null) parts.push(`CPU ${Math.round(perf.sys.cpu)}%`);
-    parts.push(`tabs CPU ${fmtCpu(tabCpu || 0)}`);
+    if (perf.sys.cpu != null) parts.push(tx('memory_cpu', Math.round(perf.sys.cpu)));
+    parts.push(tx('memory_tabs_cpu', fmtCpu(tabCpu || 0)));
     tips.push('CPU: the load of the whole computer; tabs CPU: the part the open tabs take.');
   }
   freshRam();

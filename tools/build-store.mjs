@@ -85,7 +85,7 @@ const modules = [readJson(path.join(ROOT, 'core/feature.json')), ...on.map((id) 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 const copy = (rel) => fs.cpSync(path.join(ROOT, rel), path.join(OUT, rel), { recursive: true });
-for (const rel of ['background.js', 'panel.html', 'icons', 'core']) copy(rel);
+for (const rel of ['background.js', 'panel.html', 'icons', 'core', '_locales']) copy(rel);
 for (const id of on) copy('features/' + id);
 
 // ---- cut what belongs to features left out ----
@@ -99,7 +99,7 @@ function cut(text) {
   ];
   for (const re of blocks) text = text.replace(re, '');
   // a heading whose whole list was cut goes too
-  text = text.replace(/^[ \t]*<h3>[^<]*<\/h3>\s*<ul>\s*<\/ul>[^\n]*\n/gm, '');
+  text = text.replace(/^[ \t]*<h3[^>]*>[^<]*<\/h3>\s*<ul>\s*<\/ul>[^\n]*\n/gm, '');
   // lines that load a left-out feature's files (script and link tags)
   text = text.replace(new RegExp(`^[^\\n]*["']features/(?:${offRe})/[^\\n]*\\n`, 'gm'), (line) =>
     (/importScripts/.test(line) ? line : ''));

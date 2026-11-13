@@ -1,7 +1,7 @@
 // Colours, and the Settings window they are chosen in: the ⋯ menu's "Settings", the window glued
 // to the panel (features/colors/settings-page.js is its inside), and the panel's colours.
 
-hook('moreMenu', () => [['Settings', openSettingsWindow, null, 'gear']]);
+hook('moreMenu', () => [[tx('settings_settings'), openSettingsWindow, null, 'gear']]);
 
 // Settings open in a small window glued to the left edge of this panel, as tall as the panel,
 // so every change can be watched here as it happens; the window keeps itself in place

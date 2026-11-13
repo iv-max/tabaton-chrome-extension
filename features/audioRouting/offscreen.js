@@ -46,7 +46,7 @@ async function update(tabId, s) {
   const device = s.device || '';
   if (device !== c.device && c.ctx.setSinkId) {
     try { await c.ctx.setSinkId(device); c.device = device; }
-    catch (e) { throw new Error('That output device is not available now.'); }
+    catch (e) { throw new Error(tx('routing_that_output_device_is_not_available')); }
   }
   return {};
 }

@@ -7,9 +7,9 @@ document.getElementById('allow').onclick = async () => {
     for (const t of s.getTracks()) t.stop();
     // the panel reads the devices again at once, names and all
     chrome.runtime.sendMessage({ type: 'devicesAllowed' }).catch(() => {});
-    msg.textContent = 'Done. The device list in the panel now shows names. This window closes by itself.';
+    msg.textContent = tx('routing_done_the_device_list_in_the');
     setTimeout(() => window.close(), 1500);
   } catch (e) {
-    msg.textContent = 'Not allowed. On a Mac, Chrome may also need the microphone in System Settings › Privacy & Security.';
+    msg.textContent = tx('routing_not_allowed_on_a_mac_chrome');
   }
 };

@@ -27,6 +27,11 @@ ok('store/release.json is 1.2.1 and its build brings 1.2.0 plus backup, reload a
 ok('  ...and nothing of zoom, bookmarks, Playing Tabs or audio routing', !err && !/zoom|bookmarks|playingTabs|audioRouting/.test(withList), withList);
 
 const man = !err && JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+// (1.5.0: the name and the summary come from _locales/en/messages.json)
+if (man) {
+  const words = JSON.parse(fs.readFileSync(path.join(dir, '_locales/en/messages.json'), 'utf8'));
+  for (const k of ['name', 'description']) man[k] = String(man[k]).replace(/^__MSG_(\w+)__$/, (x, key) => words[key].message);
+}
 const want = ['tabs', 'tabGroups', 'storage', 'sidePanel', 'favicon', 'bookmarks', 'scripting', 'alarms', 'browsingData', 'system.cpu', 'system.memory'];
 ok('  ...its manifest: version 1.2.1, the permissions of 1.0 plus alarms, browsingData, system.cpu and system.memory',
   man && man.version === '1.2.1' && man.permissions.length === want.length && want.every((p) => man.permissions.includes(p)),

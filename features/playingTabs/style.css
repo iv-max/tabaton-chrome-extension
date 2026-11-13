@@ -13,7 +13,7 @@ body.audioview, body.audioview header { background: linear-gradient(var(--sound-
    the grey T back to the tabs and a pressed Bypass keep their own colours */
 :root { --sound-soft: color-mix(in srgb, var(--sound, #ff7f50) 6.5%, var(--bg)); }
 body.audioview header .ico:not(#soundBtn), body.audioview .sndtop { background: var(--sound-soft); color: var(--fg); }
-body.audioview #show, body.audioview #contentBtn { display: none !important; }
+body.audioview #show, body.audioview #contentBtn, body.audioview #scopeBtn { display: none !important; }
 /* with the window filter gone, the buttons go to the right edge */
 body.audioview .toolbar { justify-content: flex-end; }
 /* every button up here is the same height, the A− / A+ height */

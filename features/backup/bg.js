@@ -58,7 +58,7 @@ async function buildBackup() {
   for (const g of live) byId[g.id] = g;
   const now = Date.now();
   const open = wins.sort((a, b) => a.id - b.id).map((w, i) => ({
-    wuid: idToWuid[w.id] || null, name: names[w.id] || 'Win ' + (i + 1), open: true, lastSeen: now,
+    wuid: idToWuid[w.id] || null, name: names[w.id] || tx('panel_win_n', i + 1), open: true, lastSeen: now,
     tabs: tabs.filter((t) => t.windowId === w.id).sort((a, b) => a.index - b.index).map((t) => {
       const g = t.groupId !== -1 ? byId[t.groupId] : null;
       const url = t.url || t.pendingUrl || '';
@@ -99,7 +99,7 @@ const stamp = (ms) => {
 async function runBackup({ force } = {}) {
   const r = await backupRules();
   if (!force && !r.on) return { skipped: 'off' };
-  if (!(await canSave()) || !chrome.downloads) throw new Error('Allow saving files first: switch the backup on in Settings.');
+  if (!(await canSave()) || !chrome.downloads) throw new Error(tx('backup_allow_saving_files_first_switch_the'));
   const content = await buildBackup();
   const print = fingerprint(JSON.stringify(content, (k, v) => (k === 'lastSeen' ? undefined : v)));
   const { backupState = {} } = await chrome.storage.local.get('backupState');
@@ -151,7 +151,7 @@ async function backupStatus() {
 
 async function backupShow() {
   const { backupState = {} } = await chrome.storage.local.get('backupState');
-  if (!backupState.lastId || !chrome.downloads) throw new Error('No backup saved yet.');
+  if (!backupState.lastId || !chrome.downloads) throw new Error(tx('backup_no_backup_saved_yet'));
   chrome.downloads.show(backupState.lastId);
 }
 

@@ -24,7 +24,7 @@ function paintFoot() {
   if (own != null) { box.textContent = own; box.title = ''; return; }
   const liveN = Object.values(data.items).filter((x) => x.live).length;
   const tabsN = data.windows.reduce((n, w) => n + w.tabCount, 0);
-  const parts = [`Windows ${data.windows.length}`, `Groups ${liveN}`, `Tabs ${tabsN}`];
+  const parts = [tx('panel_windows', data.windows.length), tx('panel_groups_2', liveN), tx('panel_tabs', tabsN)];
   const tips = [];
   for (const more of callHooks('foot')) if (more) { parts.push(...more.parts); tips.push(...more.tips); }
   box.textContent = parts.join(' · ');

@@ -90,7 +90,7 @@ async function inPage(tabId, func, args = [], world) {
   try {
     const res = await Promise.race([
       chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func, args, injectImmediately: true, ...(world ? { world } : {}) }),
-      new Promise((_, fail) => { timer = setTimeout(() => { slowTabs.set(tabId, Date.now() + 30000); fail(new Error('no answer')); }, 2000); })
+      new Promise((_, fail) => { timer = setTimeout(() => { slowTabs.set(tabId, Date.now() + 30000); fail(new Error(tx('sound_no_answer'))); }, 2000); })
     ]);
     slowTabs.delete(tabId);
     return res.map((r) => r && r.result);

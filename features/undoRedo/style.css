@@ -1,0 +1,13 @@
+/* the note after ↶ / ↷: to the right of the arrows, over the other buttons (not needed that
+   moment), a second and a half, then gone; nothing dims */
+.undoflash { position: absolute; z-index: 3; display: flex; align-items: center; gap: 0.4em; padding: 0 0.7em;
+  border-radius: 6px; box-sizing: border-box; background: var(--fg); color: var(--bg); font-size: .92em;
+  white-space: nowrap; max-width: calc(100% - 5em); overflow: hidden; opacity: 0; pointer-events: none; }
+.undoflash.show { animation: undoflash 1.8s ease forwards; }
+.undoflash svg { width: 1em; height: 1em; flex: none; }
+.undoflash span { overflow: hidden; text-overflow: ellipsis; }
+@keyframes undoflash { 0% { opacity: 0; transform: translateX(-4px); } 12% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* for now the arrows take back what was done to tabs, groups and windows: the sound and bookmarks
+   views keep their own changes out of it */
+body.audioview #undoPair, body.bmview #undoPair { display: none; }

@@ -315,18 +315,18 @@ function dropTarget(node, cfg) {
       // before they move, a feature may free them first (a tab pulled out of a split view: Chrome
       // keeps a tab set right beside its other half in the pair)
       if (ids.length) {
-        setTimeout(() => run(async () => {
+        setTimeout(() => run(() => undoable(async () => {
           try {
             await Promise.all(callHooks('tabsDropping', ids));
             await tabOp(() => cfg.onTabs(ids, z));
           } finally { await Promise.all(callHooks('tabsDropped', ids)); }
-        }), 60);
+        })), 60);
       }
     } else if (uid && cfg.onGroup) {
-      setTimeout(() => run(() => tabOp(() => cfg.onGroup(uid, z))), 60);
+      setTimeout(() => run(() => undoable(() => tabOp(() => cfg.onGroup(uid, z)))), 60);
     } else if (win && cfg.onWin) {
       // a merge asks first, so it is not retried behind the person's back
-      setTimeout(() => run(() => cfg.onWin(win, z)), 60);
+      setTimeout(() => run(() => undoable(() => cfg.onWin(win, z))), 60);
     }
   });
 }
@@ -356,7 +356,7 @@ async function moveTabsBesideGroup(ids, group, zone) {
   const start = [];
   for (const id of ids) start.push(await chrome.tabs.get(id));
   if (start.some((t) => t.pinned)) {
-    throw new Error('Pinned tabs live in their own row and cannot be placed here.');
+    throw new Error(tx('panel_pinned_tabs_live_in_their_own'));
   }
   // leaving the group first, otherwise Chrome drags the tab back next to it
   const grouped = start.filter((t) => t.groupId !== -1).map((t) => t.id);
@@ -378,7 +378,7 @@ async function moveTabsOutOfGroups(ids, winId) {
   const start = [];
   for (const id of ids) start.push(await chrome.tabs.get(id));
   if (start.some((t) => t.pinned)) {
-    throw new Error('Pinned tabs live in their own row and cannot be placed here.');
+    throw new Error(tx('panel_pinned_tabs_live_in_their_own'));
   }
   const grouped = start.filter((t) => t.groupId !== -1).map((t) => t.id);
   if (grouped.length) await tabOp(() => chrome.tabs.ungroup(grouped));
@@ -393,7 +393,7 @@ async function moveTabsNear(ids, target, zone) {
   const moving = [];
   for (const id of ids) moving.push(await chrome.tabs.get(id));
   if (moving.some((t) => t.pinned) !== tgt.pinned) {
-    throw new Error('Pinned tabs live in their own row, they cannot be mixed with the rest.');
+    throw new Error(tx('panel_pinned_tabs_live_in_their_own_2'));
   }
 
   const foreign = moving.filter((t) => t.windowId !== tgt.windowId).map((t) => t.id);
@@ -422,7 +422,7 @@ async function moveTabsNear(ids, target, zone) {
 // it leaves its parent group and lands at the bottom of that window
 async function sendGroupToWindow(uid, winId) {
   const it = data.items[uid];
-  if (!it || !it.live) throw new Error('Only open groups can be moved between windows.');
+  if (!it || !it.live) throw new Error(tx('panel_only_open_groups_can_be_moved'));
   if (data.parents[uid]) {
     delete data.parents[uid];
     await saveParents();
@@ -435,9 +435,9 @@ async function sendGroupToWindow(uid, winId) {
 // in it come along, right after it
 async function moveGroupNear(uid, target, zone) {
   const it = data.items[uid];
-  if (!it || !it.live) throw new Error('Only open groups can be placed between tabs.');
+  if (!it || !it.live) throw new Error(tx('panel_only_open_groups_can_be_placed'));
   const tgt = await chrome.tabs.get(target.id);
-  if (tgt.pinned) throw new Error('Pinned tabs live in their own row; a group cannot go there.');
+  if (tgt.pinned) throw new Error(tx('panel_pinned_tabs_live_in_their_own_3'));
   if (tgt.groupId !== -1) return;
   const ofGroup = async (id) => (await chrome.tabs.query({ groupId: id })).sort((a, b) => a.index - b.index);
   const own = await ofGroup(it.live.id);
@@ -505,7 +505,7 @@ async function nestAtSlot(uid, parent, slot, end) {
   const ref = at.length ? data.items[end === 'first' ? at[0] : at[at.length - 1]] : null;
   if (ref && ref.live) {
     await dropGroup(uid, ref, end === 'first' ? 'before' : 'after');
-    note(`"${moving.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+    note(tx('panel_now_inside', gname(moving), gname(parent)));
   } else {
     await dropGroup(uid, parent, 'into');
   }
@@ -552,7 +552,7 @@ async function dropGroup(dragUid, target, zone) {
       await chrome.tabGroups.move(child.live.id, { windowId: parent.live.windowId, index: -1 });
     }
     if (!!child.live !== !!parent.live) {
-      throw new Error('An open group can only go inside an open group, and a closed one inside a closed one.');
+      throw new Error(tx('panel_an_open_group_can_only_go'));
     }
     data.parents[dragUid] = parent.uid;
     delete data.nestAt[dragUid];
@@ -560,14 +560,14 @@ async function dropGroup(dragUid, target, zone) {
     // open the parent, otherwise the nested group seems to vanish inside it
     ui.expanded.add(parent.uid);
     if (parent.live) await chrome.tabGroups.update(parent.live.id, { collapsed: false }).catch(() => {});
-    note(`"${child.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+    note(tx('panel_now_inside', gname(child), gname(parent)));
     return;
   }
 
   // reordering means moving the group inside Chrome itself
   const a = moving.live, b = target.live;
   if (!a || !b || !moving.tabs.length || !target.tabs.length) {
-    throw new Error('Closed groups keep the order Chrome gives them.');
+    throw new Error(tx('panel_closed_groups_keep_the_order_chrome'));
   }
   const tFirst = target.tabs[0].index;
   const tLast = target.tabs[target.tabs.length - 1].index;

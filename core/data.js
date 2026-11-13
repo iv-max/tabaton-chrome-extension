@@ -161,10 +161,10 @@ function isDescendant(uid, ancestor) {
 }
 function pathOf(uid) {
   const names = [];
-  for (let p = data.parents[uid]; p; p = data.parents[p]) names.unshift(data.items[p].title || '(no name)');
+  for (let p = data.parents[uid]; p; p = data.parents[p]) names.unshift(data.items[p].title || tx('panel_no_name_paren'));
   return names.join(' / ');
 }
-const windowName = (w) => w.label || 'Win ' + w.num;
+const windowName = (w) => w.label || tx('panel_win_n', w.num);
 const tabTitle = (t) => data.renames[t.id] || t.title || t.url;
 
 // where the search text was found in a tab: its title, its address, its page text

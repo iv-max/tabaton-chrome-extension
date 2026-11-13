@@ -58,7 +58,7 @@ function splitRow(a, b, ctx) {
   const swap = el('button', 'splitswap');
   swap.type = 'button';
   swap.innerHTML = ICONS.splitSwap;
-  swap.title = 'Swap the two halves';
+  swap.title = tx('split_swap_the_two_halves');
   swap.setAttribute('aria-label', swap.title);
   swap.onclick = (e) => { e.stopPropagation(); run(() => splitSwap(l, r)); };
   mid.append(swap);
@@ -85,14 +85,14 @@ function splitGrip(half, t) {
   const grip = el('button', 'act ico splitgrip');
   grip.type = 'button';
   grip.innerHTML = ICONS.splitGrip;
-  grip.title = split.canUnsplit ? 'Drag to pull this tab out of the pair, or press to part the two' : 'Drag to pull this tab out of the pair';
+  grip.title = split.canUnsplit ? tx('split_drag_to_pull_this_tab_out') : tx('split_drag_to_pull_this_tab_out_2');
   grip.setAttribute('aria-label', grip.title);
   grip.addEventListener('pointerdown', () => { split.single = t.id; });
   grip.onclick = (e) => {
     e.stopPropagation();
     split.single = null;
     if (split.canUnsplit) run(() => chrome.tabs.unsplit(splitIdOf(t)));
-    else note('Drag ✋ to pull the tab out of the pair.');
+    else note(tx('split_drag_to_pull_the_tab_out'));
   };
   acts.prepend(grip);
 }
@@ -231,7 +231,7 @@ hook('tabMenu', (t, ids) => {
   const mate = ids.length === 1 ? splitMate(t) : null;
   if (!mate) return [];
   const [l, r] = splitOrdered(t, mate);
-  const items = [['Swap the two halves', () => splitSwap(l, r)]];
-  if (split.canUnsplit) items.push(['Part the split view', () => chrome.tabs.unsplit(splitIdOf(t))]);
+  const items = [[tx('split_swap_the_two_halves'), () => splitSwap(l, r)]];
+  if (split.canUnsplit) items.push([tx('split_part_the_split_view'), () => chrome.tabs.unsplit(splitIdOf(t))]);
   return items;
 });
