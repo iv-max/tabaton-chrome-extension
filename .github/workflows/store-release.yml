@@ -10,7 +10,9 @@
 # fails, nothing is marked as released and the same run can simply be started again.
 # Two ways to start it:
 #   - the Run workflow button (Actions › Store release, branch main): it puts the tag store-x.y.z
-#     on main itself;
+#     on main itself. Untick "Submit for review" to only upload the zip (for a release with a new
+#     permission: its justification box shows in the dashboard only once the zip is there); then
+#     run it again ticked, and the same zip goes up again and is submitted;
 #   - pushing a tag store-x.y.z that is on a commit in main.
 # Which features go in follows from the release number (features/<id>/feature.json).
 name: Store release
@@ -18,6 +20,11 @@ on:
   push:
     tags: ['store-*']
   workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit for review after the upload (untick to only upload, e.g. to fill in a new permission's justification first)
+        type: boolean
+        default: true
 jobs:
   build:
     name: Test and build
@@ -108,16 +115,18 @@ jobs:
         env:
           TOKEN: ${{ steps.google.outputs.access_token }}
           PUBLISH_TYPE: DEFAULT_PUBLISH
+          SUBMIT: ${{ github.event_name != 'workflow_dispatch' || inputs.submit }}
         run: node tools/publish-store.mjs dist/*.zip
 
       # only now is the release marked: the store has the zip
       - name: Tag the release (Run workflow button)
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.submit
         run: |
           git tag "$TAG" "$GITHUB_SHA"
           git push origin "refs/tags/$TAG"
       # a release made by hand on GitHub (which also makes the tag) just gets the zip added
       - name: Attach the zip to a release
+        if: github.event_name != 'workflow_dispatch' || inputs.submit
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.zip --clobber
