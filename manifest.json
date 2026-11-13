@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Tabaton",
-  "version": "1.46",
-  "description": "Tabaton is built to conduct hundreds of tabs, dozens of groups and many windows: one side panel to drag, merge, search and restore.",
+  "name": "__MSG_extName__",
+  "version": "1.5.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "minimum_chrome_version": "137",
   "icons": {
     "16": "icons/icon16.png",
@@ -35,7 +36,7 @@
     "default_path": "panel.html"
   },
   "action": {
-    "default_title": "Tabaton",
+    "default_title": "__MSG_extName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"
@@ -52,7 +53,7 @@
       "suggested_key": {
         "default": "Alt+Shift+S"
       },
-      "description": "Send this tab's sound through the panel (volume, balance, output device)"
+      "description": "__MSG_routing_command_send__"
     }
   },
   "content_scripts": [

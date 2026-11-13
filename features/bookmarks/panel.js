@@ -31,8 +31,8 @@ function setBookmarksView(on) {
   noteView(on ? 'bookmarks' : 'tabs');
   document.body.classList.toggle('bmview', on);
   $('bmBtn').setAttribute('aria-pressed', String(on));
-  $('bmBtn').title = on ? 'Back to all tabs' : "Bookmarks: Chrome's own, to open from here";
-  $('bmBtn').setAttribute('aria-label', on ? 'Back to all tabs' : 'Bookmarks');
+  $('bmBtn').title = on ? tx('bookmarks_back_to_all_tabs') : tx('bookmarks_bookmarks_chromes_own_to_open_from');
+  $('bmBtn').setAttribute('aria-label', on ? tx('bookmarks_back_to_all_tabs') : tx('bookmarks_bookmarks'));
   if (on) loadBookmarks().then(render); else render();
 }
 
@@ -42,12 +42,12 @@ const bmFixed = (n) => !n || !n.parentId || n.parentId === '0' || !!n.unmodifiab
 
 function renderBookmarksView() {
   bm.order = [];
-  if (!bm.tree) return [el('div', 'empty', bm.loaded ? 'No bookmarks.' : 'Reading your bookmarks…')];
+  if (!bm.tree) return [el('div', 'empty', bm.loaded ? tx('bookmarks_no_bookmarks') : tx('bookmarks_reading_your_bookmarks'))];
   if (ui.query) return renderBookmarkHits();
   // an empty Bookmarks bar or Other bookmarks still shows, to drop into; an empty Mobile one does not
   const keep = (t) => (t.children || []).length || (t.folderType ? ['bookmarks-bar', 'other'].includes(t.folderType) : ['1', '2'].includes(t.id));
   const tops = (bm.tree.children || []).filter(keep);
-  if (!tops.length) return [el('div', 'empty', 'No bookmarks.')];
+  if (!tops.length) return [el('div', 'empty', tx('bookmarks_no_bookmarks'))];
   return tops.map((top) => {
     const open = bm.open.has(top.id);
     const box = el('div', 'wbox bmbox' + (open ? ' open' : ''));
@@ -56,13 +56,13 @@ function renderBookmarksView() {
     const head = el('div', 'row whead');
     head.tabIndex = 0;
     head.setAttribute('aria-expanded', String(open));
-    headLayout(head, open, el('span', 'name', top.title || 'Bookmarks'), [el('span', 'rowcount', String(bmCount(top)))]);
+    headLayout(head, open, el('span', 'name', top.title || tx('bookmarks_bookmarks')), [el('span', 'rowcount', String(bmCount(top)))]);
     const toggle = () => { open ? bm.open.delete(top.id) : bm.open.add(top.id); render(); };
     head.onclick = toggle;
     head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
     head.oncontextmenu = (e) => openMenu(e, [
-      ['New folder here', () => newBookmarkFolder(top)],
-      ['Open all ' + bmCount(top) + ' here', () => openBookmarks(bmLinks(top), false)]
+      [tx('bookmarks_new_folder_here'), () => newBookmarkFolder(top)],
+      [tx('bookmarks_open_all_here', bmCount(top)), () => openBookmarks(bmLinks(top), false)]
     ]);
     // a top folder takes what is dropped on it at its end; folded, it opens after a moment
     bmDropTarget(head, {
@@ -76,7 +76,7 @@ function renderBookmarksView() {
     if (open) {
       const inner = el('div', 'inner');
       inner.append(...(top.children || []).map(bmNode));
-      if (!(top.children || []).length) inner.append(el('div', 'empty small', 'Empty'));
+      if (!(top.children || []).length) inner.append(el('div', 'empty small', tx('bookmarks_empty')));
       box.append(inner);
     }
     return box;
@@ -97,17 +97,17 @@ function bmFolder(n) {
   row.setAttribute('aria-expanded', String(open));
   const icon = el('span', 'bmficon');
   icon.innerHTML = ICON_FOLDER;
-  row.append(chevron(open), icon, highlighted('name', n.title || '(no name)'), el('span', 'rowcount', String(bmCount(n))));
-  if (!bmFixed(n)) row.append(bmActs('Delete folder', () => deleteBookmarks([n.id])));
+  row.append(chevron(open), icon, highlighted('name', n.title || tx('bookmarks_no_name_paren')), el('span', 'rowcount', String(bmCount(n))));
+  if (!bmFixed(n)) row.append(bmActs(tx('bookmarks_delete_folder'), () => deleteBookmarks([n.id])));
   const toggle = () => { open ? bm.open.delete(n.id) : bm.open.add(n.id); render(); };
   row.onclick = toggle;
   row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   row.oncontextmenu = (e) => openMenu(e, [
-    ['Open all ' + bmCount(n) + ' here', () => openBookmarks(bmLinks(n), false)],
-    ['Open all in a new window', () => openBookmarks(bmLinks(n), true)],
+    [tx('bookmarks_open_all_here', bmCount(n)), () => openBookmarks(bmLinks(n), false)],
+    [tx('bookmarks_open_all_in_a_new_window'), () => openBookmarks(bmLinks(n), true)],
     null,
-    ['New folder inside', () => newBookmarkFolder(n)],
-    ...(bmFixed(n) ? [] : [['Delete folder', () => deleteBookmarks([n.id]), null, 'trash']])
+    [tx('bookmarks_new_folder_inside'), () => newBookmarkFolder(n)],
+    ...(bmFixed(n) ? [] : [[tx('bookmarks_delete_folder'), () => deleteBookmarks([n.id]), null, 'trash']])
   ]);
   if (!bmFixed(n)) bmDrag(row, n, true);
   // on its top edge: in front of it; in the middle: inside it, at the end; on the bottom edge of a
@@ -126,7 +126,7 @@ function bmFolder(n) {
   if (open) {
     const inner = el('div', 'inner');
     inner.append(...(n.children || []).map(bmNode));
-    if (!(n.children || []).length) inner.append(el('div', 'empty small', 'Empty folder'));
+    if (!(n.children || []).length) inner.append(el('div', 'empty small', tx('bookmarks_empty_folder')));
     box.append(inner);
   }
   return box;
@@ -147,7 +147,7 @@ function bmRow(n, path) {
   row.append(img, highlighted('tname', n.title || n.url));
   if (path) row.append(el('span', 'bmpath', path));
   const found = path !== undefined;
-  if (!n.unmodifiable) row.append(bmActs('Delete bookmark', () => deleteBookmarks([n.id])));
+  if (!n.unmodifiable) row.append(bmActs(tx('bookmarks_delete_bookmark'), () => deleteBookmarks([n.id])));
   row.onclick = (e) => bmClick(e, n);
   row.onauxclick = (e) => { if (e.button === 1) run(() => openBookmark(n.url, true)); };
   row.oncontextmenu = (e) => openMenu(e, bmMenu(n));
@@ -199,19 +199,19 @@ function bmMenu(n) {
     const ids = bmPicked();
     const urls = ids.map((id) => bmFind(id)).filter(Boolean).map((b) => b.url);
     return [
-      [`Open ${ids.length} here`, () => openBookmarks(urls, false)],
-      [`Open ${ids.length} in a new window`, () => openBookmarks(urls, true)],
+      [tx('bookmarks_open_here', ids.length), () => openBookmarks(urls, false)],
+      [tx('bookmarks_open_in_a_new_window', ids.length), () => openBookmarks(urls, true)],
       null,
-      [`Delete ${ids.length} bookmarks`, () => deleteBookmarks(ids), null, 'trash']
+      [txp('bookmarks_delete_bookmarks', ids.length), () => deleteBookmarks(ids), null, 'trash']
     ];
   }
   return [
-    ['Open', () => openBookmark(n.url, false)],
-    ['Open in the background', () => openBookmark(n.url, true)],
-    ['Open in a new window', () => chrome.windows.create({ url: n.url })],
+    [tx('bookmarks_open'), () => openBookmark(n.url, false)],
+    [tx('bookmarks_open_in_the_background'), () => openBookmark(n.url, true)],
+    [tx('bookmarks_open_in_a_new_window_2'), () => chrome.windows.create({ url: n.url })],
     null,
-    ['Copy link', () => navigator.clipboard.writeText(n.url)],
-    ...(n.unmodifiable ? [] : [['Delete bookmark', () => deleteBookmarks([n.id]), null, 'trash']])
+    [tx('bookmarks_copy_link'), () => navigator.clipboard.writeText(n.url)],
+    ...(n.unmodifiable ? [] : [[tx('bookmarks_delete_bookmark'), () => deleteBookmarks([n.id]), null, 'trash']])
   ];
 }
 
@@ -332,9 +332,9 @@ async function deleteBookmarks(ids) {
   const inFolders = trees.filter((n) => !n.url).reduce((s, n) => s + bmCount(n), 0);
   if (inFolders) {
     const f = trees.find((n) => !n.url);
-    const what = trees.length === 1 ? `the folder "${f.title || 'no name'}" and the ${inFolders} bookmark${inFolders === 1 ? '' : 's'} in it`
-      : `${trees.length} items, ${inFolders} bookmark${inFolders === 1 ? '' : 's'} in folders among them`;
-    if (!(await ask(`Delete ${what}?\n\nThey are removed from Chrome's bookmarks.`, { ok: 'Delete', danger: true }))) return;
+    const what = trees.length === 1 ? txp('bookmarks_what_folder', inFolders, f.title || tx('bookmarks_no_name'))
+      : txp('bookmarks_what_items', inFolders, trees.length);
+    if (!(await ask(tx('bookmarks_delete_they_are_removed_from_chromes', what), { ok: tx('bookmarks_delete'), danger: true }))) return;
   }
   for (const n of trees) {
     if (n.url) await chrome.bookmarks.remove(n.id); else await chrome.bookmarks.removeTree(n.id);
@@ -343,7 +343,7 @@ async function deleteBookmarks(ids) {
   await loadBookmarks();
   render();
   const one = trees.length === 1 ? trees[0] : null;
-  const text = one ? (one.url ? 'Bookmark deleted.' : 'Folder deleted.') : trees.length + ' deleted.';
+  const text = one ? (one.url ? tx('bookmarks_bookmark_deleted') : tx('bookmarks_folder_deleted')) : trees.length + ' deleted.';
   noteUndo(text, () => restoreBookmarks(trees));
 }
 
@@ -361,9 +361,9 @@ async function restoreBookmarks(trees) {
 }
 
 async function newBookmarkFolder(parent) {
-  const name = await askText('Name of the new folder', 'New folder', { ok: 'Create' });
+  const name = await askText(tx('bookmarks_name_of_the_new_folder'), tx('bookmarks_new_folder'), { ok: tx('bookmarks_create') });
   if (name == null) return;
-  await chrome.bookmarks.create({ parentId: parent.id, title: name.trim() || 'New folder' });
+  await chrome.bookmarks.create({ parentId: parent.id, title: name.trim() || tx('bookmarks_new_folder') });
   bm.open.add(parent.id);
   await loadBookmarks();
 }
@@ -375,7 +375,7 @@ async function openBookmark(url, background) {
 }
 async function openBookmarks(urls, newWindow) {
   if (!urls.length) return;
-  if (urls.length > 15 && !(await ask(`Open ${urls.length} bookmarks?`, { ok: 'Open' }))) return;
+  if (urls.length > 15 && !(await ask(txp('bookmarks_open_bookmarks', urls.length), { ok: tx('bookmarks_open') }))) return;
   if (newWindow) {
     const w = await chrome.windows.create({ url: urls[0] });
     for (const u of urls.slice(1)) await chrome.tabs.create({ windowId: w.id, url: u, active: false });
@@ -397,9 +397,9 @@ function renderBookmarkHits() {
     }
   };
   walk(bm.tree, []);
-  if (!hits.length) return [el('div', 'empty', 'No bookmarks match the search.')];
+  if (!hits.length) return [el('div', 'empty', tx('bookmarks_no_bookmarks_match_the_search'))];
   const box = el('div', 'wbox bmbox open');
-  box.append(el('div', 'row whead', 'Bookmarks found: ' + hits.length));
+  box.append(el('div', 'row whead', tx('bookmarks_found', hits.length)));
   const inner = el('div', 'inner');
   inner.append(...hits.slice(0, 300).map(([n, p]) => bmRow(n, p)));
   box.append(inner);
@@ -415,7 +415,7 @@ $('bmBtn').onclick = () => setBookmarksView(!ui.bookmarks);
 
 // Delete takes away the picked bookmarks
 document.addEventListener('keydown', (e) => {
-  if (!ui.bookmarks || !bm.sel.size || (e.key !== 'Delete' && e.key !== 'Backspace')) return;
+  if (!ui.bookmarks || !bm.sel.size || (e.key !== tx('bookmarks_delete') && e.key !== 'Backspace')) return;
   if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
   e.preventDefault();
   run(() => deleteBookmarks(bmPicked().length ? bmPicked() : [...bm.sel]));
@@ -455,9 +455,9 @@ hook('viewOpening', (who) => {
   document.body.classList.remove('bmview');
   $('bmBtn').setAttribute('aria-pressed', 'false');
 });
-hook('footView', () => (ui.bookmarks ? (bm.tree ? 'Bookmarks ' + bmCount(bm.tree) : '') || ' ' : null));
+hook('footView', () => (ui.bookmarks ? (bm.tree ? tx('bookmarks_foot', bmCount(bm.tree)) : '') || ' ' : null));
 hook('selection', () => (ui.bookmarks ? {
-  size: bm.sel.size, noun: ['bookmark', 'bookmarks'], openLabel: 'Open', delLabel: 'Delete',
+  size: bm.sel.size, label: txp('bookmarks_picked', bm.sel.size), openLabel: tx('bookmarks_open'), delLabel: tx('bookmarks_delete'),
   open: () => openBookmarks(bmPicked().map((id) => bmFind(id)).filter(Boolean).map((n) => n.url), false),
   del: () => deleteBookmarks(bmPicked().length ? bmPicked() : [...bm.sel]),
   clear: () => bm.sel.clear()

@@ -26,8 +26,6 @@
 .ctstrip.sq3 .ctname { overflow: hidden; min-width: 0;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 0.8em), transparent); }
-.sesswin { gap: 0.6em; }
-.sesswin .preview { margin-left: auto; }
 /* the picked list: a lighter shade of the header (light grey when the header is white, set by the
    colours); on a dark theme a lighter shade too */
 :root.dark .cttab.on, :root.dark .cttab.on:hover { background: var(--picked, color-mix(in srgb, var(--head-bg, var(--hover)) 75%, #fff)); }

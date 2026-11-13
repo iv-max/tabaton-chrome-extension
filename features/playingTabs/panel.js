@@ -38,17 +38,17 @@ const ICON_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.6
   'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const HINTS = {
-  fold: 'Sound settings of this tab. A pulsing note means something here differs from the default.',
-  play: 'Play or pause the audio or video on this page.',
-  full: 'Full tab: the video fills its own tab, edge to edge, with its player\'s buttons. Top right on the video: play / pause, the speed, and the way back. Press again, or Esc in the tab, to go back. A reload of the page also puts it back.',
-  close: 'Close this tab.',
-  volume: 'Volume of this tab: the player\'s own, so its slider moves too. Double-click: back to 100%.',
-  volumeNone: 'This page plays sound without a player the panel can reach.',
-  position: 'Time played of the whole. To move along, click or drag the thin line under the tab\'s name.',
-  live: 'A live stream: it has no end to move along.',
-  controls: 'Previous, back 10 seconds, the time played of the whole, forward 10 seconds, next. Greyed out where this player does not allow it.',
-  speed: 'Playback speed of this tab\'s player.',
-  playAll: 'Pause everything that plays; press again and the same tabs play again.'
+  fold: tx('sound_sound_settings_of_this_tab_a'),
+  play: tx('sound_play_or_pause_the_audio_or'),
+  full: tx('sound_full_tab_the_video_fills_its'),
+  close: tx('sound_close_this_tab'),
+  volume: tx('sound_volume_of_this_tab_the_players'),
+  volumeNone: tx('sound_this_page_plays_sound_without_a'),
+  position: tx('sound_time_played_of_the_whole_to'),
+  live: tx('sound_a_live_stream_it_has_no'),
+  controls: tx('sound_previous_back_10_seconds_the_time'),
+  speed: tx('sound_playback_speed_of_this_tabs_player'),
+  playAll: tx('sound_pause_everything_that_plays_press_again')
 };
 
 const EMPTY_SOUND = () => ({ tabs: {}, bypassAll: false, routedBefore: [], solo: [], held: {} });
@@ -214,7 +214,7 @@ function pageVideoInfo() {
 // popovers): nothing of the page is drawn over it then, however the page stacks its own parts.
 // Esc anywhere in the tab, or our button, tells the top frame, which tells every frame, so the
 // whole tab goes back at once. Nothing is kept: a reload of the page also puts it back.
-function pageFull(mode, speeds) {
+function pageFull(mode, speeds, words) {
   const W = window;
   const kept = W.__tgpFullEls || (W.__tgpFullEls = []);
   const set = (el, props) => {
@@ -354,7 +354,7 @@ function pageFull(mode, speeds) {
   const showPlay = () => {
     const on = !v.paused && !v.ended;
     pp.innerHTML = '<svg viewBox="0 0 24 24">' + (on ? ICON.pause : ICON.play) + '</svg>';
-    pp.title = on ? 'Pause' : 'Play';
+    pp.title = on ? (words || {}).pause || '' : (words || {}).play || '';
     pp.setAttribute('aria-label', pp.title);
   };
   pp.onclick = (e) => {
@@ -406,12 +406,12 @@ async function fullTab(t, on) {
     const res = await visitPage({ tabId: t.id, allFrames: true }, pageVideoInfo, [], 2500, 'MAIN');
     const best = res.filter((r) => r && r.result)
       .sort((a, b) => (b.result.playing - a.result.playing) || (b.result.area - a.result.area))[0];
-    if (!best) { note('No video to stretch on this page.'); return; }
+    if (!best) { note(tx('sound_no_video_to_stretch_on_this')); return; }
     // a video inside frames: every frame gets ready to stretch the one that holds it
     if (best.frameId !== 0) await visitPage({ tabId: t.id, allFrames: true }, pageFull, ['arm'], 2500, 'MAIN');
     // the player's commands stay in its frame first, for the speed button on the video
     await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageMedia, ['keep'], 2500, 'MAIN').catch(() => {});
-    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFull, ['video', SPEEDS], 2500, 'MAIN');
+    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFull, ['video', SPEEDS, { pause: tx('sound_pause'), play: tx('sound_play') }], 2500, 'MAIN');
   }
   sound.touched.set(t.id, Date.now());
   sound.found[t.id] = { ...(sound.found[t.id] || { media: true, playing: false }), video: true, full: on };
@@ -451,8 +451,8 @@ hook('tabEnd', (t) => {
   const b = el('button', 'tabfull');
   b.type = 'button';
   b.innerHTML = ICON_FULL;
-  b.title = 'Full tab is on: press to put the video back';
-  b.setAttribute('aria-label', 'Put the video back from full tab');
+  b.title = tx('sound_full_tab_is_on_press_to');
+  b.setAttribute('aria-label', tx('sound_put_the_video_back_from_full'));
   b.onclick = (e) => { e.stopPropagation(); run(() => fullTab(t, false)); };
   return b;
 });
@@ -549,7 +549,7 @@ function setSoundView(on) {
   noteView(on ? 'sound' : 'tabs');
   document.body.classList.toggle('audioview', on);
   $('soundBtn').setAttribute('aria-pressed', String(on));
-  $('soundBtn').title = on ? 'Back to all tabs' : 'Sound: tabs that play, or hold paused audio or video';
+  $('soundBtn').title = on ? tx('sound_back_to_all_tabs') : tx('sound_sound_tabs_that_play_or_hold');
   // search here always looks at page text too, among these tabs only
   if (on) { sound.deepBefore = ui.deep; ui.deep = true; sound.ready = false; sound.found = {}; callSound('opened'); }
   else { ui.deep = sound.deepBefore; sound.notice = null; }
@@ -568,9 +568,9 @@ function soundTabsShown() {
 }
 
 function renderSoundView() {
-  if (!sound.ready) return [el('div', 'empty', 'Looking for tabs with sound…')];
+  if (!sound.ready) return [el('div', 'empty', tx('sound_looking_for_tabs_with_sound'))];
   const list = soundTabsShown();
-  if (!list.length) return [el('div', 'empty soundempty', ui.query ? 'No tabs with sound match the search.' : 'No tabs with active sound')];
+  if (!list.length) return [el('div', 'empty soundempty', ui.query ? tx('sound_no_tabs_with_sound_match_the') : tx('sound_no_tabs_with_active_sound'))];
   return list.map(renderSoundTab);
 }
 
@@ -589,7 +589,7 @@ function renderSoundTab(t) {
   const fold = hinted(el('button', 'chev sndfold' + (open ? ' open' : '') + (changed ? ' note changed' : '')), 'fold');
   fold.innerHTML = changed ? ICON_NOTE : ICON_CHEV;
   fold.setAttribute('aria-expanded', String(open));
-  fold.setAttribute('aria-label', 'Sound settings');
+  fold.setAttribute('aria-label', tx('sound_sound_settings'));
   fold.onclick = (e) => {
     e.stopPropagation();
     open ? sound.open.delete(t.id) : sound.open.add(t.id);
@@ -617,8 +617,8 @@ function renderSoundTab(t) {
     full.type = 'button';
     full.innerHTML = ICON_FULL;
     full.setAttribute('aria-pressed', String(!!f.full));
-    full.setAttribute('aria-label', 'Full tab');
-    full.title = f.full ? 'Back to the normal player' : 'Full tab: the video fills its tab';
+    full.setAttribute('aria-label', tx('sound_full_tab'));
+    full.title = f.full ? tx('sound_back_to_the_normal_player') : tx('sound_full_tab_the_video_fills_its_2');
     full.onclick = (e) => { e.stopPropagation(); run(() => fullTab(t, !f.full)); };
     row.append(full);
   } else row.append(el('span', 'sndfull none'));
@@ -626,13 +626,13 @@ function renderSoundTab(t) {
     const play = hinted(el('button', 'sndplay' + (f.playing ? ' playing' : '')), 'play');
     play.type = 'button';
     play.innerHTML = f.playing ? ICON_PAUSE : ICON_PLAY;
-    play.setAttribute('aria-label', f.playing ? 'Pause' : 'Play');
-    play.title = f.playing ? 'Pause' : 'Play';
+    play.setAttribute('aria-label', f.playing ? tx('sound_pause') : tx('sound_play'));
+    play.title = f.playing ? tx('sound_pause') : tx('sound_play');
     play.onclick = (e) => { e.stopPropagation(); run(() => playPause(t, !f.playing)); };
     row.append(play);
   } else row.append(el('span', 'sndplay none'));
   row.append(...soundNodes('rowButtons', t, st));
-  const close = hinted(iconBtn('close', 'Close tab', () => chrome.tabs.remove(t.id)), 'close');
+  const close = hinted(iconBtn('close', tx('sound_close_tab'), () => chrome.tabs.remove(t.id)), 'close');
   close.classList.add('sndx');
   row.append(close);
   row.onclick = () => run(async () => {
@@ -664,7 +664,7 @@ function playerNow(id) {
 function timeText(id) {
   const p = playerNow(id);
   if (!p) return '';
-  if (p.live) return 'Live';
+  if (p.live) return tx('sound_live');
   return p.d > 0 ? fmtClock(p.t) + ' · −' + fmtClock(p.d - p.t) : fmtClock(p.t);
 }
 
@@ -676,7 +676,7 @@ function progressBar(t, cls) {
   bar.append(fill);
   const p = playerNow(t.id);
   if (p && p.d) fill.style.width = (p.t / p.d * 100).toFixed(2) + '%';
-  bar.title = 'Click or drag to move along';
+  bar.title = tx('sound_click_or_drag_to_move_along');
   const at = (e) => {
     const r = bar.getBoundingClientRect();
     return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
@@ -718,7 +718,7 @@ function soundTick() {
 function clockPart(id) {
   const p = playerNow(id);
   if (!p) return '';
-  if (p.live) return 'Live';
+  if (p.live) return tx('sound_live');
   return p.d > 0 ? fmtClock(p.t) + ' / ' + fmtClock(p.d) : fmtClock(p.t);
 }
 let soundTicker = 0;
@@ -734,7 +734,7 @@ async function playerDo(t, cmd, arg) {
   if (!f) return;
   // (a missing argument is left out: Chrome refuses undefined in the arguments it passes on)
   const [r] = await visitPage({ tabId: t.id, frameIds: [f.frame || 0] }, pageMedia, arg === undefined ? [cmd] : [cmd, arg], 2500, 'MAIN');
-  if (r && r.result === false) note("This player doesn't let the panel do that.");
+  if (r && r.result === false) note(tx('sound_this_player_doesnt_let_the_panel'));
   setTimeout(pollSound, 400);
 }
 function seekTo(t, sec) {
@@ -794,7 +794,6 @@ function range(min, max, step, value) {
 }
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
-const CANT = "This player doesn't let the panel control ";
 
 // ---- the rows a sound tab can show: the player (buttons, time, speed) and Volume; in its open
 // settings (and, with Playing Tabs Plus, under its name while folded) ----
@@ -810,7 +809,7 @@ function playerRow(t) {
     b.innerHTML = icon;
     b.setAttribute('aria-label', label);
     b.disabled = !ok;
-    b.title = ok ? label : CANT + what + '.';
+    b.title = ok ? label : tx('sound_cant_control', what);
     b.onclick = (e) => { e.stopPropagation(); fn(); };
     return b;
   };
@@ -818,11 +817,11 @@ function playerRow(t) {
   const clock = hinted(el('span', 'sndclock' + (player && f.info.live ? ' live' : ''), player ? clockPart(t.id) : ''), player && f.info.live ? 'live' : 'position');
   clock.dataset.tid = String(t.id);
   btns.append(
-    mk(ICON_PREV, 'Previous', player && caps.prev, 'previous and next', () => run(() => playerDo(t, 'prev'))),
-    mk(ICON_BACK10, 'Back 10 seconds', player && caps.seek, 'where it plays', () => seekBy(t, -10)),
+    mk(ICON_PREV, tx('sound_previous'), player && caps.prev, tx('sound_what_previous_and_next'), () => run(() => playerDo(t, 'prev'))),
+    mk(ICON_BACK10, tx('sound_back_10_seconds'), player && caps.seek, tx('sound_what_where_it_plays'), () => seekBy(t, -10)),
     clock,
-    mk(ICON_FWD10, 'Forward 10 seconds', player && caps.seek, 'where it plays', () => seekBy(t, 10)),
-    mk(ICON_NEXT, 'Next', player && caps.next, 'next', () => run(() => playerDo(t, 'next'))));
+    mk(ICON_FWD10, tx('sound_forward_10_seconds'), player && caps.seek, tx('sound_what_where_it_plays'), () => seekBy(t, 10)),
+    mk(ICON_NEXT, tx('sound_next'), player && caps.next, tx('sound_what_next'), () => run(() => playerDo(t, 'next'))));
   const speed = el('select', 'sndspeed');
   const now = player ? Math.round((f.info.rate || 1) * 100) / 100 : 1;
   for (const r of [...new Set([...SPEEDS, now])].sort((a, b) => a - b)) {
@@ -832,8 +831,8 @@ function playerRow(t) {
   }
   speed.value = String(now);
   speed.disabled = !player;
-  speed.title = player ? 'Playback speed' : CANT + 'the speed.';
-  speed.setAttribute('aria-label', 'Playback speed');
+  speed.title = player ? tx('sound_playback_speed') : tx('sound_cant_control', tx('sound_what_the_speed'));
+  speed.setAttribute('aria-label', tx('sound_playback_speed'));
   speed.dataset.hint = HINTS.speed;
   speed.onclick = (e) => e.stopPropagation();
   speed.onchange = () => {
@@ -854,7 +853,7 @@ function volumeRow(t, st) {
   const volOk = !bypassed || f.media;
   vol.disabled = !volOk;
   vol.oninput = () => { volVal.textContent = vol.value + '%'; tweak(t.id, { volume: Number(vol.value) }); };
-  return soundRow('Volume', volOk ? 'volume' : 'volumeNone', vol, volVal, () => tweak(t.id, { volume: 100 }, true));
+  return soundRow(tx('sound_volume'), volOk ? 'volume' : 'volumeNone', vol, volVal, () => tweak(t.id, { volume: 100 }, true));
 }
 
 function soundControls(t, st) {
@@ -900,7 +899,7 @@ async function playPauseAll() {
     if (!ids.length) {
       const withPlayer = Object.entries(sound.found).filter(([, f]) => f.media).map(([id]) => Number(id));
       if (withPlayer.length === 1) ids = withPlayer;
-      else { note(withPlayer.length ? 'Nothing was paused here: press play on the tab you want.' : 'No tab has a player to start.'); return; }
+      else { note(withPlayer.length ? tx('sound_nothing_was_paused_here_press_play') : tx('sound_no_tab_has_a_player_to')); return; }
     }
     await Promise.all(ids.map(play));
     await chrome.storage.session.set({ pausedAll: [] });
@@ -960,7 +959,7 @@ function paintSoundBtn() {
   const anyPlaying = Object.values(sound.found).some((f) => f.playing && f.media);
   const btn = $('sndPlayAll');
   btn.innerHTML = anyPlaying ? ICON_PAUSE : ICON_PLAY;
-  btn.title = anyPlaying ? 'Pause everything that plays' : 'Play again what was paused here';
+  btn.title = anyPlaying ? tx('sound_pause_everything_that_plays') : tx('sound_play_again_what_was_paused_here');
   btn.setAttribute('aria-label', btn.title);
 }
 
@@ -1002,7 +1001,7 @@ hook('rendered', () => { paintSoundBtn(); paintSoundBar(); });
 // the panel opens on the sound view (Settings › Home view › Music)
 hook('openView', (v) => { if (v === 'sound' && !ui.audio) setSoundView(true); });
 hook('footView', () => (ui.audio
-  ? [`Tabs with sound ${Object.keys(sound.found).length}`, ...callSound('foot')].filter(Boolean).join(' · ')
+  ? [tx('sound_tabs_with_sound', Object.keys(sound.found).length), ...callSound('foot')].filter(Boolean).join(' · ')
   : null));
 hook('expandAll', () => { if (!ui.audio) return false; for (const id of Object.keys(sound.found)) sound.open.add(Number(id)); render(); return true; });
 hook('collapseAll', () => { if (!ui.audio) return false; sound.open.clear(); render(); return true; });

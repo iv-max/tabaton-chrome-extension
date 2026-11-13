@@ -55,7 +55,7 @@ function reloadDue(tabId) {
 
 async function autoReloadStart({ tabId, every, spread }) {
   every = Math.round(Number(every));
-  if (!Number.isFinite(every) || every < 1 || every > 25 * 3600 + 59 * 60 + 59) throw new Error('Set a time from 1 second to 25 hours.');
+  if (!Number.isFinite(every) || every < 1 || every > 25 * 3600 + 59 * 60 + 59) throw new Error(tx('reload_set_a_time_from_1_second'));
   spread = spread ? Math.min(100, Math.max(10, Math.round(Number(spread) / 10) * 10)) : 0;
   await chrome.tabs.get(tabId);
   return reloadSerial(async () => {
@@ -95,7 +95,7 @@ reloadSerial(async () => {
 async function clearSiteAndReload({ tabId }) {
   const tab = await chrome.tabs.get(tabId);
   const url = tab.url || tab.pendingUrl || '';
-  if (!/^https?:/.test(url)) throw new Error('This page has no site data to clear.');
+  if (!/^https?:/.test(url)) throw new Error(tx('reload_this_page_has_no_site_data'));
   const origin = new URL(url).origin;
   await chrome.browsingData.remove({ origins: [origin] }, {
     cacheStorage: true, cookies: true, fileSystems: true, indexedDB: true,

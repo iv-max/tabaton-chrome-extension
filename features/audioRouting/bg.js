@@ -15,7 +15,7 @@ async function ensureEngine() {
   const open = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
   if (open.length) return;
   await chrome.offscreen.createDocument({ url: 'features/audioRouting/offscreen.html', reasons: ['USER_MEDIA'],
-    justification: 'Plays the sound of tabs you send through the panel on the output device you picked.' });
+    justification: tx('routing_plays_the_sound_of_tabs_you') });
 }
 async function closeEngineIfIdle(a) {
   if (Object.values(a.tabs).some((s) => s.routed)) return;
@@ -25,7 +25,7 @@ async function closeEngineIfIdle(a) {
 }
 async function engine(msg) {
   const r = await chrome.runtime.sendMessage({ ...msg, to: 'engine' });
-  if (!r || !r.ok) throw new Error((r && r.error) || 'The sound engine did not answer.');
+  if (!r || !r.ok) throw new Error((r && r.error) || tx('routing_the_sound_engine_did_not_answer'));
   return r;
 }
 
@@ -41,7 +41,7 @@ async function audioStart({ tabId, streamId, patch }) {
   try {
     await engine({ cmd: 'start', tabId, streamId, settings: s, duck });
   } catch (e) {
-    throw new Error('Chrome did not hand over the sound of this tab: ' + e.message);
+    throw new Error(tx('routing_not_handed_over', e.message));
   }
   a.tabs[tabId] = { ...s, routed: true };
   await saveAudio(a);
@@ -130,7 +130,7 @@ async function setupSoundMenu() {
   if (!chrome.contextMenus) return;
   await chrome.contextMenus.removeAll();
   if (await hasCapture()) {
-    chrome.contextMenus.create({ id: 'routeSound', title: "Send this tab's sound through the panel",
+    chrome.contextMenus.create({ id: 'routeSound', title: tx('routing_send_this_tabs_sound_through_the'),
       contexts: ['page', 'video', 'audio'] });
   }
 }

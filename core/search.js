@@ -35,9 +35,9 @@ function updateDeepState() {
   const label = $('contentLabel');
   const btn = $('contentBtn');
   btn.setAttribute('aria-pressed', String(ui.deep));
-  if (!ui.deep || !ui.query) { label.textContent = 'Content'; return; }
-  if (ui.query.length < 3) { label.textContent = '3+ chars'; return; }
-  label.textContent = deep.running ? `${deep.scanned}/${deep.total}` : `${deep.ids.size} hits`;
+  if (!ui.deep || !ui.query) { label.textContent = tx('panel_content'); return; }
+  if (ui.query.length < 3) { label.textContent = tx('panel_3_chars'); return; }
+  label.textContent = deep.running ? `${deep.scanned}/${deep.total}` : txp('panel_hits', deep.ids.size);
 }
 
 let deepTimer = null;

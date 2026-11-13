@@ -50,14 +50,14 @@ function render() {
     nodes.push(...view);
   } else if (ui.query) {
     const groups = Object.values(data.items).filter(matchesGroup);
-    if (groups.length) nodes.push(sectionHead('Groups'));
+    if (groups.length) nodes.push(sectionHead(tx('panel_groups')));
     for (const it of groups) nodes.push(renderGroup(it, { flat: true }));
     const loose = [];
     for (const w of data.windows) {
       for (const e of w.seq) if (e.type === 'tab' && matchesTab(e.tab)) loose.push(e.tab);
     }
     if (loose.length) {
-      nodes.push(sectionHead('Tabs outside groups'));
+      nodes.push(sectionHead(tx('panel_tabs_outside_groups')));
       for (const t of loose) nodes.push(renderTab(t, { live: true }));
     }
   } else {
@@ -76,7 +76,7 @@ function render() {
   const folds = foldPlan(list, nodes);
   list.replaceChildren(...nodes);
   foldPlay(folds);
-  if (!nodes.length) list.append(el('div', 'empty', 'Nothing found.'));
+  if (!nodes.length) list.append(el('div', 'empty', tx('panel_nothing_found')));
   if (!view) markEntering(list); else enter.known = null;
 
   paintFoot();
@@ -85,11 +85,10 @@ function render() {
   // the bar for what is picked: tabs, or what a feature's view has picked (bookmarks)
   const own = callHooks('selection').find(Boolean);
   const picked = own ? own.size : sel.size;
-  const noun = own ? own.noun : ['tab', 'tabs'];
   $('bar').hidden = picked === 0;
-  $('barText').textContent = picked + ' ' + noun[picked === 1 ? 0 : 1];
-  $('barGroup').textContent = own ? own.openLabel : 'Add to new group';
-  $('barClose').textContent = own ? own.delLabel : 'Close';
+  $('barText').textContent = own ? own.label : txp('panel_picked_tabs', picked);
+  $('barGroup').textContent = own ? own.openLabel : tx('panel_add_to_new_group');
+  $('barClose').textContent = own ? own.delLabel : tx('panel_close');
   $('barClose').classList.toggle('danger', !!(own && own.danger));
 }
 
@@ -129,7 +128,7 @@ function renderWindow(w) {
     : { group: data.items[e.uid] || { title: '', color: 'grey' } })));
   headLayout(head, open, squashed(el('span', 'name', windowName(w))), [
     countSpan('w', w.id, [w.groupCount, w.tabCount]),
-    w.audible ? soundIcon('Something is playing in this window') : '',
+    w.audible ? soundIcon(tx('panel_something_is_playing_in_this_window')) : '',
     el('span', 'spacer'), preview, windowActions(w, open)]);
 
   const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
@@ -145,18 +144,18 @@ function renderWindow(w) {
 function windowActions(w, open) {
   const actions = el('span', 'actions');
   // the dot goes to the window whether it is folded here or not
-  actions.append(textBtn('act dotbtn', '●', 'Go to this window', () => run(() => chrome.windows.update(w.id, { focused: true }))));
+  actions.append(textBtn('act dotbtn', '●', tx('panel_go_to_this_window'), () => run(() => chrome.windows.update(w.id, { focused: true }))));
   if (open) {
     actions.append(
-      iconBtn('collapse', 'Collapse every group here', () => setGroupsCollapsed(w, true)),
-      iconBtn('expand', 'Expand every group here', () => setGroupsCollapsed(w, false))
+      iconBtn('collapse', tx('panel_collapse_every_group_here'), () => setGroupsCollapsed(w, true)),
+      iconBtn('expand', tx('panel_expand_every_group_here'), () => setGroupsCollapsed(w, false))
     );
   }
   actions.append(
-    iconBtn('sleep', 'Sleep this window (unload its tabs)', () => sleepWindow(w)),
-    textBtn('act', '+', 'New tab in this window', () => run(() => chrome.tabs.create({ windowId: w.id }))),
-    textBtn('more', '⋯', 'Window menu', (e) => openMenu(e, windowMenu(w))),
-    iconBtn('close', 'Close window', () => closeWindow(w))
+    iconBtn('sleep', tx('panel_sleep_this_window_unload_its_tabs'), () => sleepWindow(w)),
+    textBtn('act', '+', tx('panel_new_tab_in_this_window'), () => run(() => chrome.tabs.create({ windowId: w.id }))),
+    textBtn('more', '⋯', tx('panel_window_menu'), (e) => openMenu(e, windowMenu(w))),
+    iconBtn('close', tx('panel_close_window'), () => closeWindow(w))
   );
   return actions;
 }
@@ -181,7 +180,7 @@ function windowHeadDrag(head, box, w) {
     skip: (zone) => drag.win && zone !== 'into' &&
       isWinBox(blockSibling(box, zone === 'before' ? -1 : 1), drag.win),
     line: (zone) => (zone === 'into' ? null : [box, zone]),
-    label: () => (drag && drag.win ? 'Merge into ' + windowName(w) : null),
+    label: () => (drag && drag.win ? tx('panel_merge_into', windowName(w)) : null),
     // folded: held here, it opens after a moment (not for the window being dragged itself)
     unfold: () => !box.classList.contains('open') && drag.win !== w.id,
     unfoldNow: () => { ui.expanded.add('w:' + w.id); render(); },
@@ -210,7 +209,7 @@ function windowBody(w) {
       inner.append(gEl, afterGroupStrip(it, gEl));
     }
   }
-  if (!w.seq.length) inner.append(el('div', 'empty', 'This window is empty.'));
+  if (!w.seq.length) inner.append(el('div', 'empty', tx('panel_this_window_is_empty')));
   return inner;
 }
 
@@ -265,15 +264,15 @@ function groupHead(it, box, { flat, open, color, winId }) {
   const dot = el('span', 'dot');
   dot.style.color = color;
   head.append(chevron(open), dot, groupText(it, flat));
-  if (it.live && it.tabs.some((t) => t.audible)) head.append(soundIcon('Something is playing in this group'));
+  if (it.live && it.tabs.some((t) => t.audible)) head.append(soundIcon(tx('panel_something_is_playing_in_this_group')));
   if (it.live && it.live.shared) {
     const badge = el('span', 'badge', 'shared');
-    badge.title = 'Shared group: everyone it is shared with sees the changes.';
+    badge.title = tx('panel_shared_group_everyone_it_is_shared');
     head.append(badge);
   }
   head.append(groupCounter(it, flat, winId), groupActions(it, open));
   head.title = closed
-    ? (it.title ? it.title + '\n' : '') + 'Last seen open ' + new Date(it.lastSeen).toLocaleString()
+    ? (it.title ? it.title + '\n' : '') + tx('panel_last_seen_open', new Date(it.lastSeen).toLocaleString())
     : it.title || '';
 
   const toggle = () => {
@@ -293,13 +292,13 @@ function groupHead(it, box, { flat, open, color, winId }) {
 // the name, and in search results where the group lives
 function groupText(it, flat) {
   const text = el('span', 'text');
-  text.append(highlighted('name', it.title || '(no name)'));
+  text.append(highlighted('name', it.title || tx('panel_no_name_paren')));
   if (flat) {
     const where = it.live
       ? windowName(data.windows.find((w) => w.id === it.live.windowId) || { num: '?' })
-      : 'closed';
+      : tx('panel_found_closed');
     const p = pathOf(it.uid);
-    text.append(el('span', 'path', p ? where + ', inside ' + p : where));
+    text.append(el('span', 'path', p ? tx('panel_found_inside', where, p) : where));
   }
   return text;
 }
@@ -315,12 +314,12 @@ function groupCounter(it, flat, winId) {
 function groupActions(it, open) {
   const actions = el('span', 'actions');
   if (it.live) {
-    actions.append(iconBtn('sleep', 'Sleep this group (unload its tabs)', () => sleepTabs(it.tabs.map((x) => x.id))));
-    actions.append(textBtn('act dotbtn', '●', 'Go to this group in Chrome', () => run(() => focusGroup(it))));
-    actions.append(textBtn('act', '+', 'New tab in this group', () => run(() => newTabInGroup(it))));
+    actions.append(iconBtn('sleep', tx('panel_sleep_this_group_unload_its_tabs'), () => sleepTabs(it.tabs.map((x) => x.id))));
+    actions.append(textBtn('act dotbtn', '●', tx('panel_go_to_this_group_in_chrome'), () => run(() => focusGroup(it))));
+    actions.append(textBtn('act', '+', tx('panel_new_tab_in_this_group'), () => run(() => newTabInGroup(it))));
   }
-  actions.append(textBtn('more', '⋯', 'Group menu', (e) => openMenu(e, groupMenu(it), it.live ? menuEditor(it) : null)));
-  if (!it.live) actions.append(iconBtn('close', 'Remove from this list', () => forgetClosedGroup(it)));
+  actions.append(textBtn('more', '⋯', tx('panel_group_menu'), (e) => openMenu(e, groupMenu(it), it.live ? menuEditor(it) : null)));
+  if (!it.live) actions.append(iconBtn('close', tx('panel_remove_from_this_list'), () => forgetClosedGroup(it)));
   return actions;
 }
 
@@ -359,7 +358,7 @@ function groupHeadDrag(head, box, it, flat) {
       return false;
     },
     line: (zone) => (zone === 'into' ? null : [box, zone]),
-    label: () => (drag && drag.win ? 'Merge into group ' + gname(it) : null),
+    label: () => (drag && drag.win ? tx('panel_merge_into_group', gname(it)) : null),
     // folded: held here, it opens after a moment (not the group being dragged itself)
     unfold: () => !!it.live && !box.classList.contains('open') && drag.uid !== it.uid,
     unfoldNow: () => {
@@ -388,7 +387,7 @@ function groupBody(it, { flat, color, winId }) {
     if (pair) { inner.append(pair); i++; } else inner.append(renderTab(it.tabs[i], ctx));
   }
   kidsUpTo(Infinity);
-  if (!it.tabs.length) inner.append(el('div', 'empty', 'No tabs'));
+  if (!it.tabs.length) inner.append(el('div', 'empty', tx('panel_no_tabs')));
   const wash = groupWash(color, !!it.live);
   if (wash) inner.style.background = wash;
   let spot = [null, null];
@@ -494,7 +493,7 @@ function tabRowBase(t, ctx) {
   if (ctx.live) row.dataset.tid = String(t.id);
   if (t.pinned) {
     const pin = el('span', 'pin', '📌');
-    pin.title = 'Pinned tab';
+    pin.title = tx('panel_pinned_tab');
     row.append(pin);
   }
   const img = el('img');
@@ -512,43 +511,43 @@ function tabRowBase(t, ctx) {
     row.classList.add('discarded');
     // asleep: 💤 at the right end (the space left of the icon stays for the speaker, so a tab that
     // plays stands out)
-    mark('state', '💤', 'Unloaded from memory, Chrome will load it again when you open it');
-  } else if (t.status === 'loading') mark('state', '•••', 'Loading');
+    mark('state', '💤', tx('panel_unloaded_from_memory_chrome_will_load'));
+  } else if (t.status === 'loading') mark('state', '•••', tx('panel_loading'));
   // playing: a speaker in the space left of the icon (in place of a pin), so the name stays put
   if (t.audible) {
     row.classList.add('playing');
     const sp = el('span', 'tabsound', '🔊');
-    sp.title = 'Playing sound';
+    sp.title = tx('panel_playing_sound');
     row.prepend(sp);
   }
   if (data.renames[t.id]) row.append(el('span', 'renamed', '✎'));
   return row;
 }
 
-const copyLink = (t) => ['Copy link', () => navigator.clipboard.writeText(t.url || '')];
+const copyLink = (t) => [tx('panel_copy_link'), () => navigator.clipboard.writeText(t.url || '')];
 
 // a tab of a closed group: look, but open it from Chrome
 function lockTab(row, t) {
   row.classList.add('locked');
   row.addEventListener('click', (e) => { e.stopPropagation(); note(CHROME_HINT); });
-  row.oncontextmenu = (e) => openMenu(e, [['How do I open this group?', async () => note(CHROME_HINT)], copyLink(t)]);
+  row.oncontextmenu = (e) => openMenu(e, [[tx('panel_how_do_i_open_this_group'), async () => note(CHROME_HINT)], copyLink(t)]);
   return row;
 }
 
 function tabButtons(t) {
   const acts = el('span', 'tabacts');
   // sleep sits first; when it is not available it stays, faded, so nothing shifts under the cursor
-  const sleepBtn = iconBtn('sleep', 'Sleep (unload from memory)', () => sleepTabs([t.id]));
+  const sleepBtn = iconBtn('sleep', tx('panel_sleep_unload_from_memory'), () => sleepTabs([t.id]));
   if (t.active || t.discarded) {
     sleepBtn.disabled = true;
     sleepBtn.classList.add('off');
-    sleepBtn.title = t.discarded ? 'Already asleep' : 'Chrome keeps the tab you are looking at awake';
+    sleepBtn.title = t.discarded ? tx('panel_already_asleep') : tx('panel_chrome_keeps_the_tab_you_are');
   }
   acts.append(
     sleepBtn,
-    iconBtn('duplicate', 'Duplicate tab', () => chrome.tabs.duplicate(t.id)),
-    iconBtn('reload', 'Reload tab', () => chrome.tabs.reload(t.id)),
-    iconBtn('close', 'Close tab', () => chrome.tabs.remove(t.id))
+    iconBtn('duplicate', tx('panel_duplicate_tab'), () => chrome.tabs.duplicate(t.id)),
+    iconBtn('reload', tx('panel_reload_tab'), () => chrome.tabs.reload(t.id)),
+    iconBtn('close', tx('panel_close_tab'), () => chrome.tabs.remove(t.id))
   );
   return acts;
 }
@@ -643,37 +642,37 @@ function tabMenu(t, ctx, go) {
   const ids = sel.has(t.id) && sel.size > 1 ? [...sel] : [t.id];
   const many = ids.length > 1;
   const items = [];
-  if (!many) items.push(['Go to tab', go]);
-  items.push([many ? `Rename first of ${ids.length}` : 'Rename tab', async () => {
-    const name = await askText('New tab name', tabTitle(t), { ok: 'Rename' });
+  if (!many) items.push([tx('panel_go_to_tab'), go]);
+  items.push([many ? tx('panel_rename_first_of', ids.length) : tx('panel_rename_tab'), async () => {
+    const name = await askText(tx('panel_new_tab_name'), tabTitle(t), { ok: tx('panel_rename') });
     if (name === null) return;
     await send({ type: 'renameTab', tabId: ids[0], title: name.trim() });
   }]);
-  if (data.renames[t.id]) items.push(['Restore original name', () => send({ type: 'renameTab', tabId: t.id, title: '' })]);
+  if (data.renames[t.id]) items.push([tx('panel_restore_original_name'), () => send({ type: 'renameTab', tabId: t.id, title: '' })]);
   items.push(null);
   if (!many) {
-    items.push(['Duplicate tab', () => chrome.tabs.duplicate(t.id), null, 'duplicate']);
-    items.push(['Reload tab', () => chrome.tabs.reload(t.id), null, 'reload']);
+    items.push([tx('panel_duplicate_tab'), () => chrome.tabs.duplicate(t.id), null, 'duplicate']);
+    items.push([tx('panel_reload_tab'), () => chrome.tabs.reload(t.id), null, 'reload']);
     for (const more of callHooks('tabMenu', t, ids)) items.push(...more);
-    if (!t.discarded && !t.active) items.push(['Sleep (unload from memory)', () => sleepTabs([t.id]), null, 'sleep']);
+    if (!t.discarded && !t.active) items.push([tx('panel_sleep_unload_from_memory'), () => sleepTabs([t.id]), null, 'sleep']);
   } else {
-    items.push([`Reload ${ids.length} tabs`, async () => { for (const id of ids) await chrome.tabs.reload(id); }, null, 'reload']);
+    items.push([txp('panel_reload_tabs', ids.length), async () => { for (const id of ids) await chrome.tabs.reload(id); }, null, 'reload']);
     for (const more of callHooks('tabMenu', t, ids)) items.push(...more);
-    items.push([`Sleep ${ids.length} tabs`, () => sleepTabs(ids), null, 'sleep']);
+    items.push([txp('panel_sleep_tabs', ids.length), () => sleepTabs(ids), null, 'sleep']);
   }
-  items.push([t.pinned ? 'Unpin' : 'Pin', async () => {
+  items.push([t.pinned ? tx('panel_unpin') : tx('panel_pin'), async () => {
     for (const id of ids) await chrome.tabs.update(id, { pinned: !t.pinned });
   }, null, 'pin']);
   if (!many) items.push(copyLink(t));
   items.push(null);
-  if (ctx.group) items.push([many ? 'Remove from groups' : 'Remove from group', () => chrome.tabs.ungroup(ids)]);
-  items.push([many ? `Put ${ids.length} tabs in a new group` : 'Put in a new group', () => groupTabs(ids)]);
+  if (ctx.group) items.push([many ? tx('panel_remove_from_groups') : tx('panel_remove_from_group'), () => chrome.tabs.ungroup(ids)]);
+  items.push([many ? txp('panel_put_tabs_in_a_new_group', ids.length) : tx('panel_put_in_a_new_group'), () => groupTabs(ids)]);
   const others = data.windows.filter((w) => w.id !== t.windowId);
   if (others.length) {
-    items.push(['Move to', null, others.map((w) =>
+    items.push([tx('panel_move_to'), null, others.map((w) =>
       [windowName(w), () => chrome.tabs.move(ids, { windowId: w.id, index: -1 })])]);
   }
   items.push(null);
-  items.push([many ? `Delete ${ids.length} tabs` : 'Delete tab', () => chrome.tabs.remove(ids), null, 'trash']);
+  items.push([many ? txp('panel_delete_tabs', ids.length) : tx('panel_delete_tab'), () => chrome.tabs.remove(ids), null, 'trash']);
   return items;
 }

@@ -9,7 +9,7 @@ function setZoomMode(on) {
   zoomUi.on = on;
   document.body.classList.toggle('zoommode', on);
   $('zoomBtn').setAttribute('aria-pressed', String(on));
-  $('zoomBtn').title = on ? 'Hide the zoom of each tab (each keeps its zoom)' : 'Zoom of each tab: change one tab, not the whole site';
+  $('zoomBtn').title = on ? tx('zoom_hide_the_zoom_of_each_tab') : tx('zoom_zoom_of_each_tab_change_one');
   if (on) readZooms().then(render); else render();
 }
 
@@ -36,10 +36,10 @@ function zoomRow(t) {
     const now = zoomUi.levels.get(t.id) || 1;
     set(Math.min(ZOOM_HIGH, Math.max(ZOOM_LOW, Math.round((now + d) / ZOOM_STEP) * ZOOM_STEP)));
   };
-  const minus = textBtn('zoomstep', '−', 'Zoom out this tab', () => step(-ZOOM_STEP));
+  const minus = textBtn('zoomstep', '−', tx('zoom_zoom_out_this_tab'), () => step(-ZOOM_STEP));
   const val = textBtn('zoomval', z ? zoomText(z) : '…', 'Zoom of this tab; click: back to normal', () => set(0));
   val.dataset.tid = String(t.id);
-  const plus = textBtn('zoomstep', '+', 'Zoom in this tab', () => step(ZOOM_STEP));
+  const plus = textBtn('zoomstep', '+', tx('zoom_zoom_in_this_tab'), () => step(ZOOM_STEP));
   box.append(minus, val, plus);
   box.addEventListener('click', (e) => e.stopPropagation());
   return box;

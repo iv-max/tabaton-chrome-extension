@@ -27,7 +27,7 @@ function arSpinner(value, max, unit) {
     const b = el('button', 'arstep ' + cls, label);
     b.type = 'button';
     b.tabIndex = -1;
-    b.setAttribute('aria-label', (d > 0 ? 'More ' : 'Less ') + unit);
+    b.setAttribute('aria-label', d > 0 ? tx('reload_more_of', unit) : tx('reload_less_of', unit));
     b.onclick = () => step(d);
     return b;
   };
@@ -52,7 +52,7 @@ async function openAutoReload(t) {
     : { ...AR_DEFAULT, ...(autoReloadLast || {}) };
 
   const form = el('div', 'arform');
-  form.append(el('div', 'arhead', 'Auto-reload'), el('div', 'artab', tabTitle(t) || t.url || ''));
+  form.append(el('div', 'arhead', tx('reload_auto_reload')), el('div', 'artab', tabTitle(t) || t.url || ''));
 
   // a little earlier or later each time, by up to the share on the slider
   const rndRow = el('div', 'arrow2');
@@ -60,13 +60,13 @@ async function openAutoReload(t) {
   const rnd = el('input');
   rnd.type = 'checkbox';
   rnd.checked = start.random;
-  rndLabel.append(rnd, el('span', null, 'Randomize timing'));
-  rndLabel.title = 'Each reload comes a little earlier or later than the time set';
+  rndLabel.append(rnd, el('span', null, tx('reload_randomize_timing')));
+  rndLabel.title = tx('reload_each_reload_comes_a_little_earlier');
   const spread = el('input', 'arspread');
   spread.type = 'range';
   spread.min = '10'; spread.max = '100'; spread.step = '10';
   spread.value = String(start.spread);
-  spread.setAttribute('aria-label', 'How much earlier or later');
+  spread.setAttribute('aria-label', tx('reload_how_much_earlier_or_later'));
   const spreadVal = el('span', 'arpct');
   const showSpread = () => {
     spreadVal.textContent = '±' + spread.value + '%';
@@ -83,14 +83,14 @@ async function openAutoReload(t) {
   const h = arSpinner(start.h, AR_MAX_HOURS, 'h');
   const m = arSpinner(start.m, 59, 'm');
   const s = arSpinner(start.s, 59, 's');
-  every.append(el('span', 'arlabel', 'Every'), h.box, m.box, s.box);
+  every.append(el('span', 'arlabel', tx('reload_every')), h.box, m.box, s.box);
 
   const buttons = el('div', 'arbtns');
-  const go = el('button', 'argo', on ? 'Update' : 'Start');
+  const go = el('button', 'argo', on ? tx('reload_update') : tx('reload_start'));
   go.type = 'button';
   go.onclick = () => run(async () => {
     const total = h.get() * 3600 + m.get() * 60 + s.get();
-    if (total < 1) { note('Set a time of at least one second.'); return; }
+    if (total < 1) { note(tx('reload_set_a_time_of_at_least')); return; }
     const pick = { h: h.get(), m: m.get(), s: s.get(), random: rnd.checked, spread: Number(spread.value) };
     await chrome.storage.local.set({ autoReloadLast: pick });
     closeMenu();
@@ -98,7 +98,7 @@ async function openAutoReload(t) {
   });
   buttons.append(go);
   if (on) {
-    const stop = el('button', 'arstop', 'Stop');
+    const stop = el('button', 'arstop', tx('reload_stop'));
     stop.type = 'button';
     stop.onclick = () => run(async () => { closeMenu(); await send({ type: 'autoReloadStop', tabId: t.id }); });
     buttons.append(stop);
@@ -115,12 +115,12 @@ function autoReloadMark(t) {
   const rec = data.autoReload[t.id];
   if (!rec) return null;
   const mark = el('span', 'arl');
-  const x = textBtn('arlx', '×', 'Stop auto-reload', () => run(() => send({ type: 'autoReloadStop', tabId: t.id })));
+  const x = textBtn('arlx', '×', tx('reload_stop_auto_reload'), () => run(() => send({ type: 'autoReloadStop', tabId: t.id })));
   const time = el('span', 'arltime', fmtLeft(rec.next - Date.now()));
   time.dataset.next = String(rec.next);
   const icon = el('span', 'arlicon');
   icon.innerHTML = ICONS.reload;
-  icon.title = 'Auto-reload: every ' + fmtLeft(rec.every * 1000) + (rec.spread ? ' (±' + rec.spread + '%)' : '');
+  icon.title = rec.spread ? tx('reload_every_icon_spread', fmtLeft(rec.every * 1000), rec.spread) : tx('reload_every_icon', fmtLeft(rec.every * 1000));
   mark.append(x, time, icon);
   return mark;
 }
@@ -139,20 +139,20 @@ function startAutoReloadTicker() {
 }
 
 async function wipeAndReload(t) {
-  const host = t.url ? new URL(t.url).hostname : 'this site';
-  if (!(await ask(`Clear cookies and stored data for ${host} and reload the tab?\n\nYou will be signed out of that site.`, { ok: 'Clear and reload', danger: true }))) return;
+  const host = t.url ? new URL(t.url).hostname : tx('reload_this_site');
+  if (!(await ask(tx('reload_clear_cookies_and_stored_data_for', host), { ok: tx('reload_clear_and_reload'), danger: true }))) return;
   const origin = await send({ type: 'clearSiteAndReload', tabId: t.id });
-  note('Cleared site data for ' + origin);
+  note(tx('reload_cleared_site_data', origin));
 }
 
 // ---- auto-reload and the other reloads in the panel's hooks ----
 hook('tabMarks', autoReloadMark);
 hook('rendered', startAutoReloadTicker);
 hook('tabMenu', (t, ids) => (ids.length > 1 ? [
-  [`Reload ${ids.length} tabs (ignore cache)`, async () => { for (const id of ids) await chrome.tabs.reload(id, { bypassCache: true }); }, null, 'nocache']
+  [txp('reload_reload_tabs_ignore_cache', ids.length), async () => { for (const id of ids) await chrome.tabs.reload(id, { bypassCache: true }); }, null, 'nocache']
 ] : [
-  ['Reload (ignore cache)', () => chrome.tabs.reload(t.id, { bypassCache: true }), null, 'nocache'],
-  ['Hard reload (clear site data)', () => wipeAndReload(t), null, 'wipe'],
-  [data.autoReload[t.id] ? 'Auto-reload… (on)' : 'Auto-reload…', () => openAutoReload(t), null, 'autoreload'],
-  ...(data.autoReload[t.id] ? [['Stop auto-reload', () => send({ type: 'autoReloadStop', tabId: t.id })]] : [])
+  [tx('reload_reload_ignore_cache'), () => chrome.tabs.reload(t.id, { bypassCache: true }), null, 'nocache'],
+  [tx('reload_hard_reload_clear_site_data'), () => wipeAndReload(t), null, 'wipe'],
+  [data.autoReload[t.id] ? tx('reload_auto_reload_on') : tx('reload_auto_reload_2'), () => openAutoReload(t), null, 'autoreload'],
+  ...(data.autoReload[t.id] ? [[tx('reload_stop_auto_reload'), () => send({ type: 'autoReloadStop', tabId: t.id })]] : [])
 ]));

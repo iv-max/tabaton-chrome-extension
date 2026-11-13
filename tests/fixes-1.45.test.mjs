@@ -262,7 +262,10 @@ const m120 = !err && JSON.parse(fs.readFileSync(path.join(tmp, 'b', 'manifest.js
 ok('  ...with the permissions of 1.0 and nothing more', m120 && JSON.stringify(m120.permissions) === JSON.stringify(['tabs', 'tabGroups', 'storage', 'sidePanel', 'favicon', 'bookmarks', 'scripting']) &&
   !m120.optional_permissions, JSON.stringify(m120 && m120.permissions));
 const news = !err && fs.readFileSync(path.join(tmp, 'b', 'panel.html'), 'utf8');
-const newsPart = news ? news.slice(news.indexOf('id="news"')) : '';
+// (1.5.0: the words come from _locales: put them back in place of their keys to read the page)
+const words = JSON.parse(fs.readFileSync(path.join(ROOT, '_locales/en/messages.json'), 'utf8'));
+const newsPart = news ? news.slice(news.indexOf('id="news"'))
+  .replace(/<(\w+)([^>]*?) data-i18n(?:-html)?="([^"]+)"([^>]*)><\/\1>/g, (m, tag, a, key, b) => `<${tag}${a}${b}>${(words[key] || {}).message || key}</${tag}>`) : '';
 ok('  ...What\'s new has the section "What\'s new in 1.2" with its lines; the 1.2.1 section is left out, and nothing of Full tab',
   news && /<h3>What's new in 1.2<\/h3>/.test(newsPart) && !/What's new in 1\.2\.1/.test(newsPart) && !/Full tab/.test(newsPart), '');
 

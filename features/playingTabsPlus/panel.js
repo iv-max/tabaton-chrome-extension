@@ -17,11 +17,11 @@ const DUCK_SHAPES = '<path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5
 const ICON_DUCK = `<svg viewBox="0 0 16 16" aria-hidden="true">${DUCK_SHAPES}</svg>`;
 
 Object.assign(HINTS, {
-  solo: 'Solo: only the tabs with S on keep playing, every other tab is paused. Take the last S off and they play again.',
-  ducker: 'Ducker: while this tab plays, every other tab gets quieter. Several duckers dim the others but not each other.',
-  dim: 'How quiet the other tabs get while a ducker plays: 9 barely quieter, 0 silent.',
-  duckOff: 'Remove every ducker.',
-  soloOff: 'Take every S off: the tabs Solo paused play again.'
+  solo: tx('soundplus_solo_only_the_tabs_with_s'),
+  ducker: tx('soundplus_ducker_while_this_tab_plays_every'),
+  dim: tx('soundplus_how_quiet_the_other_tabs_get'),
+  duckOff: tx('soundplus_remove_every_ducker'),
+  soloOff: tx('soundplus_take_every_s_off_the_tabs')
 });
 
 // ---- a tab's row: the duck after its name, S after its play button ----
@@ -30,17 +30,17 @@ soundHook('rowMarks', (t, st) => {
   if (!st.ducker) return null;
   const d = el('span', 'sndduck');
   d.innerHTML = ICON_DUCK;
-  d.title = 'Ducker: other tabs get quieter while this one plays';
+  d.title = tx('soundplus_ducker_other_tabs_get_quieter_while');
   return d;
 });
 
 soundHook('rowButtons', (t) => {
   const inSolo = sound.state.solo.includes(t.id);
-  const solo = hinted(el('button', 'sndsolo' + (inSolo ? ' on' : ''), 'S'), 'solo');
+  const solo = hinted(el('button', 'sndsolo' + (inSolo ? ' on' : ''), tx('soundplus_s')), 'solo');
   solo.type = 'button';
   solo.setAttribute('aria-pressed', String(inSolo));
-  solo.setAttribute('aria-label', 'Solo');
-  solo.title = inSolo ? 'Solo is on: take it off' : 'Solo: pause every other tab';
+  solo.setAttribute('aria-label', tx('soundplus_solo'));
+  solo.title = inSolo ? tx('soundplus_solo_is_on_take_it_off') : tx('soundplus_solo_pause_every_other_tab');
   solo.onclick = (e) => {
     e.stopPropagation();
     sound.state.solo = inSolo ? sound.state.solo.filter((x) => x !== t.id) : [...sound.state.solo, t.id];
@@ -54,13 +54,13 @@ soundHook('rowButtons', (t) => {
 
 function duckerRow(t, st) {
   const dRow = hinted(el('div', 'opt sndducker'), 'ducker');
-  const { label: dl, box: dc } = soundCheck('Ducker', st.ducker, ICON_DUCK);
+  const { label: dl, box: dc } = soundCheck(tx('soundplus_ducker'), st.ducker, ICON_DUCK);
   dc.onchange = () => tweak(t.id, { ducker: dc.checked }, true);
   const dim = range(0, 9, 1, st.dim);
   const dimVal = el('span', 'num dimval', String(st.dim));
   dim.disabled = !st.ducker;
   dim.oninput = () => { dimVal.textContent = dim.value; tweak(t.id, { dim: Number(dim.value) }); };
-  const dimLabel = hinted(el('span', 'snddimlabel', 'Dim others to'), 'dim');
+  const dimLabel = hinted(el('span', 'snddimlabel', tx('soundplus_dim_others_to')), 'dim');
   dim.dataset.hint = HINTS.dim;
   dRow.append(dl, dimLabel, dim, dimVal);
   return dRow;

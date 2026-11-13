@@ -12,13 +12,13 @@ function renderClosedTabs() {
     b.type = 'button';
     b.setAttribute('aria-pressed', String(k === cur));
     // the full name shows on hover when the strip had to shorten it
-    b.title = 'Closed ' + k.name.toLowerCase() + ' (' + n + ')';
+    b.title = tx('closedview_tab_title', k.name.toLowerCase(), n);
     b.append(el('span', 'ctname', k.name), el('span', 'ctcount', '\u00a0(' + n + ')'));
     b.onclick = (e) => { e.stopPropagation(); ui.closedTab = k.key; render(); };
     strip.append(b);
   }
   // ⋯ is always there, so the tabs never change size when another one is picked
-  strip.append(textBtn('more ctmore', '⋯', 'Closed lists menu', (e) => openMenu(e, cur.menu())));
+  strip.append(textBtn('more ctmore', '⋯', tx('closedview_closed_lists_menu'), (e) => openMenu(e, cur.menu())));
   strip.oncontextmenu = (e) => openMenu(e, cur.menu());
   box.append(strip);
   if (cur.count()) {

@@ -39,7 +39,7 @@ function previewBox(entries) {
   if (!settings.previews) return box;
   const limit = settings.previewCount;
   for (const e of entries.slice(0, limit)) {
-    if (e.group) box.append(groupChip(e.group.title, e.group.color, e.group.title || '(no name)'));
+    if (e.group) box.append(groupChip(e.group.title, e.group.color, e.group.title || tx('panel_no_name_paren')));
     else {
       const img = el('img');
       img.src = favicon(e.url);
@@ -60,6 +60,8 @@ function favicon(url) {
 }
 
 const ICONS = {
+  check: '<svg viewBox="0 0 16 16"><path d="M3.5 8.3 6.6 11.4 12.5 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  none: '',
   trash: '<svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.2a1 1 0 0 0 1 .8h3.6a1 1 0 0 0 1-.8l.7-8.2M6.7 7v4M9.3 7v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>',
   expand: '<svg viewBox="0 0 16 16"><path d="M8 1.5 5 4.5h6zM8 14.5l-3-3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>',
   collapse: '<svg viewBox="0 0 16 16"><path d="M8 6.5 5 3.5h6zM8 9.5l-3 3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>',
@@ -105,6 +107,6 @@ function iconBtn(name, title, onClick) {
   b.innerHTML = ICONS[name];
   b.title = title;
   b.setAttribute('aria-label', title);
-  b.onclick = (e) => { e.stopPropagation(); run(onClick); };
+  b.onclick = (e) => { e.stopPropagation(); run(() => undoable(onClick)); };
   return b;
 }

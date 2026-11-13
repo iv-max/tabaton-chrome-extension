@@ -297,17 +297,17 @@ function fillSlots() {
     const saveBtn = el('button', 'slotsave');
     saveBtn.type = 'button';
     saveBtn.innerHTML = ICON_SAVE;
-    saveBtn.title = slot ? `Replace style ${n} with the style you have now` : `Save the style you have now as style ${n}`;
+    saveBtn.title = slot ? tx('settings_replace_style_with_the_style_you', n) : tx('settings_save_the_style_you_have_now', n);
     saveBtn.setAttribute('aria-label', saveBtn.title);
     saveBtn.onclick = () => saveSlot(i);
     const useBtn = el('button', 'slotuse');
     useBtn.type = 'button';
     useBtn.innerHTML = ICON_BRUSH;
-    useBtn.title = slot ? `Apply style ${n}` : `Style ${n} is empty`;
+    useBtn.title = slot ? tx('settings_apply_style', n) : tx('settings_style_is_empty', n);
     useBtn.setAttribute('aria-label', useBtn.title);
     useBtn.disabled = !slot;
     useBtn.onclick = () => useSlot(i);
-    cell.append(el('span', 'slotname', 'Slot ' + n), saveBtn, useBtn);
+    cell.append(el('span', 'slotname', tx('settings_slot_n', n)), saveBtn, useBtn);
     box.append(cell);
   });
 }
@@ -316,11 +316,11 @@ async function saveSlot(i) {
   const n = i + 1;
   // an empty slot is simply filled; a slot that holds a style asks, since the arrows cannot bring
   // a replaced slot back
-  if (slots[i] && !(await ask(`Replace style ${n} with the style you have now?\n\nA style keeps the colours, the sound view's look, the text size, the line height and the letter width and height.`, { ok: 'Replace' }))) return;
+  if (slots[i] && !(await ask(tx('settings_replace_style_with_the_style_you_2', n), { ok: tx('settings_replace') }))) return;
   slots[i] = pickSlot(settings);
   await chrome.storage.local.set({ styleSlots: slots });
   fillSlots();
-  note(`Saved as style ${n}.`);
+  note(tx('settings_saved_as_style', n));
 }
 
 function useSlot(i) {
@@ -407,7 +407,7 @@ $('setBmReset').onclick = () => save({ bmBg: '', bmAlpha: DEFAULT_SETTINGS.bmAlp
 // @end
 
 // which Tabaton this is, at the very bottom
-$('setVersion').textContent = 'Tabaton, version ' + chrome.runtime.getManifest().version;
+$('setVersion').textContent = tx('settings_version', chrome.runtime.getManifest().version);
 
 // @feature backup
 // ---- automatic backup: saving files needs a permission, asked for when it is switched on ----
@@ -422,7 +422,7 @@ $('setBackup').onchange = async (e) => {
   const on = e.target.checked;
   if (on && !(await allowFiles())) {
     e.target.checked = false;
-    note('Without permission to save files the backup stays off.');
+    note(tx('settings_without_permission_to_save_files_the'));
     return;
   }
   save({ backupOn: on });
@@ -430,29 +430,29 @@ $('setBackup').onchange = async (e) => {
 };
 $('setBackupFolder').onchange = (e) => {
   const v = e.target.value.trim();
-  if (!v || /(^|[\\/])\.\.([\\/]|$)/.test(v)) { note('Enter a folder name inside Downloads, for example: Tabaton'); e.target.value = settings.backupFolder; return; }
+  if (!v || /(^|[\\/])\.\.([\\/]|$)/.test(v)) { note(tx('settings_enter_a_folder_name_inside_downloads')); e.target.value = settings.backupFolder; return; }
   save({ backupFolder: v });
 };
 const numberSetting = (id, key, lo, hi, what) => {
   $(id).onchange = (e) => {
     const n = Math.round(Number(e.target.value));
     if (!Number.isFinite(n) || n < lo || n > hi) {
-      note(`${what}: enter a number from ${lo} to ${hi}.`);
+      note(tx('settings_enter_a_number_from_to', what, lo, hi));
       e.target.value = String(settings[key]);
       return;
     }
     save({ [key]: n });
   };
 };
-numberSetting('setBackupEvery', 'backupEvery', 1, 1000, 'Minutes between backups');
-numberSetting('setBackupToday', 'backupToday', 1, 100, 'Files kept today');
-numberSetting('setBackupDays', 'backupDays', 1, 1000, 'Days of backups');
-numberSetting('setBackupPerDay', 'backupPerDay', 1, 100, 'Files per earlier day');
+numberSetting('setBackupEvery', 'backupEvery', 1, 1000, tx('settings_minutes_between_backups'));
+numberSetting('setBackupToday', 'backupToday', 1, 100, tx('settings_files_kept_today'));
+numberSetting('setBackupDays', 'backupDays', 1, 1000, tx('settings_days_of_backups'));
+numberSetting('setBackupPerDay', 'backupPerDay', 1, 100, tx('settings_files_per_earlier_day'));
 $('setBackupNow').onclick = async () => {
-  if (!(await allowFiles())) { note('Without permission to save files no backup can be made.'); return; }
+  if (!(await allowFiles())) { note(tx('settings_without_permission_to_save_files_no')); return; }
   try {
     await send({ type: 'backupNow' });
-    note('Backup saved.');
+    note(tx('settings_backup_saved'));
   } catch (e) { note(e.message || String(e)); }
   showBackupStatus();
 };
@@ -461,8 +461,8 @@ async function showBackupStatus() {
   let st;
   try { st = await send({ type: 'backupStatus' }); } catch (e) { return; }
   const where = 'Downloads/' + st.folder;
-  const last = st.last ? 'last saved ' + new Date(st.last).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : 'nothing saved yet';
-  $('setBackupStatus').textContent = (st.on ? 'On' : 'Off') + ' · ' + where + ' · ' + last + ' · ' + st.kept + ' files kept';
+  const last = st.last ? tx('settings_last_saved', new Date(st.last).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })) : tx('settings_nothing_saved_yet');
+  $('setBackupStatus').textContent = txp('settings_backup_status', st.kept, st.on ? tx('settings_on') : tx('settings_off'), where, last);
   $('setBackupShow').disabled = !st.lastId;
 }
 showBackupStatus();
@@ -477,7 +477,7 @@ $('setAlert').onchange = (e) => save({ memAlert: e.target.checked });
 $('setAlertMb').onchange = (e) => {
   const mb = Math.round(Number(e.target.value));
   if (!Number.isFinite(mb) || mb < 50 || mb > 16000) {
-    note('Enter a number of megabytes between 50 and 16000.');
+    note(tx('settings_enter_a_number_of_megabytes_between'));
     e.target.value = String(settings.memAlertMb);
     return;
   }

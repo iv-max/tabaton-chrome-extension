@@ -1,0 +1,3376 @@
+{
+  "extName": {
+    "message": "Tabaton",
+    "description": "The extension name (Chrome, the store). Keep it Tabaton."
+  },
+  "extDescription": {
+    "message": "Tabaton is built to conduct hundreds of tabs, dozens of groups and many windows: one side panel to drag, merge, search and restore.",
+    "description": "Store summary, at most 132 characters."
+  },
+  "routing_command_send": {
+    "message": "Send this tab's sound through the panel (volume, balance, output device)"
+  },
+  "panel_that_tab_is_no_longer_in": {
+    "message": "That tab is no longer in the list."
+  },
+  "panel_that_window_is_no_longer_in": {
+    "message": "That window is no longer in the list."
+  },
+  "panel_group_not_found": {
+    "message": "Group not found."
+  },
+  "panel_none_of_the_tabs_in_this": {
+    "message": "None of the tabs in this group could be opened."
+  },
+  "panel_the_page_did_not_answer": {
+    "message": "The page did not answer"
+  },
+  "panel_saved_in_the_panel_but_chrome": {
+    "message": "Saved in the panel, but Chrome does not allow changing the title on that page."
+  },
+  "panel_grey": {
+    "message": "Grey"
+  },
+  "panel_blue": {
+    "message": "Blue"
+  },
+  "panel_red": {
+    "message": "Red"
+  },
+  "panel_yellow": {
+    "message": "Yellow"
+  },
+  "panel_green": {
+    "message": "Green"
+  },
+  "panel_pink": {
+    "message": "Pink"
+  },
+  "panel_purple": {
+    "message": "Purple"
+  },
+  "panel_cyan": {
+    "message": "Cyan"
+  },
+  "panel_orange": {
+    "message": "Orange"
+  },
+  "panel_tab_groups_backup": {
+    "message": "Tab groups backup"
+  },
+  "panel_this_group_is_closed_open_it": {
+    "message": "This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes."
+  },
+  "panel_undo": {
+    "message": "Undo"
+  },
+  "panel_the_page_is_busy": {
+    "message": "The page is busy"
+  },
+  "panel_groups": {
+    "message": "Groups"
+  },
+  "panel_tabs_outside_groups": {
+    "message": "Tabs outside groups"
+  },
+  "panel_nothing_found": {
+    "message": "Nothing found."
+  },
+  "panel_add_to_new_group": {
+    "message": "Add to new group"
+  },
+  "panel_close": {
+    "message": "Close"
+  },
+  "panel_something_is_playing_in_this_window": {
+    "message": "Something is playing in this window"
+  },
+  "panel_go_to_this_window": {
+    "message": "Go to this window"
+  },
+  "panel_collapse_every_group_here": {
+    "message": "Collapse every group here"
+  },
+  "panel_expand_every_group_here": {
+    "message": "Expand every group here"
+  },
+  "panel_sleep_this_window_unload_its_tabs": {
+    "message": "Sleep this window (unload its tabs)"
+  },
+  "panel_new_tab_in_this_window": {
+    "message": "New tab in this window"
+  },
+  "panel_window_menu": {
+    "message": "Window menu"
+  },
+  "panel_close_window": {
+    "message": "Close window"
+  },
+  "panel_this_window_is_empty": {
+    "message": "This window is empty."
+  },
+  "panel_something_is_playing_in_this_group": {
+    "message": "Something is playing in this group"
+  },
+  "panel_shared_group_everyone_it_is_shared": {
+    "message": "Shared group: everyone it is shared with sees the changes."
+  },
+  "panel_sleep_this_group_unload_its_tabs": {
+    "message": "Sleep this group (unload its tabs)"
+  },
+  "panel_go_to_this_group_in_chrome": {
+    "message": "Go to this group in Chrome"
+  },
+  "panel_new_tab_in_this_group": {
+    "message": "New tab in this group"
+  },
+  "panel_group_menu": {
+    "message": "Group menu"
+  },
+  "panel_remove_from_this_list": {
+    "message": "Remove from this list"
+  },
+  "panel_no_tabs": {
+    "message": "No tabs"
+  },
+  "panel_pinned_tab": {
+    "message": "Pinned tab"
+  },
+  "panel_unloaded_from_memory_chrome_will_load": {
+    "message": "Unloaded from memory, Chrome will load it again when you open it"
+  },
+  "panel_loading": {
+    "message": "Loading"
+  },
+  "panel_playing_sound": {
+    "message": "Playing sound"
+  },
+  "panel_copy_link": {
+    "message": "Copy link"
+  },
+  "panel_how_do_i_open_this_group": {
+    "message": "How do I open this group?"
+  },
+  "panel_sleep_unload_from_memory": {
+    "message": "Sleep (unload from memory)"
+  },
+  "panel_already_asleep": {
+    "message": "Already asleep"
+  },
+  "panel_chrome_keeps_the_tab_you_are": {
+    "message": "Chrome keeps the tab you are looking at awake"
+  },
+  "panel_duplicate_tab": {
+    "message": "Duplicate tab"
+  },
+  "panel_reload_tab": {
+    "message": "Reload tab"
+  },
+  "panel_close_tab": {
+    "message": "Close tab"
+  },
+  "panel_go_to_tab": {
+    "message": "Go to tab"
+  },
+  "panel_rename_first_of": {
+    "message": "Rename first of $IDS$",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_rename_tab": {
+    "message": "Rename tab"
+  },
+  "panel_new_tab_name": {
+    "message": "New tab name"
+  },
+  "panel_rename": {
+    "message": "Rename"
+  },
+  "panel_restore_original_name": {
+    "message": "Restore original name"
+  },
+  "panel_reload_tabs_one": {
+    "message": "Reload $COUNT$ tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_reload_tabs_other": {
+    "message": "Reload $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_one": {
+    "message": "Sleep $COUNT$ tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_other": {
+    "message": "Sleep $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_unpin": {
+    "message": "Unpin"
+  },
+  "panel_pin": {
+    "message": "Pin"
+  },
+  "panel_remove_from_groups": {
+    "message": "Remove from groups"
+  },
+  "panel_remove_from_group": {
+    "message": "Remove from group"
+  },
+  "panel_put_tabs_in_a_new_group_one": {
+    "message": "Put $COUNT$ tab in a new group",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_tabs_in_a_new_group_other": {
+    "message": "Put $COUNT$ tabs in a new group",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_in_a_new_group": {
+    "message": "Put in a new group"
+  },
+  "panel_move_to": {
+    "message": "Move to"
+  },
+  "panel_delete_tabs_one": {
+    "message": "Delete $COUNT$ tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tabs_other": {
+    "message": "Delete $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tab": {
+    "message": "Delete tab"
+  },
+  "panel_save_everything_to_bookmarks": {
+    "message": "Save everything to bookmarks"
+  },
+  "panel_export_session_to_file": {
+    "message": "Export session to file"
+  },
+  "panel_import_from_file": {
+    "message": "From a file. What was closed goes to Recently closed."
+  },
+  "panel_show_tips": {
+    "message": "Show tips"
+  },
+  "panel_whats_new": {
+    "message": "What's new"
+  },
+  "panel_report_a_bug": {
+    "message": "Report a bug"
+  },
+  "panel_rate_tabaton": {
+    "message": "Rate Tabaton"
+  },
+  "panel_content": {
+    "message": "Content"
+  },
+  "panel_3_chars": {
+    "message": "3+ chars"
+  },
+  "panel_hits_one": {
+    "message": "$COUNT$ hit",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_hits_other": {
+    "message": "$COUNT$ hits",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows": {
+    "message": "Windows $WINDOWS$",
+    "placeholders": {
+      "windows": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_2": {
+    "message": "Groups $LIVEN$",
+    "placeholders": {
+      "liven": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_tabs": {
+    "message": "Tabs $TABSN$",
+    "placeholders": {
+      "tabsn": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_to_unload_here_chrome_keeps": {
+    "message": "Nothing to unload here: Chrome keeps the active tab in memory."
+  },
+  "panel_name_for_the_new_group": {
+    "message": "Name for the new group"
+  },
+  "panel_name_it": {
+    "message": "Name it"
+  },
+  "panel_no_name": {
+    "message": "no name"
+  },
+  "panel_close_with_tabs_you_can_bring_one": {
+    "message": "Close $WINDOWNAME$ with $COUNT$ tab?\n\nYou can bring it back from Closed windows.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_with_tabs_you_can_bring_other": {
+    "message": "Close $WINDOWNAME$ with $COUNT$ tabs?\n\nYou can bring it back from Closed windows.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_group_is_brand_new_try": {
+    "message": "That group is brand new, try again in a second."
+  },
+  "panel_moved_tabs_into_one": {
+    "message": "Moved $COUNT$ tab into $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_other": {
+    "message": "Moved $COUNT$ tabs into $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_one": {
+    "message": "Move all $COUNT$ tab from $WINDOWNAME$ into $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_other": {
+    "message": "Move all $COUNT$ tabs from $WINDOWNAME$ into $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_merge": {
+    "message": "Merge"
+  },
+  "panel_move_as_new_group": {
+    "message": "Move as new group"
+  },
+  "panel_move_all_tabs_from_into_the_one": {
+    "message": "Move all $COUNT$ tab from $WINDOWNAME$ into the group $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "extra": {
+        "content": "$4"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_other": {
+    "message": "Move all $COUNT$ tabs from $WINDOWNAME$ into the group $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "extra": {
+        "content": "$4"
+      }
+    }
+  },
+  "panel_move": {
+    "message": "Move"
+  },
+  "panel_moved_tabs_into_2_one": {
+    "message": "Moved $COUNT$ tab into $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_2_other": {
+    "message": "Moved $COUNT$ tabs into $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_one": {
+    "message": "Move all $COUNT$ tab from $WINDOWNAME$ into the group $GNAME$, at this spot?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "extra": {
+        "content": "$4"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_other": {
+    "message": "Move all $COUNT$ tabs from $WINDOWNAME$ into the group $GNAME$, at this spot?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "extra": {
+        "content": "$4"
+      }
+    }
+  },
+  "panel_that_group_is_gone": {
+    "message": "That group is gone."
+  },
+  "panel_no_closed_tabs_in_the_list": {
+    "message": "No closed tabs in the list."
+  },
+  "panel_remove_all_closed_tabs_from_the_one": {
+    "message": "Remove all $COUNT$ closed tab from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_tabs_from_the_other": {
+    "message": "Remove all $COUNT$ closed tabs from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove": {
+    "message": "Remove"
+  },
+  "panel_no_closed_windows_in_the_list": {
+    "message": "No closed windows in the list."
+  },
+  "panel_remove_all_closed_windows_from_the_one": {
+    "message": "Remove all $COUNT$ closed window from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_windows_from_the_other": {
+    "message": "Remove all $COUNT$ closed windows from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_focus_this_window": {
+    "message": "Focus this window"
+  },
+  "panel_new_tab_here": {
+    "message": "New tab here"
+  },
+  "panel_sleep_this_window": {
+    "message": "Sleep this window"
+  },
+  "panel_duplicate_window": {
+    "message": "Duplicate window"
+  },
+  "panel_open_a_copy_of_this_window_one": {
+    "message": "Open a copy of this window with $COUNT$ tab?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_window_other": {
+    "message": "Open a copy of this window with $COUNT$ tabs?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_duplicate": {
+    "message": "Duplicate"
+  },
+  "panel_rename_window": {
+    "message": "Rename window"
+  },
+  "panel_window_name_shown_in_this_panel": {
+    "message": "Window name\n\nShown in this panel only; it resets when Chrome restarts."
+  },
+  "panel_save_every_group_here_to_bookmarks": {
+    "message": "Save every group here to bookmarks"
+  },
+  "panel_no_groups_in_this_window": {
+    "message": "No groups in this window."
+  },
+  "panel_export_window_to_file": {
+    "message": "Export window to file"
+  },
+  "panel_go_to_group": {
+    "message": "Go to group"
+  },
+  "panel_sleep_this_group": {
+    "message": "Sleep this group"
+  },
+  "panel_nest_into": {
+    "message": "Nest into"
+  },
+  "panel_move_out_of_parent_group": {
+    "message": "Move out of parent group"
+  },
+  "panel_save_to_bookmarks": {
+    "message": "Save to bookmarks"
+  },
+  "panel_export_group_to_file": {
+    "message": "Export group to file"
+  },
+  "panel_ungroup": {
+    "message": "Ungroup"
+  },
+  "panel_close_group": {
+    "message": "Close group"
+  },
+  "panel_delete_group": {
+    "message": "Delete group"
+  },
+  "panel_open_a_copy_in_this_window": {
+    "message": "Open a copy in this window"
+  },
+  "panel_open_a_copy_of_this_group": {
+    "message": "Open a copy of this group?\n\nIf Chrome still has this group saved, a second copy will appear there. Only do this if the group is gone from Chrome."
+  },
+  "panel_open_a_copy": {
+    "message": "Open a copy"
+  },
+  "panel_saved_to_other_bookmarks": {
+    "message": "Saved to Other bookmarks > $BMROOT$.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_save_everything_to_bookmarks_the_folder": {
+    "message": "Save everything to bookmarks?\n\nThe folder \"$BMROOT$\" in Other bookmarks will be replaced.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_save": {
+    "message": "Save"
+  },
+  "panel_everything_saved_to_other_bookmarks": {
+    "message": "Everything saved to Other bookmarks > $BMROOT$.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_no_matching_closed_groups": {
+    "message": "No matching closed groups."
+  },
+  "panel_remove_closed_groups_not_seen_for_one": {
+    "message": "Remove $COUNT$ closed group not seen for over $OLDERTHANDAYS$ days?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_closed_groups_not_seen_for_other": {
+    "message": "Remove $COUNT$ closed groups not seen for over $OLDERTHANDAYS$ days?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_one": {
+    "message": "Remove all $COUNT$ closed group from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_other": {
+    "message": "Remove all $COUNT$ closed groups from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_one": {
+    "message": "and Recently closed: $COUNT$ window, $CLOSEDTABS$ tabs, $SESSIONS$ sessions.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "closedtabs": {
+        "content": "$2"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_other": {
+    "message": "and Recently closed: $COUNT$ windows, $CLOSEDTABS$ tabs, $SESSIONS$ sessions.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "closedtabs": {
+        "content": "$2"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_that_window_is_gone": {
+    "message": "That window is gone."
+  },
+  "panel_exported_tabs_groups_one": {
+    "message": "Exported $WINDOWNAME$: $COUNT$ tab, $UIDS$ groups.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "uids": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_exported_tabs_groups_other": {
+    "message": "Exported $WINDOWNAME$: $COUNT$ tabs, $UIDS$ groups.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "uids": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_that_file_is_not_an_export": {
+    "message": "That file is not an export from this extension."
+  },
+  "panel_open_them_as_they_were": {
+    "message": "Open them as they were"
+  },
+  "panel_every_window_opens_as_a_window": {
+    "message": "Every window opens as a window, with its groups"
+  },
+  "panel_open_in_one_window": {
+    "message": "Open in one window"
+  },
+  "panel_one_new_window_each_window_becomes": {
+    "message": "One new window: each window becomes a group, its groups nested in it"
+  },
+  "panel_only_add_to_recently_closed": {
+    "message": "Only add to Recently closed"
+  },
+  "panel_nothing_opens_the_windows_wait_under": {
+    "message": "Nothing opens; the windows wait under Recently closed"
+  },
+  "panel_windows_opened_as_groups_in_one_one": {
+    "message": "$COUNT$ window opened as groups in one window",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_as_groups_in_one_other": {
+    "message": "$COUNT$ windows opened as groups in one window",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_one": {
+    "message": "$COUNT$ window to Recently closed",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_other": {
+    "message": "$COUNT$ windows to Recently closed",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_one": {
+    "message": "$COUNT$ group",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_other": {
+    "message": "$COUNT$ groups",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_one": {
+    "message": "$COUNT$ closed tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_other": {
+    "message": "$COUNT$ closed tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_one": {
+    "message": "$COUNT$ session",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_other": {
+    "message": "$COUNT$ sessions",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_new_in_that_file_everything": {
+    "message": "Nothing new in that file: everything in it is already here."
+  },
+  "panel_group_name": {
+    "message": "Group name"
+  },
+  "panel_everywhere": {
+    "message": "Everywhere"
+  },
+  "panel_this_window": {
+    "message": "This window"
+  },
+  "panel_closed_only": {
+    "message": "Closed only"
+  },
+  "panel_closed_tabs_keep_no_page_text": {
+    "message": "Closed tabs keep no page text: Content searches open pages only"
+  },
+  "panel_also_search_the_text_inside_open": {
+    "message": "Also search the text inside open pages"
+  },
+  "panel_clear_search_history": {
+    "message": "Clear search history"
+  },
+  "panel_recent_searches": {
+    "message": "Recent searches"
+  },
+  "panel_no_tabs_selected": {
+    "message": "No tabs selected."
+  },
+  "panel_close_tabs": {
+    "message": "Close tabs"
+  },
+  "panel_pinned_tabs_live_in_their_own": {
+    "message": "Pinned tabs live in their own row and cannot be placed here."
+  },
+  "panel_pinned_tabs_live_in_their_own_2": {
+    "message": "Pinned tabs live in their own row, they cannot be mixed with the rest."
+  },
+  "panel_only_open_groups_can_be_moved": {
+    "message": "Only open groups can be moved between windows."
+  },
+  "panel_only_open_groups_can_be_placed": {
+    "message": "Only open groups can be placed between tabs."
+  },
+  "panel_pinned_tabs_live_in_their_own_3": {
+    "message": "Pinned tabs live in their own row; a group cannot go there."
+  },
+  "panel_an_open_group_can_only_go": {
+    "message": "An open group can only go inside an open group, and a closed one inside a closed one."
+  },
+  "panel_closed_groups_keep_the_order_chrome": {
+    "message": "Closed groups keep the order Chrome gives them."
+  },
+  "panel_cancel": {
+    "message": "Cancel"
+  },
+  "panel_ok": {
+    "message": "OK"
+  },
+  "panel_that_session_is_no_longer_in": {
+    "message": "That session is no longer in the list."
+  },
+  "panel_picked_tabs_one": {
+    "message": "$COUNT$ tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_picked_tabs_other": {
+    "message": "$COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_unloaded_count": {
+    "message": "Unloaded from memory: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_one": {
+    "message": "Its $COUNT$ group merges into this one.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_other": {
+    "message": "Its $COUNT$ groups merge into this one.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_one": {
+    "message": "Its $COUNT$ group goes right after this one, nested inside it.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_other": {
+    "message": "Its $COUNT$ groups go right after this one, nested inside it.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_deleted_in_chrome": {
+    "message": "Nothing is deleted in Chrome."
+  },
+  "panel_removed_from_list_count": {
+    "message": "Removed from the list: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group": {
+    "message": "Exported $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group_nested_one": {
+    "message": "Exported $NAME$ with $COUNT$ nested group.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_group_nested_other": {
+    "message": "Exported $NAME$ with $COUNT$ nested groups.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_import_windows_one": {
+    "message": "Import $COUNT$ window",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_windows_other": {
+    "message": "Import $COUNT$ windows",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_from_session": {
+    "message": "From a saved session. What was closed goes to Recently closed."
+  },
+  "panel_window_n": {
+    "message": "Window $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_one": {
+    "message": "$COUNT$ window opened",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_other": {
+    "message": "$COUNT$ windows opened",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_imported_list": {
+    "message": "Imported: $LIST$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_win_n": {
+    "message": "Win $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_one": {
+    "message": "Close $COUNT$ selected tab?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_other": {
+    "message": "Close $COUNT$ selected tabs?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_group_ask_one": {
+    "message": "Close $NAME$ ($COUNT$ tab)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_group_ask_other": {
+    "message": "Close $NAME$ ($COUNT$ tabs)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_delete_group_ask": {
+    "message": "Close $NAME$ and drop it from this panel?\n\nIf Chrome has the group saved, delete it there too — the panel cannot do that.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_quoted_name": {
+    "message": "\"$NAME$\"",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_no_name_paren": {
+    "message": "(no name)"
+  },
+  "panel_now_inside": {
+    "message": "$CHILD$ is now inside $PARENT$.",
+    "placeholders": {
+      "child": {
+        "content": "$1"
+      },
+      "parent": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_merge_into": {
+    "message": "Merge into $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_merge_into_group": {
+    "message": "Merge into group $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_last_seen_open": {
+    "message": "Last seen open $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_found_closed": {
+    "message": "closed"
+  },
+  "panel_found_inside": {
+    "message": "$WHERE$, inside $PATH$",
+    "placeholders": {
+      "where": {
+        "content": "$1"
+      },
+      "path": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_bug_body": {
+    "message": "What happened:\n\n\nWhat I expected:\n\n\n---\nTabaton $VERSION$, Chrome $CHROME$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      },
+      "chrome": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_bug_subject": {
+    "message": "Tabaton: bug report"
+  },
+  "panel_unknown": {
+    "message": "unknown"
+  },
+  "panel_search": {
+    "message": "Search"
+  },
+  "panel_what_to_show_everywhere_this_window": {
+    "message": "What to show: everywhere, this window, or only what was closed"
+  },
+  "panel_what_to_show": {
+    "message": "What to show"
+  },
+  "undo_nothing_to_undo": {
+    "message": "Nothing to undo"
+  },
+  "undo_redo": {
+    "message": "Redo"
+  },
+  "undo_nothing_to_redo": {
+    "message": "Nothing to redo"
+  },
+  "panel_expand_all": {
+    "message": "Expand all"
+  },
+  "panel_collapse_all": {
+    "message": "Collapse all"
+  },
+  "panel_smaller": {
+    "message": "Smaller"
+  },
+  "panel_larger": {
+    "message": "Larger"
+  },
+  "zoom_zoom_of_each_tab": {
+    "message": "Zoom of each tab"
+  },
+  "zoom_zoom_of_each_tab_change_one_2": {
+    "message": "Zoom of each tab: change one tab, not the whole site"
+  },
+  "bookmarks_bookmarks": {
+    "message": "Bookmarks"
+  },
+  "bookmarks_bookmarks_chromes_own_to_open_from": {
+    "message": "Bookmarks: Chrome's own, to open from here"
+  },
+  "sound_sound_view": {
+    "message": "Sound view"
+  },
+  "sound_sound_tabs_that_play_or_hold": {
+    "message": "Sound: tabs that play, or hold paused audio or video"
+  },
+  "panel_more_actions": {
+    "message": "More actions"
+  },
+  "routing_every_tab_back_to_normal": {
+    "message": "Every tab back to normal"
+  },
+  "routing_bypass_all_every_tab_straight_to_2": {
+    "message": "Bypass all: every tab straight to the system"
+  },
+  "sound_pause_everything_that_plays": {
+    "message": "Pause everything that plays"
+  },
+  "soundplus_remove_every_ducker_2": {
+    "message": "Remove every ducker"
+  },
+  "soundplus_take_every_s_off": {
+    "message": "Take every S off"
+  },
+  "memory_show_the_load": {
+    "message": "Show the load"
+  },
+  "memory_show_the_load_cpu_of_the": {
+    "message": "Show the load: CPU of the computer and of the tabs, every 5 s"
+  },
+  "sound_hide_this_message": {
+    "message": "Hide this message"
+  },
+  "panel_clear_selection": {
+    "message": "Clear selection"
+  },
+  "panel_close_tips": {
+    "message": "Close tips"
+  },
+  "panel_tips": {
+    "message": "Tips"
+  },
+  "panel_order_and_moving": {
+    "message": "Order and moving"
+  },
+  "panel_windows_groups_and_tabs_follow_the": {
+    "message": "Windows, groups and tabs follow the same order as Chrome."
+  },
+  "panel_drag_a_group_onto_the_top": {
+    "message": "Drag a group onto the top or bottom of another group to move it there."
+  },
+  "panel_drag_a_group_into_an_open": {
+    "message": "Drag a group into an open group to nest it anywhere among that group's tabs: the line shows where it lands, and it stays there (also after a restart, in exported files and backups). On the middle of a group header it goes to the top of that group. The top or bottom edge of a nested group puts it right before or after that one. Drop it on the gap under a group, or on a window header, to take it out again."
+  },
+  "panel_drag_tabs_onto_the_middle_of": {
+    "message": "Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window."
+  },
+  "panel_drag_a_whole_window_by_its": {
+    "message": "Drag a whole window by its header: onto another window's header or between rows, and choose Merge (its tabs and groups as they are) or Move as new group (its tabs in one group named after the window, its groups nested inside). Onto a group's header everything merges into that group; dropped inside a group, its own groups land nested in that group."
+  },
+  "panel_cmd_or_ctrl_and_click_selects": {
+    "message": "Cmd or Ctrl and click selects several tabs, Shift and click selects a range."
+  },
+  "split_two_tabs_chrome_shows_side_by": {
+    "message": "Two tabs Chrome shows side by side (split view) are one row, split in half. Point at a half: the other one shrinks to its icon, and this one shows its name and buttons. Drag the row to move the pair; drag ✋, the first of a half's buttons, to pull that tab out, anywhere, also right above or below the pair. ⇄ in the middle swaps the halves."
+  },
+  "split_from_chrome_155_drop_a_tab": {
+    "message": "From Chrome 155: drop a tab on the middle of a half to put it in that half's place (the tab that was there goes right under the pair), or hold a tab over another one until the row splits, then drop it to make a pair."
+  },
+  "panel_menus_and_buttons": {
+    "message": "Menus and buttons"
+  },
+  "panel_right_click_any_window_group_or": {
+    "message": "Right click any window, group or tab for its menu. The group menu starts with its name and colour. While a menu is open, a click anywhere else only closes it."
+  },
+  "panel_export_session_to_file_menu_saves": {
+    "message": "Export session to file (⋯ menu) saves all open windows and groups, and everything under Recently closed. A window's or a group's own menu exports just that one."
+  },
+  "panel_import_from_file_opens_what_the": {
+    "message": "Import from file opens what the file holds: a group or a window opens in a new window. A file with several windows asks first: open them as they were, all in one window (each window becomes a group, its groups nested in it), or only add them to Recently closed. What was closed goes back to Recently closed."
+  },
+  "panel_hover_a_row_to_see_its": {
+    "message": "Hover a row to see its buttons: sleep, duplicate, reload, close."
+  },
+  "panel_the_moon_puts_tabs_to_sleep": {
+    "message": "The moon puts tabs to sleep, so they stop using memory until opened."
+  },
+  "undo_tip_undo": {
+    "message": "↶ and ↷ take back the last thing done to tabs, groups and windows (moving, closing, restoring, removing from Recently closed) and do it again, up to 20 steps. A short note right of the arrows says what changed."
+  },
+  "panel_recently_closed": {
+    "message": "Recently closed"
+  },
+  "panel_under_the_line_recently_closed_holds": {
+    "message": "Under the line, Recently closed holds the windows, groups and tabs you closed. Windows Chrome reopens by itself are recognised and do not show up a second time."
+  },
+  "backup_sessions_the_windows_that_were_open": {
+    "message": "Sessions: the windows that were open when Chrome last closed. A session's windows fold open like any window, with their groups; ↺ brings one back. Right-click a window to open it as a group or as a new window, or a session to restore it as one window with groups."
+  },
+  "closedview_settings_closed_lists_separate_shows_fou": {
+    "message": "Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs."
+  },
+  "panel_tabs_keeps_tabs_you_closed_one": {
+    "message": "Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead."
+  },
+  "closedselect_cmd_or_ctrl_and_click_picks": {
+    "message": "Cmd or Ctrl and click picks several closed tabs, Shift and click a run. The bar at the bottom opens them together in a new group, or deletes them from the list (Undo brings them back). Closed windows, groups and sessions are picked the same way, by their headers: the bar restores them or deletes them from the list. Esc lets go."
+  },
+  "panel_closed_groups_are_read_only_open": {
+    "message": "Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list."
+  },
+  "panel_a_closed_window_can_be_restored": {
+    "message": "A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab."
+  },
+  "memory_memory_and_cpu": {
+    "message": "Memory and CPU"
+  },
+  "memory_counters_read_tabs_groups_memory_16t": {
+    "message": "Counters read tabs, groups, memory: 16t/2g/0.3G. G is memory in gigabytes: 0.1G is about 100 MB, refreshed every 30 seconds. Settings, in the ⋯ menu, choose which counters to show."
+  },
+  "memory_the_line_at_the_very_bottom": {
+    "message": "The line at the very bottom counts windows, groups and tabs, then the computer's memory in use of all it has, and the tabs' share of it. The speedometer at its end adds the load: CPU of the computer and of the tabs, read every 5 seconds."
+  },
+  "memory_a_tabs_memory_counts_its_scripts": {
+    "message": "A tab's memory counts its scripts, pictures, video and the page itself. Tabs you have not looked at for a while are checked every few minutes, sleeping tabs not at all, so 100 tabs cost the computer next to nothing."
+  },
+  "memory_with_the_memory_alert_on_a": {
+    "message": "With the memory alert on, a tab over the limit pulses red, and so do its group and window, so the heavy tab is easy to track down."
+  },
+  "panel_sound": {
+    "message": "Sound (♪)"
+  },
+  "sound_shows_only_tabs_that_play_sound": {
+    "message": "♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal."
+  },
+  "sound_a_thin_line_under_a_tab": {
+    "message": "A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left."
+  },
+  "sound_open_a_tab_its_arrow_for": {
+    "message": "Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it."
+  },
+  "sound_volume_sets_the_players_own_volume": {
+    "message": "Volume sets the player's own volume, so the site's own slider moves with it. Double-click it to put it back to 100%."
+  },
+  "sound_the_four_corners_left_of_play": {
+    "message": "The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Top right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back. Press again, or Esc in that tab, to go back; a reload of the page also puts it back."
+  },
+  "sound_a_tab_whose_video_fills_it": {
+    "message": "A tab whose video fills it shows the four corners at the end of its row in the tab list too; a press there puts the video back."
+  },
+  "sound_the_play_pause_on_the_second": {
+    "message": "The play/pause on the second row pauses everything that plays and, pressed again, plays the same tabs again."
+  },
+  "soundplus_under_a_tabs_line_its_players": {
+    "message": "Under a tab's line its player's buttons and Volume are always there, without opening it; Settings › Sound menu › Always show picks which (Ducker too). Show time always keeps the time in sight."
+  },
+  "soundplus_ducker_while_that_tab_plays_the": {
+    "message": "Ducker: while that tab plays, the others get quieter, down to \"Dim others to\" (9 barely, 0 silent)."
+  },
+  "soundplus_s_next_to_play_is_solo": {
+    "message": "S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again."
+  },
+  "soundplus_on_the_second_row_the_crossed": {
+    "message": "On the second row the crossed duck removes all duckers, the crossed S takes every S off."
+  },
+  "routing_bypass_on_by_default_sends_a": {
+    "message": "Bypass, on by default, sends a tab's sound straight to your system with no delay; Volume then works through the player. Untick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt (Option)+Shift+S, or right-click the page)."
+  },
+  "routing_on_the_second_row_default_puts": {
+    "message": "On the second row Default puts every tab back to normal, Bypass sends them all straight to the system. Double-click Balance or Device to reset it."
+  },
+  "backup_backup": {
+    "message": "Backup"
+  },
+  "backup_settings_automatic_backup_saves_the_same": {
+    "message": "Settings › Automatic backup saves the same file as \"Export session to file\" into a folder in Downloads every few minutes, only when something changed, and keeps fewer files for older days."
+  },
+  "panel_look": {
+    "message": "Look"
+  },
+  "settings_settings_open_in_a_window_glued": {
+    "message": "Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge."
+  },
+  "settings_styles_default_tabatons_own_colours_dark": {
+    "message": "Styles: Default (Tabaton's own colours; dark when your system is dark), Follow Chrome (Chrome's soft look, light or dark with the system), Dark (always dark, for when only Chrome itself is set to Dark) and Color (Chrome's look tinted by the colour in the box). The arrows next to the heading step back and forward through your last 20 changes."
+  },
+  "settings_below_the_styles_five_slots_the": {
+    "message": "Below the styles, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue."
+  },
+  "settings_styles_active_tab_the_open_tab": {
+    "message": "Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse (Text sends a wave along its name, letter by letter, like a magnifier)."
+  },
+  "styles_styles_text_font_size_line_height": {
+    "message": "Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them)."
+  },
+  "bookmarks_b_next_to_the_text_size": {
+    "message": "B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks). A click opens one in this window; search looks through them. The Tabaton T in its place takes you back."
+  },
+  "bookmarks_bookmarks_and_folders_can_be_dragged": {
+    "message": "Bookmarks and folders can be dragged: between rows to move them there, onto the middle of a folder to put them inside. Hold over a folded folder and it opens. Cmd or Ctrl and click picks several bookmarks, Shift and click a range; they move, open or go together. The trash can on a row deletes it, with Undo for a few seconds."
+  },
+  "panel_search_and_size": {
+    "message": "Search and size"
+  },
+  "panel_the_content_button_also_searches_the": {
+    "message": "The Content button also searches the text inside open pages. While you search, the blue tag under it picks where: Everywhere, This window or Closed only (it stays in sight while it is not Everywhere)."
+  },
+  "reload_auto_reload_a_tabs_menu_reloads": {
+    "message": "Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed. Hover the green sign on the tab for the time left; its × stops it."
+  },
+  "panel_while_dragging_hold_over_a_folded": {
+    "message": "While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside. Let go where nothing changes, and the row glides back to its place."
+  },
+  "panel_click_the_empty_search_field_for": {
+    "message": "Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it."
+  },
+  "panel_in_the_results_the_matching_part": {
+    "message": "In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame."
+  },
+  "zoom_the_magnifier_shows_each_tabs_own": {
+    "message": "The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back; the magnifier again hides the numbers, and the zooms stay."
+  },
+  "panel_a_and_a_or_cmd_with": {
+    "message": "A− and A+, or Cmd with + and −, change the text size of this panel."
+  },
+  "panel_close_whats_new": {
+    "message": "Close what's new"
+  },
+  "panel_whats_new_in_1_2_1": {
+    "message": "What's new in 1.2.1"
+  },
+  "backup_automatic_backup_settings_automatic_back": {
+    "message": "Automatic backup: Settings › Automatic backup saves your windows, groups and tabs to a file in a folder in Downloads every few minutes, only when something changed. Older days keep fewer files; Back up now saves one at once."
+  },
+  "backup_sessions_under_recently_closed_the_windo": {
+    "message": "Sessions: under Recently closed, the windows of your last session that did not come back, to restore in one go."
+  },
+  "reload_more_reloads_in_a_tabs_menu": {
+    "message": "More reloads in a tab's menu: Reload (ignore cache), Hard reload (clear site data) and Auto-reload, every so often, also with the panel closed."
+  },
+  "memory_memory_how_much_each_tab_group": {
+    "message": "Memory: how much each tab, group and window uses, and an alert that makes a heavy tab pulse red (Settings). The speedometer at the bottom shows the computer's memory and CPU, and the tabs' share."
+  },
+  "panel_whats_new_in_1": {
+    "message": "What's new in 1.2"
+  },
+  "settings_make_it_yours_a_settings_window": {
+    "message": "Make it yours: a Settings window with colors for the header, frame, buttons, groups and background, each with its own opacity."
+  },
+  "settings_four_looks_in_one_click_default": {
+    "message": "Four looks in one click (Default, Follow Chrome, Dark and your own Color) and back / forward arrows to undo any change."
+  },
+  "layouts_three_layouts_classic_compact_and_edge": {
+    "message": "Three layouts: Classic, Compact and Edge to edge."
+  },
+  "styles_text_size_line_height_and_letter": {
+    "message": "Text size, line height and letter width, saved in five style slots."
+  },
+  "split_split_view_two_tabs_side_by": {
+    "message": "Split view: two tabs side by side show as one row; swap the halves or pull a tab out. Making and parting pairs from the panel needs Chrome 155 or newer."
+  },
+  "closedview_recently_closed_as_a_list_or": {
+    "message": "Recently closed as a list or as tabs."
+  },
+  "closedselect_pick_several_closed_tabs_at_once": {
+    "message": "Pick several closed tabs at once and reopen them as a new group; closed windows, groups and sessions too, to restore or delete together."
+  },
+  "panel_smoother": {
+    "message": "Smoother"
+  },
+  "panel_questions_such_as_close_this_window": {
+    "message": "Questions such as \"Close this window?\" now appear inside the panel, in its own look. Enter answers yes, Esc no."
+  },
+  "panel_a_tab_that_has_just_opened": {
+    "message": "A tab that has just opened slides into the list. New in the ⋯ menu: What's new, Report a bug and Rate Tabaton."
+  },
+  "panel_held_over_a_folded_window_or": {
+    "message": "Held over a folded window or group, a drag opens it sooner. A group dropped into an open group can go anywhere among its tabs: the line shows the spot, and the group stays there."
+  },
+  "panel_let_go_where_nothing_changes_a": {
+    "message": "Let go where nothing changes, a dragged row glides back to its place."
+  },
+  "panel_the_panel_does_less_work_on": {
+    "message": "The panel does less work on every change in Chrome, so it stays light with many tabs open."
+  },
+  "sound_full_tab": {
+    "message": "Full tab"
+  },
+  "sound_play_pause_and_the_speed_sit": {
+    "message": "Play / pause and the speed sit right on the video, next to the button that puts it back."
+  },
+  "panel_earlier": {
+    "message": "Earlier"
+  },
+  "panel_what_you_drag_lifts_off_the": {
+    "message": "What you drag lifts off the list as a card: a tab, a group or a whole window."
+  },
+  "panel_a_group_can_be_dropped_between": {
+    "message": "A group can be dropped between loose tabs, in its own window or another one."
+  },
+  "panel_larger_text_by_default_a_and": {
+    "message": "Larger text by default; A− and A+ change it."
+  },
+  "routing_default": {
+    "message": "Default"
+  },
+  "routing_bypass": {
+    "message": "Bypass"
+  },
+  "closed_windows": {
+    "message": "Windows"
+  },
+  "closed_clear_closed_windows_list": {
+    "message": "Clear closed windows list"
+  },
+  "closed_groups": {
+    "message": "Groups"
+  },
+  "closed_clear_closed_groups_list": {
+    "message": "Clear closed groups list"
+  },
+  "closed_remove_closed_groups_older_than_30": {
+    "message": "Remove closed groups older than 30 days"
+  },
+  "closed_tabs": {
+    "message": "Tabs"
+  },
+  "closed_clear_closed_tabs_list": {
+    "message": "Clear closed tabs list"
+  },
+  "closed_clear_all_closed_lists": {
+    "message": "Clear all closed lists"
+  },
+  "closed_the_closed_lists_are_empty": {
+    "message": "The closed lists are empty."
+  },
+  "closed_clear": {
+    "message": "Clear"
+  },
+  "closed_the_closed_lists_are_cleared": {
+    "message": "The closed lists are cleared."
+  },
+  "closed_recently_closed": {
+    "message": "Recently closed"
+  },
+  "closed_restore_this_window": {
+    "message": "Restore this window"
+  },
+  "closed_remove_from_this_list": {
+    "message": "Remove from this list"
+  },
+  "closed_open_window_as_a_group": {
+    "message": "Open window as a group"
+  },
+  "closed_was_pinned": {
+    "message": "Was pinned"
+  },
+  "closed_open_again": {
+    "message": "Open again"
+  },
+  "closed_copy_link": {
+    "message": "Copy link"
+  },
+  "closed_last_seen_open": {
+    "message": "Last seen open $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_was_in_group": {
+    "message": "Was in group $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_closed_at": {
+    "message": "Closed $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_clear_all_ask": {
+    "message": "Clear all closed lists?\n\n$WHAT$ will be removed from these lists. Nothing is deleted in Chrome.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_count_of": {
+    "message": "$COUNT$ $KIND$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "kind": {
+        "content": "$2"
+      }
+    }
+  },
+  "undo_move_window_again": {
+    "message": "Move window again"
+  },
+  "undo_move_group_back": {
+    "message": "Move group back"
+  },
+  "undo_move_group_again": {
+    "message": "Move group again"
+  },
+  "undo_cant_undo_the_tabs_have_changed": {
+    "message": "Can't undo: the tabs have changed."
+  },
+  "undo_close_window_again": {
+    "message": "Close window again"
+  },
+  "undo_close_group_again": {
+    "message": "Close group again"
+  },
+  "undo_restore_window": {
+    "message": "Restore window"
+  },
+  "undo_restore_to_recently_closed": {
+    "message": "Restore to Recently closed ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_remove_again": {
+    "message": "Remove again ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_window_back_one": {
+    "message": "Move window back (1 tab)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_window_back_other": {
+    "message": "Move window back ($COUNT$ tabs)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_one": {
+    "message": "Move tab back",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_other": {
+    "message": "Move tabs back ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_one": {
+    "message": "Move tab again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_other": {
+    "message": "Move tabs again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_window_one": {
+    "message": "Reopen window (1 tab)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_window_other": {
+    "message": "Reopen window ($COUNT$ tabs)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_one": {
+    "message": "Restore group (1 tab)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_other": {
+    "message": "Restore group ($COUNT$ tabs)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_one": {
+    "message": "Reopen tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_other": {
+    "message": "Reopen tabs ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_one": {
+    "message": "Close tab again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_other": {
+    "message": "Close tabs again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_window_again_n_one": {
+    "message": "Close window again (1 tab)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_window_again_n_other": {
+    "message": "Close window again ($COUNT$ tabs)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_one": {
+    "message": "Close tab again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_other": {
+    "message": "Close tabs again ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_one": {
+    "message": "Restore tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_other": {
+    "message": "Restore tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_undo_label": {
+    "message": "Undo: $WHAT$",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_redo_label": {
+    "message": "Redo: $WHAT$",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_open_in_new_group": {
+    "message": "Open in new group"
+  },
+  "closedselect_restore": {
+    "message": "Restore"
+  },
+  "closedselect_open_in_this_window": {
+    "message": "Open in this window"
+  },
+  "closedselect_nothing_picked": {
+    "message": "Nothing picked."
+  },
+  "closedselect_delete_from_list": {
+    "message": "Delete from list"
+  },
+  "closedselect_removed_from_list_tabs_one": {
+    "message": "Removed $COUNT$ closed tab from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_tabs_other": {
+    "message": "Removed $COUNT$ closed tabs from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_one": {
+    "message": "Removed $COUNT$ closed window from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_other": {
+    "message": "Removed $COUNT$ closed windows from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_one": {
+    "message": "Removed $COUNT$ closed group from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_other": {
+    "message": "Removed $COUNT$ closed groups from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_one": {
+    "message": "Removed $COUNT$ session from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_other": {
+    "message": "Removed $COUNT$ sessions from the list.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_one": {
+    "message": "$COUNT$ closed tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_other": {
+    "message": "$COUNT$ closed tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_one": {
+    "message": "$COUNT$ closed window",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_other": {
+    "message": "$COUNT$ closed windows",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_one": {
+    "message": "$COUNT$ closed group",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_other": {
+    "message": "$COUNT$ closed groups",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_one": {
+    "message": "$COUNT$ session",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_other": {
+    "message": "$COUNT$ sessions",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedview_closed_lists_menu": {
+    "message": "Closed lists menu"
+  },
+  "closedview_tab_title": {
+    "message": "Closed $KIND$ ($COUNT$)",
+    "placeholders": {
+      "kind": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "backup_restore_the_windows_that_are_not": {
+    "message": "Restore the windows that are not open"
+  },
+  "backup_restore_every_window_of_this_session": {
+    "message": "Restore every window of this session"
+  },
+  "backup_remove_from_this_list": {
+    "message": "Remove from this list"
+  },
+  "backup_restore_this_session": {
+    "message": "Restore this session"
+  },
+  "backup_restore_as_single_window_with_groups": {
+    "message": "Restore as single window with groups"
+  },
+  "backup_this_window_is_open_again": {
+    "message": "This window is open again"
+  },
+  "backup_open": {
+    "message": " · open"
+  },
+  "backup_restore_this_window": {
+    "message": "Restore this window"
+  },
+  "backup_open_window_as_a_group": {
+    "message": "Open window as a group"
+  },
+  "backup_open_window_as_new_window": {
+    "message": "Open window as new window"
+  },
+  "backup_remove_from_this_session": {
+    "message": "Remove from this session"
+  },
+  "backup_no_sessions_in_the_list": {
+    "message": "No sessions in the list."
+  },
+  "backup_remove_all_sessions_from_the_list_one": {
+    "message": "Remove all $COUNT$ session from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove_all_sessions_from_the_list_other": {
+    "message": "Remove all $COUNT$ sessions from the list?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove": {
+    "message": "Remove"
+  },
+  "backup_sessions": {
+    "message": "Sessions"
+  },
+  "backup_clear_sessions_list": {
+    "message": "Clear sessions list"
+  },
+  "backup_allow_saving_files_first_switch_the": {
+    "message": "Allow saving files first: switch the backup on in Settings."
+  },
+  "backup_no_backup_saved_yet": {
+    "message": "No backup saved yet."
+  },
+  "backup_session_title": {
+    "message": "Chrome closed $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_one": {
+    "message": "1 of its windows is open again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_other": {
+    "message": "$COUNT$ of its windows are open again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_window_n": {
+    "message": "Window $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace_style_with_the_style_you": {
+    "message": "Replace style $N$ with the style you have now",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_save_the_style_you_have_now": {
+    "message": "Save the style you have now as style $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_apply_style": {
+    "message": "Apply style $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_style_is_empty": {
+    "message": "Style $N$ is empty",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace_style_with_the_style_you_2": {
+    "message": "Replace style $N$ with the style you have now?\n\nA style keeps the colours, the sound view's look, the text size, the line height and the letter width and height.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace": {
+    "message": "Replace"
+  },
+  "settings_saved_as_style": {
+    "message": "Saved as style $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_without_permission_to_save_files_the": {
+    "message": "Without permission to save files the backup stays off."
+  },
+  "settings_enter_a_folder_name_inside_downloads": {
+    "message": "Enter a folder name inside Downloads, for example: Tabaton"
+  },
+  "settings_enter_a_number_from_to": {
+    "message": "$WHAT$: enter a number from $LO$ to $HI$.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      },
+      "lo": {
+        "content": "$2"
+      },
+      "hi": {
+        "content": "$3"
+      }
+    }
+  },
+  "settings_minutes_between_backups": {
+    "message": "Minutes between backups"
+  },
+  "settings_files_kept_today": {
+    "message": "Files kept today"
+  },
+  "settings_days_of_backups": {
+    "message": "Days of backups"
+  },
+  "settings_files_per_earlier_day": {
+    "message": "Files per earlier day"
+  },
+  "settings_without_permission_to_save_files_no": {
+    "message": "Without permission to save files no backup can be made."
+  },
+  "settings_backup_saved": {
+    "message": "Backup saved."
+  },
+  "settings_nothing_saved_yet": {
+    "message": "nothing saved yet"
+  },
+  "settings_on": {
+    "message": "On"
+  },
+  "settings_off": {
+    "message": "Off"
+  },
+  "settings_enter_a_number_of_megabytes_between": {
+    "message": "Enter a number of megabytes between 50 and 16000."
+  },
+  "settings_settings": {
+    "message": "Settings"
+  },
+  "settings_slot_n": {
+    "message": "Slot $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_version": {
+    "message": "Tabaton, version $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_last_saved": {
+    "message": "last saved $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_backup_status_one": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · $COUNT$ file kept",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      },
+      "last": {
+        "content": "$4"
+      }
+    }
+  },
+  "settings_backup_status_other": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · $COUNT$ files kept",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      },
+      "last": {
+        "content": "$4"
+      }
+    }
+  },
+  "settings_close_settings": {
+    "message": "Close settings"
+  },
+  "settings_home_view": {
+    "message": "Home view"
+  },
+  "settings_the_view_the_panel_opens_on": {
+    "message": "The view the panel opens on"
+  },
+  "settings_the_panel_opens_on_the_view": {
+    "message": "The panel opens on the view it was left in, for an hour; after that, on the home view again"
+  },
+  "zoom_zoom": {
+    "message": "Zoom"
+  },
+  "layouts_layout": {
+    "message": "Layout"
+  },
+  "layouts_classic": {
+    "message": "Classic"
+  },
+  "layouts_compact": {
+    "message": "Compact"
+  },
+  "layouts_edge_to_edge": {
+    "message": "Edge to edge"
+  },
+  "closedview_closed_lists": {
+    "message": "Closed lists"
+  },
+  "closedview_separate": {
+    "message": "Separate"
+  },
+  "closedview_tab_view": {
+    "message": "Tab view"
+  },
+  "settings_window_headers": {
+    "message": "Window headers"
+  },
+  "settings_counters": {
+    "message": "Counters"
+  },
+  "memory_when_a_tab_uses_over": {
+    "message": "When a tab uses over"
+  },
+  "memory_mb": {
+    "message": "MB"
+  },
+  "backup_automatic_backup": {
+    "message": "Automatic backup"
+  },
+  "backup_folder_in_downloads": {
+    "message": "Folder in Downloads"
+  },
+  "backup_a_backup_is_saved_only_if": {
+    "message": "A backup is saved only if something changed"
+  },
+  "backup_every": {
+    "message": "Every"
+  },
+  "backup_minutes": {
+    "message": "minutes"
+  },
+  "backup_today_keep_up_to": {
+    "message": "Today keep up to"
+  },
+  "backup_files": {
+    "message": "files"
+  },
+  "backup_keep": {
+    "message": "Keep"
+  },
+  "backup_days": {
+    "message": "days,"
+  },
+  "backup_per_earlier_day": {
+    "message": "per earlier day"
+  },
+  "backup_back_up_now": {
+    "message": "Back up now"
+  },
+  "backup_show_in_folder": {
+    "message": "Show in folder"
+  },
+  "settings_styles": {
+    "message": "Styles"
+  },
+  "settings_undo_the_last_change_of_the": {
+    "message": "Undo the last change of the look"
+  },
+  "settings_back_undo_the_last_change_of": {
+    "message": "Back: undo the last change of the look (up to 20)"
+  },
+  "settings_redo_the_change_you_undid": {
+    "message": "Redo the change you undid"
+  },
+  "settings_forward_put_back_the_change_you": {
+    "message": "Forward: put back the change you undid"
+  },
+  "settings_tabatons_own_colours_dark_when_your": {
+    "message": "Tabaton's own colours; dark when your system is dark"
+  },
+  "settings_chromes_soft_look_light_or_dark": {
+    "message": "Chrome's soft look, light or dark with your system"
+  },
+  "settings_always_dark_for_when_chrome_itself": {
+    "message": "Always dark: for when Chrome itself is set to Dark and your system is not"
+  },
+  "settings_chromes_look_tinted_by_the_colour": {
+    "message": "Chrome's look tinted by the colour in the box"
+  },
+  "settings_color": {
+    "message": "Color"
+  },
+  "settings_the_colour_of_the_color_style": {
+    "message": "The colour of the Color style"
+  },
+  "styles_your_styles": {
+    "message": "Your styles"
+  },
+  "settings_text": {
+    "message": "Text"
+  },
+  "styles_font_size": {
+    "message": "Font size"
+  },
+  "styles_smaller_text": {
+    "message": "Smaller text"
+  },
+  "styles_larger_text": {
+    "message": "Larger text"
+  },
+  "settings_default": {
+    "message": "Default"
+  },
+  "styles_100_is_the_usual_spacing_for": {
+    "message": "100% is the usual spacing for the letter height you have"
+  },
+  "styles_line_height": {
+    "message": "Line height"
+  },
+  "styles_lines_closer_together": {
+    "message": "Lines closer together"
+  },
+  "styles_lines_further_apart": {
+    "message": "Lines further apart"
+  },
+  "styles_narrower_letters_fit_more_of_a": {
+    "message": "Narrower letters fit more of a long name"
+  },
+  "styles_letter_width": {
+    "message": "Letter width"
+  },
+  "styles_narrower_letters": {
+    "message": "Narrower letters"
+  },
+  "styles_wider_letters": {
+    "message": "Wider letters"
+  },
+  "styles_lower_or_taller_letters_the_lines": {
+    "message": "Lower or taller letters; the lines follow them"
+  },
+  "styles_letter_height": {
+    "message": "Letter height"
+  },
+  "styles_lower_letters": {
+    "message": "Lower letters"
+  },
+  "styles_taller_letters": {
+    "message": "Taller letters"
+  },
+  "settings_panel_style": {
+    "message": "Panel style"
+  },
+  "settings_background": {
+    "message": "Background"
+  },
+  "settings_panel_background_opacity": {
+    "message": "Panel background opacity"
+  },
+  "settings_panel_background_colour": {
+    "message": "Panel background colour"
+  },
+  "settings_buttons_background": {
+    "message": "Buttons background"
+  },
+  "settings_background_of_the_buttons_next_to": {
+    "message": "Background of the buttons next to search"
+  },
+  "settings_window_style": {
+    "message": "Window style"
+  },
+  "settings_frame_colour": {
+    "message": "Frame colour"
+  },
+  "settings_window_frame_colour": {
+    "message": "Window frame colour"
+  },
+  "settings_header_background": {
+    "message": "Header background"
+  },
+  "settings_window_header_background": {
+    "message": "Window header background"
+  },
+  "settings_window_background_opacity": {
+    "message": "Window background opacity"
+  },
+  "settings_window_background_colour": {
+    "message": "Window background colour"
+  },
+  "settings_groups": {
+    "message": "Groups"
+  },
+  "settings_group_background_opacity": {
+    "message": "Group background opacity"
+  },
+  "settings_background_under_a_groups_tabs": {
+    "message": "Background under a group's tabs"
+  },
+  "settings_strength": {
+    "message": "Strength"
+  },
+  "settings_active_tab": {
+    "message": "Active tab"
+  },
+  "settings_opacity_of_the_open_tabs_background": {
+    "message": "Opacity of the open tab's background"
+  },
+  "settings_background_under_the_open_tab": {
+    "message": "Background under the open tab"
+  },
+  "settings_colour_of_the_frame_around_the": {
+    "message": "Colour of the frame around the open tab"
+  },
+  "settings_about_half_a_second_every_two": {
+    "message": "About half a second every two seconds"
+  },
+  "settings_add_pulsation": {
+    "message": "Add pulsation"
+  },
+  "sound_sound_menu": {
+    "message": "Sound menu"
+  },
+  "soundplus_music_page_button": {
+    "message": "Music page button"
+  },
+  "soundplus_colour_of_the_sound_button_and": {
+    "message": "Colour of the sound button and the sound view"
+  },
+  "bookmarks_bookmarks_background_opacity": {
+    "message": "Bookmarks background opacity"
+  },
+  "bookmarks_background_of_bookmarks_in_the_bookmarks": {
+    "message": "Background of bookmarks in the bookmarks view"
+  },
+  "settings_follow_chrome": {
+    "message": "Follow Chrome"
+  },
+  "settings_dark": {
+    "message": "Dark"
+  },
+  "settings_tabs": {
+    "message": "Tabs"
+  },
+  "sound_music": {
+    "message": "Music"
+  },
+  "settings_use_last_view": {
+    "message": "Use last view"
+  },
+  "zoom_add_zoom_button": {
+    "message": "Add Zoom button"
+  },
+  "settings_show_what_is_inside": {
+    "message": "Show what is inside"
+  },
+  "settings_how_many": {
+    "message": "How many"
+  },
+  "settings_looks_like": {
+    "message": "Looks like"
+  },
+  "settings_number_of_tabs": {
+    "message": "Number of tabs"
+  },
+  "settings_number_of_groups": {
+    "message": "Number of groups"
+  },
+  "memory_memory": {
+    "message": "Memory"
+  },
+  "memory_alert_about_high_memory": {
+    "message": "Alert about high memory"
+  },
+  "backup_save_session_backup_automatically": {
+    "message": "Save session backup automatically"
+  },
+  "settings_same_as_header": {
+    "message": "Same as header"
+  },
+  "settings_faint_group_colour_under_its_tabs": {
+    "message": "Faint group colour under its tabs"
+  },
+  "settings_frame": {
+    "message": "Frame"
+  },
+  "sound_show_hints_on_hover": {
+    "message": "Show hints on hover"
+  },
+  "soundplus_show_time_always": {
+    "message": "Show time always"
+  },
+  "soundplus_always_show_the_players_buttons_and": {
+    "message": "Always show the player's buttons and speed"
+  },
+  "soundplus_always_show_volume": {
+    "message": "Always show Volume"
+  },
+  "soundplus_always_show_ducker": {
+    "message": "Always show Ducker"
+  },
+  "bookmarks_add_bookmarks_button": {
+    "message": "Add Bookmarks button"
+  },
+  "bookmarks_back_to_all_tabs": {
+    "message": "Back to all tabs"
+  },
+  "bookmarks_no_bookmarks": {
+    "message": "No bookmarks."
+  },
+  "bookmarks_reading_your_bookmarks": {
+    "message": "Reading your bookmarks…"
+  },
+  "bookmarks_new_folder_here": {
+    "message": "New folder here"
+  },
+  "bookmarks_empty": {
+    "message": "Empty"
+  },
+  "bookmarks_delete_folder": {
+    "message": "Delete folder"
+  },
+  "bookmarks_open_all_in_a_new_window": {
+    "message": "Open all in a new window"
+  },
+  "bookmarks_new_folder_inside": {
+    "message": "New folder inside"
+  },
+  "bookmarks_empty_folder": {
+    "message": "Empty folder"
+  },
+  "bookmarks_delete_bookmark": {
+    "message": "Delete bookmark"
+  },
+  "bookmarks_open_here": {
+    "message": "Open $IDS$ here",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_in_a_new_window": {
+    "message": "Open $IDS$ in a new window",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_one": {
+    "message": "Delete $COUNT$ bookmark",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_other": {
+    "message": "Delete $COUNT$ bookmarks",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open": {
+    "message": "Open"
+  },
+  "bookmarks_open_in_the_background": {
+    "message": "Open in the background"
+  },
+  "bookmarks_open_in_a_new_window_2": {
+    "message": "Open in a new window"
+  },
+  "bookmarks_copy_link": {
+    "message": "Copy link"
+  },
+  "bookmarks_delete_they_are_removed_from_chromes": {
+    "message": "Delete $WHAT$?\n\nThey are removed from Chrome's bookmarks.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete": {
+    "message": "Delete"
+  },
+  "bookmarks_bookmark_deleted": {
+    "message": "Bookmark deleted."
+  },
+  "bookmarks_folder_deleted": {
+    "message": "Folder deleted."
+  },
+  "bookmarks_name_of_the_new_folder": {
+    "message": "Name of the new folder"
+  },
+  "bookmarks_new_folder": {
+    "message": "New folder"
+  },
+  "bookmarks_create": {
+    "message": "Create"
+  },
+  "bookmarks_open_bookmarks_one": {
+    "message": "Open $COUNT$ bookmark?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_bookmarks_other": {
+    "message": "Open $COUNT$ bookmarks?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_no_bookmarks_match_the_search": {
+    "message": "No bookmarks match the search."
+  },
+  "bookmarks_open_all_here": {
+    "message": "Open all $COUNT$ here",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_what_folder_one": {
+    "message": "the folder \"$NAME$\" and the $COUNT$ bookmark in it",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_folder_other": {
+    "message": "the folder \"$NAME$\" and the $COUNT$ bookmarks in it",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_one": {
+    "message": "$ITEMS$ items, $COUNT$ bookmark in folders among them",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_other": {
+    "message": "$ITEMS$ items, $COUNT$ bookmarks in folders among them",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_no_name": {
+    "message": "no name"
+  },
+  "bookmarks_found": {
+    "message": "Bookmarks found: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_foot": {
+    "message": "Bookmarks $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_one": {
+    "message": "$COUNT$ bookmark",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_other": {
+    "message": "$COUNT$ bookmarks",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_no_name_paren": {
+    "message": "(no name)"
+  },
+  "sound_sound_settings_of_this_tab_a": {
+    "message": "Sound settings of this tab. A pulsing note means something here differs from the default."
+  },
+  "sound_play_or_pause_the_audio_or": {
+    "message": "Play or pause the audio or video on this page."
+  },
+  "sound_full_tab_the_video_fills_its": {
+    "message": "Full tab: the video fills its own tab, edge to edge, with its player's buttons. Top right on the video: play / pause, the speed, and the way back. Press again, or Esc in the tab, to go back. A reload of the page also puts it back."
+  },
+  "sound_close_this_tab": {
+    "message": "Close this tab."
+  },
+  "sound_volume_of_this_tab_the_players": {
+    "message": "Volume of this tab: the player's own, so its slider moves too. Double-click: back to 100%."
+  },
+  "sound_this_page_plays_sound_without_a": {
+    "message": "This page plays sound without a player the panel can reach."
+  },
+  "sound_time_played_of_the_whole_to": {
+    "message": "Time played of the whole. To move along, click or drag the thin line under the tab's name."
+  },
+  "sound_a_live_stream_it_has_no": {
+    "message": "A live stream: it has no end to move along."
+  },
+  "sound_previous_back_10_seconds_the_time": {
+    "message": "Previous, back 10 seconds, the time played of the whole, forward 10 seconds, next. Greyed out where this player does not allow it."
+  },
+  "sound_playback_speed_of_this_tabs_player": {
+    "message": "Playback speed of this tab's player."
+  },
+  "sound_pause_everything_that_plays_press_again": {
+    "message": "Pause everything that plays; press again and the same tabs play again."
+  },
+  "sound_pause": {
+    "message": "Pause"
+  },
+  "sound_play": {
+    "message": "Play"
+  },
+  "sound_no_video_to_stretch_on_this": {
+    "message": "No video to stretch on this page."
+  },
+  "sound_full_tab_is_on_press_to": {
+    "message": "Full tab is on: press to put the video back"
+  },
+  "sound_put_the_video_back_from_full": {
+    "message": "Put the video back from full tab"
+  },
+  "sound_back_to_all_tabs": {
+    "message": "Back to all tabs"
+  },
+  "sound_looking_for_tabs_with_sound": {
+    "message": "Looking for tabs with sound…"
+  },
+  "sound_no_tabs_with_sound_match_the": {
+    "message": "No tabs with sound match the search."
+  },
+  "sound_no_tabs_with_active_sound": {
+    "message": "No tabs with active sound"
+  },
+  "sound_sound_settings": {
+    "message": "Sound settings"
+  },
+  "sound_back_to_the_normal_player": {
+    "message": "Back to the normal player"
+  },
+  "sound_full_tab_the_video_fills_its_2": {
+    "message": "Full tab: the video fills its tab"
+  },
+  "sound_close_tab": {
+    "message": "Close tab"
+  },
+  "sound_live": {
+    "message": "Live"
+  },
+  "sound_click_or_drag_to_move_along": {
+    "message": "Click or drag to move along"
+  },
+  "sound_this_player_doesnt_let_the_panel": {
+    "message": "This player doesn't let the panel do that."
+  },
+  "sound_previous": {
+    "message": "Previous"
+  },
+  "sound_back_10_seconds": {
+    "message": "Back 10 seconds"
+  },
+  "sound_forward_10_seconds": {
+    "message": "Forward 10 seconds"
+  },
+  "sound_next": {
+    "message": "Next"
+  },
+  "sound_playback_speed": {
+    "message": "Playback speed"
+  },
+  "sound_volume": {
+    "message": "Volume"
+  },
+  "sound_nothing_was_paused_here_press_play": {
+    "message": "Nothing was paused here: press play on the tab you want."
+  },
+  "sound_no_tab_has_a_player_to": {
+    "message": "No tab has a player to start."
+  },
+  "sound_play_again_what_was_paused_here": {
+    "message": "Play again what was paused here"
+  },
+  "sound_tabs_with_sound": {
+    "message": "Tabs with sound $FOUND$",
+    "placeholders": {
+      "found": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_cant_control": {
+    "message": "This player doesn't let the panel control $WHAT$.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_what_where_it_plays": {
+    "message": "where it plays"
+  },
+  "sound_what_next": {
+    "message": "next"
+  },
+  "sound_what_the_speed": {
+    "message": "the speed"
+  },
+  "sound_what_previous_and_next": {
+    "message": "previous and next"
+  },
+  "sound_no_answer": {
+    "message": "The page did not answer"
+  },
+  "soundplus_solo_only_the_tabs_with_s": {
+    "message": "Solo: only the tabs with S on keep playing, every other tab is paused. Take the last S off and they play again."
+  },
+  "soundplus_ducker_while_this_tab_plays_every": {
+    "message": "Ducker: while this tab plays, every other tab gets quieter. Several duckers dim the others but not each other."
+  },
+  "soundplus_how_quiet_the_other_tabs_get": {
+    "message": "How quiet the other tabs get while a ducker plays: 9 barely quieter, 0 silent."
+  },
+  "soundplus_remove_every_ducker": {
+    "message": "Remove every ducker."
+  },
+  "soundplus_take_every_s_off_the_tabs": {
+    "message": "Take every S off: the tabs Solo paused play again."
+  },
+  "soundplus_ducker_other_tabs_get_quieter_while": {
+    "message": "Ducker: other tabs get quieter while this one plays"
+  },
+  "soundplus_s": {
+    "message": "S"
+  },
+  "soundplus_solo": {
+    "message": "Solo"
+  },
+  "soundplus_solo_is_on_take_it_off": {
+    "message": "Solo is on: take it off"
+  },
+  "soundplus_solo_pause_every_other_tab": {
+    "message": "Solo: pause every other tab"
+  },
+  "soundplus_ducker": {
+    "message": "Ducker"
+  },
+  "soundplus_dim_others_to": {
+    "message": "Dim others to"
+  },
+  "routing_that_output_device_is_not_available": {
+    "message": "That output device is not available now."
+  },
+  "routing_bypass_the_sound_goes_straight_to": {
+    "message": "Bypass: the sound goes straight to your system, untouched and with no delay. Untick it to set volume, balance and device here."
+  },
+  "routing_this_page_plays_sound_without_a": {
+    "message": "This page plays sound without a player the panel can reach: untick Bypass to set its volume."
+  },
+  "routing_moves_this_tabs_sound_between_the": {
+    "message": "Moves this tab's sound between the left and the right speaker. Double-click: back to the centre."
+  },
+  "routing_which_speakers_or_headphones_play_this": {
+    "message": "Which speakers or headphones play this tab. Double-click: back to the system device."
+  },
+  "routing_every_tab_back_to_normal_full": {
+    "message": "Every tab back to normal: full volume, centre, system device, Bypass, no duckers, no solo."
+  },
+  "routing_bypass_all_every_tab_straight_to": {
+    "message": "Bypass all: every tab straight to the system. Press again and the tabs that went through the panel do so again."
+  },
+  "routing_centre": {
+    "message": "Centre"
+  },
+  "routing_bypass_all": {
+    "message": "Bypass (all)"
+  },
+  "routing_untick_to_set_balance_and_device": {
+    "message": "Untick to set balance and device"
+  },
+  "routing_if_the_delay_is_noticeable_use": {
+    "message": "If the delay is noticeable, use Bypass"
+  },
+  "routing_now_press_alt_option_shift_s": {
+    "message": "Now press Alt (Option)+Shift+S"
+  },
+  "routing_if_the_keys_do_nothing_set": {
+    "message": "If the keys do nothing, set them at chrome://extensions/shortcuts."
+  },
+  "routing_balance": {
+    "message": "Balance"
+  },
+  "routing_device": {
+    "message": "Device"
+  },
+  "routing_without_these_permissions_the_tab_keeps": {
+    "message": "Without these permissions the tab keeps playing straight through your system."
+  },
+  "routing_now_press_alt_option_shift_s_2": {
+    "message": "Now press Alt (Option)+Shift+S on that tab — it is open now. Chrome asks for this once per tab."
+  },
+  "routing_put_every_tab_back_to_normal": {
+    "message": "Put every tab back to normal?\n\nFull volume, centre, system device, Bypass, no duckers, no solo."
+  },
+  "routing_reset": {
+    "message": "Reset"
+  },
+  "routing_system_default": {
+    "message": "System default"
+  },
+  "routing_show_my_devices": {
+    "message": "Show my devices…"
+  },
+  "routing_to_set_balance_or_device_untick": {
+    "message": "To set balance or device, untick Bypass: Chrome then asks for permission to send this tab's sound through the panel."
+  },
+  "routing_through_the_panel": {
+    "message": "through the panel $ROUTED$",
+    "placeholders": {
+      "routed": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_plays_the_sound_of_tabs_you": {
+    "message": "Plays the sound of tabs you send through the panel on the output device you picked."
+  },
+  "routing_the_sound_engine_did_not_answer": {
+    "message": "The sound engine did not answer."
+  },
+  "routing_send_this_tabs_sound_through_the": {
+    "message": "Send this tab's sound through the panel"
+  },
+  "routing_done_the_device_list_in_the": {
+    "message": "Done. The device list in the panel now shows names. This window closes by itself."
+  },
+  "routing_not_allowed_on_a_mac_chrome": {
+    "message": "Not allowed. On a Mac, Chrome may also need the microphone in System Settings › Privacy & Security."
+  },
+  "routing_press_keys_more": {
+    "message": " on this tab (it is open now). Or right-click the page → \"Send this tab's sound through the panel\". "
+  },
+  "routing_stayed_on_bypass_one": {
+    "message": "$COUNT$ tab stayed on Bypass: Chrome wants the extension called on it again (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_stayed_on_bypass_other": {
+    "message": "$COUNT$ tabs stayed on Bypass: Chrome wants the extension called on them again (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_not_handed_over": {
+    "message": "Chrome did not hand over the sound of this tab: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_left": {
+    "message": "L $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_right": {
+    "message": "R $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_show_your_sound_devices": {
+    "message": "Show your sound devices"
+  },
+  "routing_allow_and_show_devices": {
+    "message": "Allow and show devices"
+  },
+  "routing_chrome_tells_an_extension_the_names": {
+    "message": "Chrome tells an extension the names of your speakers and headphones only after it is allowed to use the microphone. Nothing is listened to or recorded: the access is closed right away, it is only for the list of devices."
+  },
+  "reload_auto_reload": {
+    "message": "Auto-reload"
+  },
+  "reload_randomize_timing": {
+    "message": "Randomize timing"
+  },
+  "reload_each_reload_comes_a_little_earlier": {
+    "message": "Each reload comes a little earlier or later than the time set"
+  },
+  "reload_how_much_earlier_or_later": {
+    "message": "How much earlier or later"
+  },
+  "reload_every": {
+    "message": "Every"
+  },
+  "reload_update": {
+    "message": "Update"
+  },
+  "reload_start": {
+    "message": "Start"
+  },
+  "reload_set_a_time_of_at_least": {
+    "message": "Set a time of at least one second."
+  },
+  "reload_stop": {
+    "message": "Stop"
+  },
+  "reload_stop_auto_reload": {
+    "message": "Stop auto-reload"
+  },
+  "reload_this_site": {
+    "message": "this site"
+  },
+  "reload_clear_cookies_and_stored_data_for": {
+    "message": "Clear cookies and stored data for $HOST$ and reload the tab?\n\nYou will be signed out of that site.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_clear_and_reload": {
+    "message": "Clear and reload"
+  },
+  "reload_reload_tabs_ignore_cache_one": {
+    "message": "Reload $COUNT$ tab (ignore cache)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_tabs_ignore_cache_other": {
+    "message": "Reload $COUNT$ tabs (ignore cache)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_ignore_cache": {
+    "message": "Reload (ignore cache)"
+  },
+  "reload_hard_reload_clear_site_data": {
+    "message": "Hard reload (clear site data)"
+  },
+  "reload_auto_reload_on": {
+    "message": "Auto-reload… (on)"
+  },
+  "reload_auto_reload_2": {
+    "message": "Auto-reload…"
+  },
+  "reload_set_a_time_from_1_second": {
+    "message": "Set a time from 1 second to 25 hours."
+  },
+  "reload_this_page_has_no_site_data": {
+    "message": "This page has no site data to clear."
+  },
+  "reload_more_of": {
+    "message": "More $UNIT$",
+    "placeholders": {
+      "unit": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_less_of": {
+    "message": "Less $UNIT$",
+    "placeholders": {
+      "unit": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_every_icon": {
+    "message": "Auto-reload: every $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_every_icon_spread": {
+    "message": "Auto-reload: every $TIME$ (±$SPREAD$%)",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "spread": {
+        "content": "$2"
+      }
+    }
+  },
+  "reload_cleared_site_data": {
+    "message": "Cleared site data for $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoom_hide_the_zoom_of_each_tab": {
+    "message": "Hide the zoom of each tab (each keeps its zoom)"
+  },
+  "zoom_zoom_of_each_tab_change_one": {
+    "message": "Zoom of each tab: change one tab, not the whole site"
+  },
+  "zoom_zoom_out_this_tab": {
+    "message": "Zoom out this tab"
+  },
+  "zoom_zoom_in_this_tab": {
+    "message": "Zoom in this tab"
+  },
+  "split_swap_the_two_halves": {
+    "message": "Swap the two halves"
+  },
+  "split_drag_to_pull_this_tab_out": {
+    "message": "Drag to pull this tab out of the pair, or press to part the two"
+  },
+  "split_drag_to_pull_this_tab_out_2": {
+    "message": "Drag to pull this tab out of the pair"
+  },
+  "split_drag_to_pull_the_tab_out": {
+    "message": "Drag ✋ to pull the tab out of the pair."
+  },
+  "split_part_the_split_view": {
+    "message": "Part the split view"
+  },
+  "memory_sleeping_uses_no_memory": {
+    "message": "Sleeping, uses no memory"
+  },
+  "memory_the_load_is_shown_read_every": {
+    "message": "The load is shown, read every 5 s: press to hide it"
+  },
+  "memory_ram_of_g": {
+    "message": "RAM $GB$ of $GB2$G",
+    "placeholders": {
+      "gb": {
+        "content": "$1"
+      },
+      "gb2": {
+        "content": "$2"
+      }
+    }
+  },
+  "memory_ram_memory_in_use_on_the": {
+    "message": "RAM: memory in use on the whole computer, of all it has."
+  },
+  "memory_tabs_g": {
+    "message": "tabs $GB$G",
+    "placeholders": {
+      "gb": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tabs_how_much_of_that_memory": {
+    "message": "tabs: how much of that memory the open tabs take."
+  },
+  "memory_cpu": {
+    "message": "CPU $CPU$%",
+    "placeholders": {
+      "cpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tabs_cpu": {
+    "message": "tabs CPU $FMTCPU$",
+    "placeholders": {
+      "fmtcpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_memory": {
+    "message": "Memory $MEM$",
+    "placeholders": {
+      "mem": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_cpu": {
+    "message": " · CPU $CPU$",
+    "placeholders": {
+      "cpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_over": {
+    "message": " · over the $LIMIT$ alert",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  }
+}

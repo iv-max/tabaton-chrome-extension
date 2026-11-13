@@ -10,7 +10,7 @@ const closedPick = { kind: null, keys: new Set(), last: null };
 // what each kind is, in the list: its records, their keys, and what the bar does with them
 const PICK_KINDS = {
   tabs: {
-    noun: ['closed tab', 'closed tabs'], openLabel: 'Open in new group',
+    picked: (n) => txp('closedselect_picked_tabs', n), removed: (n) => txp('closedselect_removed_from_list_tabs', n), openLabel: tx('closedselect_open_in_new_group'),
     recs: () => data.closedTabs, key: (r) => r.cid,
     open: openPickedClosed,
     del: async (recs) => {
@@ -19,7 +19,7 @@ const PICK_KINDS = {
     }
   },
   windows: {
-    noun: ['closed window', 'closed windows'], openLabel: 'Restore',
+    picked: (n) => txp('closedselect_picked_windows', n), removed: (n) => txp('closedselect_removed_from_list_windows', n), openLabel: tx('closedselect_restore'),
     recs: () => data.closedWindows, key: (r) => r.wuid,
     open: async (recs) => { for (const r of recs) await send({ type: 'restoreWindow', wuid: r.wuid }); },
     del: async (recs) => {
@@ -28,7 +28,7 @@ const PICK_KINDS = {
     }
   },
   groups: {
-    noun: ['closed group', 'closed groups'], openLabel: 'Open in this window',
+    picked: (n) => txp('closedselect_picked_groups', n), removed: (n) => txp('closedselect_removed_from_list_groups', n), openLabel: tx('closedselect_open_in_this_window'),
     recs: () => data.closed, key: (it) => it.uid,
     open: async (recs) => {
       for (const it of recs) await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
@@ -51,7 +51,7 @@ const PICK_KINDS = {
     }
   },
   sessions: {
-    noun: ['session', 'sessions'], openLabel: 'Restore',
+    picked: (n) => txp('closedselect_picked_sessions', n), removed: (n) => txp('closedselect_removed_from_list_sessions', n), openLabel: tx('closedselect_restore'),
     recs: () => data.sessions, key: (s) => s.sid,
     open: async (recs) => { for (const s of recs) await send({ type: 'restoreSession', sid: s.sid }); },
     del: async (recs) => {
@@ -111,7 +111,7 @@ async function openPickedClosed(recs) {
 async function openPicked() {
   const k = PICK_KINDS[closedPick.kind];
   const recs = pickedClosed();
-  if (!k || !recs.length) { note('Nothing picked.'); return; }
+  if (!k || !recs.length) { note(tx('closedselect_nothing_picked')); return; }
   closedPickClear();
   await k.open(recs);
 }
@@ -120,10 +120,10 @@ async function openPicked() {
 async function dropPickedClosed() {
   const k = PICK_KINDS[closedPick.kind];
   const recs = pickedClosed();
-  if (!k || !recs.length) { note('Nothing picked.'); return; }
+  if (!k || !recs.length) { note(tx('closedselect_nothing_picked')); return; }
   closedPickClear();
   const undo = await k.del(recs);
-  noteUndo(`Removed ${recs.length} ${k.noun[recs.length === 1 ? 0 : 1]} from the list.`, undo);
+  noteUndo(k.removed(recs.length), undo);
 }
 
 hook('closedTabClick', (e, rec) => {
@@ -160,8 +160,8 @@ hook('selection', () => {
   }
   const k = PICK_KINDS[closedPick.kind];
   return k && closedPick.keys.size ? {
-    size: closedPick.keys.size, noun: k.noun,
-    openLabel: k.openLabel, delLabel: 'Delete from list', danger: true,
+    size: closedPick.keys.size, label: k.picked(closedPick.keys.size),
+    openLabel: k.openLabel, delLabel: tx('closedselect_delete_from_list'), danger: true,
     open: openPicked, del: dropPickedClosed, clear: closedPickClear
   } : null;
 });
