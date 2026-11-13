@@ -93,7 +93,7 @@ await panel.mouse.click(5, 400);
 ok('⋯ "Save everything to bookmarks" saves into the Tabaton folder (the old folder renamed)', saved.title === 'Tabaton' && saved.kids.includes('Keep') &&
   more.includes('Save everything to bookmarks'), JSON.stringify({ saved, more }));
 const desc = await panel.evaluate(() => chrome.runtime.getManifest().description);
-ok('the manifest carries the store summary', desc.startsWith('All your windows, tab groups and tabs in one side panel'), desc);
+ok('the manifest carries the store summary (1.46: it starts with what Tabaton is built for)', desc.startsWith('Tabaton is built to conduct hundreds of tabs, dozens of groups and many windows') && desc.length <= 132, desc);
 
 // ---- the sound view ----
 await panel.click('#soundBtn');
