@@ -1,7 +1,7 @@
 {
   "id": "memory",
   "name": "Memory and load",
-  "store": "1.8.0",
+  "store": "1.2.1",
   "permissions": [
     "system.cpu",
     "system.memory"

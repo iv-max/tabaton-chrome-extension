@@ -338,6 +338,8 @@ body.dragsoft .springring { border-color: var(--soft); }
 .sheetbox h3 { font-size: 1em; margin: 0.9em 0 0.3em; }
 .sheetbox ul { margin: 0; padding-left: 1.2em; }
 .sheetbox li { margin: 0.25em 0; line-height: 1.4; }
+/* a heading whose list the build left empty (its features are not in this build) is not shown */
+.sheetbox h3:has(+ ul:not(:has(li))) { display: none; }
 /* a question of the panel's own (core/dialog.js), in place of the browser's confirm and prompt */
 .askback { z-index: 40; align-items: center; animation: askfade .12s ease-out; }
 .askbox { max-width: 24em; padding: 1em 1em 0.8em; animation: askrise .16s cubic-bezier(.2, .7, .3, 1); }
