@@ -34,6 +34,8 @@ function renderSession(s) {
     null,
     ['Remove from this list', forget, null, 'trash']
   ]);
+  // picked with Cmd / Ctrl + click, when picking closed things is part of this build
+  callHooks('closedHead', head, 'sessions', s.sid);
   box.append(head);
   if (open) {
     const inner = el('div', 'inner');

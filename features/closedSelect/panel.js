@@ -1,73 +1,167 @@
-// Recently closed › Tabs: several closed tabs picked at once, the way open tabs are. Cmd / Ctrl +
-// click picks one (or lets it go), Shift + click picks the run from the last one picked; a plain
-// click still opens the tab. The bar at the bottom then opens them together in a new group, or
-// takes them off the list (red, with Undo). Picking open tabs, or opening another view, lets the
-// closed ones go, so only one kind is ever picked.
+// Recently closed: several closed things picked at once, the way open tabs are — tabs, windows,
+// groups or sessions, one kind at a time. Cmd / Ctrl + click picks one (or lets it go), Shift +
+// click picks the run from the last one picked; a plain click still opens a tab, or folds a
+// window, group or session. The bar at the bottom then opens or restores them together, or takes
+// them off the list (red, with Undo). Picking open tabs, another kind, or opening another view
+// lets the picked ones go, so only one kind is ever picked.
 
-const closedPick = { cids: new Set(), last: null };
+const closedPick = { kind: null, keys: new Set(), last: null };
 
-function closedPickClick(e, rec) {
-  if (!(e.ctrlKey || e.metaKey || e.shiftKey)) {
-    // a plain click opens the tab, as before, and the picked ones are let go
-    closedPick.cids.clear();
-    return false;
+// what each kind is, in the list: its records, their keys, and what the bar does with them
+const PICK_KINDS = {
+  tabs: {
+    noun: ['closed tab', 'closed tabs'], openLabel: 'Open in new group',
+    recs: () => data.closedTabs, key: (r) => r.cid,
+    open: openPickedClosed,
+    del: async (recs) => {
+      await send({ type: 'deleteClosedTabs', cids: recs.map((r) => r.cid) });
+      return () => send({ type: 'importClosedTabs', tabs: recs });
+    }
+  },
+  windows: {
+    noun: ['closed window', 'closed windows'], openLabel: 'Restore',
+    recs: () => data.closedWindows, key: (r) => r.wuid,
+    open: async (recs) => { for (const r of recs) await send({ type: 'restoreWindow', wuid: r.wuid }); },
+    del: async (recs) => {
+      for (const r of recs) await send({ type: 'deleteWindowRec', wuid: r.wuid });
+      return () => send({ type: 'importWindows', windows: recs });
+    }
+  },
+  groups: {
+    noun: ['closed group', 'closed groups'], openLabel: 'Open in this window',
+    recs: () => data.closed, key: (it) => it.uid,
+    open: async (recs) => {
+      for (const it of recs) await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
+    },
+    // the nesting they had goes with them, and comes back with Undo
+    del: async (recs) => {
+      const uids = new Set(recs.map((it) => it.uid));
+      const parents = {}, nestAt = {};
+      for (const [c, p] of Object.entries(data.parents)) {
+        if (uids.has(c) || uids.has(p)) { parents[c] = p; if (data.nestAt[c]) nestAt[c] = data.nestAt[c]; }
+      }
+      for (const it of recs) unlinkGroup(it.uid);
+      await saveParents();
+      await send({ type: 'deleteGroups', uids: [...uids] });
+      return async () => {
+        await send({ type: 'importGroups', groups: Object.fromEntries(recs.map((it) => [it.uid, it])) });
+        const local = await chrome.storage.local.get(['parents', 'nestAt']);
+        await chrome.storage.local.set({ parents: { ...(local.parents || {}), ...parents }, nestAt: { ...(local.nestAt || {}), ...nestAt } });
+      };
+    }
+  },
+  sessions: {
+    noun: ['session', 'sessions'], openLabel: 'Restore',
+    recs: () => data.sessions, key: (s) => s.sid,
+    open: async (recs) => { for (const s of recs) await send({ type: 'restoreSession', sid: s.sid }); },
+    del: async (recs) => {
+      await send({ type: 'deleteSessions', sids: recs.map((s) => s.sid) });
+      return () => send({ type: 'importSessions', sessions: recs });
+    }
   }
+};
+
+function closedPickClear() {
+  closedPick.kind = null;
+  closedPick.keys.clear();
+  closedPick.last = null;
+}
+
+// Cmd / Ctrl + click: one more (or one less); Shift + click: the run from the last one picked, in
+// the order the list shows them
+function closedPickClick(e, kind, key) {
   sel.clear();
-  const order = data.closedTabs.map((r) => r.cid);
-  if (e.shiftKey && closedPick.last && order.includes(closedPick.last)) {
-    const a = order.indexOf(closedPick.last), b = order.indexOf(rec.cid);
-    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) closedPick.cids.add(order[i]);
-  } else if (closedPick.cids.has(rec.cid)) closedPick.cids.delete(rec.cid);
-  else closedPick.cids.add(rec.cid);
-  closedPick.last = rec.cid;
+  if (closedPick.kind !== kind) { closedPickClear(); closedPick.kind = kind; }
+  const order = [...document.querySelectorAll('[data-pick-kind="' + kind + '"]')].map((n) => n.dataset.pick);
+  if (e.shiftKey && closedPick.last && order.includes(closedPick.last) && order.includes(key)) {
+    const a = order.indexOf(closedPick.last), b = order.indexOf(key);
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) closedPick.keys.add(order[i]);
+  } else if (closedPick.keys.has(key)) closedPick.keys.delete(key);
+  else closedPick.keys.add(key);
+  closedPick.last = key;
+  if (!closedPick.keys.size) closedPickClear();
   render();
-  return true;
+}
+
+// a row or header that can be picked: it says what it is, and shows when it is picked
+function closedPickable(node, kind, key) {
+  node.dataset.pickKind = kind;
+  node.dataset.pick = key;
+  if (closedPick.kind === kind && closedPick.keys.has(key)) node.classList.add('selected', 'picked');
 }
 
 // the picked ones still in the list, in the list's order
 function pickedClosed() {
-  return data.closedTabs.filter((r) => closedPick.cids.has(r.cid));
+  const k = PICK_KINDS[closedPick.kind];
+  return k ? k.recs().filter((r) => closedPick.keys.has(k.key(r))) : [];
 }
 
-// open them all in the current window, side by side, as one new group
-async function openPickedClosed() {
-  const recs = pickedClosed();
-  if (!recs.length) { note('No closed tabs picked.'); return; }
+// closed tabs: all in the current window, side by side, as one new group
+async function openPickedClosed(recs) {
   const windowId = data.currentWindowId;
   const ids = [];
   for (const r of recs) {
     const t = await chrome.tabs.create({ url: r.url, windowId, active: ids.length === 0 });
     ids.push(t.id);
   }
-  closedPick.cids.clear();
   await send({ type: 'deleteClosedTabs', cids: recs.map((r) => r.cid) });
   await groupTabs(ids);
 }
 
-// off the list (nothing in Chrome changes); Undo puts them back
-async function dropPickedClosed() {
+async function openPicked() {
+  const k = PICK_KINDS[closedPick.kind];
   const recs = pickedClosed();
-  if (!recs.length) { note('No closed tabs picked.'); return; }
-  closedPick.cids.clear();
-  await send({ type: 'deleteClosedTabs', cids: recs.map((r) => r.cid) });
-  noteUndo(recs.length === 1 ? 'Removed 1 closed tab from the list.' : `Removed ${recs.length} closed tabs from the list.`,
-    () => send({ type: 'importClosedTabs', tabs: recs }));
+  if (!k || !recs.length) { note('Nothing picked.'); return; }
+  closedPickClear();
+  await k.open(recs);
 }
 
-hook('closedTabClick', closedPickClick);
-hook('closedTabRow', (row, rec) => { if (closedPick.cids.has(rec.cid)) row.classList.add('selected'); });
-// picking open tabs, or another view opening, lets the closed ones go
-hook('tabsPicked', () => { closedPick.cids.clear(); });
-hook('viewOpening', () => { closedPick.cids.clear(); });
-hook('selection', () => {
-  // the list moved on (a tab reopened elsewhere, the list cleared): only what is still there counts
-  if (closedPick.cids.size && data) {
-    const there = new Set(data.closedTabs.map((r) => r.cid));
-    for (const c of [...closedPick.cids]) if (!there.has(c)) closedPick.cids.delete(c);
+// off the list (nothing in Chrome changes); Undo puts them back
+async function dropPickedClosed() {
+  const k = PICK_KINDS[closedPick.kind];
+  const recs = pickedClosed();
+  if (!k || !recs.length) { note('Nothing picked.'); return; }
+  closedPickClear();
+  const undo = await k.del(recs);
+  noteUndo(`Removed ${recs.length} ${k.noun[recs.length === 1 ? 0 : 1]} from the list.`, undo);
+}
+
+hook('closedTabClick', (e, rec) => {
+  if (!(e.ctrlKey || e.metaKey || e.shiftKey)) {
+    // a plain click opens the tab, as before, and the picked ones are let go
+    closedPickClear();
+    return false;
   }
-  return closedPick.cids.size ? {
-    size: closedPick.cids.size, noun: ['closed tab', 'closed tabs'],
-    openLabel: 'Open in new group', delLabel: 'Delete from list', danger: true,
-    open: openPickedClosed, del: dropPickedClosed, clear: () => closedPick.cids.clear()
+  closedPickClick(e, 'tabs', rec.cid);
+  return true;
+});
+hook('closedTabRow', (row, rec) => closedPickable(row, 'tabs', rec.cid));
+// a window's, group's or session's header: Cmd / Ctrl / Shift + click picks it (a plain click
+// still folds it, and its buttons still do what they do)
+hook('closedHead', (head, kind, key) => {
+  closedPickable(head, kind, key);
+  head.addEventListener('click', (e) => {
+    if (!(e.ctrlKey || e.metaKey || e.shiftKey) || e.target.closest('button')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    closedPickClick(e, kind, key);
+  }, true);
+});
+// picking open tabs, or another view opening, lets the closed ones go
+hook('tabsPicked', closedPickClear);
+hook('viewOpening', closedPickClear);
+hook('selection', () => {
+  // the list moved on (one restored elsewhere, the list cleared): only what is still there counts
+  if (closedPick.keys.size && data) {
+    const k = PICK_KINDS[closedPick.kind];
+    const there = new Set(k ? k.recs().map(k.key) : []);
+    for (const c of [...closedPick.keys]) if (!there.has(c)) closedPick.keys.delete(c);
+    if (!closedPick.keys.size) closedPickClear();
+  }
+  const k = PICK_KINDS[closedPick.kind];
+  return k && closedPick.keys.size ? {
+    size: closedPick.keys.size, noun: k.noun,
+    openLabel: k.openLabel, delLabel: 'Delete from list', danger: true,
+    open: openPicked, del: dropPickedClosed, clear: closedPickClear
   } : null;
 });

@@ -1,0 +1,9 @@
+{
+  "id": "startFont",
+  "name": "Start text size from Chrome's own tab titles",
+  "store": "1.2.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["startFontPx"]
+}

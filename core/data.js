@@ -4,7 +4,7 @@ async function load() {
   const [liveGroups, tabs, cur, wins, local, session] = await Promise.all([
     chrome.tabGroups.query({}), chrome.tabs.query({}), chrome.windows.getCurrent(),
     chrome.windows.getAll({ windowTypes: ['normal'] }),
-    chrome.storage.local.get(['groups', 'parents', 'zoom', 'windows', 'settings', 'closedTabs', 'sessions']),
+    chrome.storage.local.get(['groups', 'parents', 'nestAt', 'zoom', 'windows', 'settings', 'closedTabs', 'sessions']),
     chrome.storage.session.get(['idToUid', 'renames', 'winNames', 'idToWuid', 'winOrder', 'autoReload'])
   ]);
   const idToUid = session.idToUid || {};
@@ -58,6 +58,9 @@ async function load() {
       chain.add(p);
     }
   }
+  // where each nested group sits among its parent's own tabs (none: above them all)
+  const nestAt = {};
+  for (const [c, a] of Object.entries(local.nestAt || {})) if (a && parents[c] && a.p === parents[c]) nestAt[c] = a;
 
   // Chrome decides whether an open group is expanded; the panel follows it
   for (const it of Object.values(items)) {
@@ -84,7 +87,7 @@ async function load() {
   for (const t of tabs) tabById[t.id] = t;
   const sessions = (local.sessions || []).filter((x) => x && x.sid && Array.isArray(x.windows) && x.windows.length)
     .sort((a, b) => b.endedAt - a.endedAt);
-  return { items, parents, windows, closed, closedWindows, closedTabs, sessions, openWuids, renames, tabById,
+  return { items, parents, nestAt, windows, closed, closedWindows, closedTabs, sessions, openWuids, renames, tabById,
     autoReload: session.autoReload || {},
     currentWindowId: cur.id };
 }
@@ -95,10 +98,35 @@ function unlinkGroup(uid) {
   for (const [c, p] of Object.entries(data.parents)) if (p === uid) delete data.parents[c];
 }
 
+// the nesting and the spots of nested groups among their parents' tabs, saved together
 async function saveParents() {
   const parents = {};
   for (const [c, p] of Object.entries(data.parents)) if (!isTmp(c) && !isTmp(p)) parents[c] = p;
-  await chrome.storage.local.set({ parents });
+  const nestAt = {};
+  for (const [c, a] of Object.entries(data.nestAt || {})) if (parents[c] && a && a.p === parents[c]) nestAt[c] = a;
+  await chrome.storage.local.set({ parents, nestAt });
+}
+
+// A nested group is drawn among its parent's own tabs, right under one of them (or above them
+// all). The spot is kept as that tab: its id while Chrome runs, its address after a restart, and
+// how many tabs were above it, for when that tab is gone. { p: parent, n, id, url }
+const tabUrl = (t) => t.url || t.pendingUrl || '';
+function nestSlot(uid, tabs) {
+  const a = data.nestAt && data.nestAt[uid];
+  if (!a || !a.n || a.p !== data.parents[uid]) return 0;
+  let k = a.id != null ? tabs.findIndex((t) => t.id === a.id && tabUrl(t) === a.url) : -1;
+  if (k < 0 && a.url) {
+    // the same address, the one nearest to where it was
+    tabs.forEach((t, i) => {
+      if (tabUrl(t) === a.url && (k < 0 || Math.abs(i - a.n + 1) < Math.abs(k - a.n + 1))) k = i;
+    });
+  }
+  return k >= 0 ? k + 1 : Math.min(a.n, tabs.length);
+}
+// the spot under the first `slot` tabs of this list
+function nestAnchor(p, tabs, slot) {
+  const t = slot > 0 ? tabs[Math.min(slot, tabs.length) - 1] : null;
+  return t ? { p, n: slot, id: t.id, url: tabUrl(t) } : { p, n: 0 };
 }
 
 async function setWindowName(id, name) {
