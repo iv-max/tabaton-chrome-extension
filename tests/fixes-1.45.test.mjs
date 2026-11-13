@@ -263,7 +263,7 @@ ok('  ...with the permissions of 1.0 and nothing more', m120 && JSON.stringify(m
   !m120.optional_permissions, JSON.stringify(m120 && m120.permissions));
 const news = !err && fs.readFileSync(path.join(tmp, 'b', 'panel.html'), 'utf8');
 const newsPart = news ? news.slice(news.indexOf('id="news"')) : '';
-ok('  ...What\'s new has the section "What\'s new in 1.2" with its lines; the 1.2.1 heading has an empty list (hidden), and nothing of Full tab',
-  news && /<h3>What's new in 1.2<\/h3>/.test(newsPart) && /<h3>What's new in 1.2.1<\/h3>\s*<ul>\s*<\/ul>/.test(newsPart) && !/Full tab/.test(newsPart), '');
+ok('  ...What\'s new has the section "What\'s new in 1.2" with its lines; the 1.2.1 section is left out, and nothing of Full tab',
+  news && /<h3>What's new in 1.2<\/h3>/.test(newsPart) && !/What's new in 1\.2\.1/.test(newsPart) && !/Full tab/.test(newsPart), '');
 
 await finish(run);
