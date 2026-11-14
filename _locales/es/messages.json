@@ -1,0 +1,3291 @@
+{
+  "extName": {
+    "message": "Tabaton"
+  },
+  "extDescription": {
+    "message": "Tabaton dirige cientos de pestañas, decenas de grupos y muchas ventanas: un panel lateral para mover, unir, buscar y restaurar."
+  },
+  "routing_command_send": {
+    "message": "Enviar el sonido de esta pestaña a través del panel (volumen, balance, dispositivo de salida)"
+  },
+  "panel_that_tab_is_no_longer_in": {
+    "message": "Esa pestaña ya no está en la lista."
+  },
+  "panel_that_window_is_no_longer_in": {
+    "message": "Esa ventana ya no está en la lista."
+  },
+  "panel_group_not_found": {
+    "message": "No se encontró el grupo."
+  },
+  "panel_none_of_the_tabs_in_this": {
+    "message": "No se pudo abrir ninguna pestaña de este grupo."
+  },
+  "panel_the_page_did_not_answer": {
+    "message": "La página no respondió"
+  },
+  "panel_saved_in_the_panel_but_chrome": {
+    "message": "Guardado en el panel, pero Chrome no permite cambiar el título en esa página."
+  },
+  "panel_grey": {
+    "message": "Gris"
+  },
+  "panel_blue": {
+    "message": "Azul"
+  },
+  "panel_red": {
+    "message": "Rojo"
+  },
+  "panel_yellow": {
+    "message": "Amarillo"
+  },
+  "panel_green": {
+    "message": "Verde"
+  },
+  "panel_pink": {
+    "message": "Rosa"
+  },
+  "panel_purple": {
+    "message": "Morado"
+  },
+  "panel_cyan": {
+    "message": "Cian"
+  },
+  "panel_orange": {
+    "message": "Naranja"
+  },
+  "panel_tab_groups_backup": {
+    "message": "Copia de seguridad de los grupos de pestañas"
+  },
+  "panel_this_group_is_closed_open_it": {
+    "message": "Este grupo está cerrado. Ábrelo desde Chrome: la barra de marcadores o el menú de grupos de pestañas. Sus pestañas pasan a estar activas aquí y la lista se actualiza."
+  },
+  "panel_undo": {
+    "message": "Deshacer"
+  },
+  "panel_the_page_is_busy": {
+    "message": "La página está ocupada"
+  },
+  "panel_groups": {
+    "message": "Grupos"
+  },
+  "panel_tabs_outside_groups": {
+    "message": "Pestañas fuera de grupos"
+  },
+  "panel_nothing_found": {
+    "message": "No se encontró nada."
+  },
+  "panel_add_to_new_group": {
+    "message": "Añadir a un grupo nuevo"
+  },
+  "panel_close": {
+    "message": "Cerrar"
+  },
+  "panel_something_is_playing_in_this_window": {
+    "message": "Algo se está reproduciendo en esta ventana"
+  },
+  "panel_go_to_this_window": {
+    "message": "Ir a esta ventana"
+  },
+  "panel_collapse_every_group_here": {
+    "message": "Contraer todos los grupos aquí"
+  },
+  "panel_expand_every_group_here": {
+    "message": "Expandir todos los grupos aquí"
+  },
+  "panel_sleep_this_window_unload_its_tabs": {
+    "message": "Suspender esta ventana (descargar sus pestañas)"
+  },
+  "panel_new_tab_in_this_window": {
+    "message": "Nueva pestaña en esta ventana"
+  },
+  "panel_window_menu": {
+    "message": "Menú de la ventana"
+  },
+  "panel_close_window": {
+    "message": "Cerrar ventana"
+  },
+  "panel_this_window_is_empty": {
+    "message": "Esta ventana está vacía."
+  },
+  "panel_something_is_playing_in_this_group": {
+    "message": "Algo se está reproduciendo en este grupo"
+  },
+  "panel_shared_group_everyone_it_is_shared": {
+    "message": "Grupo compartido: todas las personas con quienes se comparte ven los cambios."
+  },
+  "panel_sleep_this_group_unload_its_tabs": {
+    "message": "Suspender este grupo (descargar sus pestañas)"
+  },
+  "panel_go_to_this_group_in_chrome": {
+    "message": "Ir a este grupo en Chrome"
+  },
+  "panel_new_tab_in_this_group": {
+    "message": "Nueva pestaña en este grupo"
+  },
+  "panel_group_menu": {
+    "message": "Menú del grupo"
+  },
+  "panel_remove_from_this_list": {
+    "message": "Quitar de esta lista"
+  },
+  "panel_no_tabs": {
+    "message": "Sin pestañas"
+  },
+  "panel_pinned_tab": {
+    "message": "Pestaña fijada"
+  },
+  "panel_unloaded_from_memory_chrome_will_load": {
+    "message": "Descargada de la memoria; Chrome la cargará de nuevo cuando la abras"
+  },
+  "panel_loading": {
+    "message": "Cargando"
+  },
+  "panel_playing_sound": {
+    "message": "Reproduciendo sonido"
+  },
+  "panel_copy_link": {
+    "message": "Copiar enlace"
+  },
+  "panel_how_do_i_open_this_group": {
+    "message": "¿Cómo abro este grupo?"
+  },
+  "panel_sleep_unload_from_memory": {
+    "message": "Suspender (descargar de la memoria)"
+  },
+  "panel_already_asleep": {
+    "message": "Ya está suspendida"
+  },
+  "panel_chrome_keeps_the_tab_you_are": {
+    "message": "Chrome mantiene activa la pestaña que estás viendo"
+  },
+  "panel_duplicate_tab": {
+    "message": "Duplicar pestaña"
+  },
+  "panel_reload_tab": {
+    "message": "Recargar pestaña"
+  },
+  "panel_close_tab": {
+    "message": "Cerrar pestaña"
+  },
+  "panel_go_to_tab": {
+    "message": "Ir a la pestaña"
+  },
+  "panel_rename_first_of": {
+    "message": "Renombrar la primera de $IDS$",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_rename_tab": {
+    "message": "Renombrar pestaña"
+  },
+  "panel_new_tab_name": {
+    "message": "Nuevo nombre de la pestaña"
+  },
+  "panel_rename": {
+    "message": "Renombrar"
+  },
+  "panel_restore_original_name": {
+    "message": "Restaurar el nombre original"
+  },
+  "panel_reload_tabs_one": {
+    "message": "Recargar $COUNT$ pestaña",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_reload_tabs_other": {
+    "message": "Recargar $COUNT$ pestañas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_one": {
+    "message": "Suspender $COUNT$ pestaña",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_other": {
+    "message": "Suspender $COUNT$ pestañas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_unpin": {
+    "message": "No fijar"
+  },
+  "panel_pin": {
+    "message": "Fijar"
+  },
+  "panel_remove_from_groups": {
+    "message": "Quitar de los grupos"
+  },
+  "panel_remove_from_group": {
+    "message": "Quitar del grupo"
+  },
+  "panel_put_tabs_in_a_new_group_one": {
+    "message": "Poner $COUNT$ pestaña en un grupo nuevo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_tabs_in_a_new_group_other": {
+    "message": "Poner $COUNT$ pestañas en un grupo nuevo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_in_a_new_group": {
+    "message": "Poner en un grupo nuevo"
+  },
+  "panel_move_to": {
+    "message": "Mover a"
+  },
+  "panel_delete_tabs_one": {
+    "message": "Eliminar $COUNT$ pestaña",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tabs_other": {
+    "message": "Eliminar $COUNT$ pestañas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tab": {
+    "message": "Eliminar pestaña"
+  },
+  "panel_save_everything_to_bookmarks": {
+    "message": "Guardar todo en marcadores"
+  },
+  "panel_export_session_to_file": {
+    "message": "Exportar sesión a archivo"
+  },
+  "panel_import_from_file": {
+    "message": "Desde un archivo. Lo que estaba cerrado va a Cerradas recientemente."
+  },
+  "panel_show_tips": {
+    "message": "Mostrar consejos"
+  },
+  "panel_whats_new": {
+    "message": "Novedades"
+  },
+  "panel_report_a_bug": {
+    "message": "Informar de un error"
+  },
+  "panel_rate_tabaton": {
+    "message": "Valorar Tabaton"
+  },
+  "panel_content": {
+    "message": "Contenido"
+  },
+  "panel_3_chars": {
+    "message": "3+ caracteres"
+  },
+  "panel_hits_one": {
+    "message": "$COUNT$ resultado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_hits_other": {
+    "message": "$COUNT$ resultados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows": {
+    "message": "Ventanas $WINDOWS$",
+    "placeholders": {
+      "windows": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_2": {
+    "message": "Grupos $LIVEN$",
+    "placeholders": {
+      "liven": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_tabs": {
+    "message": "Pestañas $TABSN$",
+    "placeholders": {
+      "tabsn": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_to_unload_here_chrome_keeps": {
+    "message": "Aquí no hay nada que descargar: Chrome mantiene en memoria la pestaña activa."
+  },
+  "panel_name_for_the_new_group": {
+    "message": "Nombre del grupo nuevo"
+  },
+  "panel_name_it": {
+    "message": "Ponerle nombre"
+  },
+  "panel_no_name": {
+    "message": "sin nombre"
+  },
+  "panel_close_with_tabs_you_can_bring_one": {
+    "message": "¿Cerrar $WINDOWNAME$ con $COUNT$ pestaña?\n\nPuedes recuperarla desde Ventanas cerradas.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_with_tabs_you_can_bring_other": {
+    "message": "¿Cerrar $WINDOWNAME$ con $COUNT$ pestañas?\n\nPuedes recuperarla desde Ventanas cerradas.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_group_is_brand_new_try": {
+    "message": "Ese grupo es nuevo, vuelve a intentarlo en un segundo."
+  },
+  "panel_moved_tabs_into_one": {
+    "message": "Se movió $COUNT$ pestaña a $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_other": {
+    "message": "Se movieron $COUNT$ pestañas a $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_one": {
+    "message": "¿Mover $COUNT$ pestaña de $WINDOWNAME$ a $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_other": {
+    "message": "¿Mover las $COUNT$ pestañas de $WINDOWNAME$ a $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_merge": {
+    "message": "Unir"
+  },
+  "panel_move_as_new_group": {
+    "message": "Mover como grupo nuevo"
+  },
+  "panel_move_all_tabs_from_into_the_one": {
+    "message": "¿Mover $COUNT$ pestaña de $WINDOWNAME$ al grupo $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_other": {
+    "message": "¿Mover las $COUNT$ pestañas de $WINDOWNAME$ al grupo $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move": {
+    "message": "Mover"
+  },
+  "panel_moved_tabs_into_2_one": {
+    "message": "Se movió $COUNT$ pestaña a $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_2_other": {
+    "message": "Se movieron $COUNT$ pestañas a $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_one": {
+    "message": "¿Mover $COUNT$ pestaña de $WINDOWNAME$ al grupo $GNAME$, en este lugar?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_other": {
+    "message": "¿Mover las $COUNT$ pestañas de $WINDOWNAME$ al grupo $GNAME$, en este lugar?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_group_is_gone": {
+    "message": "Ese grupo ya no existe."
+  },
+  "panel_no_closed_tabs_in_the_list": {
+    "message": "No hay pestañas cerradas en la lista."
+  },
+  "panel_remove_all_closed_tabs_from_the_one": {
+    "message": "¿Quitar $COUNT$ pestaña cerrada de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_tabs_from_the_other": {
+    "message": "¿Quitar las $COUNT$ pestañas cerradas de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove": {
+    "message": "Quitar"
+  },
+  "panel_no_closed_windows_in_the_list": {
+    "message": "No hay ventanas cerradas en la lista."
+  },
+  "panel_remove_all_closed_windows_from_the_one": {
+    "message": "¿Quitar $COUNT$ ventana cerrada de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_windows_from_the_other": {
+    "message": "¿Quitar las $COUNT$ ventanas cerradas de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_focus_this_window": {
+    "message": "Ir a esta ventana"
+  },
+  "panel_new_tab_here": {
+    "message": "Nueva pestaña aquí"
+  },
+  "panel_sleep_this_window": {
+    "message": "Suspender esta ventana"
+  },
+  "panel_duplicate_window": {
+    "message": "Duplicar ventana"
+  },
+  "panel_open_a_copy_of_this_window_one": {
+    "message": "¿Abrir una copia de esta ventana con $COUNT$ pestaña?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_window_other": {
+    "message": "¿Abrir una copia de esta ventana con $COUNT$ pestañas?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_duplicate": {
+    "message": "Duplicar"
+  },
+  "panel_rename_window": {
+    "message": "Renombrar ventana"
+  },
+  "panel_window_name_shown_in_this_panel": {
+    "message": "Nombre de la ventana\n\nSolo se ve en este panel; se borra al reiniciar Chrome."
+  },
+  "panel_save_every_group_here_to_bookmarks": {
+    "message": "Guardar todos los grupos de aquí en marcadores"
+  },
+  "panel_no_groups_in_this_window": {
+    "message": "No hay grupos en esta ventana."
+  },
+  "panel_export_window_to_file": {
+    "message": "Exportar ventana a archivo"
+  },
+  "panel_go_to_group": {
+    "message": "Ir al grupo"
+  },
+  "panel_sleep_this_group": {
+    "message": "Suspender este grupo"
+  },
+  "panel_nest_into": {
+    "message": "Anidar en"
+  },
+  "panel_move_out_of_parent_group": {
+    "message": "Sacar del grupo superior"
+  },
+  "panel_save_to_bookmarks": {
+    "message": "Guardar en marcadores"
+  },
+  "panel_export_group_to_file": {
+    "message": "Exportar grupo a archivo"
+  },
+  "panel_ungroup": {
+    "message": "Desagrupar"
+  },
+  "panel_close_group": {
+    "message": "Cerrar grupo"
+  },
+  "panel_delete_group": {
+    "message": "Eliminar grupo"
+  },
+  "panel_open_a_copy_in_this_window": {
+    "message": "Abrir una copia en esta ventana"
+  },
+  "panel_open_a_copy_of_this_group": {
+    "message": "¿Abrir una copia de este grupo?\n\nSi Chrome aún tiene guardado este grupo, aparecerá allí una segunda copia. Hazlo solo si el grupo ya no está en Chrome."
+  },
+  "panel_open_a_copy": {
+    "message": "Abrir una copia"
+  },
+  "panel_saved_to_other_bookmarks": {
+    "message": "Guardado en Otros marcadores > $BMROOT$.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_save_everything_to_bookmarks_the_folder": {
+    "message": "¿Guardar todo en marcadores?\n\nSe sustituirá la carpeta \"$BMROOT$\" de Otros marcadores.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_save": {
+    "message": "Guardar"
+  },
+  "panel_everything_saved_to_other_bookmarks": {
+    "message": "Todo guardado en Otros marcadores > $BMROOT$.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_no_matching_closed_groups": {
+    "message": "No hay grupos cerrados que coincidan."
+  },
+  "panel_remove_closed_groups_not_seen_for_one": {
+    "message": "¿Quitar $COUNT$ grupo cerrado que no se ha visto en más de $OLDERTHANDAYS$ días?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_closed_groups_not_seen_for_other": {
+    "message": "¿Quitar $COUNT$ grupos cerrados que no se han visto en más de $OLDERTHANDAYS$ días?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_one": {
+    "message": "¿Quitar $COUNT$ grupo cerrado de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_other": {
+    "message": "¿Quitar los $COUNT$ grupos cerrados de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_one": {
+    "message": "y Cerradas recientemente: $COUNT$ ventana, $CLOSEDTABS$ pestañas, $SESSIONS$ sesiones.",
+    "placeholders": {
+      "closedtabs": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$1"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_other": {
+    "message": "y Cerradas recientemente: $COUNT$ ventanas, $CLOSEDTABS$ pestañas, $SESSIONS$ sesiones.",
+    "placeholders": {
+      "closedtabs": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$1"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_that_window_is_gone": {
+    "message": "Esa ventana ya no existe."
+  },
+  "panel_exported_tabs_groups_one": {
+    "message": "Exportada $WINDOWNAME$: $COUNT$ pestaña, $UIDS$ grupos.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "uids": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_tabs_groups_other": {
+    "message": "Exportada $WINDOWNAME$: $COUNT$ pestañas, $UIDS$ grupos.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "uids": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_file_is_not_an_export": {
+    "message": "Ese archivo no es una exportación de esta extensión."
+  },
+  "panel_open_them_as_they_were": {
+    "message": "Abrirlas como estaban"
+  },
+  "panel_every_window_opens_as_a_window": {
+    "message": "Cada ventana se abre como ventana, con sus grupos"
+  },
+  "panel_open_in_one_window": {
+    "message": "Abrir en una sola ventana"
+  },
+  "panel_one_new_window_each_window_becomes": {
+    "message": "Una ventana nueva: cada ventana se convierte en un grupo, con sus grupos anidados dentro"
+  },
+  "panel_only_add_to_recently_closed": {
+    "message": "Solo añadir a Cerradas recientemente"
+  },
+  "panel_nothing_opens_the_windows_wait_under": {
+    "message": "No se abre nada; las ventanas esperan en Cerradas recientemente"
+  },
+  "panel_windows_opened_as_groups_in_one_one": {
+    "message": "$COUNT$ ventana abierta como grupos en una sola ventana",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_as_groups_in_one_other": {
+    "message": "$COUNT$ ventanas abiertas como grupos en una sola ventana",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_one": {
+    "message": "$COUNT$ ventana a Cerradas recientemente",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_other": {
+    "message": "$COUNT$ ventanas a Cerradas recientemente",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_one": {
+    "message": "$COUNT$ grupo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_other": {
+    "message": "$COUNT$ grupos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_one": {
+    "message": "$COUNT$ pestaña cerrada",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_other": {
+    "message": "$COUNT$ pestañas cerradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_one": {
+    "message": "$COUNT$ sesión",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_other": {
+    "message": "$COUNT$ sesiones",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_new_in_that_file_everything": {
+    "message": "No hay nada nuevo en ese archivo: todo lo que contiene ya está aquí."
+  },
+  "panel_group_name": {
+    "message": "Nombre del grupo"
+  },
+  "panel_everywhere": {
+    "message": "En todas partes"
+  },
+  "panel_this_window": {
+    "message": "Esta ventana"
+  },
+  "panel_closed_only": {
+    "message": "Solo cerradas"
+  },
+  "panel_closed_tabs_keep_no_page_text": {
+    "message": "Las pestañas cerradas no guardan el texto de la página: Contenido busca solo en páginas abiertas"
+  },
+  "panel_also_search_the_text_inside_open": {
+    "message": "Buscar también en el texto de las páginas abiertas"
+  },
+  "panel_clear_search_history": {
+    "message": "Borrar historial de búsqueda"
+  },
+  "panel_recent_searches": {
+    "message": "Búsquedas recientes"
+  },
+  "panel_no_tabs_selected": {
+    "message": "No hay pestañas seleccionadas."
+  },
+  "panel_close_tabs": {
+    "message": "Cerrar pestañas"
+  },
+  "panel_pinned_tabs_live_in_their_own": {
+    "message": "Las pestañas fijadas van en su propia fila y no se pueden colocar aquí."
+  },
+  "panel_pinned_tabs_live_in_their_own_2": {
+    "message": "Las pestañas fijadas van en su propia fila; no se pueden mezclar con las demás."
+  },
+  "panel_only_open_groups_can_be_moved": {
+    "message": "Solo los grupos abiertos se pueden mover entre ventanas."
+  },
+  "panel_only_open_groups_can_be_placed": {
+    "message": "Solo los grupos abiertos se pueden colocar entre pestañas."
+  },
+  "panel_pinned_tabs_live_in_their_own_3": {
+    "message": "Las pestañas fijadas van en su propia fila; un grupo no puede ir ahí."
+  },
+  "panel_an_open_group_can_only_go": {
+    "message": "Un grupo abierto solo puede ir dentro de un grupo abierto, y uno cerrado dentro de uno cerrado."
+  },
+  "panel_closed_groups_keep_the_order_chrome": {
+    "message": "Los grupos cerrados mantienen el orden que les da Chrome."
+  },
+  "panel_cancel": {
+    "message": "Cancelar"
+  },
+  "panel_ok": {
+    "message": "Aceptar"
+  },
+  "panel_that_session_is_no_longer_in": {
+    "message": "Esa sesión ya no está en la lista."
+  },
+  "panel_picked_tabs_one": {
+    "message": "$COUNT$ pestaña",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_picked_tabs_other": {
+    "message": "$COUNT$ pestañas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_unloaded_count": {
+    "message": "Descargadas de la memoria: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_one": {
+    "message": "Su grupo se une a este."
+  },
+  "panel_its_groups_merge_other": {
+    "message": "Sus $COUNT$ grupos se unen a este.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_one": {
+    "message": "Su grupo va justo después de este, anidado dentro."
+  },
+  "panel_its_groups_go_after_other": {
+    "message": "Sus $COUNT$ grupos van justo después de este, anidados dentro.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_deleted_in_chrome": {
+    "message": "No se elimina nada en Chrome."
+  },
+  "panel_removed_from_list_count": {
+    "message": "Quitados de la lista: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group": {
+    "message": "Exportado $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group_nested_one": {
+    "message": "Exportado $NAME$ con $COUNT$ grupo anidado.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_group_nested_other": {
+    "message": "Exportado $NAME$ con $COUNT$ grupos anidados.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_import_windows_one": {
+    "message": "Importar $COUNT$ ventana",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_windows_other": {
+    "message": "Importar $COUNT$ ventanas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_from_session": {
+    "message": "Desde una sesión guardada. Lo que estaba cerrado va a Cerradas recientemente."
+  },
+  "panel_window_n": {
+    "message": "Ventana $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_one": {
+    "message": "$COUNT$ ventana abierta",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_other": {
+    "message": "$COUNT$ ventanas abiertas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_imported_list": {
+    "message": "Importado: $LIST$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_win_n": {
+    "message": "Vent. $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_one": {
+    "message": "¿Cerrar $COUNT$ pestaña seleccionada?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_other": {
+    "message": "¿Cerrar $COUNT$ pestañas seleccionadas?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_group_ask_one": {
+    "message": "¿Cerrar $NAME$ ($COUNT$ pestaña)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_group_ask_other": {
+    "message": "¿Cerrar $NAME$ ($COUNT$ pestañas)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_delete_group_ask": {
+    "message": "¿Cerrar $NAME$ y quitarlo de este panel?\n\nSi Chrome tiene el grupo guardado, elimínalo también allí: el panel no puede hacerlo.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_quoted_name": {
+    "message": "«$NAME$»",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_no_name_paren": {
+    "message": "(sin nombre)"
+  },
+  "panel_now_inside": {
+    "message": "$CHILD$ ahora está dentro de $PARENT$.",
+    "placeholders": {
+      "child": {
+        "content": "$1"
+      },
+      "parent": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_merge_into": {
+    "message": "Unir a $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_merge_into_group": {
+    "message": "Unir al grupo $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_last_seen_open": {
+    "message": "Visto abierto por última vez $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_found_closed": {
+    "message": "cerrado"
+  },
+  "panel_found_inside": {
+    "message": "$WHERE$, dentro de $PATH$",
+    "placeholders": {
+      "path": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_bug_body": {
+    "message": "Qué pasó:\n\n\nQué esperaba:\n\n\n---\nTabaton $VERSION$, Chrome $CHROME$",
+    "placeholders": {
+      "chrome": {
+        "content": "$2"
+      },
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_bug_subject": {
+    "message": "Tabaton: informe de error"
+  },
+  "panel_unknown": {
+    "message": "desconocido"
+  },
+  "panel_search": {
+    "message": "Buscar"
+  },
+  "panel_what_to_show_everywhere_this_window": {
+    "message": "Qué mostrar: en todas partes, esta ventana o solo lo cerrado"
+  },
+  "panel_what_to_show": {
+    "message": "Qué mostrar"
+  },
+  "undo_nothing_to_undo": {
+    "message": "No hay nada que deshacer"
+  },
+  "undo_redo": {
+    "message": "Rehacer"
+  },
+  "undo_nothing_to_redo": {
+    "message": "No hay nada que rehacer"
+  },
+  "panel_expand_all": {
+    "message": "Expandir todo"
+  },
+  "panel_collapse_all": {
+    "message": "Contraer todo"
+  },
+  "panel_smaller": {
+    "message": "Más pequeño"
+  },
+  "panel_larger": {
+    "message": "Más grande"
+  },
+  "zoom_zoom_of_each_tab": {
+    "message": "Zoom de cada pestaña"
+  },
+  "zoom_zoom_of_each_tab_change_one_2": {
+    "message": "Zoom de cada pestaña: cambia una pestaña, no todo el sitio"
+  },
+  "bookmarks_bookmarks": {
+    "message": "Marcadores"
+  },
+  "bookmarks_bookmarks_chromes_own_to_open_from": {
+    "message": "Marcadores: los de Chrome, para abrirlos desde aquí"
+  },
+  "sound_sound_view": {
+    "message": "Vista de sonido"
+  },
+  "sound_sound_tabs_that_play_or_hold": {
+    "message": "Sonido: pestañas que reproducen o tienen audio o vídeo en pausa"
+  },
+  "panel_more_actions": {
+    "message": "Más acciones"
+  },
+  "routing_every_tab_back_to_normal": {
+    "message": "Todas las pestañas a la normalidad"
+  },
+  "routing_bypass_all_every_tab_straight_to_2": {
+    "message": "Bypass para todas: cada pestaña directamente al sistema"
+  },
+  "sound_pause_everything_that_plays": {
+    "message": "Pausar todo lo que suena"
+  },
+  "soundplus_remove_every_ducker_2": {
+    "message": "Quitar todos los Ducker"
+  },
+  "soundplus_take_every_s_off": {
+    "message": "Quitar todas las S"
+  },
+  "memory_show_the_load": {
+    "message": "Mostrar la carga"
+  },
+  "memory_show_the_load_cpu_of_the": {
+    "message": "Mostrar la carga: CPU del ordenador y de las pestañas, cada 5 s"
+  },
+  "sound_hide_this_message": {
+    "message": "Ocultar este mensaje"
+  },
+  "panel_clear_selection": {
+    "message": "Borrar selección"
+  },
+  "panel_close_tips": {
+    "message": "Cerrar consejos"
+  },
+  "panel_tips": {
+    "message": "Consejos"
+  },
+  "panel_order_and_moving": {
+    "message": "Orden y movimiento"
+  },
+  "panel_windows_groups_and_tabs_follow_the": {
+    "message": "Las ventanas, los grupos y las pestañas siguen el mismo orden que en Chrome."
+  },
+  "panel_drag_a_group_onto_the_top": {
+    "message": "Arrastra un grupo a la parte superior o inferior de otro grupo para moverlo allí."
+  },
+  "panel_drag_a_group_into_an_open": {
+    "message": "Arrastra un grupo a un grupo abierto para anidarlo en cualquier lugar entre sus pestañas: la línea muestra dónde queda, y se queda ahí (también tras reiniciar, en los archivos exportados y en las copias de seguridad). En el centro del encabezado de un grupo va al principio de ese grupo. El borde superior o inferior de un grupo anidado lo coloca justo antes o después de él. Suéltalo en el hueco bajo un grupo, o en el encabezado de una ventana, para volver a sacarlo."
+  },
+  "panel_drag_tabs_onto_the_middle_of": {
+    "message": "Arrastra pestañas al centro del encabezado de un grupo para meterlas en ese grupo, entre filas para colocarlas ahí, o al encabezado de una ventana para enviarlas al final de esa ventana."
+  },
+  "panel_drag_a_whole_window_by_its": {
+    "message": "Arrastra una ventana entera por su encabezado: al encabezado de otra ventana o entre filas, y elige Unir (sus pestañas y grupos tal cual) o Mover como grupo nuevo (sus pestañas en un grupo con el nombre de la ventana y sus grupos anidados dentro). En el encabezado de un grupo, todo se une a ese grupo; soltada dentro de un grupo, sus propios grupos quedan anidados en él."
+  },
+  "panel_cmd_or_ctrl_and_click_selects": {
+    "message": "Cmd o Ctrl y clic selecciona varias pestañas; Mayús y clic, un rango."
+  },
+  "split_two_tabs_chrome_shows_side_by": {
+    "message": "Dos pestañas que Chrome muestra una al lado de la otra (vista dividida) son una sola fila, partida por la mitad. Apunta a una mitad: la otra se reduce a su icono y esta muestra su nombre y sus botones. Arrastra la fila para mover el par; arrastra ✋, el primero de los botones de una mitad, para sacar esa pestaña a cualquier sitio, también justo encima o debajo del par. ⇄ en el centro intercambia las mitades."
+  },
+  "split_from_chrome_155_drop_a_tab": {
+    "message": "Desde Chrome 155: suelta una pestaña en el centro de una mitad para ponerla en su lugar (la pestaña que había va justo debajo del par), o mantén una pestaña sobre otra hasta que la fila se divida y suéltala para formar un par."
+  },
+  "panel_menus_and_buttons": {
+    "message": "Menús y botones"
+  },
+  "panel_right_click_any_window_group_or": {
+    "message": "Haz clic derecho en cualquier ventana, grupo o pestaña para ver su menú. El menú del grupo empieza por su nombre y su color. Mientras un menú está abierto, un clic en cualquier otro sitio solo lo cierra."
+  },
+  "panel_export_session_to_file_menu_saves": {
+    "message": "Exportar sesión a archivo (menú ⋯) guarda todas las ventanas y grupos abiertos, y todo lo que hay en Cerradas recientemente. El menú propio de una ventana o de un grupo exporta solo ese."
+  },
+  "panel_import_from_file_opens_what_the": {
+    "message": "Importar desde archivo abre lo que contiene el archivo: un grupo o una ventana se abre en una ventana nueva. Un archivo con varias ventanas pregunta primero: abrirlas como estaban, todas en una sola ventana (cada ventana se convierte en un grupo, con sus grupos anidados) o solo añadirlas a Cerradas recientemente. Lo que estaba cerrado vuelve a Cerradas recientemente."
+  },
+  "panel_hover_a_row_to_see_its": {
+    "message": "Pasa el puntero por una fila para ver sus botones: suspender, duplicar, recargar, cerrar."
+  },
+  "panel_the_moon_puts_tabs_to_sleep": {
+    "message": "La luna suspende las pestañas para que no usen memoria hasta que se abran."
+  },
+  "undo_tip_undo": {
+    "message": "↶ y ↷ deshacen lo último que se hizo con pestañas, grupos y ventanas (mover, cerrar, restaurar, quitar de Cerradas recientemente) y lo rehacen, hasta 20 pasos. Una nota breve a la derecha de las flechas dice qué cambió."
+  },
+  "panel_recently_closed": {
+    "message": "Cerradas recientemente"
+  },
+  "panel_under_the_line_recently_closed_holds": {
+    "message": "Bajo la línea, Cerradas recientemente guarda las ventanas, grupos y pestañas que cerraste. Las ventanas que Chrome vuelve a abrir por sí mismo se reconocen y no aparecen dos veces."
+  },
+  "backup_sessions_the_windows_that_were_open": {
+    "message": "Sesiones: las ventanas que estaban abiertas la última vez que se cerró Chrome. Las ventanas de una sesión se despliegan como cualquier ventana, con sus grupos; ↺ recupera una. Haz clic derecho en una ventana para abrirla como grupo o como ventana nueva, o en una sesión para restaurarla como una sola ventana con grupos."
+  },
+  "closedview_settings_closed_lists_separate_shows_fou": {
+    "message": "Configuración › Listas de cerradas: Separadas muestra cuatro bloques; Pestañas, un bloque con cuatro pestañas."
+  },
+  "panel_tabs_keeps_tabs_you_closed_one": {
+    "message": "Pestañas guarda las pestañas que cerraste una a una, las más nuevas primero. Un clic vuelve a abrir una. Las pestañas cerradas junto con su ventana están en Ventanas."
+  },
+  "closedselect_cmd_or_ctrl_and_click_picks": {
+    "message": "Cmd o Ctrl y clic elige varias pestañas cerradas; Mayús y clic, una serie. La barra de abajo las abre juntas en un grupo nuevo o las elimina de la lista (Deshacer las recupera). Las ventanas, grupos y sesiones cerrados se eligen igual, por sus encabezados: la barra los restaura o los elimina de la lista. Esc suelta la selección."
+  },
+  "panel_closed_groups_are_read_only_open": {
+    "message": "Los grupos cerrados son de solo lectura. Ábrelos o elimínalos en Chrome, desde la barra de marcadores o el menú de grupos de pestañas. La × solo los quita de esta lista."
+  },
+  "panel_a_closed_window_can_be_restored": {
+    "message": "Una ventana cerrada se puede restaurar con todas sus pestañas y grupos. Un clic en una de sus pestañas abre solo esa pestaña."
+  },
+  "memory_memory_and_cpu": {
+    "message": "Memoria y CPU"
+  },
+  "memory_counters_read_tabs_groups_memory_16t": {
+    "message": "Los contadores indican pestañas, grupos y memoria: 16t/2g/0.3G. G es la memoria en gigabytes: 0.1G son unos 100 MB, y se actualiza cada 30 segundos. En Configuración, dentro del menú ⋯, eliges qué contadores mostrar."
+  },
+  "memory_the_line_at_the_very_bottom": {
+    "message": "La línea de abajo del todo cuenta ventanas, grupos y pestañas, luego la memoria del ordenador en uso sobre el total y la parte de las pestañas. El velocímetro al final añade la carga: CPU del ordenador y de las pestañas, leída cada 5 segundos."
+  },
+  "memory_a_tabs_memory_counts_its_scripts": {
+    "message": "La memoria de una pestaña cuenta sus scripts, imágenes, vídeo y la propia página. Las pestañas que no has mirado en un rato se revisan cada pocos minutos, y las suspendidas nunca, así que 100 pestañas casi no le cuestan nada al ordenador."
+  },
+  "memory_with_the_memory_alert_on_a": {
+    "message": "Con la alerta de memoria activada, una pestaña que supera el límite late en rojo, y también su grupo y su ventana, para que la pestaña pesada sea fácil de encontrar."
+  },
+  "panel_sound": {
+    "message": "Sonido (♪)"
+  },
+  "sound_shows_only_tabs_that_play_sound": {
+    "message": "♪ muestra solo las pestañas que reproducen sonido o tienen audio o vídeo en pausa, cada una con reproducir/pausa y ×. La T de Tabaton en su lugar te lleva de vuelta. La nota late mientras el sonido de alguna pestaña no sea el normal."
+  },
+  "sound_a_thin_line_under_a_tab": {
+    "message": "Una línea fina bajo una pestaña muestra por dónde va su reproductor; haz clic o arrastra sobre ella para moverte. Pasa el puntero por la pestaña para ver el tiempo reproducido y el que queda."
+  },
+  "sound_open_a_tab_its_arrow_for": {
+    "message": "Abre una pestaña (con su flecha) para ver su reproductor: anterior, atrás 10 segundos, el tiempo reproducido del total, adelante 10 segundos, siguiente y la velocidad. Lo que un reproductor no permite queda en gris. YouTube lo permite todo."
+  },
+  "sound_volume_sets_the_players_own_volume": {
+    "message": "Volumen ajusta el volumen del propio reproductor, así que el control del sitio se mueve con él. Haz doble clic para volver al 100%."
+  },
+  "sound_the_four_corners_left_of_play": {
+    "message": "Las cuatro esquinas a la izquierda de reproducir (aparecen mientras el puntero está sobre la pestaña) estiran el vídeo por toda su pestaña, de borde a borde. Arriba a la derecha del vídeo, mientras se mueve el ratón: reproducir / pausa, la velocidad y el botón que lo devuelve. Pulsa de nuevo, o Esc en esa pestaña, para volver; recargar la página también lo devuelve."
+  },
+  "sound_a_tab_whose_video_fills_it": {
+    "message": "Una pestaña cuyo vídeo la ocupa entera muestra también las cuatro esquinas al final de su fila en la lista de pestañas; púlsalas para devolver el vídeo."
+  },
+  "sound_the_play_pause_on_the_second": {
+    "message": "El botón reproducir/pausa de la segunda fila pausa todo lo que suena y, al pulsarlo de nuevo, vuelve a reproducir las mismas pestañas."
+  },
+  "soundplus_under_a_tabs_line_its_players": {
+    "message": "Bajo la fila de una pestaña, los botones de su reproductor y el Volumen están siempre ahí, sin abrirla; Configuración › Menú de sonido › Mostrar siempre elige cuáles (también Ducker). Mostrar siempre el tiempo mantiene el tiempo a la vista."
+  },
+  "soundplus_ducker_while_that_tab_plays_the": {
+    "message": "Ducker: mientras esa pestaña suena, las demás bajan de volumen, hasta \"Bajar las demás a\" (9 apenas, 0 silencio)."
+  },
+  "soundplus_s_next_to_play_is_solo": {
+    "message": "La S junto a reproducir es Solo: todas las demás pestañas que suenan se pausan. Con S en varias pestañas, todas siguen sonando; cuando se quita la última S, las pestañas pausadas vuelven a sonar."
+  },
+  "soundplus_on_the_second_row_the_crossed": {
+    "message": "En la segunda fila, el pato tachado quita todos los Ducker y la S tachada quita todas las S."
+  },
+  "routing_bypass_on_by_default_sends_a": {
+    "message": "Bypass, activado de forma predeterminada, envía el sonido de una pestaña directamente al sistema, sin retraso; Volumen funciona entonces a través del reproductor. Desmárcalo para ajustar Balance y Dispositivo: Chrome pide permiso la primera vez y puede pedir que la extensión se llame una vez en esa pestaña (Alt (Option)+Shift+S o clic derecho en la página)."
+  },
+  "routing_on_the_second_row_default_puts": {
+    "message": "En la segunda fila, Predeterminado devuelve todas las pestañas a la normalidad y Bypass las envía todas directamente al sistema. Haz doble clic en Balance o Dispositivo para restablecerlo."
+  },
+  "backup_backup": {
+    "message": "Copia de seguridad"
+  },
+  "backup_settings_automatic_backup_saves_the_same": {
+    "message": "Configuración › Copia de seguridad automática guarda cada pocos minutos el mismo archivo que \"Exportar sesión a archivo\" en una carpeta de Descargas, solo si algo cambió, y conserva menos archivos de los días anteriores."
+  },
+  "panel_look": {
+    "message": "Aspecto"
+  },
+  "settings_settings_open_in_a_window_glued": {
+    "message": "La configuración se abre en una ventana pegada a la izquierda del panel, para que veas cada cambio al momento. Conserva el ancho que le des y se cierra al hacer clic de nuevo en Chrome. Diseño elige Clásico, Compacto o De borde a borde."
+  },
+  "settings_styles_default_tabatons_own_colours_dark": {
+    "message": "Estilos: Predeterminado (los colores propios de Tabaton; oscuro cuando tu sistema es oscuro), Seguir a Chrome (el aspecto suave de Chrome, claro u oscuro según el sistema), Oscuro (siempre oscuro, para cuando solo Chrome está en modo oscuro) y Color (el aspecto de Chrome teñido con el color del cuadro). Las flechas junto al título avanzan y retroceden por tus últimos 20 cambios."
+  },
+  "settings_below_the_styles_five_slots_the": {
+    "message": "Debajo de los estilos, cinco ranuras: el disco guarda el estilo que tienes ahora (colores, tamaño del texto, interlineado, ancho y alto de las letras) y el pincel lo recupera. Una ranura que contiene un estilo es azul claro."
+  },
+  "settings_styles_active_tab_the_open_tab": {
+    "message": "Estilos › Pestaña activa: la pestaña abierta tiene su propio fondo; elige su color y opacidad, un marco alrededor y un latido (Texto envía una onda por su nombre, letra a letra, como una lupa)."
+  },
+  "styles_styles_text_font_size_line_height": {
+    "message": "Estilos › Texto: tamaño de fuente, interlineado (100% es el espaciado habitual para la altura de letra que tienes), ancho de letra (las letras más estrechas muestran más de un nombre largo) y alto de letra (letras más bajas o más altas; las líneas las siguen)."
+  },
+  "bookmarks_b_next_to_the_text_size": {
+    "message": "B, junto a los botones de tamaño del texto, muestra los marcadores de Chrome sobre su propio fondo cálido y tenue (Configuración › Marcadores). Un clic abre uno en esta ventana; la búsqueda también los recorre. La T de Tabaton en su lugar te lleva de vuelta."
+  },
+  "bookmarks_bookmarks_and_folders_can_be_dragged": {
+    "message": "Los marcadores y las carpetas se pueden arrastrar: entre filas para moverlos ahí, al centro de una carpeta para meterlos dentro. Mantén el puntero sobre una carpeta contraída y se abre. Cmd o Ctrl y clic elige varios marcadores; Mayús y clic, un rango; se mueven, se abren o se eliminan juntos. La papelera de una fila la elimina, con Deshacer durante unos segundos."
+  },
+  "panel_search_and_size": {
+    "message": "Búsqueda y tamaño"
+  },
+  "panel_the_content_button_also_searches_the": {
+    "message": "El botón Contenido también busca en el texto de las páginas abiertas. Mientras buscas, la etiqueta azul de debajo elige dónde: En todas partes, Esta ventana o Solo cerradas (sigue a la vista mientras no sea En todas partes)."
+  },
+  "reload_auto_reload_a_tabs_menu_reloads": {
+    "message": "Recarga automática (menú de una pestaña) recarga esa pestaña cada cierto tiempo, también con el panel cerrado. Pasa el puntero por la señal verde de la pestaña para ver el tiempo que queda; su × la detiene."
+  },
+  "panel_while_dragging_hold_over_a_folded": {
+    "message": "Al arrastrar, mantén el puntero sobre una ventana o un grupo contraído: se dibuja un contorno a su alrededor y se abre, para que puedas soltar dentro. Suelta donde no cambie nada y la fila vuelve suavemente a su sitio."
+  },
+  "panel_click_the_empty_search_field_for": {
+    "message": "Haz clic en el campo de búsqueda vacío para ver tus búsquedas recientes; Borrar historial de búsqueda, al final de esa lista, la vacía."
+  },
+  "panel_in_the_results_the_matching_part": {
+    "message": "En los resultados, la parte coincidente de un nombre late. Una pestaña cuya página o dirección coincide recibe un marco que late."
+  },
+  "zoom_the_magnifier_shows_each_tabs_own": {
+    "message": "La lupa muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio, y la pestaña lo conserva al ir a otra página. Un clic en el número devuelve el zoom normal; la lupa de nuevo oculta los números, y los zooms se quedan."
+  },
+  "panel_a_and_a_or_cmd_with": {
+    "message": "A− y A+, o Cmd con + y −, cambian el tamaño del texto de este panel."
+  },
+  "panel_close_whats_new": {
+    "message": "Cerrar novedades"
+  },
+  "panel_whats_new_in_1_2_1": {
+    "message": "Novedades de la 1.2.1"
+  },
+  "backup_automatic_backup_settings_automatic_back": {
+    "message": "Copia de seguridad automática: Configuración › Copia de seguridad automática guarda tus ventanas, grupos y pestañas en un archivo de una carpeta de Descargas cada pocos minutos, solo si algo cambió. Los días anteriores conservan menos archivos; Copiar ahora guarda uno al instante."
+  },
+  "backup_sessions_under_recently_closed_the_windo": {
+    "message": "Sesiones: en Cerradas recientemente, las ventanas de tu última sesión que no volvieron, para restaurarlas de una vez."
+  },
+  "reload_more_reloads_in_a_tabs_menu": {
+    "message": "Más recargas en el menú de una pestaña: Recargar (sin caché), Recarga forzada (borrar datos del sitio) y Recarga automática, cada cierto tiempo, también con el panel cerrado."
+  },
+  "memory_memory_how_much_each_tab_group": {
+    "message": "Memoria: cuánto usa cada pestaña, grupo y ventana, y una alerta que hace latir en rojo una pestaña pesada (Configuración). El velocímetro de abajo muestra la memoria y la CPU del ordenador, y la parte de las pestañas."
+  },
+  "panel_whats_new_in_1": {
+    "message": "Novedades de la 1.2"
+  },
+  "settings_make_it_yours_a_settings_window": {
+    "message": "Hazlo tuyo: una ventana de configuración con colores para el encabezado, el marco, los botones, los grupos y el fondo, cada uno con su propia opacidad."
+  },
+  "settings_four_looks_in_one_click_default": {
+    "message": "Cuatro aspectos con un clic (Predeterminado, Seguir a Chrome, Oscuro y tu propio Color) y flechas atrás / adelante para deshacer cualquier cambio."
+  },
+  "layouts_three_layouts_classic_compact_and_edge": {
+    "message": "Tres diseños: Clásico, Compacto y De borde a borde."
+  },
+  "styles_text_size_line_height_and_letter": {
+    "message": "Tamaño del texto, interlineado y ancho de letra, guardados en cinco ranuras de estilo."
+  },
+  "split_split_view_two_tabs_side_by": {
+    "message": "Vista dividida: dos pestañas una al lado de la otra se muestran como una fila; intercambia las mitades o saca una pestaña. Formar y separar pares desde el panel requiere Chrome 155 o posterior."
+  },
+  "closedview_recently_closed_as_a_list_or": {
+    "message": "Cerradas recientemente como lista o como pestañas."
+  },
+  "closedselect_pick_several_closed_tabs_at_once": {
+    "message": "Elige varias pestañas cerradas a la vez y vuelve a abrirlas como grupo nuevo; también ventanas, grupos y sesiones cerrados, para restaurarlos o eliminarlos juntos."
+  },
+  "panel_smoother": {
+    "message": "Más fluido"
+  },
+  "panel_questions_such_as_close_this_window": {
+    "message": "Las preguntas como \"¿Cerrar esta ventana?\" ahora aparecen dentro del panel, con su propio aspecto. Intro responde sí; Esc, no."
+  },
+  "panel_a_tab_that_has_just_opened": {
+    "message": "Una pestaña recién abierta entra deslizándose en la lista. Nuevo en el menú ⋯: Novedades, Informar de un error y Valorar Tabaton."
+  },
+  "panel_held_over_a_folded_window_or": {
+    "message": "Al mantenerlo sobre una ventana o un grupo contraído, el arrastre lo abre antes. Un grupo soltado en un grupo abierto puede ir en cualquier lugar entre sus pestañas: la línea muestra el sitio, y el grupo se queda ahí."
+  },
+  "panel_let_go_where_nothing_changes_a": {
+    "message": "Suelta donde no cambie nada y la fila arrastrada vuelve suavemente a su sitio."
+  },
+  "panel_the_panel_does_less_work_on": {
+    "message": "El panel trabaja menos con cada cambio en Chrome, así que sigue ligero con muchas pestañas abiertas."
+  },
+  "sound_full_tab": {
+    "message": "Pestaña completa"
+  },
+  "sound_play_pause_and_the_speed_sit": {
+    "message": "Reproducir / pausa y la velocidad están sobre el vídeo, junto al botón que lo devuelve."
+  },
+  "panel_earlier": {
+    "message": "Antes"
+  },
+  "panel_what_you_drag_lifts_off_the": {
+    "message": "Lo que arrastras se levanta de la lista como una tarjeta: una pestaña, un grupo o una ventana entera."
+  },
+  "panel_a_group_can_be_dropped_between": {
+    "message": "Un grupo se puede soltar entre pestañas sueltas, en su propia ventana o en otra."
+  },
+  "panel_larger_text_by_default_a_and": {
+    "message": "Texto más grande de forma predeterminada; A− y A+ lo cambian."
+  },
+  "routing_default": {
+    "message": "Predeterminado"
+  },
+  "routing_bypass": {
+    "message": "Bypass"
+  },
+  "closed_windows": {
+    "message": "Ventanas"
+  },
+  "closed_clear_closed_windows_list": {
+    "message": "Vaciar la lista de ventanas cerradas"
+  },
+  "closed_groups": {
+    "message": "Grupos"
+  },
+  "closed_clear_closed_groups_list": {
+    "message": "Vaciar la lista de grupos cerrados"
+  },
+  "closed_remove_closed_groups_older_than_30": {
+    "message": "Quitar los grupos cerrados de hace más de 30 días"
+  },
+  "closed_tabs": {
+    "message": "Pestañas"
+  },
+  "closed_clear_closed_tabs_list": {
+    "message": "Vaciar la lista de pestañas cerradas"
+  },
+  "closed_clear_all_closed_lists": {
+    "message": "Vaciar todas las listas de cerradas"
+  },
+  "closed_the_closed_lists_are_empty": {
+    "message": "Las listas de cerradas están vacías."
+  },
+  "closed_clear": {
+    "message": "Vaciar"
+  },
+  "closed_the_closed_lists_are_cleared": {
+    "message": "Las listas de cerradas se han vaciado."
+  },
+  "closed_recently_closed": {
+    "message": "Cerradas recientemente"
+  },
+  "closed_restore_this_window": {
+    "message": "Restaurar esta ventana"
+  },
+  "closed_remove_from_this_list": {
+    "message": "Quitar de esta lista"
+  },
+  "closed_open_window_as_a_group": {
+    "message": "Abrir la ventana como grupo"
+  },
+  "closed_was_pinned": {
+    "message": "Estaba fijada"
+  },
+  "closed_open_again": {
+    "message": "Volver a abrir"
+  },
+  "closed_copy_link": {
+    "message": "Copiar enlace"
+  },
+  "closed_last_seen_open": {
+    "message": "Visto abierto por última vez $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_was_in_group": {
+    "message": "Estaba en el grupo $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_closed_at": {
+    "message": "Cerrada $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_clear_all_ask": {
+    "message": "¿Vaciar todas las listas de cerradas?\n\nSe quitará de estas listas: $WHAT$. No se elimina nada en Chrome.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_count_of": {
+    "message": "$COUNT$ $KIND$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "kind": {
+        "content": "$2"
+      }
+    }
+  },
+  "undo_move_window_again": {
+    "message": "Volver a mover la ventana"
+  },
+  "undo_move_group_back": {
+    "message": "Devolver el grupo"
+  },
+  "undo_move_group_again": {
+    "message": "Volver a mover el grupo"
+  },
+  "undo_cant_undo_the_tabs_have_changed": {
+    "message": "No se puede deshacer: las pestañas han cambiado."
+  },
+  "undo_close_window_again": {
+    "message": "Volver a cerrar la ventana"
+  },
+  "undo_close_group_again": {
+    "message": "Volver a cerrar el grupo"
+  },
+  "undo_restore_window": {
+    "message": "Restaurar ventana"
+  },
+  "undo_restore_to_recently_closed": {
+    "message": "Devolver a Cerradas recientemente ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_remove_again": {
+    "message": "Volver a quitar ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_window_back_one": {
+    "message": "Devolver la ventana (1 pestaña)"
+  },
+  "undo_move_window_back_other": {
+    "message": "Devolver la ventana ($COUNT$ pestañas)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_one": {
+    "message": "Devolver la pestaña"
+  },
+  "undo_move_tabs_back_other": {
+    "message": "Devolver las pestañas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_one": {
+    "message": "Volver a mover la pestaña"
+  },
+  "undo_move_tabs_again_other": {
+    "message": "Volver a mover las pestañas"
+  },
+  "undo_reopen_window_one": {
+    "message": "Reabrir la ventana (1 pestaña)"
+  },
+  "undo_reopen_window_other": {
+    "message": "Reabrir la ventana ($COUNT$ pestañas)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_one": {
+    "message": "Restaurar el grupo (1 pestaña)"
+  },
+  "undo_restore_group_other": {
+    "message": "Restaurar el grupo ($COUNT$ pestañas)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_one": {
+    "message": "Reabrir la pestaña"
+  },
+  "undo_reopen_tabs_other": {
+    "message": "Reabrir las pestañas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_one": {
+    "message": "Volver a cerrar la pestaña"
+  },
+  "undo_close_tabs_again_other": {
+    "message": "Volver a cerrar las pestañas"
+  },
+  "undo_close_window_again_n_one": {
+    "message": "Volver a cerrar la ventana (1 pestaña)"
+  },
+  "undo_close_window_again_n_other": {
+    "message": "Volver a cerrar la ventana ($COUNT$ pestañas)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_one": {
+    "message": "Volver a cerrar la pestaña"
+  },
+  "undo_close_tabs_again_n_other": {
+    "message": "Volver a cerrar las pestañas ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_one": {
+    "message": "Restaurar la pestaña"
+  },
+  "undo_restore_tabs_other": {
+    "message": "Restaurar las pestañas"
+  },
+  "undo_undo_label": {
+    "message": "Deshacer: $WHAT$",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_redo_label": {
+    "message": "Rehacer: $WHAT$",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_open_in_new_group": {
+    "message": "Abrir en un grupo nuevo"
+  },
+  "closedselect_restore": {
+    "message": "Restaurar"
+  },
+  "closedselect_open_in_this_window": {
+    "message": "Abrir en esta ventana"
+  },
+  "closedselect_nothing_picked": {
+    "message": "No hay nada elegido."
+  },
+  "closedselect_delete_from_list": {
+    "message": "Eliminar de la lista"
+  },
+  "closedselect_removed_from_list_tabs_one": {
+    "message": "Se quitó $COUNT$ pestaña cerrada de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_tabs_other": {
+    "message": "Se quitaron $COUNT$ pestañas cerradas de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_one": {
+    "message": "Se quitó $COUNT$ ventana cerrada de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_other": {
+    "message": "Se quitaron $COUNT$ ventanas cerradas de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_one": {
+    "message": "Se quitó $COUNT$ grupo cerrado de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_other": {
+    "message": "Se quitaron $COUNT$ grupos cerrados de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_one": {
+    "message": "Se quitó $COUNT$ sesión de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_other": {
+    "message": "Se quitaron $COUNT$ sesiones de la lista.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_one": {
+    "message": "$COUNT$ pestaña cerrada",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_other": {
+    "message": "$COUNT$ pestañas cerradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_one": {
+    "message": "$COUNT$ ventana cerrada",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_other": {
+    "message": "$COUNT$ ventanas cerradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_one": {
+    "message": "$COUNT$ grupo cerrado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_other": {
+    "message": "$COUNT$ grupos cerrados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_one": {
+    "message": "$COUNT$ sesión",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_other": {
+    "message": "$COUNT$ sesiones",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedview_closed_lists_menu": {
+    "message": "Menú de las listas de cerradas"
+  },
+  "closedview_tab_title": {
+    "message": "Cerradas: $KIND$ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$2"
+      },
+      "kind": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_restore_the_windows_that_are_not": {
+    "message": "Restaurar las ventanas que no están abiertas"
+  },
+  "backup_restore_every_window_of_this_session": {
+    "message": "Restaurar todas las ventanas de esta sesión"
+  },
+  "backup_remove_from_this_list": {
+    "message": "Quitar de esta lista"
+  },
+  "backup_restore_this_session": {
+    "message": "Restaurar esta sesión"
+  },
+  "backup_restore_as_single_window_with_groups": {
+    "message": "Restaurar como una sola ventana con grupos"
+  },
+  "backup_this_window_is_open_again": {
+    "message": "Esta ventana vuelve a estar abierta"
+  },
+  "backup_open": {
+    "message": " · abierta"
+  },
+  "backup_restore_this_window": {
+    "message": "Restaurar esta ventana"
+  },
+  "backup_open_window_as_a_group": {
+    "message": "Abrir la ventana como grupo"
+  },
+  "backup_open_window_as_new_window": {
+    "message": "Abrir la ventana como ventana nueva"
+  },
+  "backup_remove_from_this_session": {
+    "message": "Quitar de esta sesión"
+  },
+  "backup_no_sessions_in_the_list": {
+    "message": "No hay sesiones en la lista."
+  },
+  "backup_remove_all_sessions_from_the_list_one": {
+    "message": "¿Quitar $COUNT$ sesión de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove_all_sessions_from_the_list_other": {
+    "message": "¿Quitar las $COUNT$ sesiones de la lista?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove": {
+    "message": "Quitar"
+  },
+  "backup_sessions": {
+    "message": "Sesiones"
+  },
+  "backup_clear_sessions_list": {
+    "message": "Vaciar la lista de sesiones"
+  },
+  "backup_allow_saving_files_first_switch_the": {
+    "message": "Primero permite guardar archivos: activa la copia de seguridad en Configuración."
+  },
+  "backup_no_backup_saved_yet": {
+    "message": "Aún no se ha guardado ninguna copia."
+  },
+  "backup_session_title": {
+    "message": "Chrome se cerró $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_one": {
+    "message": "1 de sus ventanas vuelve a estar abierta"
+  },
+  "backup_session_open_again_other": {
+    "message": "$COUNT$ de sus ventanas vuelven a estar abiertas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_window_n": {
+    "message": "Ventana $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace_style_with_the_style_you": {
+    "message": "Sustituir el estilo $N$ por el estilo actual",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_save_the_style_you_have_now": {
+    "message": "Guardar el estilo actual como estilo $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_apply_style": {
+    "message": "Aplicar el estilo $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_style_is_empty": {
+    "message": "El estilo $N$ está vacío",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace_style_with_the_style_you_2": {
+    "message": "¿Sustituir el estilo $N$ por el estilo actual?\n\nUn estilo guarda los colores, el aspecto de la vista de sonido, el tamaño del texto, el interlineado y el ancho y alto de las letras.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace": {
+    "message": "Sustituir"
+  },
+  "settings_saved_as_style": {
+    "message": "Guardado como estilo $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_without_permission_to_save_files_the": {
+    "message": "Sin permiso para guardar archivos, la copia de seguridad sigue desactivada."
+  },
+  "settings_enter_a_folder_name_inside_downloads": {
+    "message": "Escribe el nombre de una carpeta dentro de Descargas, por ejemplo: Tabaton"
+  },
+  "settings_enter_a_number_from_to": {
+    "message": "$WHAT$: escribe un número del $LO$ al $HI$.",
+    "placeholders": {
+      "hi": {
+        "content": "$3"
+      },
+      "lo": {
+        "content": "$2"
+      },
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_minutes_between_backups": {
+    "message": "Minutos entre copias"
+  },
+  "settings_files_kept_today": {
+    "message": "Archivos de hoy"
+  },
+  "settings_days_of_backups": {
+    "message": "Días de copias"
+  },
+  "settings_files_per_earlier_day": {
+    "message": "Archivos por día anterior"
+  },
+  "settings_without_permission_to_save_files_no": {
+    "message": "Sin permiso para guardar archivos no se puede hacer ninguna copia."
+  },
+  "settings_backup_saved": {
+    "message": "Copia guardada."
+  },
+  "settings_nothing_saved_yet": {
+    "message": "aún no se ha guardado nada"
+  },
+  "settings_on": {
+    "message": "Activada"
+  },
+  "settings_off": {
+    "message": "Desactivada"
+  },
+  "settings_enter_a_number_of_megabytes_between": {
+    "message": "Escribe un número de megabytes entre 50 y 16000."
+  },
+  "settings_settings": {
+    "message": "Configuración"
+  },
+  "settings_slot_n": {
+    "message": "Ranura $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_version": {
+    "message": "Tabaton, versión $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_last_saved": {
+    "message": "última copia $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_backup_status_one": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · $COUNT$ archivo guardado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "last": {
+        "content": "$4"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      }
+    }
+  },
+  "settings_backup_status_other": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · $COUNT$ archivos guardados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "last": {
+        "content": "$4"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      }
+    }
+  },
+  "settings_close_settings": {
+    "message": "Cerrar configuración"
+  },
+  "settings_home_view": {
+    "message": "Vista inicial"
+  },
+  "settings_the_view_the_panel_opens_on": {
+    "message": "La vista con la que se abre el panel"
+  },
+  "settings_the_panel_opens_on_the_view": {
+    "message": "El panel se abre en la vista en la que se dejó, durante una hora; después, de nuevo en la vista inicial"
+  },
+  "zoom_zoom": {
+    "message": "Zoom"
+  },
+  "layouts_layout": {
+    "message": "Diseño"
+  },
+  "layouts_classic": {
+    "message": "Clásico"
+  },
+  "layouts_compact": {
+    "message": "Compacto"
+  },
+  "layouts_edge_to_edge": {
+    "message": "De borde a borde"
+  },
+  "closedview_closed_lists": {
+    "message": "Listas de cerradas"
+  },
+  "closedview_separate": {
+    "message": "Separadas"
+  },
+  "closedview_tab_view": {
+    "message": "Pestañas"
+  },
+  "settings_window_headers": {
+    "message": "Encabezados de ventana"
+  },
+  "settings_counters": {
+    "message": "Contadores"
+  },
+  "memory_when_a_tab_uses_over": {
+    "message": "Cuando una pestaña usa más de"
+  },
+  "memory_mb": {
+    "message": "MB"
+  },
+  "backup_automatic_backup": {
+    "message": "Copia de seguridad automática"
+  },
+  "backup_folder_in_downloads": {
+    "message": "Carpeta en Descargas"
+  },
+  "backup_a_backup_is_saved_only_if": {
+    "message": "Solo se guarda una copia si algo cambió"
+  },
+  "backup_every": {
+    "message": "Cada"
+  },
+  "backup_minutes": {
+    "message": "minutos"
+  },
+  "backup_today_keep_up_to": {
+    "message": "Hoy, conservar hasta"
+  },
+  "backup_files": {
+    "message": "archivos"
+  },
+  "backup_keep": {
+    "message": "Conservar"
+  },
+  "backup_days": {
+    "message": "días,"
+  },
+  "backup_per_earlier_day": {
+    "message": "por cada día anterior"
+  },
+  "backup_back_up_now": {
+    "message": "Copiar ahora"
+  },
+  "backup_show_in_folder": {
+    "message": "Mostrar en carpeta"
+  },
+  "settings_styles": {
+    "message": "Estilos"
+  },
+  "settings_undo_the_last_change_of_the": {
+    "message": "Deshacer el último cambio de aspecto"
+  },
+  "settings_back_undo_the_last_change_of": {
+    "message": "Atrás: deshacer el último cambio de aspecto (hasta 20)"
+  },
+  "settings_redo_the_change_you_undid": {
+    "message": "Rehacer el cambio deshecho"
+  },
+  "settings_forward_put_back_the_change_you": {
+    "message": "Adelante: recuperar el cambio deshecho"
+  },
+  "settings_tabatons_own_colours_dark_when_your": {
+    "message": "Los colores propios de Tabaton; oscuro cuando tu sistema es oscuro"
+  },
+  "settings_chromes_soft_look_light_or_dark": {
+    "message": "El aspecto suave de Chrome, claro u oscuro según tu sistema"
+  },
+  "settings_always_dark_for_when_chrome_itself": {
+    "message": "Siempre oscuro: para cuando Chrome está en modo oscuro y tu sistema no"
+  },
+  "settings_chromes_look_tinted_by_the_colour": {
+    "message": "El aspecto de Chrome teñido con el color del cuadro"
+  },
+  "settings_color": {
+    "message": "Color"
+  },
+  "settings_the_colour_of_the_color_style": {
+    "message": "El color del estilo Color"
+  },
+  "styles_your_styles": {
+    "message": "Tus estilos"
+  },
+  "settings_text": {
+    "message": "Texto"
+  },
+  "styles_font_size": {
+    "message": "Tamaño de fuente"
+  },
+  "styles_smaller_text": {
+    "message": "Texto más pequeño"
+  },
+  "styles_larger_text": {
+    "message": "Texto más grande"
+  },
+  "settings_default": {
+    "message": "Predeterminado"
+  },
+  "styles_100_is_the_usual_spacing_for": {
+    "message": "100% es el espaciado habitual para la altura de letra que tienes"
+  },
+  "styles_line_height": {
+    "message": "Interlineado"
+  },
+  "styles_lines_closer_together": {
+    "message": "Líneas más juntas"
+  },
+  "styles_lines_further_apart": {
+    "message": "Líneas más separadas"
+  },
+  "styles_narrower_letters_fit_more_of_a": {
+    "message": "Las letras más estrechas muestran más de un nombre largo"
+  },
+  "styles_letter_width": {
+    "message": "Ancho de letra"
+  },
+  "styles_narrower_letters": {
+    "message": "Letras más estrechas"
+  },
+  "styles_wider_letters": {
+    "message": "Letras más anchas"
+  },
+  "styles_lower_or_taller_letters_the_lines": {
+    "message": "Letras más bajas o más altas; las líneas las siguen"
+  },
+  "styles_letter_height": {
+    "message": "Alto de letra"
+  },
+  "styles_lower_letters": {
+    "message": "Letras más bajas"
+  },
+  "styles_taller_letters": {
+    "message": "Letras más altas"
+  },
+  "settings_panel_style": {
+    "message": "Estilo del panel"
+  },
+  "settings_background": {
+    "message": "Fondo"
+  },
+  "settings_panel_background_opacity": {
+    "message": "Opacidad del fondo del panel"
+  },
+  "settings_panel_background_colour": {
+    "message": "Color del fondo del panel"
+  },
+  "settings_buttons_background": {
+    "message": "Fondo de los botones"
+  },
+  "settings_background_of_the_buttons_next_to": {
+    "message": "Fondo de los botones junto a la búsqueda"
+  },
+  "settings_window_style": {
+    "message": "Estilo de ventana"
+  },
+  "settings_frame_colour": {
+    "message": "Color del marco"
+  },
+  "settings_window_frame_colour": {
+    "message": "Color del marco de la ventana"
+  },
+  "settings_header_background": {
+    "message": "Fondo del encabezado"
+  },
+  "settings_window_header_background": {
+    "message": "Fondo del encabezado de la ventana"
+  },
+  "settings_window_background_opacity": {
+    "message": "Opacidad del fondo de la ventana"
+  },
+  "settings_window_background_colour": {
+    "message": "Color del fondo de la ventana"
+  },
+  "settings_groups": {
+    "message": "Grupos"
+  },
+  "settings_group_background_opacity": {
+    "message": "Opacidad del fondo del grupo"
+  },
+  "settings_background_under_a_groups_tabs": {
+    "message": "Fondo bajo las pestañas de un grupo"
+  },
+  "settings_strength": {
+    "message": "Intensidad"
+  },
+  "settings_active_tab": {
+    "message": "Pestaña activa"
+  },
+  "settings_opacity_of_the_open_tabs_background": {
+    "message": "Opacidad del fondo de la pestaña abierta"
+  },
+  "settings_background_under_the_open_tab": {
+    "message": "Fondo bajo la pestaña abierta"
+  },
+  "settings_colour_of_the_frame_around_the": {
+    "message": "Color del marco alrededor de la pestaña abierta"
+  },
+  "settings_about_half_a_second_every_two": {
+    "message": "Aproximadamente medio segundo cada dos segundos"
+  },
+  "settings_add_pulsation": {
+    "message": "Añadir latido"
+  },
+  "sound_sound_menu": {
+    "message": "Menú de sonido"
+  },
+  "soundplus_music_page_button": {
+    "message": "Botón de la página de música"
+  },
+  "soundplus_colour_of_the_sound_button_and": {
+    "message": "Color del botón de sonido y de la vista de sonido"
+  },
+  "bookmarks_bookmarks_background_opacity": {
+    "message": "Opacidad del fondo de los marcadores"
+  },
+  "bookmarks_background_of_bookmarks_in_the_bookmarks": {
+    "message": "Fondo de los marcadores en la vista de marcadores"
+  },
+  "settings_follow_chrome": {
+    "message": "Seguir a Chrome"
+  },
+  "settings_dark": {
+    "message": "Oscuro"
+  },
+  "settings_tabs": {
+    "message": "Pestañas"
+  },
+  "sound_music": {
+    "message": "Música"
+  },
+  "settings_use_last_view": {
+    "message": "Usar la última vista"
+  },
+  "zoom_add_zoom_button": {
+    "message": "Añadir botón de zoom"
+  },
+  "settings_show_what_is_inside": {
+    "message": "Mostrar lo que hay dentro"
+  },
+  "settings_how_many": {
+    "message": "Cuántos"
+  },
+  "settings_looks_like": {
+    "message": "Se ve así"
+  },
+  "settings_number_of_tabs": {
+    "message": "Número de pestañas"
+  },
+  "settings_number_of_groups": {
+    "message": "Número de grupos"
+  },
+  "memory_memory": {
+    "message": "Memoria"
+  },
+  "memory_alert_about_high_memory": {
+    "message": "Avisar de memoria alta"
+  },
+  "backup_save_session_backup_automatically": {
+    "message": "Guardar copia de la sesión automáticamente"
+  },
+  "settings_same_as_header": {
+    "message": "Igual que el encabezado"
+  },
+  "settings_faint_group_colour_under_its_tabs": {
+    "message": "Color tenue del grupo bajo sus pestañas"
+  },
+  "settings_frame": {
+    "message": "Marco"
+  },
+  "sound_show_hints_on_hover": {
+    "message": "Mostrar ayudas al pasar el puntero"
+  },
+  "soundplus_show_time_always": {
+    "message": "Mostrar siempre el tiempo"
+  },
+  "soundplus_always_show_the_players_buttons_and": {
+    "message": "Mostrar siempre los botones del reproductor y la velocidad"
+  },
+  "soundplus_always_show_volume": {
+    "message": "Mostrar siempre el volumen"
+  },
+  "soundplus_always_show_ducker": {
+    "message": "Mostrar siempre Ducker"
+  },
+  "bookmarks_add_bookmarks_button": {
+    "message": "Añadir botón de marcadores"
+  },
+  "bookmarks_back_to_all_tabs": {
+    "message": "Volver a todas las pestañas"
+  },
+  "bookmarks_no_bookmarks": {
+    "message": "No hay marcadores."
+  },
+  "bookmarks_reading_your_bookmarks": {
+    "message": "Leyendo tus marcadores…"
+  },
+  "bookmarks_new_folder_here": {
+    "message": "Carpeta nueva aquí"
+  },
+  "bookmarks_empty": {
+    "message": "Vacía"
+  },
+  "bookmarks_delete_folder": {
+    "message": "Eliminar carpeta"
+  },
+  "bookmarks_open_all_in_a_new_window": {
+    "message": "Abrir todos en una ventana nueva"
+  },
+  "bookmarks_new_folder_inside": {
+    "message": "Carpeta nueva dentro"
+  },
+  "bookmarks_empty_folder": {
+    "message": "Carpeta vacía"
+  },
+  "bookmarks_delete_bookmark": {
+    "message": "Eliminar marcador"
+  },
+  "bookmarks_open_here": {
+    "message": "Abrir $IDS$ aquí",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_in_a_new_window": {
+    "message": "Abrir $IDS$ en una ventana nueva",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_one": {
+    "message": "Eliminar $COUNT$ marcador",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_other": {
+    "message": "Eliminar $COUNT$ marcadores",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open": {
+    "message": "Abrir"
+  },
+  "bookmarks_open_in_the_background": {
+    "message": "Abrir en segundo plano"
+  },
+  "bookmarks_open_in_a_new_window_2": {
+    "message": "Abrir en una ventana nueva"
+  },
+  "bookmarks_copy_link": {
+    "message": "Copiar enlace"
+  },
+  "bookmarks_delete_they_are_removed_from_chromes": {
+    "message": "¿Eliminar $WHAT$?\n\nSe quitarán de los marcadores de Chrome.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete": {
+    "message": "Eliminar"
+  },
+  "bookmarks_bookmark_deleted": {
+    "message": "Marcador eliminado."
+  },
+  "bookmarks_folder_deleted": {
+    "message": "Carpeta eliminada."
+  },
+  "bookmarks_name_of_the_new_folder": {
+    "message": "Nombre de la carpeta nueva"
+  },
+  "bookmarks_new_folder": {
+    "message": "Carpeta nueva"
+  },
+  "bookmarks_create": {
+    "message": "Crear"
+  },
+  "bookmarks_open_bookmarks_one": {
+    "message": "¿Abrir $COUNT$ marcador?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_bookmarks_other": {
+    "message": "¿Abrir $COUNT$ marcadores?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_no_bookmarks_match_the_search": {
+    "message": "Ningún marcador coincide con la búsqueda."
+  },
+  "bookmarks_open_all_here": {
+    "message": "Abrir los $COUNT$ aquí",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_what_folder_one": {
+    "message": "la carpeta \"$NAME$\" y el marcador que contiene",
+    "placeholders": {
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_folder_other": {
+    "message": "la carpeta \"$NAME$\" y los $COUNT$ marcadores que contiene",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_one": {
+    "message": "$ITEMS$ elementos, entre ellos $COUNT$ marcador en carpetas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_other": {
+    "message": "$ITEMS$ elementos, entre ellos $COUNT$ marcadores en carpetas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_no_name": {
+    "message": "sin nombre"
+  },
+  "bookmarks_found": {
+    "message": "Marcadores encontrados: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_foot": {
+    "message": "Marcadores $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_one": {
+    "message": "$COUNT$ marcador",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_other": {
+    "message": "$COUNT$ marcadores",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_no_name_paren": {
+    "message": "(sin nombre)"
+  },
+  "sound_sound_settings_of_this_tab_a": {
+    "message": "Ajustes de sonido de esta pestaña. Una nota que late significa que algo aquí no es el valor predeterminado."
+  },
+  "sound_play_or_pause_the_audio_or": {
+    "message": "Reproduce o pausa el audio o vídeo de esta página."
+  },
+  "sound_full_tab_the_video_fills_its": {
+    "message": "Pestaña completa: el vídeo ocupa toda su pestaña, de borde a borde, con los botones de su reproductor. Arriba a la derecha del vídeo: reproducir / pausa, la velocidad y la forma de volver. Pulsa de nuevo, o Esc en la pestaña, para volver. Recargar la página también lo devuelve."
+  },
+  "sound_close_this_tab": {
+    "message": "Cerrar esta pestaña."
+  },
+  "sound_volume_of_this_tab_the_players": {
+    "message": "Volumen de esta pestaña: el del propio reproductor, así que su control también se mueve. Doble clic: vuelve al 100%."
+  },
+  "sound_this_page_plays_sound_without_a": {
+    "message": "Esta página reproduce sonido sin un reproductor al que pueda llegar el panel."
+  },
+  "sound_time_played_of_the_whole_to": {
+    "message": "Tiempo reproducido del total. Para moverte, haz clic o arrastra la línea fina bajo el nombre de la pestaña."
+  },
+  "sound_a_live_stream_it_has_no": {
+    "message": "Una emisión en directo: no tiene final por el que moverse."
+  },
+  "sound_previous_back_10_seconds_the_time": {
+    "message": "Anterior, atrás 10 segundos, el tiempo reproducido del total, adelante 10 segundos, siguiente. En gris donde este reproductor no lo permite."
+  },
+  "sound_playback_speed_of_this_tabs_player": {
+    "message": "Velocidad de reproducción del reproductor de esta pestaña."
+  },
+  "sound_pause_everything_that_plays_press_again": {
+    "message": "Pausa todo lo que suena; pulsa de nuevo y las mismas pestañas vuelven a sonar."
+  },
+  "sound_pause": {
+    "message": "Pausa"
+  },
+  "sound_play": {
+    "message": "Reproducir"
+  },
+  "sound_no_video_to_stretch_on_this": {
+    "message": "No hay ningún vídeo que estirar en esta página."
+  },
+  "sound_full_tab_is_on_press_to": {
+    "message": "Pestaña completa activada: pulsa para devolver el vídeo"
+  },
+  "sound_put_the_video_back_from_full": {
+    "message": "Devolver el vídeo desde pestaña completa"
+  },
+  "sound_back_to_all_tabs": {
+    "message": "Volver a todas las pestañas"
+  },
+  "sound_looking_for_tabs_with_sound": {
+    "message": "Buscando pestañas con sonido…"
+  },
+  "sound_no_tabs_with_sound_match_the": {
+    "message": "Ninguna pestaña con sonido coincide con la búsqueda."
+  },
+  "sound_no_tabs_with_active_sound": {
+    "message": "No hay pestañas con sonido activo"
+  },
+  "sound_sound_settings": {
+    "message": "Ajustes de sonido"
+  },
+  "sound_back_to_the_normal_player": {
+    "message": "Volver al reproductor normal"
+  },
+  "sound_full_tab_the_video_fills_its_2": {
+    "message": "Pestaña completa: el vídeo ocupa su pestaña"
+  },
+  "sound_close_tab": {
+    "message": "Cerrar pestaña"
+  },
+  "sound_live": {
+    "message": "En directo"
+  },
+  "sound_click_or_drag_to_move_along": {
+    "message": "Haz clic o arrastra para moverte"
+  },
+  "sound_this_player_doesnt_let_the_panel": {
+    "message": "Este reproductor no deja que el panel haga eso."
+  },
+  "sound_previous": {
+    "message": "Anterior"
+  },
+  "sound_back_10_seconds": {
+    "message": "Atrás 10 segundos"
+  },
+  "sound_forward_10_seconds": {
+    "message": "Adelante 10 segundos"
+  },
+  "sound_next": {
+    "message": "Siguiente"
+  },
+  "sound_playback_speed": {
+    "message": "Velocidad de reproducción"
+  },
+  "sound_volume": {
+    "message": "Volumen"
+  },
+  "sound_nothing_was_paused_here_press_play": {
+    "message": "Aquí no se pausó nada: pulsa reproducir en la pestaña que quieras."
+  },
+  "sound_no_tab_has_a_player_to": {
+    "message": "Ninguna pestaña tiene un reproductor que iniciar."
+  },
+  "sound_play_again_what_was_paused_here": {
+    "message": "Volver a reproducir lo que se pausó aquí"
+  },
+  "sound_tabs_with_sound": {
+    "message": "Pestañas con sonido $FOUND$",
+    "placeholders": {
+      "found": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_cant_control": {
+    "message": "Este reproductor no deja que el panel controle $WHAT$.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_what_where_it_plays": {
+    "message": "por dónde va"
+  },
+  "sound_what_next": {
+    "message": "el siguiente"
+  },
+  "sound_what_the_speed": {
+    "message": "la velocidad"
+  },
+  "sound_what_previous_and_next": {
+    "message": "anterior y siguiente"
+  },
+  "sound_no_answer": {
+    "message": "La página no respondió"
+  },
+  "soundplus_solo_only_the_tabs_with_s": {
+    "message": "Solo: solo siguen sonando las pestañas con la S activada; todas las demás se pausan. Quita la última S y vuelven a sonar."
+  },
+  "soundplus_ducker_while_this_tab_plays_every": {
+    "message": "Ducker: mientras esta pestaña suena, todas las demás bajan de volumen. Varios Ducker bajan a las demás, pero no entre sí."
+  },
+  "soundplus_how_quiet_the_other_tabs_get": {
+    "message": "Cuánto bajan las demás pestañas mientras suena un Ducker: 9 apenas, 0 silencio."
+  },
+  "soundplus_remove_every_ducker": {
+    "message": "Quitar todos los Ducker."
+  },
+  "soundplus_take_every_s_off_the_tabs": {
+    "message": "Quitar todas las S: las pestañas que Solo pausó vuelven a sonar."
+  },
+  "soundplus_ducker_other_tabs_get_quieter_while": {
+    "message": "Ducker: las demás pestañas bajan mientras suena esta"
+  },
+  "soundplus_s": {
+    "message": "S"
+  },
+  "soundplus_solo": {
+    "message": "Solo"
+  },
+  "soundplus_solo_is_on_take_it_off": {
+    "message": "Solo activado: quitarlo"
+  },
+  "soundplus_solo_pause_every_other_tab": {
+    "message": "Solo: pausar todas las demás pestañas"
+  },
+  "soundplus_ducker": {
+    "message": "Ducker"
+  },
+  "soundplus_dim_others_to": {
+    "message": "Bajar las demás a"
+  },
+  "routing_that_output_device_is_not_available": {
+    "message": "Ese dispositivo de salida no está disponible ahora."
+  },
+  "routing_bypass_the_sound_goes_straight_to": {
+    "message": "Bypass: el sonido va directamente al sistema, sin tocar y sin retraso. Desmárcalo para ajustar aquí el volumen, el balance y el dispositivo."
+  },
+  "routing_this_page_plays_sound_without_a": {
+    "message": "Esta página reproduce sonido sin un reproductor al que pueda llegar el panel: desmarca Bypass para ajustar su volumen."
+  },
+  "routing_moves_this_tabs_sound_between_the": {
+    "message": "Mueve el sonido de esta pestaña entre el altavoz izquierdo y el derecho. Doble clic: vuelve al centro."
+  },
+  "routing_which_speakers_or_headphones_play_this": {
+    "message": "Qué altavoces o auriculares reproducen esta pestaña. Doble clic: vuelve al dispositivo del sistema."
+  },
+  "routing_every_tab_back_to_normal_full": {
+    "message": "Todas las pestañas a la normalidad: volumen máximo, centro, dispositivo del sistema, Bypass, sin Ducker, sin Solo."
+  },
+  "routing_bypass_all_every_tab_straight_to": {
+    "message": "Bypass para todas: cada pestaña directamente al sistema. Pulsa de nuevo y las pestañas que pasaban por el panel vuelven a hacerlo."
+  },
+  "routing_centre": {
+    "message": "Centro"
+  },
+  "routing_bypass_all": {
+    "message": "Bypass (todas)"
+  },
+  "routing_untick_to_set_balance_and_device": {
+    "message": "Desmárcalo para ajustar balance y dispositivo"
+  },
+  "routing_if_the_delay_is_noticeable_use": {
+    "message": "Si se nota el retraso, usa Bypass"
+  },
+  "routing_now_press_alt_option_shift_s": {
+    "message": "Ahora pulsa Alt (Option)+Shift+S"
+  },
+  "routing_if_the_keys_do_nothing_set": {
+    "message": "Si las teclas no hacen nada, configúralas en chrome://extensions/shortcuts."
+  },
+  "routing_balance": {
+    "message": "Balance"
+  },
+  "routing_device": {
+    "message": "Dispositivo"
+  },
+  "routing_without_these_permissions_the_tab_keeps": {
+    "message": "Sin estos permisos, la pestaña sigue sonando directamente a través del sistema."
+  },
+  "routing_now_press_alt_option_shift_s_2": {
+    "message": "Ahora pulsa Alt (Option)+Shift+S en esa pestaña: ya está abierta. Chrome lo pide una vez por pestaña."
+  },
+  "routing_put_every_tab_back_to_normal": {
+    "message": "¿Devolver todas las pestañas a la normalidad?\n\nVolumen máximo, centro, dispositivo del sistema, Bypass, sin Ducker, sin Solo."
+  },
+  "routing_reset": {
+    "message": "Restablecer"
+  },
+  "routing_system_default": {
+    "message": "Predeterminado del sistema"
+  },
+  "routing_show_my_devices": {
+    "message": "Mostrar mis dispositivos…"
+  },
+  "routing_to_set_balance_or_device_untick": {
+    "message": "Para ajustar el balance o el dispositivo, desmarca Bypass: Chrome pedirá entonces permiso para enviar el sonido de esta pestaña a través del panel."
+  },
+  "routing_through_the_panel": {
+    "message": "a través del panel $ROUTED$",
+    "placeholders": {
+      "routed": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_plays_the_sound_of_tabs_you": {
+    "message": "Reproduce el sonido de las pestañas que envías a través del panel en el dispositivo de salida elegido."
+  },
+  "routing_the_sound_engine_did_not_answer": {
+    "message": "El motor de sonido no respondió."
+  },
+  "routing_send_this_tabs_sound_through_the": {
+    "message": "Enviar el sonido de esta pestaña a través del panel"
+  },
+  "routing_done_the_device_list_in_the": {
+    "message": "Listo. La lista de dispositivos del panel ya muestra los nombres. Esta ventana se cierra sola."
+  },
+  "routing_not_allowed_on_a_mac_chrome": {
+    "message": "No permitido. En un Mac, Chrome también puede necesitar el micrófono en Ajustes del Sistema › Privacidad y seguridad."
+  },
+  "routing_press_keys_more": {
+    "message": " en esta pestaña (ya está abierta). O haz clic derecho en la página → \"Enviar el sonido de esta pestaña a través del panel\". "
+  },
+  "routing_stayed_on_bypass_one": {
+    "message": "$COUNT$ pestaña se quedó en Bypass: Chrome quiere que se vuelva a llamar a la extensión en ella (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_stayed_on_bypass_other": {
+    "message": "$COUNT$ pestañas se quedaron en Bypass: Chrome quiere que se vuelva a llamar a la extensión en ellas (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_not_handed_over": {
+    "message": "Chrome no entregó el sonido de esta pestaña: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_left": {
+    "message": "I $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_right": {
+    "message": "D $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_show_your_sound_devices": {
+    "message": "Mostrar tus dispositivos de sonido"
+  },
+  "routing_allow_and_show_devices": {
+    "message": "Permitir y mostrar dispositivos"
+  },
+  "routing_chrome_tells_an_extension_the_names": {
+    "message": "Chrome solo le dice a una extensión los nombres de tus altavoces y auriculares cuando se le permite usar el micrófono. No se escucha ni se graba nada: el acceso se cierra al instante y solo sirve para la lista de dispositivos."
+  },
+  "reload_auto_reload": {
+    "message": "Recarga automática"
+  },
+  "reload_randomize_timing": {
+    "message": "Tiempo aleatorio"
+  },
+  "reload_each_reload_comes_a_little_earlier": {
+    "message": "Cada recarga llega un poco antes o después del tiempo fijado"
+  },
+  "reload_how_much_earlier_or_later": {
+    "message": "Cuánto antes o después"
+  },
+  "reload_every": {
+    "message": "Cada"
+  },
+  "reload_update": {
+    "message": "Actualizar"
+  },
+  "reload_start": {
+    "message": "Iniciar"
+  },
+  "reload_set_a_time_of_at_least": {
+    "message": "Fija un tiempo de al menos un segundo."
+  },
+  "reload_stop": {
+    "message": "Detener"
+  },
+  "reload_stop_auto_reload": {
+    "message": "Detener la recarga automática"
+  },
+  "reload_this_site": {
+    "message": "este sitio"
+  },
+  "reload_clear_cookies_and_stored_data_for": {
+    "message": "¿Borrar las cookies y los datos guardados de $HOST$ y recargar la pestaña?\n\nSe cerrará tu sesión en ese sitio.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_clear_and_reload": {
+    "message": "Borrar y recargar"
+  },
+  "reload_reload_tabs_ignore_cache_one": {
+    "message": "Recargar $COUNT$ pestaña (sin caché)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_tabs_ignore_cache_other": {
+    "message": "Recargar $COUNT$ pestañas (sin caché)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_ignore_cache": {
+    "message": "Recargar (sin caché)"
+  },
+  "reload_hard_reload_clear_site_data": {
+    "message": "Recarga forzada (borrar datos del sitio)"
+  },
+  "reload_auto_reload_on": {
+    "message": "Recarga automática… (activada)"
+  },
+  "reload_auto_reload_2": {
+    "message": "Recarga automática…"
+  },
+  "reload_set_a_time_from_1_second": {
+    "message": "Fija un tiempo de 1 segundo a 25 horas."
+  },
+  "reload_this_page_has_no_site_data": {
+    "message": "Esta página no tiene datos del sitio que borrar."
+  },
+  "reload_more_of": {
+    "message": "Más $UNIT$",
+    "placeholders": {
+      "unit": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_less_of": {
+    "message": "Menos $UNIT$",
+    "placeholders": {
+      "unit": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_every_icon": {
+    "message": "Recarga automática: cada $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_every_icon_spread": {
+    "message": "Recarga automática: cada $TIME$ (±$SPREAD$%)",
+    "placeholders": {
+      "spread": {
+        "content": "$2"
+      },
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_cleared_site_data": {
+    "message": "Datos del sitio borrados para $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoom_hide_the_zoom_of_each_tab": {
+    "message": "Ocultar el zoom de cada pestaña (cada una conserva su zoom)"
+  },
+  "zoom_zoom_of_each_tab_change_one": {
+    "message": "Zoom de cada pestaña: cambia una pestaña, no todo el sitio"
+  },
+  "zoom_zoom_out_this_tab": {
+    "message": "Alejar esta pestaña"
+  },
+  "zoom_zoom_in_this_tab": {
+    "message": "Acercar esta pestaña"
+  },
+  "split_swap_the_two_halves": {
+    "message": "Intercambiar las dos mitades"
+  },
+  "split_drag_to_pull_this_tab_out": {
+    "message": "Arrastra para sacar esta pestaña del par, o pulsa para separarlas"
+  },
+  "split_drag_to_pull_this_tab_out_2": {
+    "message": "Arrastra para sacar esta pestaña del par"
+  },
+  "split_drag_to_pull_the_tab_out": {
+    "message": "Arrastra ✋ para sacar la pestaña del par."
+  },
+  "split_part_the_split_view": {
+    "message": "Separar la vista dividida"
+  },
+  "memory_sleeping_uses_no_memory": {
+    "message": "Suspendida, no usa memoria"
+  },
+  "memory_the_load_is_shown_read_every": {
+    "message": "Se muestra la carga, leída cada 5 s: pulsa para ocultarla"
+  },
+  "memory_ram_of_g": {
+    "message": "RAM $GB$ de $GB2$G",
+    "placeholders": {
+      "gb": {
+        "content": "$1"
+      },
+      "gb2": {
+        "content": "$2"
+      }
+    }
+  },
+  "memory_ram_memory_in_use_on_the": {
+    "message": "RAM: memoria en uso en todo el ordenador, sobre el total."
+  },
+  "memory_tabs_g": {
+    "message": "pestañas $GB$G",
+    "placeholders": {
+      "gb": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tabs_how_much_of_that_memory": {
+    "message": "pestañas: cuánto de esa memoria ocupan las pestañas abiertas."
+  },
+  "memory_cpu": {
+    "message": "CPU $CPU$%",
+    "placeholders": {
+      "cpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tabs_cpu": {
+    "message": "CPU de pestañas $FMTCPU$",
+    "placeholders": {
+      "fmtcpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_memory": {
+    "message": "Memoria $MEM$",
+    "placeholders": {
+      "mem": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_cpu": {
+    "message": " · CPU $CPU$",
+    "placeholders": {
+      "cpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_over": {
+    "message": " · por encima de la alerta de $LIMIT$",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  }
+}
