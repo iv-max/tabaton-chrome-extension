@@ -1,0 +1,4456 @@
+{
+  "extName": {
+    "message": "Tabaton"
+  },
+  "extDescription": {
+    "message": "Tabaton дирижирует сотнями вкладок, десятками групп и окон: одна боковая панель — двигать, объединять, искать и восстанавливать."
+  },
+  "routing_command_send": {
+    "message": "Пропустить звук этой вкладки через панель (громкость, баланс, устройство вывода)"
+  },
+  "panel_that_tab_is_no_longer_in": {
+    "message": "Этой вкладки уже нет в списке."
+  },
+  "panel_that_window_is_no_longer_in": {
+    "message": "Этого окна уже нет в списке."
+  },
+  "panel_group_not_found": {
+    "message": "Группа не найдена."
+  },
+  "panel_none_of_the_tabs_in_this": {
+    "message": "Ни одну вкладку этой группы не удалось открыть."
+  },
+  "panel_the_page_did_not_answer": {
+    "message": "Страница не ответила"
+  },
+  "panel_saved_in_the_panel_but_chrome": {
+    "message": "Сохранено в панели, но на этой странице Chrome не даёт менять заголовок."
+  },
+  "panel_grey": {
+    "message": "Серый"
+  },
+  "panel_blue": {
+    "message": "Синий"
+  },
+  "panel_red": {
+    "message": "Красный"
+  },
+  "panel_yellow": {
+    "message": "Жёлтый"
+  },
+  "panel_green": {
+    "message": "Зелёный"
+  },
+  "panel_pink": {
+    "message": "Розовый"
+  },
+  "panel_purple": {
+    "message": "Фиолетовый"
+  },
+  "panel_cyan": {
+    "message": "Голубой"
+  },
+  "panel_orange": {
+    "message": "Оранжевый"
+  },
+  "panel_tab_groups_backup": {
+    "message": "Резервная копия групп вкладок"
+  },
+  "panel_this_group_is_closed_open_it": {
+    "message": "Эта группа закрыта. Откройте её в Chrome — на панели закладок или в меню групп вкладок. Её вкладки станут активными здесь, и список обновится."
+  },
+  "panel_undo": {
+    "message": "Отменить"
+  },
+  "panel_the_page_is_busy": {
+    "message": "Страница занята"
+  },
+  "panel_groups": {
+    "message": "Группы"
+  },
+  "panel_tabs_outside_groups": {
+    "message": "Вкладки вне групп"
+  },
+  "panel_nothing_found": {
+    "message": "Ничего не найдено."
+  },
+  "panel_add_to_new_group": {
+    "message": "Добавить в новую группу"
+  },
+  "panel_close": {
+    "message": "Закрыть"
+  },
+  "panel_something_is_playing_in_this_window": {
+    "message": "В этом окне что-то играет"
+  },
+  "panel_go_to_this_window": {
+    "message": "Перейти к этому окну"
+  },
+  "panel_collapse_every_group_here": {
+    "message": "Свернуть все группы здесь"
+  },
+  "panel_expand_every_group_here": {
+    "message": "Развернуть все группы здесь"
+  },
+  "panel_sleep_this_window_unload_its_tabs": {
+    "message": "Усыпить окно (выгрузить его вкладки)"
+  },
+  "panel_new_tab_in_this_window": {
+    "message": "Новая вкладка в этом окне"
+  },
+  "panel_window_menu": {
+    "message": "Меню окна"
+  },
+  "panel_close_window": {
+    "message": "Закрыть окно"
+  },
+  "panel_this_window_is_empty": {
+    "message": "Это окно пустое."
+  },
+  "panel_something_is_playing_in_this_group": {
+    "message": "В этой группе что-то играет"
+  },
+  "panel_shared_group_everyone_it_is_shared": {
+    "message": "Общая группа: изменения видят все, с кем она общая."
+  },
+  "panel_sleep_this_group_unload_its_tabs": {
+    "message": "Усыпить группу (выгрузить её вкладки)"
+  },
+  "panel_go_to_this_group_in_chrome": {
+    "message": "Перейти к этой группе в Chrome"
+  },
+  "panel_new_tab_in_this_group": {
+    "message": "Новая вкладка в этой группе"
+  },
+  "panel_group_menu": {
+    "message": "Меню группы"
+  },
+  "panel_remove_from_this_list": {
+    "message": "Убрать из этого списка"
+  },
+  "panel_no_tabs": {
+    "message": "Нет вкладок"
+  },
+  "panel_pinned_tab": {
+    "message": "Закреплённая вкладка"
+  },
+  "panel_unloaded_from_memory_chrome_will_load": {
+    "message": "Выгружена из памяти, Chrome загрузит её снова, когда вы её откроете"
+  },
+  "panel_loading": {
+    "message": "Загрузка"
+  },
+  "panel_playing_sound": {
+    "message": "Играет звук"
+  },
+  "panel_copy_link": {
+    "message": "Копировать ссылку"
+  },
+  "panel_how_do_i_open_this_group": {
+    "message": "Как открыть эту группу?"
+  },
+  "panel_sleep_unload_from_memory": {
+    "message": "Усыпить (выгрузить из памяти)"
+  },
+  "panel_already_asleep": {
+    "message": "Уже спит"
+  },
+  "panel_chrome_keeps_the_tab_you_are": {
+    "message": "Вкладку, которую вы смотрите, Chrome не усыпляет"
+  },
+  "panel_duplicate_tab": {
+    "message": "Дублировать вкладку"
+  },
+  "panel_reload_tab": {
+    "message": "Обновить вкладку"
+  },
+  "panel_close_tab": {
+    "message": "Закрыть вкладку"
+  },
+  "panel_go_to_tab": {
+    "message": "Перейти к вкладке"
+  },
+  "panel_rename_first_of": {
+    "message": "Переименовать первую из $IDS$",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_rename_tab": {
+    "message": "Переименовать вкладку"
+  },
+  "panel_new_tab_name": {
+    "message": "Новое имя вкладки"
+  },
+  "panel_rename": {
+    "message": "Переименовать"
+  },
+  "panel_restore_original_name": {
+    "message": "Вернуть исходное имя"
+  },
+  "panel_reload_tabs_one": {
+    "message": "Обновить $COUNT$ вкладку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_reload_tabs_other": {
+    "message": "Обновить $COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_one": {
+    "message": "Усыпить $COUNT$ вкладку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_other": {
+    "message": "Усыпить $COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_unpin": {
+    "message": "Открепить"
+  },
+  "panel_pin": {
+    "message": "Закрепить"
+  },
+  "panel_remove_from_groups": {
+    "message": "Убрать из групп"
+  },
+  "panel_remove_from_group": {
+    "message": "Убрать из группы"
+  },
+  "panel_put_tabs_in_a_new_group_one": {
+    "message": "Поместить $COUNT$ вкладку в новую группу",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_tabs_in_a_new_group_other": {
+    "message": "Поместить $COUNT$ вкладок в новую группу",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_in_a_new_group": {
+    "message": "Поместить в новую группу"
+  },
+  "panel_move_to": {
+    "message": "Переместить в"
+  },
+  "panel_delete_tabs_one": {
+    "message": "Удалить $COUNT$ вкладку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tabs_other": {
+    "message": "Удалить $COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tab": {
+    "message": "Удалить вкладку"
+  },
+  "panel_save_everything_to_bookmarks": {
+    "message": "Сохранить всё в закладки"
+  },
+  "panel_export_session_to_file": {
+    "message": "Экспорт сессии в файл"
+  },
+  "panel_import_from_file": {
+    "message": "Из файла. Закрытое попадёт в «Недавно закрытые»."
+  },
+  "panel_show_tips": {
+    "message": "Показать советы"
+  },
+  "panel_whats_new": {
+    "message": "Что нового"
+  },
+  "panel_report_a_bug": {
+    "message": "Сообщить об ошибке"
+  },
+  "panel_rate_tabaton": {
+    "message": "Оценить Tabaton"
+  },
+  "panel_content": {
+    "message": "Содержимое"
+  },
+  "panel_3_chars": {
+    "message": "от 3 символов"
+  },
+  "panel_hits_one": {
+    "message": "$COUNT$ совпадение",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_hits_other": {
+    "message": "$COUNT$ совпадений",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows": {
+    "message": "Окна $WINDOWS$",
+    "placeholders": {
+      "windows": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_2": {
+    "message": "Группы $LIVEN$",
+    "placeholders": {
+      "liven": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_tabs": {
+    "message": "Вкладки $TABSN$",
+    "placeholders": {
+      "tabsn": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_to_unload_here_chrome_keeps": {
+    "message": "Здесь нечего выгружать: активную вкладку Chrome держит в памяти."
+  },
+  "panel_name_for_the_new_group": {
+    "message": "Имя новой группы"
+  },
+  "panel_name_it": {
+    "message": "Назвать"
+  },
+  "panel_no_name": {
+    "message": "без имени"
+  },
+  "panel_close_with_tabs_you_can_bring_one": {
+    "message": "Закрыть $WINDOWNAME$ с $COUNT$ вкладкой?\n\nЕго можно вернуть из «Закрытых окон».",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_with_tabs_you_can_bring_other": {
+    "message": "Закрыть $WINDOWNAME$ с $COUNT$ вкладками?\n\nЕго можно вернуть из «Закрытых окон».",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_group_is_brand_new_try": {
+    "message": "Эта группа только что создана, попробуйте через секунду."
+  },
+  "panel_moved_tabs_into_one": {
+    "message": "$COUNT$ вкладка перемещена в $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_other": {
+    "message": "$COUNT$ вкладок перемещено в $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_one": {
+    "message": "Переместить $COUNT$ вкладку из $WINDOWNAME$ в $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_other": {
+    "message": "Переместить все $COUNT$ вкладок из $WINDOWNAME$ в $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_merge": {
+    "message": "Объединить"
+  },
+  "panel_move_as_new_group": {
+    "message": "Переместить новой группой"
+  },
+  "panel_move_all_tabs_from_into_the_one": {
+    "message": "Переместить $COUNT$ вкладку из $WINDOWNAME$ в группу $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_other": {
+    "message": "Переместить все $COUNT$ вкладок из $WINDOWNAME$ в группу $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move": {
+    "message": "Переместить"
+  },
+  "panel_moved_tabs_into_2_one": {
+    "message": "$COUNT$ вкладка перемещена в $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_2_other": {
+    "message": "$COUNT$ вкладок перемещено в $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_one": {
+    "message": "Переместить $COUNT$ вкладку из $WINDOWNAME$ в группу $GNAME$, в это место?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_other": {
+    "message": "Переместить все $COUNT$ вкладок из $WINDOWNAME$ в группу $GNAME$, в это место?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_group_is_gone": {
+    "message": "Этой группы больше нет."
+  },
+  "panel_no_closed_tabs_in_the_list": {
+    "message": "В списке нет закрытых вкладок."
+  },
+  "panel_remove_all_closed_tabs_from_the_one": {
+    "message": "Убрать $COUNT$ закрытую вкладку из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_tabs_from_the_other": {
+    "message": "Убрать все $COUNT$ закрытых вкладок из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove": {
+    "message": "Убрать"
+  },
+  "panel_no_closed_windows_in_the_list": {
+    "message": "В списке нет закрытых окон."
+  },
+  "panel_remove_all_closed_windows_from_the_one": {
+    "message": "Убрать $COUNT$ закрытое окно из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_windows_from_the_other": {
+    "message": "Убрать все $COUNT$ закрытых окон из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_focus_this_window": {
+    "message": "Перейти к этому окну"
+  },
+  "panel_new_tab_here": {
+    "message": "Новая вкладка здесь"
+  },
+  "panel_sleep_this_window": {
+    "message": "Усыпить это окно"
+  },
+  "panel_duplicate_window": {
+    "message": "Дублировать окно"
+  },
+  "panel_open_a_copy_of_this_window_one": {
+    "message": "Открыть копию этого окна с $COUNT$ вкладкой?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_window_other": {
+    "message": "Открыть копию этого окна с $COUNT$ вкладками?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_duplicate": {
+    "message": "Дублировать"
+  },
+  "panel_rename_window": {
+    "message": "Переименовать окно"
+  },
+  "panel_window_name_shown_in_this_panel": {
+    "message": "Имя окна\n\nВидно только в этой панели; сбрасывается при перезапуске Chrome."
+  },
+  "panel_save_every_group_here_to_bookmarks": {
+    "message": "Сохранить все группы окна в закладки"
+  },
+  "panel_no_groups_in_this_window": {
+    "message": "В этом окне нет групп."
+  },
+  "panel_export_window_to_file": {
+    "message": "Экспорт окна в файл"
+  },
+  "panel_go_to_group": {
+    "message": "Перейти к группе"
+  },
+  "panel_sleep_this_group": {
+    "message": "Усыпить эту группу"
+  },
+  "panel_nest_into": {
+    "message": "Вложить в"
+  },
+  "panel_move_out_of_parent_group": {
+    "message": "Вынуть из родительской группы"
+  },
+  "panel_save_to_bookmarks": {
+    "message": "Сохранить в закладки"
+  },
+  "panel_export_group_to_file": {
+    "message": "Экспорт группы в файл"
+  },
+  "panel_ungroup": {
+    "message": "Разгруппировать"
+  },
+  "panel_close_group": {
+    "message": "Закрыть группу"
+  },
+  "panel_delete_group": {
+    "message": "Удалить группу"
+  },
+  "panel_open_a_copy_in_this_window": {
+    "message": "Открыть копию в этом окне"
+  },
+  "panel_open_a_copy_of_this_group": {
+    "message": "Открыть копию этой группы?\n\nЕсли Chrome ещё хранит эту группу, там появится вторая копия. Делайте так, только если группы в Chrome больше нет."
+  },
+  "panel_open_a_copy": {
+    "message": "Открыть копию"
+  },
+  "panel_saved_to_other_bookmarks": {
+    "message": "Сохранено в «Другие закладки» > $BMROOT$.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_save_everything_to_bookmarks_the_folder": {
+    "message": "Сохранить всё в закладки?\n\nПапка «$BMROOT$» в «Других закладках» будет заменена.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_save": {
+    "message": "Сохранить"
+  },
+  "panel_everything_saved_to_other_bookmarks": {
+    "message": "Всё сохранено в «Другие закладки» > $BMROOT$.",
+    "placeholders": {
+      "bmroot": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_no_matching_closed_groups": {
+    "message": "Подходящих закрытых групп нет."
+  },
+  "panel_remove_closed_groups_not_seen_for_one": {
+    "message": "Убрать $COUNT$ закрытую группу, не открывавшуюся больше $OLDERTHANDAYS$ дн.?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_closed_groups_not_seen_for_other": {
+    "message": "Убрать $COUNT$ закрытых групп, не открывавшихся больше $OLDERTHANDAYS$ дн.?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_one": {
+    "message": "Убрать $COUNT$ закрытую группу из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_other": {
+    "message": "Убрать все $COUNT$ закрытых групп из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_one": {
+    "message": "и «Недавно закрытые»: окон — $COUNT$, вкладок — $CLOSEDTABS$, сессий — $SESSIONS$.",
+    "placeholders": {
+      "closedtabs": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$1"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_other": {
+    "message": "и «Недавно закрытые»: окон — $COUNT$, вкладок — $CLOSEDTABS$, сессий — $SESSIONS$.",
+    "placeholders": {
+      "closedtabs": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$1"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_that_window_is_gone": {
+    "message": "Этого окна больше нет."
+  },
+  "panel_exported_tabs_groups_one": {
+    "message": "Экспортировано $WINDOWNAME$: вкладок — $COUNT$, групп — $UIDS$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "uids": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_tabs_groups_other": {
+    "message": "Экспортировано $WINDOWNAME$: вкладок — $COUNT$, групп — $UIDS$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "uids": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_that_file_is_not_an_export": {
+    "message": "Этот файл — не экспорт из этого расширения."
+  },
+  "panel_open_them_as_they_were": {
+    "message": "Открыть как было"
+  },
+  "panel_every_window_opens_as_a_window": {
+    "message": "Каждое окно откроется окном, со своими группами"
+  },
+  "panel_open_in_one_window": {
+    "message": "Открыть в одном окне"
+  },
+  "panel_one_new_window_each_window_becomes": {
+    "message": "Одно новое окно: каждое окно станет группой, его группы — вложенными в неё"
+  },
+  "panel_only_add_to_recently_closed": {
+    "message": "Только добавить в «Недавно закрытые»"
+  },
+  "panel_nothing_opens_the_windows_wait_under": {
+    "message": "Ничего не откроется; окна будут ждать в «Недавно закрытых»"
+  },
+  "panel_windows_opened_as_groups_in_one_one": {
+    "message": "$COUNT$ окно открыто группами в одном окне",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_as_groups_in_one_other": {
+    "message": "$COUNT$ окон открыто группами в одном окне",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_one": {
+    "message": "$COUNT$ окно — в «Недавно закрытые»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_other": {
+    "message": "$COUNT$ окон — в «Недавно закрытые»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_one": {
+    "message": "$COUNT$ группа",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_other": {
+    "message": "$COUNT$ групп",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_one": {
+    "message": "$COUNT$ закрытая вкладка",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_other": {
+    "message": "$COUNT$ закрытых вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_one": {
+    "message": "$COUNT$ сессия",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_other": {
+    "message": "$COUNT$ сессий",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_new_in_that_file_everything": {
+    "message": "В файле ничего нового: всё это уже здесь."
+  },
+  "panel_group_name": {
+    "message": "Имя группы"
+  },
+  "panel_everywhere": {
+    "message": "Везде"
+  },
+  "panel_this_window": {
+    "message": "Это окно"
+  },
+  "panel_closed_only": {
+    "message": "Только закрытые"
+  },
+  "panel_closed_tabs_keep_no_page_text": {
+    "message": "Закрытые вкладки не хранят текст страниц: «Содержимое» ищет только в открытых"
+  },
+  "panel_also_search_the_text_inside_open": {
+    "message": "Искать также в тексте открытых страниц"
+  },
+  "panel_clear_search_history": {
+    "message": "Очистить историю поиска"
+  },
+  "panel_recent_searches": {
+    "message": "Недавние запросы"
+  },
+  "panel_no_tabs_selected": {
+    "message": "Вкладки не выбраны."
+  },
+  "panel_close_tabs": {
+    "message": "Закрыть вкладки"
+  },
+  "panel_pinned_tabs_live_in_their_own": {
+    "message": "Закреплённые вкладки живут в своём ряду, сюда их поставить нельзя."
+  },
+  "panel_pinned_tabs_live_in_their_own_2": {
+    "message": "Закреплённые вкладки живут в своём ряду, смешивать их с остальными нельзя."
+  },
+  "panel_only_open_groups_can_be_moved": {
+    "message": "Между окнами можно перемещать только открытые группы."
+  },
+  "panel_only_open_groups_can_be_placed": {
+    "message": "Между вкладками можно ставить только открытые группы."
+  },
+  "panel_pinned_tabs_live_in_their_own_3": {
+    "message": "Закреплённые вкладки живут в своём ряду; группу туда поставить нельзя."
+  },
+  "panel_an_open_group_can_only_go": {
+    "message": "Открытая группа может войти только в открытую, а закрытая — только в закрытую."
+  },
+  "panel_closed_groups_keep_the_order_chrome": {
+    "message": "Закрытые группы идут в том порядке, который задаёт Chrome."
+  },
+  "panel_cancel": {
+    "message": "Отмена"
+  },
+  "panel_ok": {
+    "message": "OK"
+  },
+  "panel_that_session_is_no_longer_in": {
+    "message": "Этой сессии уже нет в списке."
+  },
+  "panel_picked_tabs_one": {
+    "message": "$COUNT$ вкладка",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_picked_tabs_other": {
+    "message": "$COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_unloaded_count": {
+    "message": "Выгружено из памяти: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_one": {
+    "message": "Его $COUNT$ группа сольётся с этой.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_other": {
+    "message": "Его $COUNT$ групп сольются с этой.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_one": {
+    "message": "Его $COUNT$ группа встанет сразу после этой, вложенной в неё.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_other": {
+    "message": "Его $COUNT$ групп встанут сразу после этой, вложенными в неё.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_nothing_deleted_in_chrome": {
+    "message": "В Chrome ничего не удаляется."
+  },
+  "panel_removed_from_list_count": {
+    "message": "Убрано из списка: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group": {
+    "message": "Экспортировано: $NAME$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group_nested_one": {
+    "message": "Экспортировано: $NAME$ с $COUNT$ вложенной группой.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_group_nested_other": {
+    "message": "Экспортировано: $NAME$ с $COUNT$ вложенными группами.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_import_windows_one": {
+    "message": "Импорт $COUNT$ окна",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_windows_other": {
+    "message": "Импорт $COUNT$ окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_from_session": {
+    "message": "Из сохранённой сессии. Закрытое попадёт в «Недавно закрытые»."
+  },
+  "panel_window_n": {
+    "message": "Окно $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_one": {
+    "message": "Открыто $COUNT$ окно",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_other": {
+    "message": "Открыто $COUNT$ окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_imported_list": {
+    "message": "Импортировано: $LIST$.",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_win_n": {
+    "message": "Окно $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_one": {
+    "message": "Закрыть $COUNT$ выбранную вкладку?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_other": {
+    "message": "Закрыть $COUNT$ выбранных вкладок?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_group_ask_one": {
+    "message": "Закрыть $NAME$ ($COUNT$ вкладка)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_group_ask_other": {
+    "message": "Закрыть $NAME$ ($COUNT$ вкладок)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_delete_group_ask": {
+    "message": "Закрыть $NAME$ и убрать её из этой панели?\n\nЕсли группа сохранена в Chrome, удалите её и там — панель этого не умеет.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_quoted_name": {
+    "message": "«$NAME$»",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_no_name_paren": {
+    "message": "(без имени)"
+  },
+  "panel_now_inside": {
+    "message": "$CHILD$ теперь внутри $PARENT$.",
+    "placeholders": {
+      "child": {
+        "content": "$1"
+      },
+      "parent": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_merge_into": {
+    "message": "Объединить с $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_merge_into_group": {
+    "message": "Объединить с группой $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_last_seen_open": {
+    "message": "Последний раз открыта $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_found_closed": {
+    "message": "закрыта"
+  },
+  "panel_found_inside": {
+    "message": "$WHERE$, внутри $PATH$",
+    "placeholders": {
+      "path": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_bug_body": {
+    "message": "Что произошло:\n\n\nЧто я ожидал(а):\n\n\n---\nTabaton $VERSION$, Chrome $CHROME$",
+    "placeholders": {
+      "chrome": {
+        "content": "$2"
+      },
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_bug_subject": {
+    "message": "Tabaton: сообщение об ошибке"
+  },
+  "panel_unknown": {
+    "message": "неизвестно"
+  },
+  "panel_search": {
+    "message": "Поиск"
+  },
+  "panel_what_to_show_everywhere_this_window": {
+    "message": "Что показывать: везде, это окно или только закрытое"
+  },
+  "panel_what_to_show": {
+    "message": "Что показывать"
+  },
+  "undo_nothing_to_undo": {
+    "message": "Нечего отменять"
+  },
+  "undo_redo": {
+    "message": "Повторить"
+  },
+  "undo_nothing_to_redo": {
+    "message": "Нечего повторять"
+  },
+  "panel_expand_all": {
+    "message": "Развернуть всё"
+  },
+  "panel_collapse_all": {
+    "message": "Свернуть всё"
+  },
+  "panel_smaller": {
+    "message": "Мельче"
+  },
+  "panel_larger": {
+    "message": "Крупнее"
+  },
+  "zoom_zoom_of_each_tab": {
+    "message": "Масштаб каждой вкладки"
+  },
+  "zoom_zoom_of_each_tab_change_one_2": {
+    "message": "Масштаб каждой вкладки: менять одну вкладку, а не весь сайт"
+  },
+  "bookmarks_bookmarks": {
+    "message": "Закладки"
+  },
+  "bookmarks_bookmarks_chromes_own_to_open_from": {
+    "message": "Закладки: собственные закладки Chrome, чтобы открывать отсюда"
+  },
+  "sound_sound_view": {
+    "message": "Звук"
+  },
+  "sound_sound_tabs_that_play_or_hold": {
+    "message": "Звук: вкладки, которые играют или держат аудио / видео на паузе"
+  },
+  "panel_more_actions": {
+    "message": "Ещё действия"
+  },
+  "routing_every_tab_back_to_normal": {
+    "message": "Все вкладки — как обычно"
+  },
+  "routing_bypass_all_every_tab_straight_to_2": {
+    "message": "Bypass для всех: каждая вкладка напрямую в систему"
+  },
+  "sound_pause_everything_that_plays": {
+    "message": "Поставить на паузу всё, что играет"
+  },
+  "soundplus_remove_every_ducker_2": {
+    "message": "Убрать все Ducker"
+  },
+  "soundplus_take_every_s_off": {
+    "message": "Снять все S"
+  },
+  "memory_show_the_load": {
+    "message": "Показать нагрузку"
+  },
+  "memory_show_the_load_cpu_of_the": {
+    "message": "Показать нагрузку: ЦП компьютера и вкладок, каждые 5 с"
+  },
+  "sound_hide_this_message": {
+    "message": "Скрыть это сообщение"
+  },
+  "panel_clear_selection": {
+    "message": "Снять выделение"
+  },
+  "panel_close_tips": {
+    "message": "Закрыть советы"
+  },
+  "panel_tips": {
+    "message": "Советы"
+  },
+  "panel_order_and_moving": {
+    "message": "Порядок и перемещение"
+  },
+  "panel_windows_groups_and_tabs_follow_the": {
+    "message": "Окна, группы и вкладки идут в том же порядке, что и в Chrome."
+  },
+  "panel_drag_a_group_onto_the_top": {
+    "message": "Перетащите группу на верх или низ другой группы, чтобы переместить её туда."
+  },
+  "panel_drag_a_group_into_an_open": {
+    "message": "Перетащите группу в открытую группу, чтобы вложить её в любое место среди вкладок этой группы: линия показывает, куда она встанет, и там она и останется (также после перезапуска, в экспортированных файлах и резервных копиях). На середину заголовка группы она встаёт в начало этой группы. Верхний или нижний край вложенной группы ставит её прямо перед ней или после. Отпустите её в промежуток под группой или на заголовок окна, чтобы снова вынуть."
+  },
+  "panel_drag_tabs_onto_the_middle_of": {
+    "message": "Перетащите вкладки на середину заголовка группы, чтобы положить их в эту группу, между строками — чтобы поставить туда, или на заголовок окна — чтобы отправить в конец этого окна."
+  },
+  "panel_drag_a_whole_window_by_its": {
+    "message": "Перетаскивайте окно целиком за заголовок: на заголовок другого окна или между строками, и выберите «Объединить» (его вкладки и группы как есть) или «Переместить новой группой» (его вкладки в одной группе с именем окна, его группы вложены в неё). На заголовок группы всё сливается в эту группу; если отпустить внутри группы, его собственные группы станут вложенными в неё."
+  },
+  "panel_cmd_or_ctrl_and_click_selects": {
+    "message": "Cmd или Ctrl и щелчок выделяют несколько вкладок, Shift и щелчок — диапазон."
+  },
+  "split_two_tabs_chrome_shows_side_by": {
+    "message": "Две вкладки, которые Chrome показывает рядом (разделённый экран), — это одна строка, разделённая пополам. Наведите на половину: другая сожмётся до значка, а эта покажет имя и кнопки. Перетащите строку, чтобы переместить пару; перетащите ✋ — первую из кнопок половины, — чтобы вынуть эту вкладку куда угодно, в том числе прямо над парой или под ней. ⇄ посередине меняет половины местами."
+  },
+  "split_from_chrome_155_drop_a_tab": {
+    "message": "Начиная с Chrome 155: бросьте вкладку на середину половины, чтобы поставить её на место этой половины (прежняя вкладка встанет сразу под парой), или задержите вкладку над другой, пока строка не разделится, и отпустите, чтобы создать пару."
+  },
+  "panel_menus_and_buttons": {
+    "message": "Меню и кнопки"
+  },
+  "panel_right_click_any_window_group_or": {
+    "message": "Правый щелчок по окну, группе или вкладке открывает её меню. Меню группы начинается с её имени и цвета. Пока меню открыто, щелчок в любом другом месте только закрывает его."
+  },
+  "panel_export_session_to_file_menu_saves": {
+    "message": "«Экспорт сессии в файл» (меню ⋯) сохраняет все открытые окна и группы и всё, что в «Недавно закрытых». Меню окна или группы экспортирует только его."
+  },
+  "panel_import_from_file_opens_what_the": {
+    "message": "Импорт из файла открывает то, что в нём есть: группа или окно открываются в новом окне. Файл с несколькими окнами сначала спрашивает: открыть как было, все в одном окне (каждое окно станет группой, его группы — вложенными в неё) или только добавить в «Недавно закрытые». Закрытое возвращается в «Недавно закрытые»."
+  },
+  "panel_hover_a_row_to_see_its": {
+    "message": "Наведите на строку, чтобы увидеть её кнопки: усыпить, дублировать, обновить, закрыть."
+  },
+  "panel_the_moon_puts_tabs_to_sleep": {
+    "message": "Луна усыпляет вкладки, и они не занимают память, пока их не откроют."
+  },
+  "undo_tip_undo": {
+    "message": "↶ и ↷ отменяют последнее действие с вкладками, группами и окнами (перемещение, закрытие, восстановление, удаление из «Недавно закрытых») и повторяют его, до 20 шагов. Короткая надпись справа от стрелок говорит, что изменилось."
+  },
+  "panel_recently_closed": {
+    "message": "Недавно закрытые"
+  },
+  "panel_under_the_line_recently_closed_holds": {
+    "message": "Под чертой «Недавно закрытые» хранят окна, группы и вкладки, которые вы закрыли. Окна, которые Chrome открывает сам, распознаются и второй раз не появляются."
+  },
+  "backup_sessions_the_windows_that_were_open": {
+    "message": "Сессии: окна, открытые при последнем закрытии Chrome. Окна сессии раскрываются как обычные окна, со своими группами; ↺ возвращает одно из них. Правый щелчок по окну открывает его группой или новым окном, по сессии — восстанавливает её одним окном с группами."
+  },
+  "closedview_settings_closed_lists_separate_shows_fou": {
+    "message": "Настройки › Списки закрытого: «Отдельно» показывает четыре блока, «Вкладками» — один блок с четырьмя вкладками."
+  },
+  "panel_tabs_keeps_tabs_you_closed_one": {
+    "message": "«Вкладки» хранят вкладки, закрытые по одной, новые сверху. Щелчок снова открывает вкладку. Вкладки, закрытые вместе со всем окном, лежат в «Окнах»."
+  },
+  "closedselect_cmd_or_ctrl_and_click_picks": {
+    "message": "Cmd или Ctrl и щелчок выбирают несколько закрытых вкладок, Shift и щелчок — подряд. Панель внизу открывает их вместе в новой группе или удаляет из списка («Отменить» возвращает). Закрытые окна, группы и сессии выбираются так же, по заголовкам: панель их восстанавливает или удаляет из списка. Esc снимает выбор."
+  },
+  "panel_closed_groups_are_read_only_open": {
+    "message": "Закрытые группы только для чтения. Открывайте или удаляйте их в Chrome — на панели закладок или в меню групп вкладок. × только убирает их из этого списка."
+  },
+  "panel_a_closed_window_can_be_restored": {
+    "message": "Закрытое окно можно восстановить со всеми вкладками и группами. Щелчок по одной из его вкладок открывает только её."
+  },
+  "memory_memory_and_cpu": {
+    "message": "Память и ЦП"
+  },
+  "memory_counters_read_tabs_groups_memory_16t": {
+    "message": "Счётчики показывают вкладки, группы, память: 16t/2g/0.3G. G — память в гигабайтах: 0.1G — около 100 МБ, обновляется каждые 30 секунд. В Настройках (меню ⋯) выберите, какие счётчики показывать."
+  },
+  "memory_the_line_at_the_very_bottom": {
+    "message": "Строка в самом низу считает окна, группы и вкладки, затем занятую память компьютера из всей и долю вкладок в ней. Спидометр в её конце добавляет нагрузку: ЦП компьютера и вкладок, раз в 5 секунд."
+  },
+  "memory_a_tabs_memory_counts_its_scripts": {
+    "message": "Память вкладки включает её скрипты, картинки, видео и саму страницу. Вкладки, которые вы давно не открывали, проверяются раз в несколько минут, спящие — вообще нет, так что 100 вкладок почти ничего не стоят компьютеру."
+  },
+  "memory_with_the_memory_alert_on_a": {
+    "message": "С включённым предупреждением о памяти вкладка сверх лимита пульсирует красным, и её группа и окно тоже — так тяжёлую вкладку легко найти."
+  },
+  "panel_sound": {
+    "message": "Звук (♪)"
+  },
+  "sound_shows_only_tabs_that_play_sound": {
+    "message": "♪ показывает только вкладки, где играет звук или стоит на паузе аудио или видео, у каждой — play/pause и ×. Логотип Tabaton T на его месте возвращает назад. Нота пульсирует, пока звук какой-то вкладки отличается от обычного."
+  },
+  "sound_a_thin_line_under_a_tab": {
+    "message": "Тонкая линия под вкладкой показывает, сколько проиграл плеер; щёлкните или потяните по ней, чтобы перемотать. Наведите на вкладку, чтобы увидеть, сколько прошло и осталось."
+  },
+  "sound_open_a_tab_its_arrow_for": {
+    "message": "Раскройте вкладку (её стрелкой), чтобы увидеть плеер: предыдущий, назад на 10 секунд, сколько проиграно из всего, вперёд на 10 секунд, следующий и скорость. То, чего плеер не позволяет, остаётся серым. YouTube умеет всё."
+  },
+  "sound_volume_sets_the_players_own_volume": {
+    "message": "«Громкость» меняет громкость самого плеера, поэтому ползунок сайта двигается вместе с ней. Двойной щелчок возвращает 100%."
+  },
+  "sound_the_four_corners_left_of_play": {
+    "message": "Четыре уголка слева от play (видны, пока указатель на вкладке) растягивают видео на всю его вкладку, от края до края. Справа вверху на видео, пока двигается мышь: play / pause, скорость и кнопка возврата. Нажмите ещё раз или Esc в этой вкладке, чтобы вернуть; перезагрузка страницы тоже возвращает."
+  },
+  "sound_a_tab_whose_video_fills_it": {
+    "message": "Вкладка, где видео растянуто на всю вкладку, показывает четыре уголка и в конце своей строки в списке вкладок; нажатие там возвращает видео."
+  },
+  "sound_the_play_pause_on_the_second": {
+    "message": "Play/pause во втором ряду ставит на паузу всё, что играет, а при повторном нажатии снова запускает те же вкладки."
+  },
+  "soundplus_under_a_tabs_line_its_players": {
+    "message": "Под строкой вкладки кнопки её плеера и «Громкость» видны всегда, без раскрытия; Настройки › Меню звука › «Всегда показывать» выбирают, какие (и Ducker тоже). «Всегда показывать время» держит время на виду."
+  },
+  "soundplus_ducker_while_that_tab_plays_the": {
+    "message": "Ducker: пока эта вкладка играет, остальные становятся тише, до «Приглушать до» (9 — чуть-чуть, 0 — тишина)."
+  },
+  "soundplus_s_next_to_play_is_solo": {
+    "message": "S рядом с play — это Solo: все остальные играющие вкладки встают на паузу. S на нескольких вкладках оставляет играть их все; когда снято последнее S, вкладки на паузе снова играют."
+  },
+  "soundplus_on_the_second_row_the_crossed": {
+    "message": "Во втором ряду перечёркнутая утка убирает все Ducker, перечёркнутая S снимает все S."
+  },
+  "routing_bypass_on_by_default_sends_a": {
+    "message": "Bypass (включён по умолчанию) отправляет звук вкладки прямо в систему без задержки; «Громкость» тогда работает через плеер. Снимите его, чтобы настроить баланс и устройство: в первый раз Chrome спросит разрешение и может попросить один раз вызвать расширение на этой вкладке (Alt (Option)+Shift+S или правый щелчок по странице)."
+  },
+  "routing_on_the_second_row_default_puts": {
+    "message": "Во втором ряду «По умолчанию» возвращает все вкладки в обычный режим, Bypass отправляет их все прямо в систему. Двойной щелчок по балансу или устройству сбрасывает его."
+  },
+  "backup_backup": {
+    "message": "Резервная копия"
+  },
+  "backup_settings_automatic_backup_saves_the_same": {
+    "message": "Настройки › Автоматическая резервная копия каждые несколько минут сохраняет тот же файл, что и «Экспорт сессии в файл», в папку в «Загрузках» — только если что-то изменилось — и за старые дни хранит меньше файлов."
+  },
+  "panel_look": {
+    "message": "Вид"
+  },
+  "settings_settings_open_in_a_window_glued": {
+    "message": "Настройки открываются в окне, прижатом к левому краю панели, чтобы каждое изменение было видно сразу. Окно помнит заданную ширину и закрывается, когда вы щёлкаете обратно в Chrome. «Раскладка» выбирает Классическую, Компактную или От края до края."
+  },
+  "settings_styles_default_tabatons_own_colours_dark": {
+    "message": "Стили: «По умолчанию» (собственные цвета Tabaton; тёмные, когда система тёмная), «Как в Chrome» (мягкий вид Chrome, светлый или тёмный вместе с системой), «Тёмный» (всегда тёмный — для случая, когда тёмным выбран только сам Chrome) и «Цвет» (вид Chrome, подкрашенный цветом из квадратика). Стрелки рядом с заголовком переходят назад и вперёд по последним 20 изменениям."
+  },
+  "settings_below_the_styles_five_slots_the": {
+    "message": "Под стилями пять ячеек: диск сохраняет текущий стиль (цвета, размер текста, межстрочный интервал, ширину и высоту букв), кисть возвращает его. Ячейка, в которой есть стиль, светло-голубая."
+  },
+  "settings_styles_active_tab_the_open_tab": {
+    "message": "Стили › Активная вкладка: открытая вкладка стоит на своём фоне; выберите его цвет и прозрачность, рамку вокруг и пульсацию («Текст» пускает волну по её имени, буква за буквой, как лупа)."
+  },
+  "styles_styles_text_font_size_line_height": {
+    "message": "Стили › Текст: размер шрифта, межстрочный интервал (100% — обычный интервал для текущей высоты букв), ширина букв (в узких буквах длинное имя помещается лучше) и высота букв (ниже или выше; строки следуют за ними)."
+  },
+  "bookmarks_b_next_to_the_text_size": {
+    "message": "B рядом с кнопками размера текста показывает собственные закладки Chrome на их бледном тёплом фоне (Настройки › Закладки). Щелчок открывает закладку в этом окне; поиск ищет и по ним. Логотип Tabaton T на её месте возвращает назад."
+  },
+  "bookmarks_bookmarks_and_folders_can_be_dragged": {
+    "message": "Закладки и папки можно перетаскивать: между строками — чтобы переместить туда, на середину папки — чтобы положить внутрь. Задержитесь над свёрнутой папкой, и она раскроется. Cmd или Ctrl и щелчок выбирают несколько закладок, Shift и щелчок — диапазон; они перемещаются, открываются и удаляются вместе. Корзина на строке удаляет её, а «Отменить» несколько секунд возвращает."
+  },
+  "panel_search_and_size": {
+    "message": "Поиск и размер"
+  },
+  "panel_the_content_button_also_searches_the": {
+    "message": "Кнопка «Содержимое» ищет ещё и в тексте открытых страниц. Во время поиска синяя метка под ней выбирает где: «Везде», «Это окно» или «Только закрытые» (она остаётся на виду, пока выбрано не «Везде»)."
+  },
+  "reload_auto_reload_a_tabs_menu_reloads": {
+    "message": "Автообновление (в меню вкладки) обновляет вкладку через заданное время, даже при закрытой панели. Наведите на зелёный значок на вкладке, чтобы увидеть, сколько осталось; его × останавливает."
+  },
+  "panel_while_dragging_hold_over_a_folded": {
+    "message": "Во время перетаскивания задержитесь над свёрнутым окном или группой: вокруг прорисуется рамка, и оно раскроется, чтобы можно было отпустить внутри. Отпустите там, где ничего не меняется, и строка плавно вернётся на место."
+  },
+  "panel_click_the_empty_search_field_for": {
+    "message": "Щёлкните по пустому полю поиска, чтобы увидеть недавние запросы; «Очистить историю поиска» внизу этого списка его очищает."
+  },
+  "panel_in_the_results_the_matching_part": {
+    "message": "В результатах совпавшая часть имени пульсирует. Вкладка, у которой совпала страница или адрес, получает пульсирующую рамку."
+  },
+  "zoom_the_magnifier_shows_each_tabs_own": {
+    "message": "Лупа показывает собственный масштаб каждой вкладки с − и +. Он меняется только у этой вкладки, даже если в других открыт тот же сайт, и сохраняется, когда вкладка переходит на другую страницу. Щелчок по числу возвращает обычный масштаб; повторный щелчок по лупе прячет числа, а масштабы остаются."
+  },
+  "panel_a_and_a_or_cmd_with": {
+    "message": "A− и A+ или Cmd с + и − меняют размер текста этой панели."
+  },
+  "panel_close_whats_new": {
+    "message": "Закрыть «Что нового»"
+  },
+  "panel_whats_new_in_1_2_1": {
+    "message": "Что нового в 1.2.1"
+  },
+  "backup_automatic_backup_settings_automatic_back": {
+    "message": "Автоматическая резервная копия: Настройки › Автоматическая резервная копия каждые несколько минут сохраняет окна, группы и вкладки в файл в папке в «Загрузках» — только если что-то изменилось. За старые дни хранится меньше файлов; «Сохранить сейчас» сохраняет копию сразу."
+  },
+  "backup_sessions_under_recently_closed_the_windo": {
+    "message": "Сессии: в «Недавно закрытых» — окна прошлой сессии, которые не вернулись, чтобы восстановить их разом."
+  },
+  "reload_more_reloads_in_a_tabs_menu": {
+    "message": "Больше видов обновления в меню вкладки: «Обновить (без кэша)», «Жёсткое обновление (очистить данные сайта)» и «Автообновление» через заданное время, даже при закрытой панели."
+  },
+  "memory_memory_how_much_each_tab_group": {
+    "message": "Память: сколько занимает каждая вкладка, группа и окно, и предупреждение, от которого тяжёлая вкладка пульсирует красным (Настройки). Спидометр внизу показывает память и ЦП компьютера и долю вкладок."
+  },
+  "panel_whats_new_in_1": {
+    "message": "Что нового в 1.2"
+  },
+  "settings_make_it_yours_a_settings_window": {
+    "message": "Настройте под себя: окно Настроек с цветами шапки, рамки, кнопок, групп и фона, у каждого своя прозрачность."
+  },
+  "settings_four_looks_in_one_click_default": {
+    "message": "Четыре вида в один щелчок («По умолчанию», «Как в Chrome», «Тёмный» и ваш «Цвет») и стрелки назад / вперёд, чтобы отменить любое изменение."
+  },
+  "layouts_three_layouts_classic_compact_and_edge": {
+    "message": "Три раскладки: Классическая, Компактная и От края до края."
+  },
+  "styles_text_size_line_height_and_letter": {
+    "message": "Размер текста, межстрочный интервал и ширина букв, сохраняемые в пяти ячейках стилей."
+  },
+  "split_split_view_two_tabs_side_by": {
+    "message": "Разделённый экран: две вкладки рядом показаны одной строкой; меняйте половины местами или вынимайте вкладку. Создавать и разъединять пары из панели можно в Chrome 155 и новее."
+  },
+  "closedview_recently_closed_as_a_list_or": {
+    "message": "«Недавно закрытые» списком или вкладками."
+  },
+  "closedselect_pick_several_closed_tabs_at_once": {
+    "message": "Выбирайте сразу несколько закрытых вкладок и открывайте их новой группой; закрытые окна, группы и сессии тоже — чтобы восстановить или удалить вместе."
+  },
+  "panel_smoother": {
+    "message": "Плавнее"
+  },
+  "panel_questions_such_as_close_this_window": {
+    "message": "Вопросы вроде «Закрыть это окно?» теперь появляются внутри панели, в её собственном стиле. Enter — да, Esc — нет."
+  },
+  "panel_a_tab_that_has_just_opened": {
+    "message": "Только что открытая вкладка плавно въезжает в список. Новое в меню ⋯: «Что нового», «Сообщить об ошибке» и «Оценить Tabaton»."
+  },
+  "panel_held_over_a_folded_window_or": {
+    "message": "Если задержаться над свёрнутым окном или группой при перетаскивании, оно раскрывается быстрее. Группу, брошенную в открытую группу, можно поставить в любое место среди её вкладок: линия показывает место, и группа там остаётся."
+  },
+  "panel_let_go_where_nothing_changes_a": {
+    "message": "Отпустите там, где ничего не меняется, и перетаскиваемая строка плавно вернётся на место."
+  },
+  "panel_the_panel_does_less_work_on": {
+    "message": "Панель делает меньше работы при каждом изменении в Chrome и остаётся лёгкой даже с множеством открытых вкладок."
+  },
+  "sound_full_tab": {
+    "message": "На всю вкладку"
+  },
+  "sound_play_pause_and_the_speed_sit": {
+    "message": "Play / pause и скорость прямо на видео, рядом с кнопкой возврата."
+  },
+  "panel_earlier": {
+    "message": "Раньше"
+  },
+  "panel_what_you_drag_lifts_off_the": {
+    "message": "То, что вы перетаскиваете, приподнимается над списком карточкой: вкладка, группа или целое окно."
+  },
+  "panel_a_group_can_be_dropped_between": {
+    "message": "Группу можно бросить между свободными вкладками — в её окне или в другом."
+  },
+  "panel_larger_text_by_default_a_and": {
+    "message": "Текст по умолчанию крупнее; A− и A+ его меняют."
+  },
+  "routing_default": {
+    "message": "По умолчанию"
+  },
+  "routing_bypass": {
+    "message": "Bypass"
+  },
+  "closed_windows": {
+    "message": "Окна"
+  },
+  "closed_clear_closed_windows_list": {
+    "message": "Очистить список закрытых окон"
+  },
+  "closed_groups": {
+    "message": "Группы"
+  },
+  "closed_clear_closed_groups_list": {
+    "message": "Очистить список закрытых групп"
+  },
+  "closed_remove_closed_groups_older_than_30": {
+    "message": "Убрать закрытые группы старше 30 дней"
+  },
+  "closed_tabs": {
+    "message": "Вкладки"
+  },
+  "closed_clear_closed_tabs_list": {
+    "message": "Очистить список закрытых вкладок"
+  },
+  "closed_clear_all_closed_lists": {
+    "message": "Очистить все списки закрытого"
+  },
+  "closed_the_closed_lists_are_empty": {
+    "message": "Списки закрытого пусты."
+  },
+  "closed_clear": {
+    "message": "Очистить"
+  },
+  "closed_the_closed_lists_are_cleared": {
+    "message": "Списки закрытого очищены."
+  },
+  "closed_recently_closed": {
+    "message": "Недавно закрытые"
+  },
+  "closed_restore_this_window": {
+    "message": "Восстановить это окно"
+  },
+  "closed_remove_from_this_list": {
+    "message": "Убрать из этого списка"
+  },
+  "closed_open_window_as_a_group": {
+    "message": "Открыть окно как группу"
+  },
+  "closed_was_pinned": {
+    "message": "Была закреплена"
+  },
+  "closed_open_again": {
+    "message": "Открыть снова"
+  },
+  "closed_copy_link": {
+    "message": "Копировать ссылку"
+  },
+  "closed_last_seen_open": {
+    "message": "Последний раз открыта $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_was_in_group": {
+    "message": "Была в группе $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_closed_at": {
+    "message": "Закрыта $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_clear_all_ask": {
+    "message": "Очистить все списки закрытого?\n\n$WHAT$ — будет убрано из этих списков. В Chrome ничего не удаляется.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_count_of": {
+    "message": "$KIND$: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "kind": {
+        "content": "$2"
+      }
+    }
+  },
+  "undo_move_window_again": {
+    "message": "Снова переместить окно"
+  },
+  "undo_move_group_back": {
+    "message": "Вернуть группу на место"
+  },
+  "undo_move_group_again": {
+    "message": "Снова переместить группу"
+  },
+  "undo_cant_undo_the_tabs_have_changed": {
+    "message": "Нельзя отменить: вкладки изменились."
+  },
+  "undo_close_window_again": {
+    "message": "Снова закрыть окно"
+  },
+  "undo_close_group_again": {
+    "message": "Снова закрыть группу"
+  },
+  "undo_restore_window": {
+    "message": "Восстановить окно"
+  },
+  "undo_restore_to_recently_closed": {
+    "message": "Вернуть в «Недавно закрытые» ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_remove_again": {
+    "message": "Снова убрать ($N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_window_back_one": {
+    "message": "Вернуть окно на место ($COUNT$ вкладка)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_window_back_other": {
+    "message": "Вернуть окно на место ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_one": {
+    "message": "Вернуть вкладки на место ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_other": {
+    "message": "Вернуть вкладки на место ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_one": {
+    "message": "Снова переместить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_other": {
+    "message": "Снова переместить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_window_one": {
+    "message": "Снова открыть окно ($COUNT$ вкладка)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_window_other": {
+    "message": "Снова открыть окно ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_one": {
+    "message": "Восстановить группу ($COUNT$ вкладка)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_other": {
+    "message": "Восстановить группу ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_one": {
+    "message": "Снова открыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_other": {
+    "message": "Снова открыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_one": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_other": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_window_again_n_one": {
+    "message": "Снова закрыть окно ($COUNT$ вкладка)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_window_again_n_other": {
+    "message": "Снова закрыть окно ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_one": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_other": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_one": {
+    "message": "Восстановить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_other": {
+    "message": "Восстановить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_undo_label": {
+    "message": "Отменить: $WHAT$",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_redo_label": {
+    "message": "Повторить: $WHAT$",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_open_in_new_group": {
+    "message": "Открыть в новой группе"
+  },
+  "closedselect_restore": {
+    "message": "Восстановить"
+  },
+  "closedselect_open_in_this_window": {
+    "message": "Открыть в этом окне"
+  },
+  "closedselect_nothing_picked": {
+    "message": "Ничего не выбрано."
+  },
+  "closedselect_delete_from_list": {
+    "message": "Удалить из списка"
+  },
+  "closedselect_removed_from_list_tabs_one": {
+    "message": "Из списка убрана $COUNT$ закрытая вкладка.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_tabs_other": {
+    "message": "Из списка убрано $COUNT$ закрытых вкладок.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_one": {
+    "message": "Из списка убрано $COUNT$ закрытое окно.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_other": {
+    "message": "Из списка убрано $COUNT$ закрытых окон.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_one": {
+    "message": "Из списка убрана $COUNT$ закрытая группа.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_other": {
+    "message": "Из списка убрано $COUNT$ закрытых групп.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_one": {
+    "message": "Из списка убрана $COUNT$ сессия.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_other": {
+    "message": "Из списка убрано $COUNT$ сессий.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_one": {
+    "message": "$COUNT$ закрытая вкладка",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_other": {
+    "message": "$COUNT$ закрытых вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_one": {
+    "message": "$COUNT$ закрытое окно",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_other": {
+    "message": "$COUNT$ закрытых окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_one": {
+    "message": "$COUNT$ закрытая группа",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_other": {
+    "message": "$COUNT$ закрытых групп",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_one": {
+    "message": "$COUNT$ сессия",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_other": {
+    "message": "$COUNT$ сессий",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedview_closed_lists_menu": {
+    "message": "Меню списков закрытого"
+  },
+  "closedview_tab_title": {
+    "message": "Закрытые: $KIND$ ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$2"
+      },
+      "kind": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_restore_the_windows_that_are_not": {
+    "message": "Восстановить окна, которые не открыты"
+  },
+  "backup_restore_every_window_of_this_session": {
+    "message": "Восстановить все окна этой сессии"
+  },
+  "backup_remove_from_this_list": {
+    "message": "Убрать из этого списка"
+  },
+  "backup_restore_this_session": {
+    "message": "Восстановить эту сессию"
+  },
+  "backup_restore_as_single_window_with_groups": {
+    "message": "Восстановить одним окном с группами"
+  },
+  "backup_this_window_is_open_again": {
+    "message": "Это окно снова открыто"
+  },
+  "backup_open": {
+    "message": " · открыто"
+  },
+  "backup_restore_this_window": {
+    "message": "Восстановить это окно"
+  },
+  "backup_open_window_as_a_group": {
+    "message": "Открыть окно как группу"
+  },
+  "backup_open_window_as_new_window": {
+    "message": "Открыть окно новым окном"
+  },
+  "backup_remove_from_this_session": {
+    "message": "Убрать из этой сессии"
+  },
+  "backup_no_sessions_in_the_list": {
+    "message": "В списке нет сессий."
+  },
+  "backup_remove_all_sessions_from_the_list_one": {
+    "message": "Убрать $COUNT$ сессию из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove_all_sessions_from_the_list_other": {
+    "message": "Убрать все $COUNT$ сессий из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove": {
+    "message": "Убрать"
+  },
+  "backup_sessions": {
+    "message": "Сессии"
+  },
+  "backup_clear_sessions_list": {
+    "message": "Очистить список сессий"
+  },
+  "backup_allow_saving_files_first_switch_the": {
+    "message": "Сначала разрешите сохранение файлов: включите резервное копирование в Настройках."
+  },
+  "backup_no_backup_saved_yet": {
+    "message": "Резервных копий ещё нет."
+  },
+  "backup_session_title": {
+    "message": "Chrome закрыт $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_one": {
+    "message": "$COUNT$ из её окон снова открыто",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_other": {
+    "message": "$COUNT$ из её окон снова открыто",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_window_n": {
+    "message": "Окно $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace_style_with_the_style_you": {
+    "message": "Заменить стиль $N$ текущим стилем",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_save_the_style_you_have_now": {
+    "message": "Сохранить текущий стиль как стиль $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_apply_style": {
+    "message": "Применить стиль $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_style_is_empty": {
+    "message": "Стиль $N$ пуст",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace_style_with_the_style_you_2": {
+    "message": "Заменить стиль $N$ текущим стилем?\n\nСтиль хранит цвета, вид звукового экрана, размер текста, межстрочный интервал и ширину и высоту букв.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_replace": {
+    "message": "Заменить"
+  },
+  "settings_saved_as_style": {
+    "message": "Сохранено как стиль $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_without_permission_to_save_files_the": {
+    "message": "Без разрешения на сохранение файлов резервное копирование остаётся выключенным."
+  },
+  "settings_enter_a_folder_name_inside_downloads": {
+    "message": "Введите имя папки внутри «Загрузок», например: Tabaton"
+  },
+  "settings_enter_a_number_from_to": {
+    "message": "$WHAT$: введите число от $LO$ до $HI$.",
+    "placeholders": {
+      "hi": {
+        "content": "$3"
+      },
+      "lo": {
+        "content": "$2"
+      },
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_minutes_between_backups": {
+    "message": "Минут между копиями"
+  },
+  "settings_files_kept_today": {
+    "message": "Файлов за сегодня"
+  },
+  "settings_days_of_backups": {
+    "message": "Дней копий"
+  },
+  "settings_files_per_earlier_day": {
+    "message": "Файлов за каждый прошлый день"
+  },
+  "settings_without_permission_to_save_files_no": {
+    "message": "Без разрешения на сохранение файлов резервную копию сделать нельзя."
+  },
+  "settings_backup_saved": {
+    "message": "Резервная копия сохранена."
+  },
+  "settings_nothing_saved_yet": {
+    "message": "пока ничего не сохранено"
+  },
+  "settings_on": {
+    "message": "Вкл."
+  },
+  "settings_off": {
+    "message": "Выкл."
+  },
+  "settings_enter_a_number_of_megabytes_between": {
+    "message": "Введите число мегабайт от 50 до 16000."
+  },
+  "settings_settings": {
+    "message": "Настройки"
+  },
+  "settings_slot_n": {
+    "message": "Ячейка $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_version": {
+    "message": "Tabaton, версия $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_last_saved": {
+    "message": "последняя $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_backup_status_one": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · хранится $COUNT$ файл",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "last": {
+        "content": "$4"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      }
+    }
+  },
+  "settings_backup_status_other": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · хранится $COUNT$ файлов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "last": {
+        "content": "$4"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      }
+    }
+  },
+  "settings_close_settings": {
+    "message": "Закрыть настройки"
+  },
+  "settings_home_view": {
+    "message": "Начальный вид"
+  },
+  "settings_the_view_the_panel_opens_on": {
+    "message": "Вид, с которого открывается панель"
+  },
+  "settings_the_panel_opens_on_the_view": {
+    "message": "Панель открывается на том виде, где её оставили, в течение часа; потом — снова на начальном"
+  },
+  "zoom_zoom": {
+    "message": "Масштаб"
+  },
+  "layouts_layout": {
+    "message": "Раскладка"
+  },
+  "layouts_classic": {
+    "message": "Классическая"
+  },
+  "layouts_compact": {
+    "message": "Компактная"
+  },
+  "layouts_edge_to_edge": {
+    "message": "От края до края"
+  },
+  "closedview_closed_lists": {
+    "message": "Списки закрытого"
+  },
+  "closedview_separate": {
+    "message": "Отдельно"
+  },
+  "closedview_tab_view": {
+    "message": "Вкладками"
+  },
+  "settings_window_headers": {
+    "message": "Заголовки окон"
+  },
+  "settings_counters": {
+    "message": "Счётчики"
+  },
+  "memory_when_a_tab_uses_over": {
+    "message": "Когда вкладка занимает больше"
+  },
+  "memory_mb": {
+    "message": "МБ"
+  },
+  "backup_automatic_backup": {
+    "message": "Автоматическая резервная копия"
+  },
+  "backup_folder_in_downloads": {
+    "message": "Папка в «Загрузках»"
+  },
+  "backup_a_backup_is_saved_only_if": {
+    "message": "Копия сохраняется, только если что-то изменилось"
+  },
+  "backup_every": {
+    "message": "Каждые"
+  },
+  "backup_minutes": {
+    "message": "мин"
+  },
+  "backup_today_keep_up_to": {
+    "message": "Сегодня хранить до"
+  },
+  "backup_files": {
+    "message": "файлов"
+  },
+  "backup_keep": {
+    "message": "Хранить"
+  },
+  "backup_days": {
+    "message": "дн.,"
+  },
+  "backup_per_earlier_day": {
+    "message": "за каждый прошлый день"
+  },
+  "backup_back_up_now": {
+    "message": "Сохранить сейчас"
+  },
+  "backup_show_in_folder": {
+    "message": "Показать в папке"
+  },
+  "settings_styles": {
+    "message": "Стили"
+  },
+  "settings_undo_the_last_change_of_the": {
+    "message": "Отменить последнее изменение вида"
+  },
+  "settings_back_undo_the_last_change_of": {
+    "message": "Назад: отменить последнее изменение вида (до 20)"
+  },
+  "settings_redo_the_change_you_undid": {
+    "message": "Вернуть отменённое изменение"
+  },
+  "settings_forward_put_back_the_change_you": {
+    "message": "Вперёд: вернуть отменённое изменение"
+  },
+  "settings_tabatons_own_colours_dark_when_your": {
+    "message": "Собственные цвета Tabaton; тёмные, когда система тёмная"
+  },
+  "settings_chromes_soft_look_light_or_dark": {
+    "message": "Мягкий вид Chrome, светлый или тёмный вместе с системой"
+  },
+  "settings_always_dark_for_when_chrome_itself": {
+    "message": "Всегда тёмный: когда тёмным выбран сам Chrome, а система — нет"
+  },
+  "settings_chromes_look_tinted_by_the_colour": {
+    "message": "Вид Chrome, подкрашенный цветом из квадратика"
+  },
+  "settings_color": {
+    "message": "Цвет"
+  },
+  "settings_the_colour_of_the_color_style": {
+    "message": "Цвет стиля «Цвет»"
+  },
+  "styles_your_styles": {
+    "message": "Ваши стили"
+  },
+  "settings_text": {
+    "message": "Текст"
+  },
+  "styles_font_size": {
+    "message": "Размер шрифта"
+  },
+  "styles_smaller_text": {
+    "message": "Мельче"
+  },
+  "styles_larger_text": {
+    "message": "Крупнее"
+  },
+  "settings_default": {
+    "message": "По умолчанию"
+  },
+  "styles_100_is_the_usual_spacing_for": {
+    "message": "100% — обычный интервал для текущей высоты букв"
+  },
+  "styles_line_height": {
+    "message": "Межстрочный интервал"
+  },
+  "styles_lines_closer_together": {
+    "message": "Строки плотнее"
+  },
+  "styles_lines_further_apart": {
+    "message": "Строки свободнее"
+  },
+  "styles_narrower_letters_fit_more_of_a": {
+    "message": "В узких буквах длинное имя помещается лучше"
+  },
+  "styles_letter_width": {
+    "message": "Ширина букв"
+  },
+  "styles_narrower_letters": {
+    "message": "Уже"
+  },
+  "styles_wider_letters": {
+    "message": "Шире"
+  },
+  "styles_lower_or_taller_letters_the_lines": {
+    "message": "Буквы ниже или выше; строки следуют за ними"
+  },
+  "styles_letter_height": {
+    "message": "Высота букв"
+  },
+  "styles_lower_letters": {
+    "message": "Ниже"
+  },
+  "styles_taller_letters": {
+    "message": "Выше"
+  },
+  "settings_panel_style": {
+    "message": "Стиль панели"
+  },
+  "settings_background": {
+    "message": "Фон"
+  },
+  "settings_panel_background_opacity": {
+    "message": "Прозрачность фона панели"
+  },
+  "settings_panel_background_colour": {
+    "message": "Цвет фона панели"
+  },
+  "settings_buttons_background": {
+    "message": "Фон кнопок"
+  },
+  "settings_background_of_the_buttons_next_to": {
+    "message": "Фон кнопок рядом с поиском"
+  },
+  "settings_window_style": {
+    "message": "Стиль окна"
+  },
+  "settings_frame_colour": {
+    "message": "Цвет рамки"
+  },
+  "settings_window_frame_colour": {
+    "message": "Цвет рамки окна"
+  },
+  "settings_header_background": {
+    "message": "Фон заголовка"
+  },
+  "settings_window_header_background": {
+    "message": "Фон заголовка окна"
+  },
+  "settings_window_background_opacity": {
+    "message": "Прозрачность фона окна"
+  },
+  "settings_window_background_colour": {
+    "message": "Цвет фона окна"
+  },
+  "settings_groups": {
+    "message": "Группы"
+  },
+  "settings_group_background_opacity": {
+    "message": "Прозрачность фона группы"
+  },
+  "settings_background_under_a_groups_tabs": {
+    "message": "Фон под вкладками группы"
+  },
+  "settings_strength": {
+    "message": "Сила"
+  },
+  "settings_active_tab": {
+    "message": "Активная вкладка"
+  },
+  "settings_opacity_of_the_open_tabs_background": {
+    "message": "Прозрачность фона открытой вкладки"
+  },
+  "settings_background_under_the_open_tab": {
+    "message": "Фон под открытой вкладкой"
+  },
+  "settings_colour_of_the_frame_around_the": {
+    "message": "Цвет рамки вокруг открытой вкладки"
+  },
+  "settings_about_half_a_second_every_two": {
+    "message": "Примерно полсекунды каждые две секунды"
+  },
+  "settings_add_pulsation": {
+    "message": "Добавить пульсацию"
+  },
+  "sound_sound_menu": {
+    "message": "Меню звука"
+  },
+  "soundplus_music_page_button": {
+    "message": "Кнопка страницы музыки"
+  },
+  "soundplus_colour_of_the_sound_button_and": {
+    "message": "Цвет кнопки звука и звукового экрана"
+  },
+  "bookmarks_bookmarks_background_opacity": {
+    "message": "Прозрачность фона закладок"
+  },
+  "bookmarks_background_of_bookmarks_in_the_bookmarks": {
+    "message": "Фон закладок в режиме закладок"
+  },
+  "settings_follow_chrome": {
+    "message": "Как в Chrome"
+  },
+  "settings_dark": {
+    "message": "Тёмный"
+  },
+  "settings_tabs": {
+    "message": "Вкладки"
+  },
+  "sound_music": {
+    "message": "Музыка"
+  },
+  "settings_use_last_view": {
+    "message": "Последний вид"
+  },
+  "zoom_add_zoom_button": {
+    "message": "Кнопка масштаба"
+  },
+  "settings_show_what_is_inside": {
+    "message": "Показывать содержимое"
+  },
+  "settings_how_many": {
+    "message": "Сколько"
+  },
+  "settings_looks_like": {
+    "message": "Выглядит так"
+  },
+  "settings_number_of_tabs": {
+    "message": "Число вкладок"
+  },
+  "settings_number_of_groups": {
+    "message": "Число групп"
+  },
+  "memory_memory": {
+    "message": "Память"
+  },
+  "memory_alert_about_high_memory": {
+    "message": "Предупреждать о большой памяти"
+  },
+  "backup_save_session_backup_automatically": {
+    "message": "Сохранять резервную копию сессии автоматически"
+  },
+  "settings_same_as_header": {
+    "message": "Как у заголовка"
+  },
+  "settings_faint_group_colour_under_its_tabs": {
+    "message": "Бледный цвет группы под её вкладками"
+  },
+  "settings_frame": {
+    "message": "Рамка"
+  },
+  "sound_show_hints_on_hover": {
+    "message": "Подсказки при наведении"
+  },
+  "soundplus_show_time_always": {
+    "message": "Всегда показывать время"
+  },
+  "soundplus_always_show_the_players_buttons_and": {
+    "message": "Всегда показывать кнопки плеера и скорость"
+  },
+  "soundplus_always_show_volume": {
+    "message": "Всегда показывать громкость"
+  },
+  "soundplus_always_show_ducker": {
+    "message": "Всегда показывать Ducker"
+  },
+  "bookmarks_add_bookmarks_button": {
+    "message": "Кнопка закладок"
+  },
+  "bookmarks_back_to_all_tabs": {
+    "message": "Назад ко всем вкладкам"
+  },
+  "bookmarks_no_bookmarks": {
+    "message": "Закладок нет."
+  },
+  "bookmarks_reading_your_bookmarks": {
+    "message": "Читаю закладки…"
+  },
+  "bookmarks_new_folder_here": {
+    "message": "Новая папка здесь"
+  },
+  "bookmarks_empty": {
+    "message": "Пусто"
+  },
+  "bookmarks_delete_folder": {
+    "message": "Удалить папку"
+  },
+  "bookmarks_open_all_in_a_new_window": {
+    "message": "Открыть все в новом окне"
+  },
+  "bookmarks_new_folder_inside": {
+    "message": "Новая папка внутри"
+  },
+  "bookmarks_empty_folder": {
+    "message": "Пустая папка"
+  },
+  "bookmarks_delete_bookmark": {
+    "message": "Удалить закладку"
+  },
+  "bookmarks_open_here": {
+    "message": "Открыть $IDS$ здесь",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_in_a_new_window": {
+    "message": "Открыть $IDS$ в новом окне",
+    "placeholders": {
+      "ids": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_one": {
+    "message": "Удалить $COUNT$ закладку",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_other": {
+    "message": "Удалить $COUNT$ закладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open": {
+    "message": "Открыть"
+  },
+  "bookmarks_open_in_the_background": {
+    "message": "Открыть в фоне"
+  },
+  "bookmarks_open_in_a_new_window_2": {
+    "message": "Открыть в новом окне"
+  },
+  "bookmarks_copy_link": {
+    "message": "Копировать ссылку"
+  },
+  "bookmarks_delete_they_are_removed_from_chromes": {
+    "message": "Удалить: $WHAT$?\n\nОни будут удалены из закладок Chrome.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete": {
+    "message": "Удалить"
+  },
+  "bookmarks_bookmark_deleted": {
+    "message": "Закладка удалена."
+  },
+  "bookmarks_folder_deleted": {
+    "message": "Папка удалена."
+  },
+  "bookmarks_name_of_the_new_folder": {
+    "message": "Имя новой папки"
+  },
+  "bookmarks_new_folder": {
+    "message": "Новая папка"
+  },
+  "bookmarks_create": {
+    "message": "Создать"
+  },
+  "bookmarks_open_bookmarks_one": {
+    "message": "Открыть $COUNT$ закладку?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_bookmarks_other": {
+    "message": "Открыть $COUNT$ закладок?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_no_bookmarks_match_the_search": {
+    "message": "По запросу закладок нет."
+  },
+  "bookmarks_open_all_here": {
+    "message": "Открыть все ($COUNT$) здесь",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_what_folder_one": {
+    "message": "папку «$NAME$» и $COUNT$ закладку в ней",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_folder_other": {
+    "message": "папку «$NAME$» и $COUNT$ закладок в ней",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_one": {
+    "message": "$ITEMS$ эл., из них $COUNT$ закладка в папках",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_other": {
+    "message": "$ITEMS$ эл., из них $COUNT$ закладок в папках",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_no_name": {
+    "message": "без имени"
+  },
+  "bookmarks_found": {
+    "message": "Найдено закладок: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_foot": {
+    "message": "Закладки $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_one": {
+    "message": "$COUNT$ закладка",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_other": {
+    "message": "$COUNT$ закладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_no_name_paren": {
+    "message": "(без имени)"
+  },
+  "sound_sound_settings_of_this_tab_a": {
+    "message": "Настройки звука этой вкладки. Пульсирующая нота значит, что здесь что-то отличается от обычного."
+  },
+  "sound_play_or_pause_the_audio_or": {
+    "message": "Запустить или поставить на паузу аудио или видео на этой странице."
+  },
+  "sound_full_tab_the_video_fills_its": {
+    "message": "На всю вкладку: видео заполняет свою вкладку от края до края, с кнопками плеера. Справа вверху на видео: play / pause, скорость и возврат. Нажмите ещё раз или Esc во вкладке, чтобы вернуть. Перезагрузка страницы тоже возвращает."
+  },
+  "sound_close_this_tab": {
+    "message": "Закрыть эту вкладку."
+  },
+  "sound_volume_of_this_tab_the_players": {
+    "message": "Громкость этой вкладки: самого плеера, поэтому его ползунок тоже двигается. Двойной щелчок — снова 100%."
+  },
+  "sound_this_page_plays_sound_without_a": {
+    "message": "Эта страница играет звук без плеера, до которого может дотянуться панель."
+  },
+  "sound_time_played_of_the_whole_to": {
+    "message": "Сколько проиграно из всего. Чтобы перемотать, щёлкните или потяните тонкую линию под именем вкладки."
+  },
+  "sound_a_live_stream_it_has_no": {
+    "message": "Прямой эфир: у него нет конца, перематывать некуда."
+  },
+  "sound_previous_back_10_seconds_the_time": {
+    "message": "Предыдущий, назад на 10 секунд, сколько проиграно из всего, вперёд на 10 секунд, следующий. Серое — то, чего этот плеер не позволяет."
+  },
+  "sound_playback_speed_of_this_tabs_player": {
+    "message": "Скорость воспроизведения плеера этой вкладки."
+  },
+  "sound_pause_everything_that_plays_press_again": {
+    "message": "Поставить на паузу всё, что играет; нажмите ещё раз — те же вкладки заиграют снова."
+  },
+  "sound_pause": {
+    "message": "Пауза"
+  },
+  "sound_play": {
+    "message": "Играть"
+  },
+  "sound_no_video_to_stretch_on_this": {
+    "message": "На этой странице нет видео, которое можно растянуть."
+  },
+  "sound_full_tab_is_on_press_to": {
+    "message": "Видео на всю вкладку: нажмите, чтобы вернуть"
+  },
+  "sound_put_the_video_back_from_full": {
+    "message": "Вернуть видео из режима на всю вкладку"
+  },
+  "sound_back_to_all_tabs": {
+    "message": "Назад ко всем вкладкам"
+  },
+  "sound_looking_for_tabs_with_sound": {
+    "message": "Ищу вкладки со звуком…"
+  },
+  "sound_no_tabs_with_sound_match_the": {
+    "message": "По запросу вкладок со звуком нет."
+  },
+  "sound_no_tabs_with_active_sound": {
+    "message": "Нет вкладок со звуком"
+  },
+  "sound_sound_settings": {
+    "message": "Настройки звука"
+  },
+  "sound_back_to_the_normal_player": {
+    "message": "Вернуть обычный плеер"
+  },
+  "sound_full_tab_the_video_fills_its_2": {
+    "message": "На всю вкладку: видео заполняет вкладку"
+  },
+  "sound_close_tab": {
+    "message": "Закрыть вкладку"
+  },
+  "sound_live": {
+    "message": "Эфир"
+  },
+  "sound_click_or_drag_to_move_along": {
+    "message": "Щёлкните или потяните, чтобы перемотать"
+  },
+  "sound_this_player_doesnt_let_the_panel": {
+    "message": "Этот плеер не даёт панели это сделать."
+  },
+  "sound_previous": {
+    "message": "Предыдущий"
+  },
+  "sound_back_10_seconds": {
+    "message": "Назад на 10 секунд"
+  },
+  "sound_forward_10_seconds": {
+    "message": "Вперёд на 10 секунд"
+  },
+  "sound_next": {
+    "message": "Следующий"
+  },
+  "sound_playback_speed": {
+    "message": "Скорость воспроизведения"
+  },
+  "sound_volume": {
+    "message": "Громкость"
+  },
+  "sound_nothing_was_paused_here_press_play": {
+    "message": "Здесь ничего не ставилось на паузу: нажмите play на нужной вкладке."
+  },
+  "sound_no_tab_has_a_player_to": {
+    "message": "Нет вкладки с плеером, который можно запустить."
+  },
+  "sound_play_again_what_was_paused_here": {
+    "message": "Снова запустить то, что здесь поставлено на паузу"
+  },
+  "sound_tabs_with_sound": {
+    "message": "Вкладки со звуком $FOUND$",
+    "placeholders": {
+      "found": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_cant_control": {
+    "message": "Этот плеер не даёт панели управлять: $WHAT$.",
+    "placeholders": {
+      "what": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_what_where_it_plays": {
+    "message": "местом воспроизведения"
+  },
+  "sound_what_next": {
+    "message": "следующим"
+  },
+  "sound_what_the_speed": {
+    "message": "скоростью"
+  },
+  "sound_what_previous_and_next": {
+    "message": "предыдущим и следующим"
+  },
+  "sound_no_answer": {
+    "message": "Страница не ответила"
+  },
+  "soundplus_solo_only_the_tabs_with_s": {
+    "message": "Solo: играют только вкладки с включённым S, все остальные на паузе. Снимите последнее S, и они заиграют снова."
+  },
+  "soundplus_ducker_while_this_tab_plays_every": {
+    "message": "Ducker: пока эта вкладка играет, все остальные становятся тише. Несколько Ducker приглушают остальных, но не друг друга."
+  },
+  "soundplus_how_quiet_the_other_tabs_get": {
+    "message": "Насколько тише становятся другие вкладки, пока играет Ducker: 9 — чуть тише, 0 — тишина."
+  },
+  "soundplus_remove_every_ducker": {
+    "message": "Убрать все Ducker."
+  },
+  "soundplus_take_every_s_off_the_tabs": {
+    "message": "Снять все S: вкладки, поставленные Solo на паузу, снова заиграют."
+  },
+  "soundplus_ducker_other_tabs_get_quieter_while": {
+    "message": "Ducker: другие вкладки тише, пока играет эта"
+  },
+  "soundplus_s": {
+    "message": "S"
+  },
+  "soundplus_solo": {
+    "message": "Solo"
+  },
+  "soundplus_solo_is_on_take_it_off": {
+    "message": "Solo включено: снять"
+  },
+  "soundplus_solo_pause_every_other_tab": {
+    "message": "Solo: поставить все остальные вкладки на паузу"
+  },
+  "soundplus_ducker": {
+    "message": "Ducker"
+  },
+  "soundplus_dim_others_to": {
+    "message": "Приглушать до"
+  },
+  "routing_that_output_device_is_not_available": {
+    "message": "Это устройство вывода сейчас недоступно."
+  },
+  "routing_bypass_the_sound_goes_straight_to": {
+    "message": "Bypass: звук идёт прямо в систему, без изменений и без задержки. Снимите его, чтобы настроить громкость, баланс и устройство здесь."
+  },
+  "routing_this_page_plays_sound_without_a": {
+    "message": "Эта страница играет звук без плеера, до которого может дотянуться панель: снимите Bypass, чтобы настроить её громкость."
+  },
+  "routing_moves_this_tabs_sound_between_the": {
+    "message": "Сдвигает звук этой вкладки между левым и правым динамиком. Двойной щелчок — снова по центру."
+  },
+  "routing_which_speakers_or_headphones_play_this": {
+    "message": "Какие динамики или наушники играют эту вкладку. Двойной щелчок — снова системное устройство."
+  },
+  "routing_every_tab_back_to_normal_full": {
+    "message": "Все вкладки — как обычно: полная громкость, центр, системное устройство, Bypass, без Ducker, без Solo."
+  },
+  "routing_bypass_all_every_tab_straight_to": {
+    "message": "Bypass для всех: каждая вкладка напрямую в систему. Нажмите ещё раз, и вкладки, шедшие через панель, снова пойдут через неё."
+  },
+  "routing_centre": {
+    "message": "Центр"
+  },
+  "routing_bypass_all": {
+    "message": "Bypass (все)"
+  },
+  "routing_untick_to_set_balance_and_device": {
+    "message": "Снимите, чтобы настроить баланс и устройство"
+  },
+  "routing_if_the_delay_is_noticeable_use": {
+    "message": "Если задержка заметна, включите Bypass"
+  },
+  "routing_now_press_alt_option_shift_s": {
+    "message": "Теперь нажмите Alt (Option)+Shift+S"
+  },
+  "routing_if_the_keys_do_nothing_set": {
+    "message": "Если клавиши ничего не делают, задайте их на chrome://extensions/shortcuts."
+  },
+  "routing_balance": {
+    "message": "Баланс"
+  },
+  "routing_device": {
+    "message": "Устройство"
+  },
+  "routing_without_these_permissions_the_tab_keeps": {
+    "message": "Без этих разрешений вкладка продолжит играть напрямую через систему."
+  },
+  "routing_now_press_alt_option_shift_s_2": {
+    "message": "Теперь нажмите Alt (Option)+Shift+S на этой вкладке — она сейчас открыта. Chrome спрашивает об этом один раз для каждой вкладки."
+  },
+  "routing_put_every_tab_back_to_normal": {
+    "message": "Вернуть все вкладки в обычный режим?\n\nПолная громкость, центр, системное устройство, Bypass, без Ducker, без Solo."
+  },
+  "routing_reset": {
+    "message": "Сбросить"
+  },
+  "routing_system_default": {
+    "message": "Как в системе"
+  },
+  "routing_show_my_devices": {
+    "message": "Показать мои устройства…"
+  },
+  "routing_to_set_balance_or_device_untick": {
+    "message": "Чтобы настроить баланс или устройство, снимите Bypass: тогда Chrome спросит разрешение пропускать звук этой вкладки через панель."
+  },
+  "routing_through_the_panel": {
+    "message": "через панель $ROUTED$",
+    "placeholders": {
+      "routed": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_plays_the_sound_of_tabs_you": {
+    "message": "Играет звук вкладок, пропущенных через панель, на выбранном устройстве вывода."
+  },
+  "routing_the_sound_engine_did_not_answer": {
+    "message": "Звуковой движок не ответил."
+  },
+  "routing_send_this_tabs_sound_through_the": {
+    "message": "Пропустить звук этой вкладки через панель"
+  },
+  "routing_done_the_device_list_in_the": {
+    "message": "Готово. Список устройств в панели теперь показывает названия. Это окно закроется само."
+  },
+  "routing_not_allowed_on_a_mac_chrome": {
+    "message": "Не разрешено. На Mac Chrome может также понадобиться доступ к микрофону в Системных настройках › Конфиденциальность и безопасность."
+  },
+  "routing_press_keys_more": {
+    "message": " на этой вкладке (она сейчас открыта). Или правый щелчок по странице → «Пропустить звук этой вкладки через панель». "
+  },
+  "routing_stayed_on_bypass_one": {
+    "message": "$COUNT$ вкладка осталась на Bypass: Chrome хочет, чтобы расширение снова вызвали на ней (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_stayed_on_bypass_other": {
+    "message": "$COUNT$ вкладок остались на Bypass: Chrome хочет, чтобы расширение снова вызвали на них (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_not_handed_over": {
+    "message": "Chrome не передал звук этой вкладки: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_left": {
+    "message": "Л $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_right": {
+    "message": "П $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_show_your_sound_devices": {
+    "message": "Показать звуковые устройства"
+  },
+  "routing_allow_and_show_devices": {
+    "message": "Разрешить и показать устройства"
+  },
+  "routing_chrome_tells_an_extension_the_names": {
+    "message": "Chrome сообщает расширению названия ваших динамиков и наушников только после разрешения на микрофон. Ничего не прослушивается и не записывается: доступ сразу закрывается, он нужен только для списка устройств."
+  },
+  "reload_auto_reload": {
+    "message": "Автообновление"
+  },
+  "reload_randomize_timing": {
+    "message": "Случайное время"
+  },
+  "reload_each_reload_comes_a_little_earlier": {
+    "message": "Каждое обновление приходит чуть раньше или позже заданного времени"
+  },
+  "reload_how_much_earlier_or_later": {
+    "message": "Насколько раньше или позже"
+  },
+  "reload_every": {
+    "message": "Каждые"
+  },
+  "reload_update": {
+    "message": "Изменить"
+  },
+  "reload_start": {
+    "message": "Запустить"
+  },
+  "reload_set_a_time_of_at_least": {
+    "message": "Задайте время не меньше секунды."
+  },
+  "reload_stop": {
+    "message": "Стоп"
+  },
+  "reload_stop_auto_reload": {
+    "message": "Остановить автообновление"
+  },
+  "reload_this_site": {
+    "message": "этого сайта"
+  },
+  "reload_clear_cookies_and_stored_data_for": {
+    "message": "Очистить cookie и сохранённые данные $HOST$ и обновить вкладку?\n\nВы выйдете из аккаунта на этом сайте.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_clear_and_reload": {
+    "message": "Очистить и обновить"
+  },
+  "reload_reload_tabs_ignore_cache_one": {
+    "message": "Обновить $COUNT$ вкладку (без кэша)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_tabs_ignore_cache_other": {
+    "message": "Обновить $COUNT$ вкладок (без кэша)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_ignore_cache": {
+    "message": "Обновить (без кэша)"
+  },
+  "reload_hard_reload_clear_site_data": {
+    "message": "Жёсткое обновление (очистить данные сайта)"
+  },
+  "reload_auto_reload_on": {
+    "message": "Автообновление… (вкл.)"
+  },
+  "reload_auto_reload_2": {
+    "message": "Автообновление…"
+  },
+  "reload_set_a_time_from_1_second": {
+    "message": "Задайте время от 1 секунды до 25 часов."
+  },
+  "reload_this_page_has_no_site_data": {
+    "message": "У этой страницы нет данных сайта для очистки."
+  },
+  "reload_more_of": {
+    "message": "Больше: $UNIT$",
+    "placeholders": {
+      "unit": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_less_of": {
+    "message": "Меньше: $UNIT$",
+    "placeholders": {
+      "unit": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_every_icon": {
+    "message": "Автообновление: каждые $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_every_icon_spread": {
+    "message": "Автообновление: каждые $TIME$ (±$SPREAD$%)",
+    "placeholders": {
+      "spread": {
+        "content": "$2"
+      },
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_cleared_site_data": {
+    "message": "Данные сайта $SITE$ очищены",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoom_hide_the_zoom_of_each_tab": {
+    "message": "Скрыть масштаб вкладок (каждая сохранит свой)"
+  },
+  "zoom_zoom_of_each_tab_change_one": {
+    "message": "Масштаб каждой вкладки: менять одну вкладку, а не весь сайт"
+  },
+  "zoom_zoom_out_this_tab": {
+    "message": "Уменьшить эту вкладку"
+  },
+  "zoom_zoom_in_this_tab": {
+    "message": "Увеличить эту вкладку"
+  },
+  "split_swap_the_two_halves": {
+    "message": "Поменять половины местами"
+  },
+  "split_drag_to_pull_this_tab_out": {
+    "message": "Потяните, чтобы вынуть эту вкладку из пары, или нажмите, чтобы разъединить их"
+  },
+  "split_drag_to_pull_this_tab_out_2": {
+    "message": "Потяните, чтобы вынуть эту вкладку из пары"
+  },
+  "split_drag_to_pull_the_tab_out": {
+    "message": "Потяните ✋, чтобы вынуть вкладку из пары."
+  },
+  "split_part_the_split_view": {
+    "message": "Разъединить разделённый экран"
+  },
+  "memory_sleeping_uses_no_memory": {
+    "message": "Спит, память не занимает"
+  },
+  "memory_the_load_is_shown_read_every": {
+    "message": "Нагрузка показывается раз в 5 с: нажмите, чтобы скрыть"
+  },
+  "memory_ram_of_g": {
+    "message": "RAM $GB$ из $GB2$G",
+    "placeholders": {
+      "gb": {
+        "content": "$1"
+      },
+      "gb2": {
+        "content": "$2"
+      }
+    }
+  },
+  "memory_ram_memory_in_use_on_the": {
+    "message": "RAM: занятая память всего компьютера из всей, что есть."
+  },
+  "memory_tabs_g": {
+    "message": "вкладки $GB$G",
+    "placeholders": {
+      "gb": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tabs_how_much_of_that_memory": {
+    "message": "вкладки: сколько из этой памяти занимают открытые вкладки."
+  },
+  "memory_cpu": {
+    "message": "ЦП $CPU$%",
+    "placeholders": {
+      "cpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tabs_cpu": {
+    "message": "ЦП вкладок $FMTCPU$",
+    "placeholders": {
+      "fmtcpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_memory": {
+    "message": "Память $MEM$",
+    "placeholders": {
+      "mem": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_cpu": {
+    "message": " · ЦП $CPU$",
+    "placeholders": {
+      "cpu": {
+        "content": "$1"
+      }
+    }
+  },
+  "memory_tip_over": {
+    "message": " · сверх предупреждения $LIMIT$",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_reload_tabs_few": {
+    "message": "Обновить $COUNT$ вкладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_reload_tabs_many": {
+    "message": "Обновить $COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_few": {
+    "message": "Усыпить $COUNT$ вкладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sleep_tabs_many": {
+    "message": "Усыпить $COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_tabs_in_a_new_group_few": {
+    "message": "Поместить $COUNT$ вкладки в новую группу",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_put_tabs_in_a_new_group_many": {
+    "message": "Поместить $COUNT$ вкладок в новую группу",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tabs_few": {
+    "message": "Удалить $COUNT$ вкладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_delete_tabs_many": {
+    "message": "Удалить $COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_hits_few": {
+    "message": "$COUNT$ совпадения",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_hits_many": {
+    "message": "$COUNT$ совпадений",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_with_tabs_you_can_bring_few": {
+    "message": "Закрыть $WINDOWNAME$ с $COUNT$ вкладками?\n\nЕго можно вернуть из «Закрытых окон».",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_with_tabs_you_can_bring_many": {
+    "message": "Закрыть $WINDOWNAME$ с $COUNT$ вкладками?\n\nЕго можно вернуть из «Закрытых окон».",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_few": {
+    "message": "$COUNT$ вкладки перемещены в $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_many": {
+    "message": "$COUNT$ вкладок перемещено в $WINDOWNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_few": {
+    "message": "Переместить все $COUNT$ вкладки из $WINDOWNAME$ в $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_many": {
+    "message": "Переместить все $COUNT$ вкладок из $WINDOWNAME$ в $WINDOWNAME2$?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "windowname": {
+        "content": "$2"
+      },
+      "windowname2": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_few": {
+    "message": "Переместить все $COUNT$ вкладки из $WINDOWNAME$ в группу $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_many": {
+    "message": "Переместить все $COUNT$ вкладок из $WINDOWNAME$ в группу $GNAME$?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_2_few": {
+    "message": "$COUNT$ вкладки перемещены в $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_moved_tabs_into_2_many": {
+    "message": "$COUNT$ вкладок перемещено в $GNAME$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "gname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_few": {
+    "message": "Переместить все $COUNT$ вкладки из $WINDOWNAME$ в группу $GNAME$, в это место?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_move_all_tabs_from_into_the_2_many": {
+    "message": "Переместить все $COUNT$ вкладок из $WINDOWNAME$ в группу $GNAME$, в это место?$EXTRA$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "extra": {
+        "content": "$4"
+      },
+      "gname": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_all_closed_tabs_from_the_few": {
+    "message": "Убрать все $COUNT$ закрытые вкладки из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_tabs_from_the_many": {
+    "message": "Убрать все $COUNT$ закрытых вкладок из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_windows_from_the_few": {
+    "message": "Убрать все $COUNT$ закрытых окна из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_windows_from_the_many": {
+    "message": "Убрать все $COUNT$ закрытых окон из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_window_few": {
+    "message": "Открыть копию этого окна с $COUNT$ вкладками?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_window_many": {
+    "message": "Открыть копию этого окна с $COUNT$ вкладками?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_closed_groups_not_seen_for_few": {
+    "message": "Убрать $COUNT$ закрытые группы, не открывавшиеся больше $OLDERTHANDAYS$ дн.?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_closed_groups_not_seen_for_many": {
+    "message": "Убрать $COUNT$ закрытых групп, не открывавшихся больше $OLDERTHANDAYS$ дн.?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "olderthandays": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_few": {
+    "message": "Убрать все $COUNT$ закрытые группы из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_remove_all_closed_groups_from_the_many": {
+    "message": "Убрать все $COUNT$ закрытых групп из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_few": {
+    "message": "и «Недавно закрытые»: окон — $COUNT$, вкладок — $CLOSEDTABS$, сессий — $SESSIONS$.",
+    "placeholders": {
+      "closedtabs": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$1"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_and_recently_closed_windows_tabs_session_many": {
+    "message": "и «Недавно закрытые»: окон — $COUNT$, вкладок — $CLOSEDTABS$, сессий — $SESSIONS$.",
+    "placeholders": {
+      "closedtabs": {
+        "content": "$2"
+      },
+      "count": {
+        "content": "$1"
+      },
+      "sessions": {
+        "content": "$3"
+      }
+    }
+  },
+  "panel_exported_tabs_groups_few": {
+    "message": "Экспортировано $WINDOWNAME$: вкладок — $COUNT$, групп — $UIDS$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "uids": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_tabs_groups_many": {
+    "message": "Экспортировано $WINDOWNAME$: вкладок — $COUNT$, групп — $UIDS$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "uids": {
+        "content": "$3"
+      },
+      "windowname": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_windows_opened_as_groups_in_one_few": {
+    "message": "$COUNT$ окна открыты группами в одном окне",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_as_groups_in_one_many": {
+    "message": "$COUNT$ окон открыто группами в одном окне",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_few": {
+    "message": "$COUNT$ окна — в «Недавно закрытые»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_to_recently_closed_many": {
+    "message": "$COUNT$ окон — в «Недавно закрытые»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_few": {
+    "message": "$COUNT$ группы",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_groups_3_many": {
+    "message": "$COUNT$ групп",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_few": {
+    "message": "$COUNT$ закрытые вкладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_closed_tabs_many": {
+    "message": "$COUNT$ закрытых вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_few": {
+    "message": "$COUNT$ сессии",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_sessions_many": {
+    "message": "$COUNT$ сессий",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_picked_tabs_few": {
+    "message": "$COUNT$ вкладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_picked_tabs_many": {
+    "message": "$COUNT$ вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_few": {
+    "message": "Его $COUNT$ группы сольются с этой.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_merge_many": {
+    "message": "Его $COUNT$ групп сольются с этой.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_few": {
+    "message": "Его $COUNT$ группы встанут сразу после этой, вложенными в неё.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_its_groups_go_after_many": {
+    "message": "Его $COUNT$ групп встанут сразу после этой, вложенными в неё.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_exported_group_nested_few": {
+    "message": "Экспортировано: $NAME$ с $COUNT$ вложенными группами.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_exported_group_nested_many": {
+    "message": "Экспортировано: $NAME$ с $COUNT$ вложенными группами.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_import_windows_few": {
+    "message": "Импорт $COUNT$ окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_import_windows_many": {
+    "message": "Импорт $COUNT$ окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_few": {
+    "message": "Открыто $COUNT$ окна",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_windows_opened_many": {
+    "message": "Открыто $COUNT$ окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_few": {
+    "message": "Закрыть $COUNT$ выбранные вкладки?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_selected_tabs_many": {
+    "message": "Закрыть $COUNT$ выбранных вкладок?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_close_group_ask_few": {
+    "message": "Закрыть $NAME$ ($COUNT$ вкладки)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "panel_close_group_ask_many": {
+    "message": "Закрыть $NAME$ ($COUNT$ вкладок)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "undo_move_window_back_few": {
+    "message": "Вернуть окно на место ($COUNT$ вкладки)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_window_back_many": {
+    "message": "Вернуть окно на место ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_few": {
+    "message": "Вернуть вкладки на место ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_back_many": {
+    "message": "Вернуть вкладки на место ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_few": {
+    "message": "Снова переместить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_move_tabs_again_many": {
+    "message": "Снова переместить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_window_few": {
+    "message": "Снова открыть окно ($COUNT$ вкладки)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_window_many": {
+    "message": "Снова открыть окно ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_few": {
+    "message": "Восстановить группу ($COUNT$ вкладки)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_group_many": {
+    "message": "Восстановить группу ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_few": {
+    "message": "Снова открыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_reopen_tabs_many": {
+    "message": "Снова открыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_few": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_many": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_window_again_n_few": {
+    "message": "Снова закрыть окно ($COUNT$ вкладки)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_window_again_n_many": {
+    "message": "Снова закрыть окно ($COUNT$ вкладок)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_few": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_close_tabs_again_n_many": {
+    "message": "Снова закрыть вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_few": {
+    "message": "Восстановить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo_restore_tabs_many": {
+    "message": "Восстановить вкладки ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_tabs_few": {
+    "message": "Из списка убраны $COUNT$ закрытые вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_tabs_many": {
+    "message": "Из списка убрано $COUNT$ закрытых вкладок.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_few": {
+    "message": "Из списка убраны $COUNT$ закрытых окна.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_windows_many": {
+    "message": "Из списка убрано $COUNT$ закрытых окон.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_few": {
+    "message": "Из списка убраны $COUNT$ закрытые группы.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_groups_many": {
+    "message": "Из списка убрано $COUNT$ закрытых групп.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_few": {
+    "message": "Из списка убраны $COUNT$ сессии.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_removed_from_list_sessions_many": {
+    "message": "Из списка убрано $COUNT$ сессий.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_few": {
+    "message": "$COUNT$ закрытые вкладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_tabs_many": {
+    "message": "$COUNT$ закрытых вкладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_few": {
+    "message": "$COUNT$ закрытых окна",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_windows_many": {
+    "message": "$COUNT$ закрытых окон",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_few": {
+    "message": "$COUNT$ закрытые группы",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_groups_many": {
+    "message": "$COUNT$ закрытых групп",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_few": {
+    "message": "$COUNT$ сессии",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closedselect_picked_sessions_many": {
+    "message": "$COUNT$ сессий",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove_all_sessions_from_the_list_few": {
+    "message": "Убрать все $COUNT$ сессии из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_remove_all_sessions_from_the_list_many": {
+    "message": "Убрать все $COUNT$ сессий из списка?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_few": {
+    "message": "$COUNT$ из её окон снова открыты",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_session_open_again_many": {
+    "message": "$COUNT$ из её окон снова открыто",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_backup_status_few": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · хранится $COUNT$ файла",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "last": {
+        "content": "$4"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      }
+    }
+  },
+  "settings_backup_status_many": {
+    "message": "$ON$ · $WHERE$ · $LAST$ · хранится $COUNT$ файлов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "last": {
+        "content": "$4"
+      },
+      "on": {
+        "content": "$2"
+      },
+      "where": {
+        "content": "$3"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_few": {
+    "message": "Удалить $COUNT$ закладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_delete_bookmarks_many": {
+    "message": "Удалить $COUNT$ закладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_bookmarks_few": {
+    "message": "Открыть $COUNT$ закладки?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_open_bookmarks_many": {
+    "message": "Открыть $COUNT$ закладок?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_what_folder_few": {
+    "message": "папку «$NAME$» и $COUNT$ закладки в ней",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_folder_many": {
+    "message": "папку «$NAME$» и $COUNT$ закладок в ней",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "name": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_few": {
+    "message": "$ITEMS$ эл., из них $COUNT$ закладки в папках",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_what_items_many": {
+    "message": "$ITEMS$ эл., из них $COUNT$ закладок в папках",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "bookmarks_picked_few": {
+    "message": "$COUNT$ закладки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_picked_many": {
+    "message": "$COUNT$ закладок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_stayed_on_bypass_few": {
+    "message": "$COUNT$ вкладки остались на Bypass: Chrome хочет, чтобы расширение снова вызвали на них (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "routing_stayed_on_bypass_many": {
+    "message": "$COUNT$ вкладок остались на Bypass: Chrome хочет, чтобы расширение снова вызвали на них (Alt (Option)+Shift+S).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_tabs_ignore_cache_few": {
+    "message": "Обновить $COUNT$ вкладки (без кэша)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "reload_reload_tabs_ignore_cache_many": {
+    "message": "Обновить $COUNT$ вкладок (без кэша)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}
