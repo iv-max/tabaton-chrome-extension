@@ -166,9 +166,9 @@ ok('  ...a click folds a window open (not restores it): its group and its tab; t
 await sw.locator('> .whead').click({ button: 'right' });
 await wait(200);
 const wmenu = await panel.evaluate(() => [...document.querySelectorAll('#menu button')].map((b) => b.textContent));
-ok('right click on a session window: Open window as a group, Open window as new window, Remove from this session',
-  ['Open window as a group', 'Open window as new window', 'Remove from this session'].every((x) => wmenu.includes(x)), JSON.stringify(wmenu));
-await panel.locator('#menu button', { hasText: 'Open window as a group' }).click();
+ok('right click on a session window: Open as a group, Open as new window, Remove from this session',
+  ['Open as a group', 'Open as new window', 'Remove from this session'].every((x) => wmenu.includes(x)), JSON.stringify(wmenu));
+await panel.locator('#menu button', { hasText: 'Open as a group' }).click();
 await wait(2500);
 const asGroup = await panel.evaluate(async () => {
   const tabs = await chrome.tabs.query({ currentWindow: true });
@@ -179,13 +179,13 @@ const asGroup = await panel.evaluate(async () => {
   const o = uidOf(outer), w = uidOf(work);
   return { n: a.length, outer: !!outer, nested: !!(o && w && data.parents[w.uid] === o.uid) };
 });
-ok('  ...Open window as a group: its loose tab in a group named after the window, its own group nested inside',
+ok('  ...Open as a group: its loose tab in a group named after the window, its own group nested inside',
   asGroup.n === 3 && asGroup.outer && asGroup.nested, JSON.stringify(asGroup));
 await panel.locator('.sessbox > .whead').first().click({ button: 'right' });
 await wait(200);
 const smenu = await panel.evaluate(() => [...document.querySelectorAll('#menu button')].map((b) => b.textContent));
-ok('right click on a session: Restore this session, Restore as single window with groups', smenu.includes('Restore this session') && smenu.includes('Restore as single window with groups'), JSON.stringify(smenu));
-await panel.locator('#menu button', { hasText: 'Restore as single window with groups' }).click();
+ok('right click on a session: Restore all windows, One window with groups', smenu.includes('Restore all windows') && smenu.includes('One window with groups'), JSON.stringify(smenu));
+await panel.locator('#menu button', { hasText: 'One window with groups' }).click();
 await wait(3000);
 const one = await panel.evaluate(async () => {
   const wins = await chrome.windows.getAll({ populate: true });
@@ -193,7 +193,7 @@ const one = await panel.evaluate(async () => {
   const gs = w ? await chrome.tabGroups.query({ windowId: w.id }) : [];
   return { tabs: w ? w.tabs.length : 0, groups: gs.map((g) => g.title).sort() };
 });
-ok('  ...Restore as single window with groups: one new window, each window of the session its own group',
+ok('  ...One window with groups: one new window, each window of the session its own group',
   one.tabs === 6 && ['Trip', 'Window 1', 'Window 2', 'Work'].every((g) => one.groups.includes(g)), JSON.stringify(one));
 await panel.bringToFront();
 await shot(panel, 'sessions-1.5.0');

@@ -107,7 +107,6 @@ function renderClosedWindow(rec) {
   const actions = el('span', 'actions');
   // the window icon opens it as a new window at once; ↺ asks: a new window, or a group here
   actions.append(
-    iconBtn('newwin', tx('closed_open_as_new_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })),
     iconBtn('restore', tx('closed_restore_this_window'), () => askRestoreWindow(() => send({ type: 'restoreWindow', wuid: rec.wuid }),
       () => openClosedWindowAsGroup(rec))),
     iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
@@ -119,8 +118,8 @@ function renderClosedWindow(rec) {
   head.onclick = toggle;
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
-    [tx('closed_restore_this_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })],
-    [tx('closed_open_window_as_a_group'), () => openClosedWindowAsGroup(rec)],
+    [tx('closed_open_as_new_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid }), null, 'restore'],
+    [tx('closed_open_as_a_group'), () => openClosedWindowAsGroup(rec)],
     null,
     [tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
   ]);

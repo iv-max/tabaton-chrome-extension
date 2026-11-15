@@ -19,7 +19,10 @@
 .sndautoall { display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; }
 .sndautoall input { margin: 0; pointer-events: none; }
 .sndautoall .sndicon svg { width: 1em; height: 1em; }
-.sndautoall[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--sound, #ff7f50); }
+.sndautoall .sndicon, .sndautobox .sndicon, .sndauto { color: var(--fg); }
+.sndautobox .sndicon svg { width: 0.95em; height: 0.95em; }
+body.audioview .sndtop.sndautoall[aria-pressed=true], .sndautoall[aria-pressed=true] { background: color-mix(in srgb, #fff 82%, var(--sound-soft)); }
+:root.dark .sndautoall[aria-pressed=true] { background: color-mix(in srgb, #fff 16%, var(--sound-soft)); }
 .sndducker { flex-wrap: wrap; row-gap: 0.3em; }
 .sndctl .num.dimval { min-width: 1em; }
 /* a folded tab's rows that are always shown (Settings › Sound menu › Always show) */

@@ -57,8 +57,8 @@ const drow = await panel.evaluate(() => {
   return { parts, min: range.min, max: range.max };
 });
 ok('a tab\'s Ducker row: "Dim others to" with its slider 1–9, then Autopause, then Ducker',
-  JSON.stringify(drow.parts) === '["dim","slider","n","Autopause","Ducker"]' && drow.min === '1' && drow.max === '9', JSON.stringify(drow));
-await panel.locator('.sndbox.open .sndducker .sndcheck', { hasText: 'Autopause' }).locator('input').check();
+  JSON.stringify(drow.parts) === '["dim","slider","n","Auto","Ducker"]' && drow.min === '1' && drow.max === '9', JSON.stringify(drow));
+await panel.locator('.sndbox.open .sndducker .sndautobox').locator('input').check();
 await wait(1200);
 const mark = await panel.evaluate(() => !!document.querySelector('.sndbox.open .sndrow .sndauto'));
 await second.evaluate(() => document.getElementById('a').play());
@@ -70,7 +70,7 @@ ok('  ...and plays again when it stops', !(await paused(first)));
 // two tabs with their own Autopause play together
 await rowOf('/media.html').locator('.sndfold').click();
 await wait(500);
-await panel.locator('.sndbox', { has: panel.locator('.sndrow[title$="/media.html"]') }).locator('.sndducker .sndcheck', { hasText: 'Autopause' }).locator('input').check();
+await panel.locator('.sndbox', { has: panel.locator('.sndrow[title$="/media.html"]') }).locator('.sndducker .sndautobox').locator('input').check();
 await wait(1200);
 await second.evaluate(() => document.getElementById('a').play());
 await wait(2500);
@@ -80,7 +80,7 @@ await wait(500);
 
 // ---- 2. ↶ ↷ in the sound view: its own history ----
 const sv = await stack();
-ok('↶ ↷ show in the sound view, with its own steps (the Autopause boxes just ticked)', sv.u && /Autopause/.test(sv.title), JSON.stringify(sv));
+ok('↶ ↷ show in the sound view, with its own steps (the Autopause boxes just ticked)', sv.u && /AutoPause/.test(sv.title), JSON.stringify(sv));
 const clip = rowOf('clip.html');
 await clip.locator('.sndfold').click();
 await wait(500);
@@ -271,7 +271,7 @@ await wait(800);
 await panel.evaluate(() => { const t = [...document.querySelectorAll('.cttab')].find((b) => b.textContent.startsWith('Windows')); if (t) t.click(); });
 await wait(300);
 const cw = await panel.evaluate(() => [...document.querySelectorAll('.closedwin:not(.sessbox):not(.sesswbox) > .whead .actions button')].map((b) => b.title));
-ok('Closed windows: open as new window at once, ↺ that asks, and ×', JSON.stringify(cw.slice(0, 3)) === '["Open as new window","Restore this window","Remove from this list"]', JSON.stringify(cw));
+ok('Closed windows: one ↺ that asks, and × (1.5.2)', JSON.stringify(cw.slice(0, 2)) === '["Restore this window","Remove from this list"]', JSON.stringify(cw));
 
 // closed groups: ↺ opens a copy, here or in a new window; no "How do I open this group?"
 await panel.evaluate(async (base) => {

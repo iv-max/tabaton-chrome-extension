@@ -94,7 +94,11 @@ function duckerRow(t, st) {
   dim.classList.add('snddim');
   const dimLabel = hinted(el('span', 'snddimlabel', tx('soundplus_dim_others_to')), 'dim');
   dim.dataset.hint = HINTS.dim;
-  const { label: al, box: ac } = soundCheck(tx('soundplus_autopause'), !!st.autopause, ICON_AUTO);
+  // "Auto" and the pause sign after it
+  const { label: al, box: ac } = soundCheck(tx('soundplus_auto'), !!st.autopause);
+  al.classList.add('sndautobox');
+  al.setAttribute('aria-label', tx('soundplus_autopause'));
+  const ai = el('span', 'sndicon'); ai.innerHTML = ICON_AUTO; al.append(ai);
   hinted(al, 'autopause');
   ac.onchange = () => tickStep(t, 'autopause', ac.checked, tx('soundplus_autopause'));
   hinted(dl, 'ducker');

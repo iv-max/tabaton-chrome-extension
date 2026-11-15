@@ -1548,7 +1548,7 @@
     "message": "Texto más grande de forma predeterminada; A− y A+ lo cambian."
   },
   "routing_default": {
-    "message": "Normal"
+    "message": "Reset"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -1594,9 +1594,6 @@
   },
   "closed_remove_from_this_list": {
     "message": "Quitar de esta lista"
-  },
-  "closed_open_window_as_a_group": {
-    "message": "Abrir la ventana como grupo"
   },
   "closed_was_pinned": {
     "message": "Estaba fijada"
@@ -1936,17 +1933,11 @@
   "backup_restore_the_windows_that_are_not": {
     "message": "Restaurar las ventanas que no están abiertas"
   },
-  "backup_restore_every_window_of_this_session": {
-    "message": "Restaurar todas las ventanas de esta sesión"
-  },
   "backup_remove_from_this_list": {
     "message": "Quitar de esta lista"
   },
   "backup_restore_this_session": {
     "message": "Restaurar esta sesión"
-  },
-  "backup_restore_as_single_window_with_groups": {
-    "message": "Restaurar como una sola ventana con grupos"
   },
   "backup_this_window_is_open_again": {
     "message": "Esta ventana vuelve a estar abierta"
@@ -1956,12 +1947,6 @@
   },
   "backup_restore_this_window": {
     "message": "Restaurar esta ventana"
-  },
-  "backup_open_window_as_a_group": {
-    "message": "Abrir la ventana como grupo"
-  },
-  "backup_open_window_as_new_window": {
-    "message": "Abrir la ventana como ventana nueva"
   },
   "backup_remove_from_this_session": {
     "message": "Quitar de esta sesión"
@@ -3546,5 +3531,20 @@
   },
   "videopeek_tip": {
     "message": "Mostrar vídeo (de prueba), en la fila del reproductor de una pestaña desplegada: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre y al compás de la pestaña, para ver lo que muestra sin ir a ella. YouTube, Vimeo, Twitch y archivos de vídeo normales."
+  },
+  "sound_muted_in_chrome_unmute": {
+    "message": "Esta pestaña está silenciada en Chrome. Haz clic para activar el sonido"
+  },
+  "settings_reset_default": {
+    "message": "Restablecer"
+  },
+  "backup_how_to_restore_this_session": {
+    "message": "¿Cómo restaurar esta sesión?"
+  },
+  "backup_restore_all_windows": {
+    "message": "Todas las ventanas"
+  },
+  "backup_one_window_with_groups": {
+    "message": "Una ventana con grupos"
   }
 }

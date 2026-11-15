@@ -35,6 +35,7 @@ const tenIcon = (back) => '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="
 const ICON_BACK10 = tenIcon(true);
 const ICON_FWD10 = tenIcon(false);
 const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg>';
+const ICON_MUTED = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.6L8 3v10L4.6 10H2z" fill="currentColor"/><path d="M10.2 6l4 4M14.2 6l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
 const ICON_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.6 7.8 6 4.4 9.4" fill="none" stroke="currentColor" ' +
   'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -567,9 +568,15 @@ function setSoundView(on) {
 function soundTabsShown() {
   let list = Object.keys(sound.found).map(Number).map((id) => data.tabById[id]).filter(Boolean);
   if (ui.query) list = list.filter((t) => matchesTab(t));
+  // a tab keeps its place whatever it does (play, pause); a new one goes to the bottom
   const winPos = new Map(data.windows.map((w, i) => [w.id, i]));
-  return list.sort((a, b) => (sound.found[b.id].playing - sound.found[a.id].playing) ||
-    ((winPos.get(a.windowId) ?? 99) - (winPos.get(b.windowId) ?? 99)) || (a.index - b.index));
+  const all = Object.keys(sound.found).map(Number);
+  const order = (sound.order || []).filter((id) => sound.found[id]);
+  const fresh = all.filter((id) => !order.includes(id) && data.tabById[id]).map((id) => data.tabById[id])
+    .sort((a, b) => ((winPos.get(a.windowId) ?? 99) - (winPos.get(b.windowId) ?? 99)) || (a.index - b.index));
+  sound.order = order.concat(fresh.map((t) => t.id));
+  const at = new Map(sound.order.map((id, i) => [id, i]));
+  return list.sort((a, b) => at.get(a.id) - at.get(b.id));
 }
 
 function renderSoundView() {
@@ -586,7 +593,7 @@ function renderSoundTab(t) {
   const f = sound.found[t.id] || {};
   const open = sound.open.has(t.id);
   const changed = isChanged(st);
-  const box = el('div', 'sndbox' + (open ? ' open' : ''));
+  const box = el('div', 'sndbox' + (open ? ' open' : '') + (f.playing ? ' playing' : ''));
   box.dataset.fold = 'snd:' + t.id;
   const row = el('div', 'row sndrow');
   row.title = (tabTitle(t) || '') + '\n' + (t.url || '');
@@ -598,6 +605,7 @@ function renderSoundTab(t) {
   fold.onclick = (e) => {
     e.stopPropagation();
     const flip = (on) => { on ? sound.open.add(t.id) : sound.open.delete(t.id); render(); };
+    if (sound.notice && sound.notice.tab === t.id) setNotice(null);
     flip(!open);
     soundUndo(open ? tx('sound_undo_open') : tx('sound_undo_fold'), open ? tx('sound_undo_fold') : tx('sound_undo_open'),
       async () => flip(open), async () => flip(!open));
@@ -611,6 +619,16 @@ function renderSoundTab(t) {
   const g = t.groupId !== -1 ? Object.values(data.items).find((x) => x.live && x.live.id === t.groupId) : null;
   text.append(highlighted('tname', tabTitle(t)), el('span', 'path', [w ? windowName(w) : '', g ? (g.title || 'group') : ''].filter(Boolean).join(' · ')));
   row.append(fold, img, text, ...soundNodes('rowMarks', t, st));
+  // silenced in Chrome (by anything): said here, and one click gives the sound back
+  if (t.mutedInfo && t.mutedInfo.muted) {
+    const mu = el('button', 'sndmuted');
+    mu.type = 'button';
+    mu.innerHTML = ICON_MUTED;
+    mu.title = tx('sound_muted_in_chrome_unmute');
+    mu.setAttribute('aria-label', mu.title);
+    mu.onclick = (e) => { e.stopPropagation(); run(async () => { await chrome.tabs.update(t.id, { muted: false }); await refresh(); }); };
+    row.append(mu);
+  }
   // the time (shown on hover), then four corners: the video fills its tab (grey, shown while the
   // pointer is on the row; black while on), then a round play/pause like a player's
   if (f.info) {
@@ -1024,7 +1042,15 @@ hook('viewOpening', (who) => {
   stopSoundPoll();
   stopSoundTicker();
 });
-hook('rendered', () => { paintSoundBtn(); paintSoundBar(); });
+// the frame round a playing tab: white on a dark panel, the view's colour on a light one
+function paintSoundFrame() {
+  const m = /(\d+)\D+(\d+)\D+(\d+)/.exec(getComputedStyle(document.body).backgroundColor || '');
+  const [bg] = [(getComputedStyle(document.documentElement).getPropertyValue('--bg') || '').trim()];
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(bg);
+  const rgb = hex ? hex.slice(1).map((x) => parseInt(x, 16)) : (m ? m.slice(1).map(Number) : [255, 255, 255]);
+  document.body.classList.toggle('sndframewhite', (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000 < 140);
+}
+hook('rendered', () => { paintSoundBtn(); paintSoundBar(); if (ui.audio) paintSoundFrame(); });
 // the panel opens on the sound view (Settings › Home view › Music)
 hook('openView', (v) => { if (v === 'sound' && !ui.audio) setSoundView(true); });
 hook('footView', () => (ui.audio

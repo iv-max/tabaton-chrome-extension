@@ -35,9 +35,6 @@ function startDrag(e, d) {
 
 function endDrag(e) {
   stopSpring();
-  // let go where nothing changes (on itself, its own spot, outside the list, Esc): the card goes
-  // back to its row and fades out there, instead of fading where the pointer was
-  if (e && e.type === 'dragend' && card.src && e.dataTransfer && e.dataTransfer.dropEffect === 'none') settleCard(e);
   dropCard();
   if (!drag) return;
   drag = null;
@@ -50,6 +47,15 @@ function endDrag(e) {
   if (renderWaiting) { renderWaiting = false; render(); callHooks('refreshed'); }
 }
 document.addEventListener('dragend', endDrag, true);
+// let go where nothing changes (on itself, its own spot, an empty part of the panel): the drop is
+// taken and nothing is done, so the system does not fly the card back and the row never blinks:
+// the card is gone, the row stands where it stood
+document.addEventListener('dragover', (e) => {
+  if (!drag || e.defaultPrevented) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+});
+document.addEventListener('drop', (e) => { if (drag && !e.defaultPrevented) e.preventDefault(); });
 document.addEventListener('drop', () => setTimeout(endDrag, 0), true);
 
 // ---- the carried card: what is dragged lifts off the list, as on the Tabaton website: a little
@@ -106,33 +112,6 @@ function dropCard() {
   if (card.src) card.src.classList.remove('carried');
   card.src = null;
   card.node = null;
-}
-
-// the card, let go where nothing changes, glides back onto its row (straightening as it goes) and
-// fades out there: a quarter of a second, with a soft start and stop
-function settleCard(e) {
-  if (!card.node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const row = card.src.isConnected ? card.src : document.querySelector(card.key);
-  if (!row) return;
-  const has = e.clientX || e.clientY;
-  const [px, py] = has && e.clientX >= 0 && e.clientY >= 0 && e.clientX <= innerWidth && e.clientY <= innerHeight ? [e.clientX, e.clientY] : (dragAt || [0, 0]);
-  const r = row.getBoundingClientRect();
-  const w = parseFloat(card.node.style.width) || r.width;
-  const from = { x: px - card.offX, y: py + card.offY };
-  const to = { x: r.left + (r.width - w) / 2, y: r.top };
-  const ghost = card.node.cloneNode(true);
-  ghost.classList.add('cardback');
-  ghost.style.left = from.x + 'px';
-  ghost.style.top = from.y + 'px';
-  document.body.append(ghost);
-  const tilt = getComputedStyle(ghost).getPropertyValue('--card-tilt').trim() || '-1.5deg';
-  const anim = ghost.animate([
-    { transform: `translate(0, 0) rotate(${tilt})`, opacity: 1 },
-    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) rotate(0deg)`, opacity: 0.85, offset: 0.7 },
-    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) rotate(0deg)`, opacity: 0 }
-  ], { duration: 260, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'forwards' });
-  anim.onfinish = () => ghost.remove();
-  setTimeout(() => ghost.remove(), 600);
 }
 
 const dropLine = el('div', 'dropline');

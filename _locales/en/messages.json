@@ -1607,9 +1607,6 @@
   "closed_remove_from_this_list": {
     "message": "Remove from this list"
   },
-  "closed_open_window_as_a_group": {
-    "message": "Open window as a group"
-  },
   "closed_was_pinned": {
     "message": "Was pinned"
   },
@@ -2013,17 +2010,11 @@
   "backup_restore_the_windows_that_are_not": {
     "message": "Restore the windows that are not open"
   },
-  "backup_restore_every_window_of_this_session": {
-    "message": "Restore every window of this session"
-  },
   "backup_remove_from_this_list": {
     "message": "Remove from this list"
   },
   "backup_restore_this_session": {
     "message": "Restore this session"
-  },
-  "backup_restore_as_single_window_with_groups": {
-    "message": "Restore as single window with groups"
   },
   "backup_this_window_is_open_again": {
     "message": "This window is open again"
@@ -2033,12 +2024,6 @@
   },
   "backup_restore_this_window": {
     "message": "Restore this window"
-  },
-  "backup_open_window_as_a_group": {
-    "message": "Open window as a group"
-  },
-  "backup_open_window_as_new_window": {
-    "message": "Open window as new window"
   },
   "backup_remove_from_this_session": {
     "message": "Remove from this session"
@@ -3591,16 +3576,16 @@
     "message": "Auto"
   },
   "soundplus_autopause": {
-    "message": "Autopause"
+    "message": "AutoPause"
   },
   "soundplus_autopause_when_this_tab_starts": {
-    "message": "Autopause: when this tab starts playing, the other tabs that play pause; when it stops, exactly those play again. Tabs with Autopause on can play together."
+    "message": "AutoPause: when this tab starts playing, the other tabs that play pause; when it stops, exactly those play again. Tabs with AutoPause on can play together."
   },
   "soundplus_autopause_for_every_tab": {
-    "message": "Autopause for every tab: a tab that starts playing pauses the others; when it stops, they play again"
+    "message": "AutoPause for every tab: a tab that starts playing pauses the others; when it stops, they play again"
   },
   "soundplus_autopause_other_tabs_pause_while": {
-    "message": "Autopause: other tabs pause while this one plays"
+    "message": "AutoPause: other tabs pause while this one plays"
   },
   "soundplus_undo_solo_off": {
     "message": "Solo off"
@@ -3609,7 +3594,7 @@
     "message": "Solo on"
   },
   "soundplus_tip_autopause": {
-    "message": "Autopause: a tab that starts playing pauses the other tabs that play, and when it stops (paused, or at its end) exactly those play again. For one tab: the Autopause box in its settings; for every tab: Auto on the second row. Tabs with their own Autopause can play together; while Solo is on, Solo decides."
+    "message": "AutoPause: a tab that starts playing pauses the other tabs that play, and when it stops (paused, or at its end) exactly those play again. For one tab: the AutoPause box in its settings; for every tab: Auto on the second row. Tabs with their own AutoPause can play together; while Solo is on, Solo decides."
   },
   "videopeek_show_video": {
     "message": "Show video"
@@ -3631,5 +3616,20 @@
   },
   "videopeek_tip": {
     "message": "Show video (a trial), in an open tab's player row: the tab's video, small and without sound, right under its name, kept in step with the tab, so you see what it shows without going to it. YouTube, Vimeo, Twitch and plain video files."
+  },
+  "sound_muted_in_chrome_unmute": {
+    "message": "This tab is muted in Chrome. Click to turn its sound back on"
+  },
+  "settings_reset_default": {
+    "message": "Default"
+  },
+  "backup_how_to_restore_this_session": {
+    "message": "How to restore this session?"
+  },
+  "backup_restore_all_windows": {
+    "message": "Restore all windows"
+  },
+  "backup_one_window_with_groups": {
+    "message": "One window with groups"
   }
 }

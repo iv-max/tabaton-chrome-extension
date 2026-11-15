@@ -178,7 +178,7 @@ function peekUrl(src, start) {
   const s = Math.floor(start);
   if (src.kind === 'youtube') {
     return 'https://www.youtube.com/embed/' + encodeURIComponent(src.id) + '?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3' +
-      '&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&start=' + s + '&origin=' + encodeURIComponent(location.origin);
+      '&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&start=' + s + '&widget_referrer=' + encodeURIComponent(PEEK_REFERER);
   }
   if (src.kind === 'vimeo') {
     return 'https://player.vimeo.com/video/' + encodeURIComponent(src.id) + '?autoplay=1&muted=1&controls=0&title=0&byline=0&portrait=0&dnt=1#t=' + s + 's';
@@ -260,9 +260,12 @@ async function peekReferer(on) {
   try {
     const granted = await chrome.permissions.request(PEEK_PERMS);
     if (!granted || !chrome.declarativeNetRequest) return false;
+    // only the panel's own requests: the side panel is no tab (-1); opened as a tab, that tab.
+    // (No initiatorDomains: Chrome does not match an extension's own page by them.)
+    const me = await new Promise((done) => { try { chrome.tabs.getCurrent((t) => done(t && t.id)); } catch (e) { done(null); } });
     await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [PEEK_RULE], addRules: [{ id: PEEK_RULE, priority: 1,
       action: { type: 'modifyHeaders', requestHeaders: [{ header: 'referer', operation: 'set', value: PEEK_REFERER }] },
-      condition: { requestDomains: ['youtube.com', 'youtube-nocookie.com'], initiatorDomains: [chrome.runtime.id], resourceTypes: ['sub_frame'] } }] });
+      condition: { requestDomains: ['youtube.com', 'youtube-nocookie.com'], tabIds: me ? [-1, me] : [-1], resourceTypes: ['sub_frame'] } }] });
     return true;
   } catch (e) { return false; }
 }
