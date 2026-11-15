@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { launch, ok, finish } from './lib.mjs';
 
 let out = '';
-try { out = execFileSync(process.execPath, ['../tools/check-i18n.mjs'], { encoding: 'utf8', stdio: 'pipe' }); ok('every key the code and the pages use is in English, and every English key is used', true); }
+try { out = execFileSync(process.execPath, [new URL('../tools/check-i18n.mjs', import.meta.url).pathname], { encoding: 'utf8', stdio: 'pipe' }); ok('every key the code and the pages use is in English, and every English key is used', true); }
 catch (e) { ok('every key the code and the pages use is in English, and every English key is used', false, String(e.stderr || e.message)); }
 
 const run = await launch({ pages: ['alpha'] });

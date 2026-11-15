@@ -247,6 +247,7 @@ async function autoStarted(tabId) {
   // a tab played again by hand while another one held it is no longer held by it
   const was = autoHolder(a, tabId);
   if (was) {
+    if (a.auto[was][tabId] === 'muted') await chrome.tabs.update(tabId, { muted: false }).catch(() => {});
     delete a.auto[was][tabId];
     if (!Object.keys(a.auto[was]).length) delete a.auto[was];
   }
@@ -258,11 +259,8 @@ async function autoStarted(tabId) {
   const playing = await Promise.all(others.map(async (t) => t.audible || (await inPage(t.id, pageMediaPlaying)).some(Boolean)));
   for (const [i, t] of others.entries()) {
     if (!playing[i]) continue;
+    // only the player is paused; a tab that cannot be paused is left alone (never muted)
     if ((await inPage(t.id, pageAutoPause)).some((n) => n > 0)) list[t.id] = 'paused';
-    else if (t.audible && !(t.mutedInfo && t.mutedInfo.muted)) {
-      await chrome.tabs.update(t.id, { muted: true }).catch(() => {});
-      list[t.id] = 'muted';
-    }
   }
   if (Object.keys(list).length) a.auto[tabId] = list;
   await saveAudio(a);
@@ -295,6 +293,14 @@ async function autoReleaseAll(a) {
   const all = a.auto || {};
   a.auto = {};
   for (const list of Object.values(all)) await autoRelease(list);
+  await unmuteOurs();
+}
+// no tab stays silenced by Tabaton: every Chrome mute this extension set is taken off
+async function unmuteOurs() {
+  for (const t of await chrome.tabs.query({ muted: true })) {
+    const m = t.mutedInfo || {};
+    if (m.reason === 'extension' && m.extensionId === chrome.runtime.id) await chrome.tabs.update(t.id, { muted: false }).catch(() => {});
+  }
 }
 
 // what starts it: the page's own media starting or stopping (its ear, autopause-watch.js), and
@@ -319,6 +325,7 @@ async function autoWire() {
   const a = await audioState();
   const want = (await autoAllOn()) || Object.values(a.tabs).some((s) => s.autopause);
   const now = (await chrome.scripting.getRegisteredContentScripts({ ids: [AUTO_WATCH.id] }).catch(() => [])).length > 0;
+  if (!a.solo.length) await unmuteOurs();   // nothing of ours stays silenced (older versions muted)
   if (want === now) return;
   if (want) await chrome.scripting.registerContentScripts([AUTO_WATCH]).catch(() => {});
   else await chrome.scripting.unregisterContentScripts({ ids: [AUTO_WATCH.id] }).catch(() => {});

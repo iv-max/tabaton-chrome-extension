@@ -1548,7 +1548,7 @@
     "message": "Standardmäßig größerer Text; A− und A+ ändern ihn."
   },
   "routing_default": {
-    "message": "Standard"
+    "message": "Reset"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -1594,9 +1594,6 @@
   },
   "closed_remove_from_this_list": {
     "message": "Aus dieser Liste entfernen"
-  },
-  "closed_open_window_as_a_group": {
-    "message": "Fenster als Gruppe öffnen"
   },
   "closed_was_pinned": {
     "message": "War angeheftet"
@@ -1936,17 +1933,11 @@
   "backup_restore_the_windows_that_are_not": {
     "message": "Fenster wiederherstellen, die nicht offen sind"
   },
-  "backup_restore_every_window_of_this_session": {
-    "message": "Alle Fenster dieser Sitzung wiederherstellen"
-  },
   "backup_remove_from_this_list": {
     "message": "Aus dieser Liste entfernen"
   },
   "backup_restore_this_session": {
     "message": "Diese Sitzung wiederherstellen"
-  },
-  "backup_restore_as_single_window_with_groups": {
-    "message": "Als ein Fenster mit Gruppen wiederherstellen"
   },
   "backup_this_window_is_open_again": {
     "message": "Dieses Fenster ist wieder offen"
@@ -1956,12 +1947,6 @@
   },
   "backup_restore_this_window": {
     "message": "Dieses Fenster wiederherstellen"
-  },
-  "backup_open_window_as_a_group": {
-    "message": "Fenster als Gruppe öffnen"
-  },
-  "backup_open_window_as_new_window": {
-    "message": "Fenster als neues Fenster öffnen"
   },
   "backup_remove_from_this_session": {
     "message": "Aus dieser Sitzung entfernen"
@@ -3509,16 +3494,16 @@
     "message": "Auto"
   },
   "soundplus_autopause": {
-    "message": "Autopause"
+    "message": "AutoPause"
   },
   "soundplus_autopause_when_this_tab_starts": {
-    "message": "Autopause: Wenn dieser Tab zu spielen beginnt, pausieren die anderen spielenden Tabs; hört er auf, spielen genau diese wieder. Tabs mit Autopause können gemeinsam spielen."
+    "message": "AutoPause: Wenn dieser Tab zu spielen beginnt, pausieren die anderen spielenden Tabs; hört er auf, spielen genau diese wieder. Tabs mit AutoPause können gemeinsam spielen."
   },
   "soundplus_autopause_for_every_tab": {
-    "message": "Autopause für alle Tabs: Ein Tab, der zu spielen beginnt, pausiert die anderen; hört er auf, spielen sie wieder"
+    "message": "AutoPause für alle Tabs: Ein Tab, der zu spielen beginnt, pausiert die anderen; hört er auf, spielen sie wieder"
   },
   "soundplus_autopause_other_tabs_pause_while": {
-    "message": "Autopause: Andere Tabs pausieren, solange dieser spielt"
+    "message": "AutoPause: Andere Tabs pausieren, solange dieser spielt"
   },
   "soundplus_undo_solo_off": {
     "message": "Solo aus"
@@ -3527,7 +3512,7 @@
     "message": "Solo an"
   },
   "soundplus_tip_autopause": {
-    "message": "Autopause: Ein Tab, der zu spielen beginnt, pausiert die anderen spielenden Tabs, und wenn er aufhört (pausiert oder zu Ende), spielen genau diese wieder. Für einen Tab: das Kästchen Autopause in seinen Einstellungen; für alle Tabs: Auto in der zweiten Reihe. Tabs mit eigener Autopause können gemeinsam spielen; solange Solo an ist, entscheidet Solo."
+    "message": "AutoPause: Ein Tab, der zu spielen beginnt, pausiert die anderen spielenden Tabs, und wenn er aufhört (pausiert oder zu Ende), spielen genau diese wieder. Für einen Tab: das Kästchen AutoPause in seinen Einstellungen; für alle Tabs: Auto in der zweiten Reihe. Tabs mit eigener AutoPause können gemeinsam spielen; solange Solo an ist, entscheidet Solo."
   },
   "videopeek_show_video": {
     "message": "Video zeigen"
@@ -3549,5 +3534,20 @@
   },
   "videopeek_tip": {
     "message": "Video zeigen (zum Ausprobieren), in der Player-Zeile eines aufgeklappten Tabs: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen und im Takt mit dem Tab – so sehen Sie, was er zeigt, ohne hinzuwechseln. YouTube, Vimeo, Twitch und einfache Videodateien."
+  },
+  "sound_muted_in_chrome_unmute": {
+    "message": "Dieser Tab ist in Chrome stummgeschaltet. Klicken, um den Ton einzuschalten"
+  },
+  "settings_reset_default": {
+    "message": "Zurücksetzen"
+  },
+  "backup_how_to_restore_this_session": {
+    "message": "Wie soll diese Sitzung wiederhergestellt werden?"
+  },
+  "backup_restore_all_windows": {
+    "message": "Alle Fenster"
+  },
+  "backup_one_window_with_groups": {
+    "message": "Ein Fenster mit Gruppen"
   }
 }

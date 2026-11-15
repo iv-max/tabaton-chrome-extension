@@ -20,9 +20,15 @@ function renderSession(s) {
   const count = el('span', 'rowcount', tabsN + 't/' + s.windows.length + 'w' + (already ? ', ' + tx('backup_n_open', already) : ''));
   const actions = el('span', 'actions');
   const restoreAll = () => send({ type: 'restoreSession', sid: s.sid });
+  // ↺ asks how: every window as its own window, or all of them as groups in one new window
+  const askRestore = async () => {
+    const how = await ask(tx('backup_how_to_restore_this_session'), { ok: tx('backup_restore_all_windows'), alt: tx('backup_one_window_with_groups') });
+    if (how === true) await restoreAll();
+    else if (how === 'alt') await openPartsAsGroups(s.windows, null);
+  };
   const forget = () => send({ type: 'deleteSessions', sids: [s.sid] });
   actions.append(
-    iconBtn('restore', already ? tx('backup_restore_the_windows_that_are_not') : tx('backup_restore_every_window_of_this_session'), restoreAll),
+    iconBtn('restore', already ? tx('backup_restore_the_windows_that_are_not') : tx('backup_restore_this_session'), askRestore),
     iconBtn('close', tx('backup_remove_from_this_list'), forget)
   );
   headLayout(head, open, name, [count, el('span', 'spacer'), actions]);
@@ -30,8 +36,8 @@ function renderSession(s) {
   head.onclick = toggle;
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
-    [tx('backup_restore_this_session'), restoreAll, null, 'restore'],
-    [tx('backup_restore_as_single_window_with_groups'), () => openPartsAsGroups(s.windows, null)],
+    [tx('backup_restore_all_windows'), restoreAll, null, 'restore'],
+    [tx('backup_one_window_with_groups'), () => openPartsAsGroups(s.windows, null)],
     null,
     [tx('backup_remove_from_this_list'), forget, null, 'trash']
   ]);
@@ -70,9 +76,8 @@ function renderSessionWindow(s, w, i) {
   head.onclick = (e) => { e.stopPropagation(); toggle(); };
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
-    [tx('backup_open_window_as_a_group'), () => openPartsAsGroups([w], data.currentWindowId)],
-    [tx('backup_open_window_as_new_window'), () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid }), null, 'restore'],
-    null,
+    ...(isOpen ? [] : [[tx('closed_open_as_new_window'), () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid }), null, 'restore'],
+      [tx('closed_open_as_a_group'), () => openPartsAsGroups([w], data.currentWindowId)], null]),
     [tx('backup_remove_from_this_session'), () => send({ type: 'deleteSessionWindow', sid: s.sid, index: i }), null, 'trash']
   ]);
   box.append(head);

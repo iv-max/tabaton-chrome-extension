@@ -136,3 +136,20 @@ body.audioview .foot { background: linear-gradient(var(--sound-bg), var(--sound-
   background: transparent; color: var(--fg); border-radius: 5px; }
 .tab .tabfull svg { width: 1.05em; height: 1.05em; }
 .tab .tabfull:hover { background: var(--hover); filter: none; }
+
+/* silenced in Chrome: a crossed speaker, one click unmutes */
+.sndmuted { flex: none; display: inline-flex; align-items: center; border: 0; background: none; padding: 0 0.15em; color: var(--fg); cursor: pointer; opacity: .8; }
+.sndmuted:hover { opacity: 1; }
+.sndmuted svg { width: 1.1em; height: 1.1em; }
+/* the tab that plays: a frame round it (its whole box when open, its row when folded), white on a
+   dark panel and the view's colour on a light one; every two seconds a brighter part runs round */
+@property --snd-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root { --snd-frame: var(--sound, #ff7f50); }
+body.sndframewhite { --snd-frame: #fff; }
+.sndbox.playing, .sndbox.open.playing { position: relative; border-color: color-mix(in srgb, var(--snd-frame) 65%, transparent); }
+.sndbox.playing::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--snd-a), transparent 0 68%, var(--snd-frame) 86%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; animation: sndrun 2s linear infinite; }
+@keyframes sndrun { 0%, 62% { --snd-a: 0deg; opacity: 0; } 66%, 96% { opacity: 1; } 100% { --snd-a: 360deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sndbox.playing::after { animation: none; } }

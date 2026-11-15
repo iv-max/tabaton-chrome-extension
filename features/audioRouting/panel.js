@@ -125,6 +125,7 @@ function capture(t, patch) {
 $('sndDefault').onclick = () => run(async () => {
   if (!(await ask(tx('routing_put_every_tab_back_to_normal'), { ok: tx('routing_reset') }))) return;
   sound.state = EMPTY_SOUND();
+  setNotice(null);
   await send({ type: 'audioDefaults' });
 });
 $('sndBypass').onclick = () => {
