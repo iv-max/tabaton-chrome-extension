@@ -10,12 +10,14 @@
 // Playing Tabs Plus (solo, the ducker, Always show) and audio routing (Bypass, balance, device)
 // plug into this view through soundHook(); it never calls them by name, so each can be left out:
 //   rowMarks(t, st) → nodes after a tab's name · rowButtons(t, st) → after play, before ×
+//   underRow(t, st) → right under a tab's name (Show video) · playerExtra(t) → in the player's row,
+//     between its buttons and the speed
 //   controls(t, st) → rows of an open tab, after Volume · folded(t, st) → rows under a folded tab
 //   opened() as the view opens · state(fresh) after the stored state changed
 //   paint() with the ♪ button · changed() → true while something differs from the default
 //   barText() → a message for the bar at the bottom · foot() → more for the bottom line
 
-const SOUND_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3 };
+const SOUND_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3, autopause: false };
 const SOUND_POLL_MS = 2500;
 
 const ICON_NOTE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" ' +
@@ -62,12 +64,15 @@ const callSound = (name, ...args) => (soundHooks[name] || []).map((fn) => fn(...
 const soundNodes = (name, ...args) => callSound(name, ...args).flat().filter(Boolean);
 
 const soundOf = (id) => ({ ...SOUND_DEFAULTS, ...(sound.state.tabs[id] || {}) });
-const isChanged = (s) => s.volume !== 100 || s.balance !== 0 || !!s.device || s.bypass === false || !!s.routed || !!s.ducker;
+const isChanged = (s) => s.volume !== 100 || s.balance !== 0 || !!s.device || s.bypass === false || !!s.routed || !!s.ducker || !!s.autopause;
 const sameSound = (a, b) => {
   const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
   for (const k of keys) if (JSON.stringify((a || {})[k]) !== JSON.stringify((b || {})[k])) return false;
   return true;
 };
+
+// a change here that ↶ can take back (with Undo / Redo in the build): the sound view's own history
+const soundUndo = (undoLabel, redoLabel, undo, redo) => undoStep('sound', { undoLabel, redoLabel, undo, redo });
 
 // ---- run inside the page, in every frame ----
 
@@ -592,8 +597,10 @@ function renderSoundTab(t) {
   fold.setAttribute('aria-label', tx('sound_sound_settings'));
   fold.onclick = (e) => {
     e.stopPropagation();
-    open ? sound.open.delete(t.id) : sound.open.add(t.id);
-    render();
+    const flip = (on) => { on ? sound.open.add(t.id) : sound.open.delete(t.id); render(); };
+    flip(!open);
+    soundUndo(open ? tx('sound_undo_open') : tx('sound_undo_fold'), open ? tx('sound_undo_fold') : tx('sound_undo_open'),
+      async () => flip(open), async () => flip(!open));
   };
 
   const img = el('img');
@@ -628,7 +635,13 @@ function renderSoundTab(t) {
     play.innerHTML = f.playing ? ICON_PAUSE : ICON_PLAY;
     play.setAttribute('aria-label', f.playing ? tx('sound_pause') : tx('sound_play'));
     play.title = f.playing ? tx('sound_pause') : tx('sound_play');
-    play.onclick = (e) => { e.stopPropagation(); run(() => playPause(t, !f.playing)); };
+    play.onclick = (e) => {
+      e.stopPropagation();
+      const was = !!f.playing;
+      run(() => playPause(t, !was));
+      soundUndo(was ? tx('sound_play') : tx('sound_pause'), was ? tx('sound_pause') : tx('sound_play'),
+        () => playPause(t, was), () => playPause(t, !was));
+    };
     row.append(play);
   } else row.append(el('span', 'sndplay none'));
   row.append(...soundNodes('rowButtons', t, st));
@@ -640,7 +653,7 @@ function renderSoundTab(t) {
     await chrome.windows.update(t.windowId, { focused: true });
   });
   if (f.info && !f.info.live && f.info.d > 0) row.append(progressBar(t, 'sndprog'));
-  box.append(row);
+  box.append(row, ...soundNodes('underRow', t, st));
   if (open) box.append(soundControls(t, st));
   else box.append(...soundNodes('folded', t, st));
   return box;
@@ -836,10 +849,13 @@ function playerRow(t) {
   speed.dataset.hint = HINTS.speed;
   speed.onclick = (e) => e.stopPropagation();
   speed.onchange = () => {
-    if (f.info) f.info.rate = Number(speed.value);
-    run(() => playerDo(t, 'rate', Number(speed.value)));
+    const from = now, to = Number(speed.value);
+    const set = (r) => { if (sound.found[t.id] && sound.found[t.id].info) sound.found[t.id].info.rate = r; return playerDo(t, 'rate', r); };
+    run(() => set(to));
+    soundUndo(tx('sound_undo_speed', from), tx('sound_undo_speed', to), () => set(from).then(render), () => set(to).then(render));
   };
-  btns.append(el('span', 'spacer'), speed);
+  // what another module puts between the player's buttons and the speed (Show video)
+  btns.append(...soundNodes('playerExtra', t), el('span', 'spacer'), speed);
   return btns;
 }
 
@@ -853,7 +869,14 @@ function volumeRow(t, st) {
   const volOk = !bypassed || f.media;
   vol.disabled = !volOk;
   vol.oninput = () => { volVal.textContent = vol.value + '%'; tweak(t.id, { volume: Number(vol.value) }); };
-  return soundRow(tx('sound_volume'), volOk ? 'volume' : 'volumeNone', vol, volVal, () => tweak(t.id, { volume: 100 }, true));
+  // one step for one drag of the slider, from where it was to where it was let go
+  let from = st.volume;
+  const volStep = (a, b) => {
+    if (a === b) return;
+    soundUndo(tx('sound_undo_volume', a), tx('sound_undo_volume', b), async () => tweak(t.id, { volume: a }, true), async () => tweak(t.id, { volume: b }, true));
+  };
+  vol.onchange = () => { const to = Number(vol.value); volStep(from, to); from = to; };
+  return soundRow(tx('sound_volume'), volOk ? 'volume' : 'volumeNone', vol, volVal, () => { volStep(from, 100); from = 100; tweak(t.id, { volume: 100 }, true); });
 }
 
 function soundControls(t, st) {
@@ -873,8 +896,7 @@ function tweak(id, patch, redraw) {
   setSound(id, patch);
   clearTimeout(tweakTimers.get(id));
   // only the settings travel; whether the tab is captured is the background's business
-  const now = soundOf(id);
-  const keep = { volume: now.volume, balance: now.balance, device: now.device, ducker: now.ducker, dim: now.dim };
+  const { bypass, routed, ...keep } = soundOf(id);
   tweakTimers.set(id, setTimeout(() => send({ type: 'audioSet', tabId: id, patch: keep }).catch((e) => note(e.message)), 40));
   if (redraw) render();
   paintSoundBtn();
@@ -908,7 +930,12 @@ async function playPauseAll() {
   render();
   setTimeout(pollSound, 600);
 }
-$('sndPlayAll').onclick = () => run(playPauseAll);
+$('sndPlayAll').onclick = () => {
+  const label = $('sndPlayAll').title;
+  run(playPauseAll);
+  // pressed again, the same button undoes it: it plays exactly the tabs it paused, or pauses them
+  soundUndo(label, label, playPauseAll, playPauseAll);
+};
 
 // ---- the bar at the bottom: a message about the open tab, and what the control under the pointer does ----
 
@@ -1003,8 +1030,17 @@ hook('openView', (v) => { if (v === 'sound' && !ui.audio) setSoundView(true); })
 hook('footView', () => (ui.audio
   ? [tx('sound_tabs_with_sound', Object.keys(sound.found).length), ...callSound('foot')].filter(Boolean).join(' · ')
   : null));
-hook('expandAll', () => { if (!ui.audio) return false; for (const id of Object.keys(sound.found)) sound.open.add(Number(id)); render(); return true; });
-hook('collapseAll', () => { if (!ui.audio) return false; sound.open.clear(); render(); return true; });
+// unfolding or folding every tab here is one step back
+function soundOpenAll(on) {
+  const before = new Set(sound.open);
+  if (on) for (const id of Object.keys(sound.found)) sound.open.add(Number(id)); else sound.open.clear();
+  const after = new Set(sound.open);
+  render();
+  const put = (set) => async () => { sound.open = new Set(set); render(); };
+  soundUndo(on ? tx('panel_collapse_all') : tx('panel_expand_all'), on ? tx('panel_expand_all') : tx('panel_collapse_all'), put(before), put(after));
+}
+hook('expandAll', () => { if (!ui.audio) return false; soundOpenAll(true); return true; });
+hook('collapseAll', () => { if (!ui.audio) return false; soundOpenAll(false); return true; });
 hook('visible', startSoundPoll);
 hook('hidden', stopSoundPoll);
 hook('sessionChanged', (changes) => { if (changes.audio) soundStateChanged(changes.audio.newValue); });

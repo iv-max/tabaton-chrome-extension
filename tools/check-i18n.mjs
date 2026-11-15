@@ -47,7 +47,7 @@ for (const f of files) {
       problems.push(`${rel(f)}:${line(m.index)}: ${m[1]}( without a written-out key`);
     }
   }
-  for (const m of text.matchAll(/data-i18n(?:-html|-title|-aria|-placeholder)?="([^"]+)"/g)) need(m[1], `${rel(f)}:${line(m.index)}`);
+  for (const m of text.matchAll(/data-i18n(?:-html|-title|-aria|-placeholder|-tip)?="([^"]+)"/g)) need(m[1], `${rel(f)}:${line(m.index)}`);
 }
 const manifest = fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8');
 for (const m of manifest.matchAll(/__MSG_(\w+)__/g)) need(m[1], 'manifest.json');

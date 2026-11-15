@@ -363,7 +363,8 @@ function groupMenu(it) {
       items.push([tx('panel_move_to'), null, others.map((w) => [windowName(w), () => sendGroupToWindow(it.uid, w.id)])]);
     }
   } else {
-    items.push([tx('panel_how_do_i_open_this_group'), async () => note(CHROME_HINT)]);
+    items.push([tx('panel_open_a_copy_here'), () => send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId }), null, 'restore']);
+    items.push([tx('panel_open_a_copy_in_a_new_window'), () => send({ type: 'restore', uid: it.uid, newWindow: true })]);
   }
   items.push(null);
   if (g) {
@@ -404,12 +405,16 @@ function groupMenu(it) {
     }, null, 'trash']);
   } else {
     items.push([tx('panel_remove_from_this_list'), () => forgetClosedGroup(it), null, 'trash']);
-    items.push([tx('panel_open_a_copy_in_this_window'), async () => {
-      if (!(await ask(tx('panel_open_a_copy_of_this_group'), { ok: tx('panel_open_a_copy') }))) return;
-      await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
-    }]);
   }
   return items;
+}
+
+// a closed group: Chrome keeps the group itself (the bookmarks bar, the tab groups menu) and gives
+// an extension no way to open that one, so ↺ opens a copy, here or in a new window, and says so
+async function askOpenGroupCopy(it) {
+  const how = await ask(tx('panel_open_a_copy_of_this_group_ask', gname(it)), { ok: tx('panel_open_a_copy_here'), alt: tx('panel_open_a_copy_in_a_new_window') });
+  if (how === true) await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
+  else if (how === 'alt') await send({ type: 'restore', uid: it.uid, newWindow: true });
 }
 
 

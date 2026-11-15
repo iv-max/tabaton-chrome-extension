@@ -137,8 +137,10 @@ main { padding: 0.5em 0.8em 6.5em; }
 .wmain > .name { flex: 0 1 auto; max-width: 100%; padding: 0.05em 0.15em; border: 1px solid transparent; border-radius: 5px;
   white-space: normal; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-/* a fixed basis, so the buttons showing on hover never push the line around */
-.wtail { flex: 1 1 10em; min-width: 0; display: flex; align-items: center; gap: 0.4em; }
+/* a fixed basis, so the buttons showing on hover never push the line around; and one height, so
+   the preview giving way to the buttons on hover never makes the row shorter (the rows under it
+   would slide up, out from under the pointer, and back) */
+.wtail { flex: 1 1 10em; min-width: 0; min-height: 1.4em; display: flex; align-items: center; gap: 0.4em; }
 .wtail .rowcount { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: 0; }
 .whead.current .name { color: var(--head-accent, var(--accent)); border-color: var(--head-accent, var(--accent)); padding: 0.05em 0.45em; }
 .whead.closed .name { color: var(--muted); font-weight: 500; }

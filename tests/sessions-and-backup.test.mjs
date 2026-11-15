@@ -140,7 +140,7 @@ strip = await panel.evaluate(() => {
   const s = document.querySelector('.ctstrip');
   return { cls: s.className, fits: s.scrollWidth <= s.clientWidth + 1, title: s.querySelector('.cttab').title };
 });
-ok('Tab view at a big size: it shortens itself to fit, full names on hover', /sq\d/.test(strip.cls) && strip.fits && /^Closed windows \(\d+\)$/.test(strip.title), JSON.stringify(strip));
+ok('Tab view at a big size: it shortens itself to fit, full names on hover', /sq\d/.test(strip.cls) && strip.fits && /^\d+ closed windows?$/.test(strip.title), JSON.stringify(strip));
 await panel.locator('.ghead', { hasText: 'Work' }).first().click({ button: 'right' });
 await panel.waitForTimeout(400);
 const tops = await panel.evaluate(() => new Set([...document.querySelectorAll('#menu .sw')].map((b) => Math.round(b.getBoundingClientRect().top))).size);

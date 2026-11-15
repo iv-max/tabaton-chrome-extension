@@ -1,7 +1,9 @@
-// Playing Tabs Plus: solo, the ducker and what Settings › Sound menu adds to the sound view.
+// Playing Tabs Plus: solo, the ducker, Autopause and what Settings › Sound menu adds to the sound view.
 //
 // S next to a tab's play button is Solo: every other playing tab pauses (several S keep them all
 // playing). The ducker makes the other tabs quieter while its tab plays; its tab wears a duck.
+// Autopause (for one tab, or the globe for every tab): a tab that starts playing pauses the others,
+// and when it stops they play again.
 // The view's own row gets the crossed duck (remove every ducker) and the crossed S (take every S
 // off). Settings › Sound menu: Show time always, Always show (the player's buttons, Volume,
 // Ducker under a folded tab) and the colour of the ♪ button and the view.
@@ -16,7 +18,14 @@ const DUCK_SHAPES = '<path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5
   '<circle cx="10.9" cy="4.3" r=".55" fill="var(--bg)"/>';
 const ICON_DUCK = `<svg viewBox="0 0 16 16" aria-hidden="true">${DUCK_SHAPES}</svg>`;
 
+// the pause sign and a globe: Autopause for one tab, and for every tab
+const ICON_AUTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
+const ICON_GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.9" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
+  '<ellipse cx="8" cy="8" rx="2.5" ry="5.9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.3 6h11.4M2.3 10h11.4" stroke="currentColor" stroke-width="1.1"/></svg>';
+
 Object.assign(HINTS, {
+  autopause: tx('soundplus_autopause_when_this_tab_starts'),
+  autoAll: tx('soundplus_autopause_for_every_tab'),
   solo: tx('soundplus_solo_only_the_tabs_with_s'),
   ducker: tx('soundplus_ducker_while_this_tab_plays_every'),
   dim: tx('soundplus_how_quiet_the_other_tabs_get'),
@@ -27,11 +36,20 @@ Object.assign(HINTS, {
 // ---- a tab's row: the duck after its name, S after its play button ----
 
 soundHook('rowMarks', (t, st) => {
-  if (!st.ducker) return null;
-  const d = el('span', 'sndduck');
-  d.innerHTML = ICON_DUCK;
-  d.title = tx('soundplus_ducker_other_tabs_get_quieter_while');
-  return d;
+  const marks = [];
+  if (st.autopause) {
+    const a = el('span', 'sndauto');
+    a.innerHTML = ICON_AUTO;
+    a.title = tx('soundplus_autopause_other_tabs_pause_while');
+    marks.push(a);
+  }
+  if (st.ducker) {
+    const d = el('span', 'sndduck');
+    d.innerHTML = ICON_DUCK;
+    d.title = tx('soundplus_ducker_other_tabs_get_quieter_while');
+    marks.push(d);
+  }
+  return marks;
 });
 
 soundHook('rowButtons', (t) => {
@@ -41,28 +59,46 @@ soundHook('rowButtons', (t) => {
   solo.setAttribute('aria-pressed', String(inSolo));
   solo.setAttribute('aria-label', tx('soundplus_solo'));
   solo.title = inSolo ? tx('soundplus_solo_is_on_take_it_off') : tx('soundplus_solo_pause_every_other_tab');
+  const setSolo = async (on) => {
+    sound.state.solo = on ? [...new Set([...sound.state.solo, t.id])] : sound.state.solo.filter((x) => x !== t.id);
+    render();
+    await send({ type: 'audioSolo', tabId: t.id, on });
+  };
   solo.onclick = (e) => {
     e.stopPropagation();
-    sound.state.solo = inSolo ? sound.state.solo.filter((x) => x !== t.id) : [...sound.state.solo, t.id];
-    render();
-    run(() => send({ type: 'audioSolo', tabId: t.id, on: !inSolo }));
+    run(() => setSolo(!inSolo));
+    soundUndo(inSolo ? tx('soundplus_undo_solo_on') : tx('soundplus_undo_solo_off'), inSolo ? tx('soundplus_undo_solo_off') : tx('soundplus_undo_solo_on'),
+      () => setSolo(inSolo), () => setSolo(!inSolo));
   };
   return solo;
 });
 
 // ---- the ducker: it works on Bypass too (it needs no capture); all on one line ----
 
+// a box ticked or unticked on a tab (Ducker, Autopause), with its step back
+function tickStep(t, key, on, name) {
+  tweak(t.id, { [key]: on }, true);
+  soundUndo(name, name, async () => tweak(t.id, { [key]: !on }, true), async () => tweak(t.id, { [key]: on }, true));
+}
+
+// "Dim others to" with its short slider (1 much quieter … 9 barely), then Autopause, then Ducker
 function duckerRow(t, st) {
   const dRow = hinted(el('div', 'opt sndducker'), 'ducker');
   const { label: dl, box: dc } = soundCheck(tx('soundplus_ducker'), st.ducker, ICON_DUCK);
-  dc.onchange = () => tweak(t.id, { ducker: dc.checked }, true);
-  const dim = range(0, 9, 1, st.dim);
-  const dimVal = el('span', 'num dimval', String(st.dim));
+  dc.onchange = () => tickStep(t, 'ducker', dc.checked, tx('soundplus_ducker'));
+  const level = Math.max(1, Math.min(9, st.dim));
+  const dim = range(1, 9, 1, level);
+  const dimVal = el('span', 'num dimval', String(level));
   dim.disabled = !st.ducker;
   dim.oninput = () => { dimVal.textContent = dim.value; tweak(t.id, { dim: Number(dim.value) }); };
+  dim.classList.add('snddim');
   const dimLabel = hinted(el('span', 'snddimlabel', tx('soundplus_dim_others_to')), 'dim');
   dim.dataset.hint = HINTS.dim;
-  dRow.append(dl, dimLabel, dim, dimVal);
+  const { label: al, box: ac } = soundCheck(tx('soundplus_autopause'), !!st.autopause, ICON_AUTO);
+  hinted(al, 'autopause');
+  ac.onchange = () => tickStep(t, 'autopause', ac.checked, tx('soundplus_autopause'));
+  hinted(dl, 'ducker');
+  dRow.append(dimLabel, dim, dimVal, el('span', 'spacer'), al, dl);
   return dRow;
 }
 soundHook('controls', duckerRow);
@@ -77,6 +113,25 @@ function soundQuick(t, st) {
   return box.childElementCount ? box : null;
 }
 soundHook('folded', soundQuick);
+
+// ---- Autopause for every tab, on the view's own row: a box, the globe, "Auto" and the pause sign;
+// kept in Settings, so it stays on after Chrome restarts ----
+
+$('sndAutoAll').innerHTML = '<input type="checkbox" tabindex="-1" aria-hidden="true"><span class="sndicon">' + ICON_GLOBE + '</span><span></span><span class="sndicon">' + ICON_AUTO + '</span>';
+$('sndAutoAll').querySelector('span:nth-of-type(2)').textContent = tx('soundplus_auto');
+$('sndAutoAll').onclick = () => run(async () => {
+  const on = !settings.autoPause;
+  const { settings: saved } = await chrome.storage.local.get('settings');
+  settings = { ...settings, autoPause: on };
+  paintSoundBtn();
+  await chrome.storage.local.set({ settings: { ...(saved || {}), autoPause: on } });
+});
+soundTopHint('sndAutoAll', 'autoAll');
+soundHook('paint', () => {
+  const b = $('sndAutoAll');
+  b.setAttribute('aria-pressed', String(!!settings.autoPause));
+  b.querySelector('input').checked = !!settings.autoPause;
+});
 
 // ---- the crossed duck and the crossed S on the view's own row ----
 

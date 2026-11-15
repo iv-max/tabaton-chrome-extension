@@ -4,7 +4,12 @@
 body.bmview #bmBtn { background: #80868b; color: #fff; }
 body.bmview #bmBtn .blabel { display: none; }
 body.bmview #bmBtn .tlogo { display: block; }
-body.bmview #show, body.bmview #contentBtn, body.bmview #scopeBtn { display: none !important; }
+/* the search here: no page text; the tag under it picks what to look through (bookmarks, or
+   bookmarks and tabs) */
+body.bmview #show, body.bmview #contentBtn { display: none !important; }
+/* results that are tabs (open or closed): no bookmark background */
+.bmhitsec .tab { padding-left: 0.6em; }
+.bmhitsec .bmpath { margin-left: auto; }
 body.bmview .toolbar { justify-content: flex-end; }
 .bmrow { background: var(--bm-bg); margin: 1px 0; }
 .bmrow:hover { background: linear-gradient(color-mix(in srgb, var(--fg) 7%, transparent), color-mix(in srgb, var(--fg) 7%, transparent)), var(--bm-bg); }

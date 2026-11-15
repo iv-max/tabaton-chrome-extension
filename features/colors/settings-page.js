@@ -135,6 +135,7 @@ memSample = (s) => (s.showMem ? '0.3G' : '');
 function fill() {
   const s = settings;
   const c = colorsNow();
+  $('setLang').value = TABATON_LANGS[s.lang] ? s.lang : '';
   // @feature layouts
   for (const b of document.querySelectorAll('[data-layout]')) {
     b.setAttribute('aria-checked', String(b.dataset.layout === s.layout));
@@ -405,6 +406,20 @@ $('setBmBg').oninput = (e) => save({ bmBg: e.target.value, bmAlpha: Number(setti
 $('setBmAlpha').oninput = (e) => save({ bmAlpha: Number(e.target.value) });
 $('setBmReset').onclick = () => save({ bmBg: '', bmAlpha: DEFAULT_SETTINGS.bmAlpha });
 // @end
+
+// ---- the language: Chrome's, or one of Tabaton's own (each named in itself); the words are read
+// when a page starts, so this window and the panel start again in it ----
+for (const [code, name] of Object.entries(TABATON_LANGS)) {
+  const o = el('option', null, name);
+  o.value = code;
+  $('setLang').append(o);
+}
+$('setLang').onchange = (e) => {
+  const lang = e.target.value;
+  try { lang ? localStorage.setItem('tabatonLang', lang) : localStorage.removeItem('tabatonLang'); } catch (err) { /* kept in the settings */ }
+  save({ lang });
+  setTimeout(() => location.reload(), 150);
+};
 
 // which Tabaton this is, at the very bottom
 $('setVersion').textContent = tx('settings_version', chrome.runtime.getManifest().version);

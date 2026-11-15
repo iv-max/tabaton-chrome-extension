@@ -57,7 +57,7 @@
     "message": "Copia de seguridad de los grupos de pestañas"
   },
   "panel_this_group_is_closed_open_it": {
-    "message": "Este grupo está cerrado. Ábrelo desde Chrome: la barra de marcadores o el menú de grupos de pestañas. Sus pestañas pasan a estar activas aquí y la lista se actualiza."
+    "message": "Este grupo está cerrado. Chrome lo guarda: ábrelo desde la barra de marcadores o el menú de grupos de pestañas y sus pestañas vuelven aquí. ↺ abre una copia en su lugar (aquí o en una ventana nueva); el grupo de Chrome se queda."
   },
   "panel_undo": {
     "message": "Deshacer"
@@ -145,9 +145,6 @@
   },
   "panel_copy_link": {
     "message": "Copiar enlace"
-  },
-  "panel_how_do_i_open_this_group": {
-    "message": "¿Cómo abro este grupo?"
   },
   "panel_sleep_unload_from_memory": {
     "message": "Suspender (descargar de la memoria)"
@@ -644,15 +641,6 @@
   },
   "panel_delete_group": {
     "message": "Eliminar grupo"
-  },
-  "panel_open_a_copy_in_this_window": {
-    "message": "Abrir una copia en esta ventana"
-  },
-  "panel_open_a_copy_of_this_group": {
-    "message": "¿Abrir una copia de este grupo?\n\nSi Chrome aún tiene guardado este grupo, aparecerá allí una segunda copia. Hazlo solo si el grupo ya no está en Chrome."
-  },
-  "panel_open_a_copy": {
-    "message": "Abrir una copia"
   },
   "panel_saved_to_other_bookmarks": {
     "message": "Guardado en Otros marcadores > $BMROOT$.",
@@ -1344,7 +1332,7 @@
     "message": "La luna suspende las pestañas para que no usen memoria hasta que se abran."
   },
   "undo_tip_undo": {
-    "message": "↶ y ↷ deshacen lo último que se hizo con pestañas, grupos y ventanas (mover, cerrar, restaurar, quitar de Cerradas recientemente) y lo rehacen, hasta 20 pasos. Una nota breve a la derecha de las flechas dice qué cambió."
+    "message": "↶ y ↷ deshacen lo último que se hizo y lo rehacen, hasta 20 pasos; cada vista tiene su propio historial. Pestañas: mover, cerrar, restaurar, quitar de Cerradas recientemente. ♪: volumen, velocidad, Solo, reproducir / pausa, desplegar y contraer una pestaña. Marcadores: mover, eliminar, una carpeta nueva. Una nota breve a la derecha de las flechas dice qué cambió."
   },
   "panel_recently_closed": {
     "message": "Cerradas recientemente"
@@ -1353,7 +1341,7 @@
     "message": "Bajo la línea, Cerradas recientemente guarda las ventanas, grupos y pestañas que cerraste. Las ventanas que Chrome vuelve a abrir por sí mismo se reconocen y no aparecen dos veces."
   },
   "backup_sessions_the_windows_that_were_open": {
-    "message": "Sesiones: las ventanas que estaban abiertas la última vez que se cerró Chrome. Las ventanas de una sesión se despliegan como cualquier ventana, con sus grupos; ↺ recupera una. Haz clic derecho en una ventana para abrirla como grupo o como ventana nueva, o en una sesión para restaurarla como una sola ventana con grupos."
+    "message": "Sesiones: las ventanas que estaban abiertas la última vez que se cerró Chrome. Las ventanas de una sesión se despliegan como cualquier ventana, con sus grupos; ↺ en una pregunta cómo recuperarla (ventana nueva o grupo aquí) y × la quita de la sesión. Haz clic derecho en una sesión para restaurarla como una sola ventana con grupos."
   },
   "closedview_settings_closed_lists_separate_shows_fou": {
     "message": "Configuración › Listas de cerradas: Separadas muestra cuatro bloques; Pestañas, un bloque con cuatro pestañas."
@@ -1365,10 +1353,10 @@
     "message": "Cmd o Ctrl y clic elige varias pestañas cerradas; Mayús y clic, una serie. La barra de abajo las abre juntas en un grupo nuevo o las elimina de la lista (Deshacer las recupera). Las ventanas, grupos y sesiones cerrados se eligen igual, por sus encabezados: la barra los restaura o los elimina de la lista. Esc suelta la selección."
   },
   "panel_closed_groups_are_read_only_open": {
-    "message": "Los grupos cerrados son de solo lectura. Ábrelos o elimínalos en Chrome, desde la barra de marcadores o el menú de grupos de pestañas. La × solo los quita de esta lista."
+    "message": "Los grupos cerrados son de solo lectura. Ábrelos o elimínalos en Chrome, desde la barra de marcadores o el menú de grupos de pestañas; ↺ abre una copia (aquí o en una ventana nueva). La × solo los quita de esta lista."
   },
   "panel_a_closed_window_can_be_restored": {
-    "message": "Una ventana cerrada se puede restaurar con todas sus pestañas y grupos. Un clic en una de sus pestañas abre solo esa pestaña."
+    "message": "Una ventana cerrada se puede restaurar con todas sus pestañas y grupos: el icono de ventana la abre al instante como ventana nueva, ↺ pregunta antes (ventana nueva o grupo aquí). Un clic en una de sus pestañas abre solo esa pestaña."
   },
   "memory_memory_and_cpu": {
     "message": "Memoria y CPU"
@@ -1413,7 +1401,7 @@
     "message": "Bajo la fila de una pestaña, los botones de su reproductor y el Volumen están siempre ahí, sin abrirla; Configuración › Menú de sonido › Mostrar siempre elige cuáles (también Ducker). Mostrar siempre el tiempo mantiene el tiempo a la vista."
   },
   "soundplus_ducker_while_that_tab_plays_the": {
-    "message": "Ducker: mientras esa pestaña suena, las demás bajan de volumen, hasta \"Bajar las demás a\" (9 apenas, 0 silencio)."
+    "message": "Ducker: mientras esa pestaña suena, las demás bajan de volumen, hasta \"Bajar las demás a\" (1 mucho más bajo, 9 apenas)."
   },
   "soundplus_s_next_to_play_is_solo": {
     "message": "La S junto a reproducir es Solo: todas las demás pestañas que suenan se pausan. Con S en varias pestañas, todas siguen sonando; cuando se quita la última S, las pestañas pausadas vuelven a sonar."
@@ -1425,7 +1413,7 @@
     "message": "Bypass, activado de forma predeterminada, envía el sonido de una pestaña directamente al sistema, sin retraso; Volumen funciona entonces a través del reproductor. Desmárcalo para ajustar Balance y Dispositivo: Chrome pide permiso la primera vez y puede pedir que la extensión se llame una vez en esa pestaña (Alt (Option)+Shift+S o clic derecho en la página)."
   },
   "routing_on_the_second_row_default_puts": {
-    "message": "En la segunda fila, Predeterminado devuelve todas las pestañas a la normalidad y Bypass las envía todas directamente al sistema. Haz doble clic en Balance o Dispositivo para restablecerlo."
+    "message": "En la segunda fila, Normal devuelve todas las pestañas a la normalidad y Bypass las envía todas directamente al sistema. Haz doble clic en Balance o Dispositivo para restablecerlo."
   },
   "backup_backup": {
     "message": "Copia de seguridad"
@@ -1560,7 +1548,7 @@
     "message": "Texto más grande de forma predeterminada; A− y A+ lo cambian."
   },
   "routing_default": {
-    "message": "Predeterminado"
+    "message": "Normal"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -1648,17 +1636,6 @@
     "placeholders": {
       "what": {
         "content": "$1"
-      }
-    }
-  },
-  "closed_count_of": {
-    "message": "$COUNT$ $KIND$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "kind": {
-        "content": "$2"
       }
     }
   },
@@ -1955,17 +1932,6 @@
   },
   "closedview_closed_lists_menu": {
     "message": "Menú de las listas de cerradas"
-  },
-  "closedview_tab_title": {
-    "message": "Cerradas: $KIND$ ($COUNT$)",
-    "placeholders": {
-      "count": {
-        "content": "$2"
-      },
-      "kind": {
-        "content": "$1"
-      }
-    }
   },
   "backup_restore_the_windows_that_are_not": {
     "message": "Restaurar las ventanas que no están abiertas"
@@ -2899,7 +2865,7 @@
     "message": "Ducker: mientras esta pestaña suena, todas las demás bajan de volumen. Varios Ducker bajan a las demás, pero no entre sí."
   },
   "soundplus_how_quiet_the_other_tabs_get": {
-    "message": "Cuánto bajan las demás pestañas mientras suena un Ducker: 9 apenas, 0 silencio."
+    "message": "Cuánto bajan las demás pestañas mientras suena un Ducker: 1 mucho más bajo, 9 apenas."
   },
   "soundplus_remove_every_ducker": {
     "message": "Quitar todos los Ducker."
@@ -3287,5 +3253,298 @@
         "content": "$1"
       }
     }
+  },
+  "panel_open_a_copy_here": {
+    "message": "Abrir una copia aquí"
+  },
+  "panel_open_a_copy_in_a_new_window": {
+    "message": "Abrir una copia en una ventana nueva"
+  },
+  "panel_open_a_copy_of_this_group_ask": {
+    "message": "¿Abrir una copia de $NAME$?\n\nChrome guarda el propio grupo cerrado (la barra de marcadores, el menú de grupos de pestañas) y una extensión no puede abrir ese: se abre una copia y el grupo de Chrome se queda.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_group_2": {
+    "message": "Abrir una copia de este grupo"
+  },
+  "closed_open_as_new_window": {
+    "message": "Abrir como ventana nueva"
+  },
+  "closed_open_as_a_group": {
+    "message": "Abrir como grupo"
+  },
+  "closed_how_to_open_this_window": {
+    "message": "¿Cómo abrir esta ventana?\n\nComo ventana nueva, o como grupo en esta ventana (con sus propios grupos anidados dentro)."
+  },
+  "closed_n_closed_windows_one": {
+    "message": "$COUNT$ ventana cerrada",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_windows_other": {
+    "message": "$COUNT$ ventanas cerradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_groups_one": {
+    "message": "$COUNT$ grupo cerrado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_groups_other": {
+    "message": "$COUNT$ grupos cerrados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_tabs_one": {
+    "message": "$COUNT$ pestaña cerrada",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_tabs_other": {
+    "message": "$COUNT$ pestañas cerradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_sessions_one": {
+    "message": "$COUNT$ sesión",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_sessions_other": {
+    "message": "$COUNT$ sesiones",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_open": {
+    "message": "$COUNT$ abiertas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_tabs_one": {
+    "message": "$COUNT$ pestaña",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_tabs_other": {
+    "message": "$COUNT$ pestañas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_cant_undo_the_bookmarks_have_changed": {
+    "message": "No se puede deshacer: los marcadores han cambiado."
+  },
+  "bookmarks_undo_move_back_one": {
+    "message": "Devolver el marcador"
+  },
+  "bookmarks_undo_move_back_other": {
+    "message": "Devolver $COUNT$ marcadores",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_move_again_one": {
+    "message": "Volver a mover el marcador"
+  },
+  "bookmarks_undo_move_again_other": {
+    "message": "Volver a mover $COUNT$ marcadores",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_n_deleted_one": {
+    "message": "$COUNT$ elemento eliminado.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_n_deleted_other": {
+    "message": "$COUNT$ elementos eliminados.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_bring_back_one": {
+    "message": "Recuperarlo"
+  },
+  "bookmarks_undo_bring_back_other": {
+    "message": "Recuperar $COUNT$ elementos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_delete_again_one": {
+    "message": "Volver a eliminarlo"
+  },
+  "bookmarks_undo_delete_again_other": {
+    "message": "Volver a eliminar $COUNT$ elementos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_remove_new_folder": {
+    "message": "Quitar la carpeta nueva"
+  },
+  "bookmarks_undo_make_folder_again": {
+    "message": "Volver a crear la carpeta"
+  },
+  "bookmarks_nothing_matches_bookmarks_or_tabs": {
+    "message": "Ningún marcador ni pestaña coincide con la búsqueda."
+  },
+  "bookmarks_open_tabs_found": {
+    "message": "Pestañas abiertas: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_closed_tabs_found": {
+    "message": "Pestañas cerradas: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_bookmarks": {
+    "message": "Buscar en marcadores"
+  },
+  "bookmarks_bookmarks_and_tabs": {
+    "message": "Marcadores y pestañas"
+  },
+  "bookmarks_tip_search": {
+    "message": "En los marcadores, la etiqueta bajo la búsqueda elige dónde buscar: Buscar en marcadores (títulos y direcciones) o Marcadores y pestañas (los títulos de marcadores, pestañas abiertas y cerradas; sin el texto de las páginas)."
+  },
+  "settings_opacity": {
+    "message": "Opacidad"
+  },
+  "settings_opacity_how_much_the_group_covers": {
+    "message": "Opacidad: cuánto cubre el grupo la ventana de detrás"
+  },
+  "settings_language": {
+    "message": "Idioma"
+  },
+  "settings_language_of_tabaton": {
+    "message": "Idioma de Tabaton"
+  },
+  "settings_as_in_chrome": {
+    "message": "Como en Chrome"
+  },
+  "sound_undo_fold": {
+    "message": "Contraer la pestaña"
+  },
+  "sound_undo_open": {
+    "message": "Desplegar la pestaña"
+  },
+  "sound_undo_speed": {
+    "message": "Velocidad $N$×",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_undo_volume": {
+    "message": "Volumen $N$%",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "soundplus_auto": {
+    "message": "Auto"
+  },
+  "soundplus_autopause": {
+    "message": "Pausa auto"
+  },
+  "soundplus_autopause_when_this_tab_starts": {
+    "message": "Pausa auto: cuando esta pestaña empieza a sonar, las demás que suenan se pausan; cuando se detiene, vuelven a sonar justo esas. Las pestañas con Pausa auto pueden sonar a la vez."
+  },
+  "soundplus_autopause_for_every_tab": {
+    "message": "Pausa auto para todas las pestañas: una pestaña que empieza a sonar pausa las demás; cuando se detiene, vuelven a sonar"
+  },
+  "soundplus_autopause_other_tabs_pause_while": {
+    "message": "Pausa auto: las demás pestañas se pausan mientras suena esta"
+  },
+  "soundplus_undo_solo_off": {
+    "message": "Solo desactivado"
+  },
+  "soundplus_undo_solo_on": {
+    "message": "Solo activado"
+  },
+  "soundplus_tip_autopause": {
+    "message": "Pausa auto: una pestaña que empieza a sonar pausa las demás que suenan y, cuando se detiene (en pausa o al terminar), vuelven a sonar justo esas. Para una pestaña: la casilla Pausa auto en sus ajustes; para todas: Auto en la segunda fila. Las pestañas con su propia Pausa auto pueden sonar a la vez; mientras Solo está activado, decide Solo."
+  },
+  "videopeek_show_video": {
+    "message": "Mostrar vídeo"
+  },
+  "videopeek_hide_the_video": {
+    "message": "Ocultar el vídeo"
+  },
+  "videopeek_this_sites_video_cannot_be_shown": {
+    "message": "El vídeo de este sitio no se puede mostrar aquí"
+  },
+  "videopeek_the_site_does_not_let": {
+    "message": "El sitio no permite mostrar este vídeo aquí."
+  },
+  "videopeek_without_that_permission": {
+    "message": "Sin ese permiso, el vídeo de YouTube no se puede mostrar aquí."
+  },
+  "videopeek_show_video_the_tabs_video": {
+    "message": "Mostrar vídeo: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre (el sonido sigue en la pestaña). YouTube, Vimeo, Twitch y archivos de vídeo normales; en gris donde el sitio no lo permite. Pulsa de nuevo para ocultarlo."
+  },
+  "videopeek_tip": {
+    "message": "Mostrar vídeo (de prueba), en la fila del reproductor de una pestaña desplegada: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre y al compás de la pestaña, para ver lo que muestra sin ir a ella. YouTube, Vimeo, Twitch y archivos de vídeo normales."
   }
 }

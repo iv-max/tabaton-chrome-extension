@@ -287,12 +287,21 @@ async function deleteGroups({ uids }) {
   await chrome.storage.local.set({ groups });
 }
 
-async function restore({ uid, windowId }) {
+// a closed group opened again (a copy, where Chrome still keeps the group itself): in a window, or
+// in a new window of its own
+async function restore({ uid, windowId, newWindow }) {
   const { groups = {} } = await chrome.storage.local.get('groups');
   const s = groups[uid];
   if (!s) throw new Error(tx('panel_group_not_found'));
   const ids = [];
-  for (const t of s.tabs) {
+  let first = 0;
+  if (newWindow && s.tabs.length) {
+    const win = await chrome.windows.create({ url: s.tabs[0].url });
+    windowId = win.id;
+    ids.push(win.tabs[0].id);
+    first = 1;
+  }
+  for (const t of s.tabs.slice(first)) {
     try { ids.push((await chrome.tabs.create({ url: t.url, active: false, windowId })).id); }
     catch (e) { /* some internal URLs cannot be opened */ }
   }

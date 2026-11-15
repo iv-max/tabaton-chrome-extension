@@ -69,6 +69,11 @@ body.setpage { background: var(--menu); }
 /* Home view: when Settings are too narrow for the whole line, Use last view goes to a line of its
    own, whole, instead of being cut */
 .opt.homerow { flex-wrap: wrap; row-gap: 0.35em; }
+/* longer words (German, Russian) or a bigger text: a row of several parts wraps rather than
+   running past the window's edge */
+.opt.pulserow { flex-wrap: wrap; row-gap: 0.35em; }
+.setpage .opt.sub { flex-wrap: wrap; row-gap: 0.3em; }
+.opt.crow { flex-wrap: wrap; row-gap: 0.3em; }
 .opt.pulserow .lbl { flex: none; color: var(--muted); }
 .opt.pulserow label, .opt.homerow label { display: inline-flex; align-items: center; gap: 0.25em; flex: none; }
 .opt.pulserow input, .opt.homerow input { margin: 0; }

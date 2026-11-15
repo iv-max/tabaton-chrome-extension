@@ -272,7 +272,7 @@ function groupHead(it, box, { flat, open, color, winId }) {
   }
   head.append(groupCounter(it, flat, winId), groupActions(it, open));
   head.title = closed
-    ? (it.title ? it.title + '\n' : '') + tx('panel_last_seen_open', new Date(it.lastSeen).toLocaleString())
+    ? (it.title ? it.title + '\n' : '') + tx('panel_last_seen_open', new Date(it.lastSeen).toLocaleString()) + '\n\n' + CHROME_HINT
     : it.title || '';
 
   const toggle = () => {
@@ -320,6 +320,8 @@ function groupActions(it, open) {
   }
   actions.append(textBtn('more', '⋯', tx('panel_group_menu'), (e) => openMenu(e, groupMenu(it), it.live ? menuEditor(it) : null)));
   if (!it.live) actions.append(iconBtn('close', tx('panel_remove_from_this_list'), () => forgetClosedGroup(it)));
+  // a closed group: ↺ opens a copy, here or in a new window (Chrome keeps the original saved)
+  if (!it.live) actions.prepend(iconBtn('restore', tx('panel_open_a_copy_of_this_group_2'), () => askOpenGroupCopy(it)));
   return actions;
 }
 
@@ -526,11 +528,13 @@ function tabRowBase(t, ctx) {
 
 const copyLink = (t) => [tx('panel_copy_link'), () => navigator.clipboard.writeText(t.url || '')];
 
-// a tab of a closed group: look, but open it from Chrome
+// a tab of a closed group: look, but open it from Chrome (or a copy of the group with ↺); how,
+// is told under the pointer and by a click
 function lockTab(row, t) {
   row.classList.add('locked');
+  row.title = (row.title ? row.title + '\n\n' : '') + CHROME_HINT;
   row.addEventListener('click', (e) => { e.stopPropagation(); note(CHROME_HINT); });
-  row.oncontextmenu = (e) => openMenu(e, [[tx('panel_how_do_i_open_this_group'), async () => note(CHROME_HINT)], copyLink(t)]);
+  row.oncontextmenu = (e) => openMenu(e, [copyLink(t)]);
   return row;
 }
 

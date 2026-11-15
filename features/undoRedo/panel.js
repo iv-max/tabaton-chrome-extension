@@ -1,5 +1,8 @@
-// Undo / Redo: ↶ takes back the last thing done to tabs, groups and windows from the panel, ↷ does
-// it again. Up to 20 steps, kept only while the panel is open. What a step was is read from what
+// Undo / Redo: ↶ takes back the last thing done, ↷ does it again. Each view has a history of its
+// own: the tabs (tabs, groups and windows), the sound view (volume, speed, Solo, play / pause,
+// opening and folding a tab) and the bookmarks (moving, deleting, a new folder); those two views
+// hand their steps over through the core's undoStep(). Settings keep theirs in their own window.
+// Up to 20 steps each, kept only while the panel is open. In the tabs view, what a step was is read from what
 // changed: the panel notes where every tab was before a click or a drop (core's undoable) and
 // compares after. Tabs that moved go back where they were; tabs that closed open again from
 // Recently closed (a window or a group as a whole); tabs that opened (a restore) close again; and
@@ -12,8 +15,17 @@ const UNDO_ICONS = {
   undo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 3.4 2.6 6.4l3 3M3 6.4h7a3.4 3.4 0 0 1 0 6.8H7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   redo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.4 3.4l3 3-3 3M13 6.4H6a3.4 3.4 0 0 0 0 6.8h2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-const undoSteps = [];
-const redoSteps = [];
+const undoStacks = { tabs: { undo: [], redo: [] }, sound: { undo: [], redo: [] }, bookmarks: { undo: [], redo: [] } };
+// the view open now: its arrows and its history
+const undoView = () => (ui.audio ? 'sound' : ui.bookmarks ? 'bookmarks' : 'tabs');
+function undoKeep(view, step) {
+  const h = undoStacks[view] || undoStacks.tabs;
+  h.undo.push(step);
+  if (h.undo.length > UNDO_MAX) h.undo.shift();
+  h.redo.length = 0;
+  undoShow();
+}
+hook('undoStep', undoKeep);
 
 // where everything is now: every tab (its window, place, group, address), the groups' looks, the
 // windows' and groups' records, and the Recently closed lists with the nesting
@@ -35,12 +47,7 @@ hook('undoWatch', async (fn) => {
   try { out = await fn(); } finally {
     const b = await undoLook();
     const step = undoStepOf(a, b);
-    if (step) {
-      undoSteps.push(step);
-      if (undoSteps.length > UNDO_MAX) undoSteps.shift();
-      redoSteps.length = 0;
-      undoShow();
-    }
+    if (step) undoKeep('tabs', step);
   }
   return out;
 });
@@ -345,7 +352,8 @@ async function undoGo(from, to, which) {
 function undoShow() {
   const u = $('undoBtn'), r = $('redoBtn');
   if (!u || !r) return;
-  const last = undoSteps[undoSteps.length - 1], next = redoSteps[redoSteps.length - 1];
+  const h = undoStacks[undoView()];
+  const last = h.undo[h.undo.length - 1], next = h.redo[h.redo.length - 1];
   u.disabled = !last;
   r.disabled = !next;
   u.title = last ? tx('undo_undo_label', last.undoLabel) : tx('undo_nothing_to_undo');
@@ -376,6 +384,8 @@ function undoFlash(which, text) {
   undoFlashTimer = setTimeout(() => f.classList.remove('show'), 1800);
 }
 
-$('undoBtn').onclick = () => run(() => undoGo(undoSteps, redoSteps, 'undo'));
-$('redoBtn').onclick = () => run(() => undoGo(redoSteps, undoSteps, 'redo'));
+$('undoBtn').onclick = () => { const h = undoStacks[undoView()]; run(() => undoGo(h.undo, h.redo, 'undo')); };
+$('redoBtn').onclick = () => { const h = undoStacks[undoView()]; run(() => undoGo(h.redo, h.undo, 'redo')); };
+// another view opened: its own arrows
+hook('rendered', undoShow);
 undoShow();

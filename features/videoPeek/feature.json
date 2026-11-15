@@ -1,0 +1,13 @@
+{
+  "id": "videoPeek",
+  "name": "Show video: the picture of a playing tab, small, in the sound view (a trial)",
+  "store": "1.9.0",
+  "requires": ["playingTabs"],
+  "permissions": [],
+  "optional_permissions": ["declarativeNetRequestWithHostAccess"],
+  "host_permissions": [],
+  "uses": {
+    "declarativeNetRequestWithHostAccess": "chrome.declarativeNetRequest"
+  },
+  "symbols": ["peekSourceOf", "peekToggle", "peekPlace", "peekSync", "PEEK_RULE", "peekLayer", "pagePeekSrc"]
+}

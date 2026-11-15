@@ -11,10 +11,15 @@ $('search').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preven
 // Everywhere / This window / Closed only: a tag under Content, shown while searching or while it is
 // not Everywhere; a click opens its own short list (the browser's would look foreign)
 const SHOW_LABELS = { all: tx('panel_everywhere'), current: tx('panel_this_window'), closed: tx('panel_closed_only') };
+// a feature's view may have its own choice under the search (the bookmarks: what to look through):
+// scope() → { label, changed (not its first choice), items (menu items) } while it is open
+const ownScope = () => callHooks('scope').find(Boolean) || null;
 function syncSearchRow() {
   const row = $('searchRow');
-  row.classList.toggle('open', !!$('search').value || ui.show !== 'all' || row.classList.contains('hold'));
-  $('scopeBtn').textContent = SHOW_LABELS[ui.show] || SHOW_LABELS.all;
+  const own = ownScope();
+  row.classList.toggle('open', !!$('search').value || (own ? own.changed : ui.show !== 'all') || row.classList.contains('hold'));
+  $('scopeBtn').textContent = own ? own.label : SHOW_LABELS[ui.show] || SHOW_LABELS.all;
+  $('scopeBtn').classList.toggle('own', !!own);
   // closed tabs keep no page text: Content searches open pages only
   const closedOnly = ui.show === 'closed';
   $('contentBtn').disabled = closedOnly;
@@ -42,7 +47,8 @@ $('scopeBtn').onclick = (e) => {
   // the tag stays while its list is up (the list takes the focus away from the search row)
   row.classList.add('hold');
   syncSearchRow();
-  const items = Object.entries(SHOW_LABELS).map(([v, label]) => [label, () => setShow(v), null, v === ui.show ? 'check' : 'none']);
+  const own = ownScope();
+  const items = own ? own.items : Object.entries(SHOW_LABELS).map(([v, label]) => [label, () => setShow(v), null, v === ui.show ? 'check' : 'none']);
   openMenu({ clientX: r.left, clientY: r.bottom + 2, preventDefault() {}, stopPropagation() { e.stopPropagation(); } }, items);
   const wait = setInterval(() => {
     if (!menuEl(0).hidden) return;
@@ -191,6 +197,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (changes.settings && area === 'local') {
     const old = settings;
     settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+    if (syncLanguage()) return;
     applyWindowStyle();
     callHooks('settingsChanged', old);
     redrawSoon();
@@ -203,8 +210,18 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { ap
 chrome.windows.onFocusChanged.addListener(() => refresh(false));
 applyZoom();
 refresh(true);
+// the language picked in Settings (empty: Chrome's own). Its words are read once, as the page
+// starts (core/i18n.js, from localStorage), so another language means starting the panel again
+function syncLanguage() {
+  const want = TABATON_LANGS[settings.lang] ? settings.lang : '';
+  if (want === i18n.asked) return false;
+  try { want ? localStorage.setItem('tabatonLang', want) : localStorage.removeItem('tabatonLang'); } catch (e) { return false; }
+  location.reload();
+  return true;
+}
 chrome.storage.local.get('settings').then(({ settings: saved }) => {
   settings = { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  if (syncLanguage()) return;
   applyWindowStyle();
   callHooks('start');
   syncSearchRow();

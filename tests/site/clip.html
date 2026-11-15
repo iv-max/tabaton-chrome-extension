@@ -1,0 +1,8 @@
+<!doctype html><title>Clip from a file</title>
+<style>body { font: 14px sans-serif; } video { width: 320px; height: 180px; background: #000; }</style>
+<p>A page that plays a plain video file, for Show video.</p>
+<video id="v" src="clip.webm" muted playsinline loop></video>
+<script>
+const v = document.getElementById('v');
+v.play().catch(() => {});
+</script>
