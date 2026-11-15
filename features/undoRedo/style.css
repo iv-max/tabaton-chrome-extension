@@ -8,6 +8,3 @@
 .undoflash span { overflow: hidden; text-overflow: ellipsis; }
 @keyframes undoflash { 0% { opacity: 0; transform: translateX(-4px); } 12% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
 
-/* for now the arrows take back what was done to tabs, groups and windows: the sound and bookmarks
-   views keep their own changes out of it */
-body.audioview #undoPair, body.bmview #undoPair { display: none; }

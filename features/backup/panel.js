@@ -17,7 +17,7 @@ function renderSession(s) {
   const already = s.windows.filter((w) => w.wuid && data.openWuids.has(w.wuid)).length;
   head.title = tx('backup_session_title', when.toLocaleString()) + (already ? '\n' + txp('backup_session_open_again', already) : '');
   const name = el('span', 'name', when.toLocaleDateString() + ' ' + when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-  const count = el('span', 'rowcount', tabsN + 't/' + s.windows.length + 'w' + (already ? ', ' + already + ' open' : ''));
+  const count = el('span', 'rowcount', tabsN + 't/' + s.windows.length + 'w' + (already ? ', ' + tx('backup_n_open', already) : ''));
   const actions = el('span', 'actions');
   const restoreAll = () => send({ type: 'restoreSession', sid: s.sid });
   const forget = () => send({ type: 'deleteSessions', sids: [s.sid] });
@@ -59,9 +59,12 @@ function renderSessionWindow(s, w, i) {
   head.tabIndex = 0;
   head.setAttribute('aria-expanded', String(open));
   head.title = isOpen ? tx('backup_this_window_is_open_again') : label;
-  const name = el('span', 'name', label + ' · ' + w.tabs.length + ' tabs' + (isOpen ? tx('backup_open') : ''));
+  const name = el('span', 'name', label + ' · ' + txp('backup_n_tabs', w.tabs.length) + (isOpen ? tx('backup_open') : ''));
   const actions = el('span', 'actions');
-  if (!isOpen) actions.append(iconBtn('restore', tx('backup_restore_this_window'), () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid })));
+  // ↺ asks how: as a new window, or as a group in this window; × takes it out of the session
+  if (!isOpen) actions.append(iconBtn('restore', tx('backup_restore_this_window'), () => askRestoreWindow(
+    () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid }), () => openPartsAsGroups([w], data.currentWindowId))));
+  actions.append(iconBtn('close', tx('backup_remove_from_this_session'), () => send({ type: 'deleteSessionWindow', sid: s.sid, index: i })));
   headLayout(head, open, name, [el('span', 'spacer'), open ? '' : previewBox(w.tabs.map((t) => (t.group ? { group: t.group } : { url: t.url, title: t.title }))), actions]);
   const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
   head.onclick = (e) => { e.stopPropagation(); toggle(); };
@@ -89,7 +92,7 @@ async function clearSessions() {
   await send({ type: 'deleteSessions', all: true });
 }
 
-CLOSED_KINDS.push(withMenu({ key: 'sessions', name: tx('backup_sessions'), count: () => data.sessions.length,
+CLOSED_KINDS.push(withMenu({ key: 'sessions', name: tx('backup_sessions'), many: (n) => txp('backup_n_sessions', n), count: () => data.sessions.length,
   list: () => data.sessions.map((s) => renderSession(s)),
   own: (n) => [[tx('backup_clear_sessions_list'), clearSessions, null, 'trash', !n]],
   clearAll: () => send({ type: 'deleteSessions', all: true }) }));

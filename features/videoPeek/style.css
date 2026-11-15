@@ -1,0 +1,16 @@
+/* ---------- Show video: a small player of a playing tab, under its name in the sound view ---------- */
+/* the place under the name, the width of the tab's box, 16:9; the player itself lies over it in a
+   layer of its own (it would load again if it moved with the list) */
+.sndvideo { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.4em 0 0.1em; border-radius: 6px; background: #000;
+  display: flex; align-items: center; justify-content: center; }
+.sndvideomsg { color: #ddd; font-size: .85em; padding: 0 1em; text-align: center; }
+/* where it is: right under the picture, as in a player; the thin line under the name gives way */
+.sndvidprog { margin: 0.3em 0 0.25em; height: 3px; transition: height .12s; }
+.sndvidprog:hover, .sndvidprog.dragging { height: 6px; }
+.sndbox:has(> .sndvideo) > .sndrow > .sndprog { display: none; }
+#peekLayer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
+/* the player is only to look at: the tab's own controls are ours, below it */
+#peekLayer .peekframe { position: absolute; border: 0; border-radius: 6px; background: #000; pointer-events: none; }
+#peekLayer video.peekframe { object-fit: contain; }
+/* the button: lit while the video shows */
+.sndpeek.on { color: var(--sound, #ff7f50); background: var(--sound-soft); }

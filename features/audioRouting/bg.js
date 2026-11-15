@@ -99,6 +99,7 @@ async function audioDefaults() {
   }
   // @feature playingTabsPlus
   for (const id of Object.keys(a.held)) await releaseTab(a, Number(id));
+  await autoReleaseAll(a);
   // @end
   const fresh = { tabs: {}, bypassAll: false, routedBefore: [], solo: [], held: {} };
   await saveAudio(fresh);

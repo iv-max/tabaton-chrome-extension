@@ -56,8 +56,8 @@ const WARNINGS = {
 };
 // the permissions Chrome asks for without any install warning (same list); a permission in
 // neither list stops the build, so a new one is never taken for safe without a look
-const NO_WARNING = ['activeTab', 'alarms', 'browsingData', 'contextMenus', 'offscreen', 'scripting', 'sidePanel',
-  'storage', 'system.cpu', 'system.memory'];
+const NO_WARNING = ['activeTab', 'alarms', 'browsingData', 'contextMenus', 'declarativeNetRequestWithHostAccess', 'offscreen',
+  'scripting', 'sidePanel', 'storage', 'system.cpu', 'system.memory'];
 
 const fail = (msg) => { console.error('BUILD FAILED: ' + msg); process.exit(1); };
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));

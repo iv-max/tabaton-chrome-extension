@@ -12,7 +12,7 @@ function renderClosedTabs() {
     b.type = 'button';
     b.setAttribute('aria-pressed', String(k === cur));
     // the full name shows on hover when the strip had to shorten it
-    b.title = tx('closedview_tab_title', k.name.toLowerCase(), n);
+    b.title = k.many(n);
     b.append(el('span', 'ctname', k.name), el('span', 'ctcount', '\u00a0(' + n + ')'));
     b.onclick = (e) => { e.stopPropagation(); ui.closedTab = k.key; render(); };
     strip.append(b);

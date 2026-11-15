@@ -177,7 +177,7 @@ const parts = await sp.evaluate(() => {
   return { parts: [...document.querySelectorAll('h2.part')].map((h) => h.textContent), after: all.slice(at + 1).map((n) => n.id || n.querySelector('input')?.id || n.className),
     last: all[all.length - 1].id, version: document.getElementById('setVersion').textContent };
 });
-ok('Settings: a Bookmarks part under the Sound menu, with the B checkbox and Background, opacity, colour', JSON.stringify(parts.parts.slice(-2)) === '["Sound menu","Bookmarks"]' &&
+ok('Settings: a Bookmarks part under the Sound menu (Language after it, 1.5.1), with the B checkbox and Background, opacity, colour', JSON.stringify(parts.parts.slice(-3)) === '["Sound menu","Bookmarks","Language"]' &&
   parts.after[0] === 'setBmButton' && parts.after[1] === 'setBmAlpha', JSON.stringify(parts));
 const version = await panel.evaluate(() => chrome.runtime.getManifest().version);
 ok('  ...and at the very bottom, which version this is', parts.last === 'setVersion' && parts.version === 'Tabaton, version ' + version, parts.version);

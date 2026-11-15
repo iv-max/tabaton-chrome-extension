@@ -30,6 +30,7 @@
     "pollSound",
     "audioSet",
     "playerVolume",
-    "SOUND_BG"
+    "SOUND_BG",
+    "soundUndo"
   ]
 }

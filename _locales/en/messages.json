@@ -59,7 +59,7 @@
     "message": "Tab groups backup"
   },
   "panel_this_group_is_closed_open_it": {
-    "message": "This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes."
+    "message": "This group is closed. Chrome keeps it saved: open it from the bookmarks bar or the tab groups menu, and its tabs come back here. ↺ opens a copy of it instead (here or in a new window); the group in Chrome stays."
   },
   "panel_undo": {
     "message": "Undo"
@@ -147,9 +147,6 @@
   },
   "panel_copy_link": {
     "message": "Copy link"
-  },
-  "panel_how_do_i_open_this_group": {
-    "message": "How do I open this group?"
   },
   "panel_sleep_unload_from_memory": {
     "message": "Sleep (unload from memory)"
@@ -646,15 +643,6 @@
   },
   "panel_delete_group": {
     "message": "Delete group"
-  },
-  "panel_open_a_copy_in_this_window": {
-    "message": "Open a copy in this window"
-  },
-  "panel_open_a_copy_of_this_group": {
-    "message": "Open a copy of this group?\n\nIf Chrome still has this group saved, a second copy will appear there. Only do this if the group is gone from Chrome."
-  },
-  "panel_open_a_copy": {
-    "message": "Open a copy"
   },
   "panel_saved_to_other_bookmarks": {
     "message": "Saved to Other bookmarks > $BMROOT$.",
@@ -1356,7 +1344,7 @@
     "message": "The moon puts tabs to sleep, so they stop using memory until opened."
   },
   "undo_tip_undo": {
-    "message": "↶ and ↷ take back the last thing done to tabs, groups and windows (moving, closing, restoring, removing from Recently closed) and do it again, up to 20 steps. A short note right of the arrows says what changed."
+    "message": "↶ and ↷ take back the last thing done and do it again, up to 20 steps; each view keeps its own. Tabs: moving, closing, restoring, removing from Recently closed. ♪: volume, speed, Solo, play / pause, opening and folding a tab. Bookmarks: moving, deleting, a new folder. A short note right of the arrows says what changed."
   },
   "panel_recently_closed": {
     "message": "Recently closed"
@@ -1365,7 +1353,7 @@
     "message": "Under the line, Recently closed holds the windows, groups and tabs you closed. Windows Chrome reopens by itself are recognised and do not show up a second time."
   },
   "backup_sessions_the_windows_that_were_open": {
-    "message": "Sessions: the windows that were open when Chrome last closed. A session's windows fold open like any window, with their groups; ↺ brings one back. Right-click a window to open it as a group or as a new window, or a session to restore it as one window with groups."
+    "message": "Sessions: the windows that were open when Chrome last closed. A session's windows fold open like any window, with their groups; ↺ on one asks how to bring it back (a new window, or a group here), × takes it out of the session. Right-click a session to restore it as one window with groups."
   },
   "closedview_settings_closed_lists_separate_shows_fou": {
     "message": "Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs."
@@ -1377,10 +1365,10 @@
     "message": "Cmd or Ctrl and click picks several closed tabs, Shift and click a run. The bar at the bottom opens them together in a new group, or deletes them from the list (Undo brings them back). Closed windows, groups and sessions are picked the same way, by their headers: the bar restores them or deletes them from the list. Esc lets go."
   },
   "panel_closed_groups_are_read_only_open": {
-    "message": "Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list."
+    "message": "Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu; ↺ opens a copy (here or in a new window). The × only removes them from this list."
   },
   "panel_a_closed_window_can_be_restored": {
-    "message": "A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab."
+    "message": "A closed window can be restored with all its tabs and groups: the window icon opens it as a new window at once, ↺ asks first (a new window, or a group here). Clicking one of its tabs opens just that tab."
   },
   "memory_memory_and_cpu": {
     "message": "Memory and CPU"
@@ -1425,7 +1413,7 @@
     "message": "Under a tab's line its player's buttons and Volume are always there, without opening it; Settings › Sound menu › Always show picks which (Ducker too). Show time always keeps the time in sight."
   },
   "soundplus_ducker_while_that_tab_plays_the": {
-    "message": "Ducker: while that tab plays, the others get quieter, down to \"Dim others to\" (9 barely, 0 silent)."
+    "message": "Ducker: while that tab plays, the others get quieter, down to \"Dim others to\" (1 much quieter, 9 barely)."
   },
   "soundplus_s_next_to_play_is_solo": {
     "message": "S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again."
@@ -1660,17 +1648,6 @@
     "placeholders": {
       "what": {
         "content": "$1"
-      }
-    }
-  },
-  "closed_count_of": {
-    "message": "$COUNT$ $KIND$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "kind": {
-        "content": "$2"
       }
     }
   },
@@ -2032,17 +2009,6 @@
   },
   "closedview_closed_lists_menu": {
     "message": "Closed lists menu"
-  },
-  "closedview_tab_title": {
-    "message": "Closed $KIND$ ($COUNT$)",
-    "placeholders": {
-      "kind": {
-        "content": "$1"
-      },
-      "count": {
-        "content": "$2"
-      }
-    }
   },
   "backup_restore_the_windows_that_are_not": {
     "message": "Restore the windows that are not open"
@@ -2984,7 +2950,7 @@
     "message": "Ducker: while this tab plays, every other tab gets quieter. Several duckers dim the others but not each other."
   },
   "soundplus_how_quiet_the_other_tabs_get": {
-    "message": "How quiet the other tabs get while a ducker plays: 9 barely quieter, 0 silent."
+    "message": "How quiet the other tabs get while a ducker plays: 1 much quieter, 9 barely quieter."
   },
   "soundplus_remove_every_ducker": {
     "message": "Remove every ducker."
@@ -3372,5 +3338,298 @@
         "content": "$1"
       }
     }
+  },
+  "panel_open_a_copy_here": {
+    "message": "Open a copy here"
+  },
+  "panel_open_a_copy_in_a_new_window": {
+    "message": "Open a copy in a new window"
+  },
+  "panel_open_a_copy_of_this_group_ask": {
+    "message": "Open a copy of $NAME$?\n\nChrome keeps the closed group itself (the bookmarks bar, the tab groups menu), and an extension cannot open that one: a copy opens, and the group in Chrome stays.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_group_2": {
+    "message": "Open a copy of this group"
+  },
+  "closed_open_as_new_window": {
+    "message": "Open as new window"
+  },
+  "closed_open_as_a_group": {
+    "message": "Open as a group"
+  },
+  "closed_how_to_open_this_window": {
+    "message": "How to open this window?\n\nAs a new window, or as a group in this window (its own groups nested inside)."
+  },
+  "closed_n_closed_windows_one": {
+    "message": "$COUNT$ closed window",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_windows_other": {
+    "message": "$COUNT$ closed windows",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_groups_one": {
+    "message": "$COUNT$ closed group",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_groups_other": {
+    "message": "$COUNT$ closed groups",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_tabs_one": {
+    "message": "$COUNT$ closed tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_tabs_other": {
+    "message": "$COUNT$ closed tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_sessions_one": {
+    "message": "$COUNT$ session",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_sessions_other": {
+    "message": "$COUNT$ sessions",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_open": {
+    "message": "$COUNT$ open",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_tabs_one": {
+    "message": "$COUNT$ tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_tabs_other": {
+    "message": "$COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_cant_undo_the_bookmarks_have_changed": {
+    "message": "Can't undo: the bookmarks have changed."
+  },
+  "bookmarks_undo_move_back_one": {
+    "message": "Move the bookmark back"
+  },
+  "bookmarks_undo_move_back_other": {
+    "message": "Move $COUNT$ bookmarks back",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_move_again_one": {
+    "message": "Move the bookmark again"
+  },
+  "bookmarks_undo_move_again_other": {
+    "message": "Move $COUNT$ bookmarks again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_n_deleted_one": {
+    "message": "$COUNT$ item deleted.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_n_deleted_other": {
+    "message": "$COUNT$ items deleted.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_bring_back_one": {
+    "message": "Bring it back"
+  },
+  "bookmarks_undo_bring_back_other": {
+    "message": "Bring $COUNT$ items back",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_delete_again_one": {
+    "message": "Delete it again"
+  },
+  "bookmarks_undo_delete_again_other": {
+    "message": "Delete $COUNT$ items again",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_remove_new_folder": {
+    "message": "Remove the new folder"
+  },
+  "bookmarks_undo_make_folder_again": {
+    "message": "Make the folder again"
+  },
+  "bookmarks_nothing_matches_bookmarks_or_tabs": {
+    "message": "No bookmark or tab matches the search."
+  },
+  "bookmarks_open_tabs_found": {
+    "message": "Open tabs: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_closed_tabs_found": {
+    "message": "Closed tabs: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_bookmarks": {
+    "message": "Search bookmarks"
+  },
+  "bookmarks_bookmarks_and_tabs": {
+    "message": "Bookmarks and tabs"
+  },
+  "bookmarks_tip_search": {
+    "message": "In the bookmarks, the tag under the search picks what to look through: Search bookmarks (titles and addresses) or Bookmarks and tabs (the titles of bookmarks, open tabs and closed tabs; no page text)."
+  },
+  "settings_opacity": {
+    "message": "Opacity"
+  },
+  "settings_opacity_how_much_the_group_covers": {
+    "message": "Opacity: how much the group covers the window behind it"
+  },
+  "settings_language": {
+    "message": "Language"
+  },
+  "settings_language_of_tabaton": {
+    "message": "Language of Tabaton"
+  },
+  "settings_as_in_chrome": {
+    "message": "As in Chrome"
+  },
+  "sound_undo_fold": {
+    "message": "Fold the tab"
+  },
+  "sound_undo_open": {
+    "message": "Open the tab"
+  },
+  "sound_undo_speed": {
+    "message": "Speed $N$×",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_undo_volume": {
+    "message": "Volume $N$%",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "soundplus_auto": {
+    "message": "Auto"
+  },
+  "soundplus_autopause": {
+    "message": "Autopause"
+  },
+  "soundplus_autopause_when_this_tab_starts": {
+    "message": "Autopause: when this tab starts playing, the other tabs that play pause; when it stops, exactly those play again. Tabs with Autopause on can play together."
+  },
+  "soundplus_autopause_for_every_tab": {
+    "message": "Autopause for every tab: a tab that starts playing pauses the others; when it stops, they play again"
+  },
+  "soundplus_autopause_other_tabs_pause_while": {
+    "message": "Autopause: other tabs pause while this one plays"
+  },
+  "soundplus_undo_solo_off": {
+    "message": "Solo off"
+  },
+  "soundplus_undo_solo_on": {
+    "message": "Solo on"
+  },
+  "soundplus_tip_autopause": {
+    "message": "Autopause: a tab that starts playing pauses the other tabs that play, and when it stops (paused, or at its end) exactly those play again. For one tab: the Autopause box in its settings; for every tab: Auto on the second row. Tabs with their own Autopause can play together; while Solo is on, Solo decides."
+  },
+  "videopeek_show_video": {
+    "message": "Show video"
+  },
+  "videopeek_hide_the_video": {
+    "message": "Hide the video"
+  },
+  "videopeek_this_sites_video_cannot_be_shown": {
+    "message": "This site's video cannot be shown here"
+  },
+  "videopeek_the_site_does_not_let": {
+    "message": "The site does not let this video be shown here."
+  },
+  "videopeek_without_that_permission": {
+    "message": "Without that permission YouTube's video cannot be shown here."
+  },
+  "videopeek_show_video_the_tabs_video": {
+    "message": "Show video: the tab's video, small and without sound, right under its name (the sound stays in the tab). YouTube, Vimeo, Twitch and plain video files; grey where the site does not allow it. Press again to hide it."
+  },
+  "videopeek_tip": {
+    "message": "Show video (a trial), in an open tab's player row: the tab's video, small and without sound, right under its name, kept in step with the tab, so you see what it shows without going to it. YouTube, Vimeo, Twitch and plain video files."
   }
 }

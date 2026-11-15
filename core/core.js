@@ -22,7 +22,7 @@ const deep = { query: '', ids: new Set(), scanned: 0, total: 0, running: false }
 // (each feature's own settings sit between its marks, so a store build without the feature does
 // not carry them)
 const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, showTabs: true,
-  homeView: 'tabs', rememberView: false,
+  homeView: 'tabs', rememberView: false, lang: '',
   // @feature memory
   showMem: true, memAlert: false, memAlertMb: 500,
   // @end
@@ -44,7 +44,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   soundHints: true, soundColor: '#ff7f50',
   // @end
   // @feature playingTabsPlus
-  soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false,
+  soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false, autoPause: false,
   // @end
   // @feature closedView
   closedView: 'tabs',
@@ -76,6 +76,8 @@ let settings = { ...DEFAULT_SETTINGS };
 //   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
 //   closedHead(head, kind, key) → the header of a closed window, group or session ('windows', 'groups', 'sessions')
 //   undoWatch(fn) → runs fn (a click or a drop) and keeps what it changed, to take back (one feature)
+//   undoStep(view, step) → a change in a feature's own view ('sound', 'bookmarks'), to take back
+//   scope() → the choice under the search for a feature's own view: { label, changed, items }
 //   tabsPicked() → tabs were picked in the list (Cmd / Ctrl / Shift + click)
 //   tabPair(a, b, ctx) → one node for two neighbouring tabs drawn as one row (a split view), else null
 //   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before
@@ -138,6 +140,11 @@ async function undoable(fn) {
   undoDepth++;
   try { return await watch(fn); } finally { undoDepth--; }
 }
+
+// A change made in a feature's own view (the sound view, the bookmarks) that can be taken back:
+// { undoLabel, redoLabel, undo, redo }. Each view keeps a history of its own, in a feature
+// (undoRedo); without that feature nothing is kept.
+function undoStep(view, step) { callHooks('undoStep', view, step); }
 
 function fade(hex, a) {
   const n = parseInt(hex.slice(1), 16);

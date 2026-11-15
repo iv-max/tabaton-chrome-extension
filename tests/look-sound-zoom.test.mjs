@@ -99,7 +99,7 @@ ok('the manifest carries the store summary (1.46: it starts with what Tabaton is
 await panel.click('#soundBtn');
 await wait(3500);
 const order = await panel.evaluate(() => [...document.querySelector('.sndtools').children].map((b) => b.id));
-ok('the play/pause for everything sits right of Bypass, before the crossed duck', JSON.stringify(order) === '["sndDefault","sndBypass","sndPlayAll","sndDuckOff","sndSoloOff"]', JSON.stringify(order));
+ok('the play/pause for everything sits right of Bypass, before the crossed duck', JSON.stringify(order) === '["sndDefault","sndBypass","sndAutoAll","sndPlayAll","sndDuckOff","sndSoloOff"]', JSON.stringify(order));
 const quick = await panel.evaluate(() => {
   const b = [...document.querySelectorAll('.sndbox')].find((x) => x.querySelector('.sndrow[title$="long.html"]'));
   const q = b && b.querySelector('.sndquick');

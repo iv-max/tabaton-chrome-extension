@@ -5,20 +5,22 @@
 // a list's own menu: clearing that list (greyed out while it is empty), and below it clearing
 // all four at once
 const CLOSED_KINDS = [
-  { key: 'windows', name: tx('closed_windows'), count: () => data.closedWindows.length,
+  { key: 'windows', name: tx('closed_windows'), many: (n) => txp('closed_n_closed_windows', n), count: () => data.closedWindows.length,
     list: () => data.closedWindows.map((rec) => renderClosedWindow(rec)),
     own: (n) => [[tx('closed_clear_closed_windows_list'), clearClosedWindows, null, 'trash', !n]] },
-  { key: 'groups', name: tx('closed_groups'), count: () => closedTop().length,
+  { key: 'groups', name: tx('closed_groups'), many: (n) => txp('closed_n_closed_groups', n), count: () => closedTop().length,
     list: () => closedTop().map((u) => renderGroup(data.items[u], {})),
     own: (n) => [
       [tx('closed_clear_closed_groups_list'), () => purgeClosed(0), null, 'trash', !n],
       [tx('closed_remove_closed_groups_older_than_30'), () => purgeClosed(30), null, null, !n]
     ] },
-  { key: 'tabs', name: tx('closed_tabs'), count: () => data.closedTabs.length,
+  { key: 'tabs', name: tx('closed_tabs'), many: (n) => txp('closed_n_closed_tabs', n), count: () => data.closedTabs.length,
     list: () => data.closedTabs.map((rec) => renderClosedTab(rec)),
     own: (n) => [[tx('closed_clear_closed_tabs_list'), clearClosedTabs, null, 'trash', !n]] }
 ];
 // (a feature adds its own list here with withMenu: previous sessions come with the backup)
+// name: the list's heading · many(n): "3 closed windows", as a sentence says it (each language
+// keeps its own capitals: no name is lower-cased in the code)
 function withMenu(k) {
   k.menu = () => {
     const total = CLOSED_KINDS.reduce((sum, x) => sum + x.count(), 0);
@@ -30,9 +32,9 @@ CLOSED_KINDS.forEach(withMenu);
 
 // everything under Recently closed, after one question
 async function clearAllClosed() {
-  const parts = CLOSED_KINDS.map((k) => [k.count(), k.name.toLowerCase()]).filter(([n]) => n);
+  const parts = CLOSED_KINDS.map((k) => [k.count(), k]).filter(([n]) => n);
   if (!parts.length) { note(tx('closed_the_closed_lists_are_empty')); return; }
-  if (!(await ask(tx('closed_clear_all_ask', parts.map(([n, w]) => tx('closed_count_of', n, w)).join(', ')), { ok: tx('closed_clear'), danger: true }))) return;
+  if (!(await ask(tx('closed_clear_all_ask', parts.map(([n, k]) => k.many(n)).join(', ')), { ok: tx('closed_clear'), danger: true }))) return;
   if (data.closedWindows.length) await send({ type: 'deleteWindowRec', all: true });
   if (data.closed.length) {
     for (const it of data.closed) unlinkGroup(it.uid);
@@ -103,8 +105,11 @@ function renderClosedWindow(rec) {
   const count = el('span', 'rowcount', counterBase([groups.size, rec.tabs.length]));
 
   const actions = el('span', 'actions');
+  // the window icon opens it as a new window at once; ↺ asks: a new window, or a group here
   actions.append(
-    iconBtn('restore', tx('closed_restore_this_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })),
+    iconBtn('newwin', tx('closed_open_as_new_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })),
+    iconBtn('restore', tx('closed_restore_this_window'), () => askRestoreWindow(() => send({ type: 'restoreWindow', wuid: rec.wuid }),
+      () => openClosedWindowAsGroup(rec))),
     iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
   );
 
@@ -115,7 +120,7 @@ function renderClosedWindow(rec) {
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
     [tx('closed_restore_this_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid })],
-    [tx('closed_open_window_as_a_group'), () => openRecordsAsGroups([{ title: rec.name || '', tabs: rec.tabs }], data.currentWindowId)],
+    [tx('closed_open_window_as_a_group'), () => openClosedWindowAsGroup(rec)],
     null,
     [tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
   ]);
@@ -129,6 +134,19 @@ function renderClosedWindow(rec) {
     box.append(inner);
   }
   return box;
+}
+
+// A window brought back from a record (a closed window, a window of a session): ↺ asks how first,
+// as a new window or as a group in this window
+async function askRestoreWindow(asWindow, asGroup) {
+  const how = await ask(tx('closed_how_to_open_this_window'), { ok: tx('closed_open_as_new_window'), alt: tx('closed_open_as_a_group') });
+  if (how === true) await asWindow();
+  else if (how === 'alt') await asGroup();
+}
+// a closed window as a group here; it leaves the Closed windows list, as when restored
+async function openClosedWindowAsGroup(rec) {
+  await send({ type: 'openAsGroups', windowId: data.currentWindowId, parts: [{ title: rec.name || '', tabs: rec.tabs }] });
+  await send({ type: 'deleteWindowRec', wuid: rec.wuid });
 }
 
 // Records of windows (a closed window, the windows of a session) opened as groups: each one's

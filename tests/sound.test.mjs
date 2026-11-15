@@ -29,10 +29,10 @@ const look = await panel.evaluate(() => ({
   bg: getComputedStyle(document.body).backgroundImage,
   t: getComputedStyle(document.querySelector('#soundBtn .tlabel')).display,
   show: getComputedStyle(document.getElementById('show')).display,
-  top: ['sndDefault', 'sndBypass', 'sndDuckOff', 'sndSoloOff'].map((id) => getComputedStyle(document.getElementById(id)).display),
+  top: ['sndDefault', 'sndBypass', 'sndAutoAll', 'sndDuckOff', 'sndSoloOff'].map((id) => getComputedStyle(document.getElementById(id)).display),
   // the sound buttons have a row of their own, under the search buttons
   ownRow: document.querySelector('.sndtools').getBoundingClientRect().top >= document.getElementById('moreBtn').getBoundingClientRect().bottom - 1,
-  heights: ['expandBtn', 'collapseBtn', 'zoomOut', 'zoomIn', 'bmBtn', 'moreBtn', 'sndPlayAll', 'sndDefault', 'sndBypass', 'sndDuckOff', 'sndSoloOff']
+  heights: ['expandBtn', 'collapseBtn', 'zoomOut', 'zoomIn', 'bmBtn', 'moreBtn', 'sndPlayAll', 'sndDefault', 'sndBypass', 'sndAutoAll', 'sndDuckOff', 'sndSoloOff']
     .map((id) => Math.round(document.getElementById(id).getBoundingClientRect().height)),
   tHeight: Math.round(document.getElementById('soundBtn').getBoundingClientRect().height)
 }));
@@ -73,11 +73,11 @@ await shot(panel, 'sound-view');
 // the ducker on the first page: the second gets quieter while it plays
 await rowOf('/media.html').locator('.sndfold').click();
 await wait(400);
-await rowOf('/media.html').locator('.sndducker input[type=checkbox]').check();
+await rowOf('/media.html').locator('.sndducker .sndcheck', { hasText: 'Ducker' }).locator('input').check();
 await wait(4500);
 let v = await audioOf(second);
 r = await rows();
-ok('Ducker: another playing tab drops to 3 of 9', Math.abs(v.volume - 0.333) < 0.01, JSON.stringify(v));
+ok('Ducker: another playing tab drops to 3 of 10 (Dim others to 3)', Math.abs(v.volume - 0.3) < 0.01, JSON.stringify(v));
 ok('  ...the ducker tab shows a duck and a pulsing note', await panel.evaluate(() => !!document.querySelector('.sndduck')) &&
   r.find((x) => x.url === 'media.html').note, JSON.stringify(r));
 await panel.click('#sndDuckOff');
@@ -124,7 +124,7 @@ await wait(700);
 ok('  ...pressed again it goes faded', await panel.evaluate(() => document.getElementById('sndBypass').getAttribute('aria-pressed')) === 'false');
 
 // a changed tab makes ♪ pulse in the normal view; Default clears it
-await rowOf('/media.html').locator('.sndducker input[type=checkbox]').check();
+await rowOf('/media.html').locator('.sndducker .sndcheck', { hasText: 'Ducker' }).locator('input').check();
 await wait(500);
 await panel.click('#soundBtn');
 await wait(800);

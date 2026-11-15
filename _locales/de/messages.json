@@ -57,7 +57,7 @@
     "message": "Sicherung der Tabgruppen"
   },
   "panel_this_group_is_closed_open_it": {
-    "message": "Diese Gruppe ist geschlossen. Öffnen Sie sie in Chrome – über die Lesezeichenleiste oder das Menü der Tabgruppen. Ihre Tabs werden dann hier aktiv und die Liste wird aktualisiert."
+    "message": "Diese Gruppe ist geschlossen. Chrome bewahrt sie auf: Öffnen Sie sie über die Lesezeichenleiste oder das Menü der Tabgruppen, dann kommen ihre Tabs hierher zurück. ↺ öffnet stattdessen eine Kopie (hier oder in einem neuen Fenster); die Gruppe in Chrome bleibt."
   },
   "panel_undo": {
     "message": "Rückgängig"
@@ -145,9 +145,6 @@
   },
   "panel_copy_link": {
     "message": "Link kopieren"
-  },
-  "panel_how_do_i_open_this_group": {
-    "message": "Wie öffne ich diese Gruppe?"
   },
   "panel_sleep_unload_from_memory": {
     "message": "Schlafen legen (aus dem Speicher entladen)"
@@ -644,15 +641,6 @@
   },
   "panel_delete_group": {
     "message": "Gruppe löschen"
-  },
-  "panel_open_a_copy_in_this_window": {
-    "message": "Eine Kopie in diesem Fenster öffnen"
-  },
-  "panel_open_a_copy_of_this_group": {
-    "message": "Eine Kopie dieser Gruppe öffnen?\n\nWenn Chrome diese Gruppe noch gespeichert hat, erscheint dort eine zweite Kopie. Tun Sie das nur, wenn die Gruppe in Chrome nicht mehr existiert."
-  },
-  "panel_open_a_copy": {
-    "message": "Kopie öffnen"
   },
   "panel_saved_to_other_bookmarks": {
     "message": "Gespeichert unter Weitere Lesezeichen > $BMROOT$.",
@@ -1344,7 +1332,7 @@
     "message": "Der Mond legt Tabs schlafen, damit sie keinen Speicher belegen, bis sie geöffnet werden."
   },
   "undo_tip_undo": {
-    "message": "↶ und ↷ machen den letzten Schritt mit Tabs, Gruppen und Fenstern rückgängig (Verschieben, Schließen, Wiederherstellen, Entfernen aus „Zuletzt geschlossen“) und wiederholen ihn, bis zu 20 Schritte. Ein kurzer Hinweis rechts neben den Pfeilen sagt, was sich geändert hat."
+    "message": "↶ und ↷ machen den letzten Schritt rückgängig und wiederholen ihn, bis zu 20 Schritte; jede Ansicht hat ihren eigenen Verlauf. Tabs: Verschieben, Schließen, Wiederherstellen, Entfernen aus „Zuletzt geschlossen“. ♪: Lautstärke, Geschwindigkeit, Solo, Wiedergabe / Pause, Tab auf- und einklappen. Lesezeichen: Verschieben, Löschen, neuer Ordner. Ein kurzer Hinweis rechts neben den Pfeilen sagt, was sich geändert hat."
   },
   "panel_recently_closed": {
     "message": "Zuletzt geschlossen"
@@ -1353,7 +1341,7 @@
     "message": "Unter der Linie enthält „Zuletzt geschlossen“ die Fenster, Gruppen und Tabs, die Sie geschlossen haben. Fenster, die Chrome selbst wieder öffnet, werden erkannt und erscheinen nicht doppelt."
   },
   "backup_sessions_the_windows_that_were_open": {
-    "message": "Sitzungen: die Fenster, die beim letzten Schließen von Chrome offen waren. Die Fenster einer Sitzung klappen wie jedes Fenster auf, mit ihren Gruppen; ↺ holt eines zurück. Rechtsklick auf ein Fenster öffnet es als Gruppe oder neues Fenster, auf eine Sitzung stellt sie als ein Fenster mit Gruppen wieder her."
+    "message": "Sitzungen: die Fenster, die beim letzten Schließen von Chrome offen waren. Die Fenster einer Sitzung klappen wie jedes Fenster auf, mit ihren Gruppen; ↺ an einem Fenster fragt, wie es zurückkommen soll (neues Fenster oder Gruppe hier), × nimmt es aus der Sitzung. Rechtsklick auf eine Sitzung stellt sie als ein Fenster mit Gruppen wieder her."
   },
   "closedview_settings_closed_lists_separate_shows_fou": {
     "message": "Einstellungen › Geschlossene Listen: „Getrennt“ zeigt vier Blöcke, „Als Tabs“ einen Block mit vier Tabs."
@@ -1365,10 +1353,10 @@
     "message": "Cmd oder Strg und Klick wählt mehrere geschlossene Tabs, Umschalt und Klick eine Reihe. Die Leiste unten öffnet sie zusammen in einer neuen Gruppe oder löscht sie aus der Liste („Rückgängig“ holt sie zurück). Geschlossene Fenster, Gruppen und Sitzungen werden genauso über ihre Kopfzeilen gewählt: Die Leiste stellt sie wieder her oder löscht sie aus der Liste. Esc hebt die Auswahl auf."
   },
   "panel_closed_groups_are_read_only_open": {
-    "message": "Geschlossene Gruppen sind schreibgeschützt. Öffnen oder löschen Sie sie in Chrome, über die Lesezeichenleiste oder das Menü der Tabgruppen. Das × entfernt sie nur aus dieser Liste."
+    "message": "Geschlossene Gruppen sind schreibgeschützt. Öffnen oder löschen Sie sie in Chrome, über die Lesezeichenleiste oder das Menü der Tabgruppen; ↺ öffnet eine Kopie (hier oder in einem neuen Fenster). Das × entfernt sie nur aus dieser Liste."
   },
   "panel_a_closed_window_can_be_restored": {
-    "message": "Ein geschlossenes Fenster lässt sich mit allen Tabs und Gruppen wiederherstellen. Ein Klick auf einen seiner Tabs öffnet nur diesen Tab."
+    "message": "Ein geschlossenes Fenster lässt sich mit allen Tabs und Gruppen wiederherstellen: Das Fenstersymbol öffnet es sofort als neues Fenster, ↺ fragt vorher (neues Fenster oder Gruppe hier). Ein Klick auf einen seiner Tabs öffnet nur diesen Tab."
   },
   "memory_memory_and_cpu": {
     "message": "Speicher und CPU"
@@ -1413,7 +1401,7 @@
     "message": "Unter der Zeile eines Tabs sind die Schaltflächen seines Players und „Lautstärke“ immer da, ohne ihn zu öffnen; Einstellungen › Tonmenü › Immer anzeigen wählt, welche (auch Ducker). „Zeit immer anzeigen“ hält die Zeit sichtbar."
   },
   "soundplus_ducker_while_that_tab_plays_the": {
-    "message": "Ducker: Solange dieser Tab spielt, werden die anderen leiser, bis „Andere absenken auf“ (9 kaum, 0 stumm)."
+    "message": "Ducker: Solange dieser Tab spielt, werden die anderen leiser, bis „Andere absenken auf“ (1 viel leiser, 9 kaum)."
   },
   "soundplus_s_next_to_play_is_solo": {
     "message": "S neben Wiedergabe ist Solo: Alle anderen spielenden Tabs pausieren. S auf mehreren Tabs lässt sie alle spielen; wenn das letzte S aus ist, spielen die pausierten Tabs wieder."
@@ -1648,17 +1636,6 @@
     "placeholders": {
       "what": {
         "content": "$1"
-      }
-    }
-  },
-  "closed_count_of": {
-    "message": "$COUNT$ $KIND$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "kind": {
-        "content": "$2"
       }
     }
   },
@@ -1955,17 +1932,6 @@
   },
   "closedview_closed_lists_menu": {
     "message": "Menü der geschlossenen Listen"
-  },
-  "closedview_tab_title": {
-    "message": "Geschlossen: $KIND$ ($COUNT$)",
-    "placeholders": {
-      "count": {
-        "content": "$2"
-      },
-      "kind": {
-        "content": "$1"
-      }
-    }
   },
   "backup_restore_the_windows_that_are_not": {
     "message": "Fenster wiederherstellen, die nicht offen sind"
@@ -2902,7 +2868,7 @@
     "message": "Ducker: Solange dieser Tab spielt, werden alle anderen leiser. Mehrere Ducker senken die anderen ab, aber nicht sich gegenseitig."
   },
   "soundplus_how_quiet_the_other_tabs_get": {
-    "message": "Wie leise die anderen Tabs werden, während ein Ducker spielt: 9 kaum leiser, 0 stumm."
+    "message": "Wie leise die anderen Tabs werden, während ein Ducker spielt: 1 viel leiser, 9 kaum leiser."
   },
   "soundplus_remove_every_ducker": {
     "message": "Alle Ducker entfernen."
@@ -3290,5 +3256,298 @@
         "content": "$1"
       }
     }
+  },
+  "panel_open_a_copy_here": {
+    "message": "Kopie hier öffnen"
+  },
+  "panel_open_a_copy_in_a_new_window": {
+    "message": "Kopie in neuem Fenster öffnen"
+  },
+  "panel_open_a_copy_of_this_group_ask": {
+    "message": "Eine Kopie von $NAME$ öffnen?\n\nDie geschlossene Gruppe selbst bewahrt Chrome auf (Lesezeichenleiste, Menü der Tabgruppen), und eine Erweiterung kann genau diese nicht öffnen: Es öffnet sich eine Kopie, die Gruppe in Chrome bleibt.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "panel_open_a_copy_of_this_group_2": {
+    "message": "Eine Kopie dieser Gruppe öffnen"
+  },
+  "closed_open_as_new_window": {
+    "message": "Als neues Fenster öffnen"
+  },
+  "closed_open_as_a_group": {
+    "message": "Als Gruppe öffnen"
+  },
+  "closed_how_to_open_this_window": {
+    "message": "Wie soll dieses Fenster geöffnet werden?\n\nAls neues Fenster oder als Gruppe in diesem Fenster (seine eigenen Gruppen darin verschachtelt)."
+  },
+  "closed_n_closed_windows_one": {
+    "message": "$COUNT$ geschlossenes Fenster",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_windows_other": {
+    "message": "$COUNT$ geschlossene Fenster",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_groups_one": {
+    "message": "$COUNT$ geschlossene Gruppe",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_groups_other": {
+    "message": "$COUNT$ geschlossene Gruppen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_tabs_one": {
+    "message": "$COUNT$ geschlossener Tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "closed_n_closed_tabs_other": {
+    "message": "$COUNT$ geschlossene Tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_sessions_one": {
+    "message": "$COUNT$ Sitzung",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_sessions_other": {
+    "message": "$COUNT$ Sitzungen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_open": {
+    "message": "$COUNT$ offen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_tabs_one": {
+    "message": "$COUNT$ Tab",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_n_tabs_other": {
+    "message": "$COUNT$ Tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_cant_undo_the_bookmarks_have_changed": {
+    "message": "Rückgängig nicht möglich: Die Lesezeichen haben sich geändert."
+  },
+  "bookmarks_undo_move_back_one": {
+    "message": "Lesezeichen zurückverschieben"
+  },
+  "bookmarks_undo_move_back_other": {
+    "message": "$COUNT$ Lesezeichen zurückverschieben",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_move_again_one": {
+    "message": "Lesezeichen erneut verschieben"
+  },
+  "bookmarks_undo_move_again_other": {
+    "message": "$COUNT$ Lesezeichen erneut verschieben",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_n_deleted_one": {
+    "message": "$COUNT$ Eintrag gelöscht.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_n_deleted_other": {
+    "message": "$COUNT$ Einträge gelöscht.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_bring_back_one": {
+    "message": "Zurückholen"
+  },
+  "bookmarks_undo_bring_back_other": {
+    "message": "$COUNT$ Einträge zurückholen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_delete_again_one": {
+    "message": "Erneut löschen"
+  },
+  "bookmarks_undo_delete_again_other": {
+    "message": "$COUNT$ Einträge erneut löschen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_undo_remove_new_folder": {
+    "message": "Neuen Ordner entfernen"
+  },
+  "bookmarks_undo_make_folder_again": {
+    "message": "Ordner erneut erstellen"
+  },
+  "bookmarks_nothing_matches_bookmarks_or_tabs": {
+    "message": "Keine Lesezeichen oder Tabs passen zur Suche."
+  },
+  "bookmarks_open_tabs_found": {
+    "message": "Offene Tabs: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_closed_tabs_found": {
+    "message": "Geschlossene Tabs: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "bookmarks_search_bookmarks": {
+    "message": "In Lesezeichen suchen"
+  },
+  "bookmarks_bookmarks_and_tabs": {
+    "message": "Lesezeichen und Tabs"
+  },
+  "bookmarks_tip_search": {
+    "message": "In den Lesezeichen wählt das Schild unter der Suche, was durchsucht wird: „In Lesezeichen suchen“ (Titel und Adressen) oder „Lesezeichen und Tabs“ (die Titel von Lesezeichen, offenen und geschlossenen Tabs; ohne Seitentext)."
+  },
+  "settings_opacity": {
+    "message": "Deckkraft"
+  },
+  "settings_opacity_how_much_the_group_covers": {
+    "message": "Deckkraft: wie stark die Gruppe das Fenster dahinter verdeckt"
+  },
+  "settings_language": {
+    "message": "Sprache"
+  },
+  "settings_language_of_tabaton": {
+    "message": "Sprache von Tabaton"
+  },
+  "settings_as_in_chrome": {
+    "message": "Wie in Chrome"
+  },
+  "sound_undo_fold": {
+    "message": "Tab einklappen"
+  },
+  "sound_undo_open": {
+    "message": "Tab aufklappen"
+  },
+  "sound_undo_speed": {
+    "message": "Geschwindigkeit $N$×",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "sound_undo_volume": {
+    "message": "Lautstärke $N$ %",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "soundplus_auto": {
+    "message": "Auto"
+  },
+  "soundplus_autopause": {
+    "message": "Autopause"
+  },
+  "soundplus_autopause_when_this_tab_starts": {
+    "message": "Autopause: Wenn dieser Tab zu spielen beginnt, pausieren die anderen spielenden Tabs; hört er auf, spielen genau diese wieder. Tabs mit Autopause können gemeinsam spielen."
+  },
+  "soundplus_autopause_for_every_tab": {
+    "message": "Autopause für alle Tabs: Ein Tab, der zu spielen beginnt, pausiert die anderen; hört er auf, spielen sie wieder"
+  },
+  "soundplus_autopause_other_tabs_pause_while": {
+    "message": "Autopause: Andere Tabs pausieren, solange dieser spielt"
+  },
+  "soundplus_undo_solo_off": {
+    "message": "Solo aus"
+  },
+  "soundplus_undo_solo_on": {
+    "message": "Solo an"
+  },
+  "soundplus_tip_autopause": {
+    "message": "Autopause: Ein Tab, der zu spielen beginnt, pausiert die anderen spielenden Tabs, und wenn er aufhört (pausiert oder zu Ende), spielen genau diese wieder. Für einen Tab: das Kästchen Autopause in seinen Einstellungen; für alle Tabs: Auto in der zweiten Reihe. Tabs mit eigener Autopause können gemeinsam spielen; solange Solo an ist, entscheidet Solo."
+  },
+  "videopeek_show_video": {
+    "message": "Video zeigen"
+  },
+  "videopeek_hide_the_video": {
+    "message": "Video ausblenden"
+  },
+  "videopeek_this_sites_video_cannot_be_shown": {
+    "message": "Das Video dieser Website lässt sich hier nicht zeigen"
+  },
+  "videopeek_the_site_does_not_let": {
+    "message": "Die Website erlaubt nicht, dieses Video hier zu zeigen."
+  },
+  "videopeek_without_that_permission": {
+    "message": "Ohne diese Berechtigung lässt sich das YouTube-Video hier nicht zeigen."
+  },
+  "videopeek_show_video_the_tabs_video": {
+    "message": "Video zeigen: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen (der Ton bleibt im Tab). YouTube, Vimeo, Twitch und einfache Videodateien; grau, wo die Website es nicht erlaubt. Erneut drücken zum Ausblenden."
+  },
+  "videopeek_tip": {
+    "message": "Video zeigen (zum Ausprobieren), in der Player-Zeile eines aufgeklappten Tabs: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen und im Takt mit dem Tab – so sehen Sie, was er zeigt, ohne hinzuwechseln. YouTube, Vimeo, Twitch und einfache Videodateien."
   }
 }

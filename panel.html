@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="features/playingTabs/style.css">
 <link rel="stylesheet" href="features/playingTabsPlus/style.css">
 <link rel="stylesheet" href="features/audioRouting/style.css">
+<link rel="stylesheet" href="features/videoPeek/style.css">
 <link rel="stylesheet" href="features/memory/style.css">
 <link rel="stylesheet" href="features/zoom/style.css">
 <link rel="stylesheet" href="features/splitView/style.css">
@@ -85,6 +86,9 @@
       <!-- @feature audioRouting -->
       <button id="sndDefault" class="sndtop" type="button" data-i18n-title="routing_every_tab_back_to_normal" data-i18n="routing_default"></button>
       <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" data-i18n-title="routing_bypass_all_every_tab_straight_to_2" data-i18n="routing_bypass"></button>
+      <!-- @end -->
+      <!-- @feature playingTabsPlus -->
+      <button id="sndAutoAll" class="sndtop sndautoall" type="button" aria-pressed="false" data-i18n-title="soundplus_autopause_for_every_tab"></button>
       <!-- @end -->
       <!-- @feature playingTabs -->
       <button id="sndPlayAll" class="ico" type="button" data-i18n-title="sound_pause_everything_that_plays" data-i18n-aria="sound_pause_everything_that_plays"></button>
@@ -200,6 +204,10 @@
         <li data-i18n="soundplus_ducker_while_that_tab_plays_the"></li>
         <li data-i18n="soundplus_s_next_to_play_is_solo"></li>
         <li data-i18n="soundplus_on_the_second_row_the_crossed"></li>
+        <li data-i18n="soundplus_tip_autopause"></li>
+        <!-- @end -->
+        <!-- @feature videoPeek -->
+        <li data-i18n="videopeek_tip"></li>
         <!-- @end -->
         <!-- @feature audioRouting -->
         <li data-i18n="routing_bypass_on_by_default_sends_a"></li>
@@ -226,6 +234,7 @@
         <!-- @feature bookmarks -->
         <li data-i18n="bookmarks_b_next_to_the_text_size"></li>
         <li data-i18n="bookmarks_bookmarks_and_folders_can_be_dragged"></li>
+        <li data-i18n="bookmarks_tip_search"></li>
         <!-- @end -->
       </ul>
       <h3 data-i18n="panel_search_and_size"></h3>
@@ -337,6 +346,7 @@
   <script src="features/playingTabs/panel.js"></script>
   <script src="features/playingTabsPlus/panel.js"></script>
   <script src="features/audioRouting/panel.js"></script>
+  <script src="features/videoPeek/panel.js"></script>
   <script src="features/memory/panel.js"></script>
   <script src="features/zoom/panel.js"></script>
   <script src="features/splitView/panel.js"></script>

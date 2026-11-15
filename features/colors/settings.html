@@ -158,7 +158,7 @@
     <h3 data-i18n="settings_panel_style"></h3>
     <div class="opt crow">
       <label for="setPanelBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setPanelAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" data-i18n-aria="settings_panel_background_opacity">
+      <input type="range" id="setPanelAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_panel_background_opacity">
       <span id="setPanelAlphaVal" class="num">0%</span>
       <input type="color" id="setPanelBg" data-i18n-aria="settings_panel_background_colour">
       <button type="button" id="setPanelReset" data-i18n="settings_default"></button>
@@ -188,7 +188,7 @@
     </div>
     <div class="opt crow">
       <label for="setBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setBgAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" data-i18n-aria="settings_window_background_opacity">
+      <input type="range" id="setBgAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_window_background_opacity">
       <span id="setBgAlphaVal" class="num">0%</span>
       <input type="color" id="setBg" data-i18n-aria="settings_window_background_colour">
       <button type="button" id="setBgReset" data-i18n="settings_default"></button>
@@ -197,7 +197,7 @@
     <h3 data-i18n="settings_groups"></h3>
     <div class="opt crow">
       <label for="setGroupBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity: how much the group covers the window behind it" data-i18n-aria="settings_group_background_opacity">
+      <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity_how_much_the_group_covers" data-i18n-aria="settings_group_background_opacity">
       <span id="setGroupAlphaVal" class="num">0%</span>
       <input type="color" id="setGroupBg" data-i18n-aria="settings_background_under_a_groups_tabs">
       <button type="button" id="setGroupReset" data-i18n="settings_default"></button>
@@ -213,7 +213,7 @@
     <h3 data-i18n="settings_active_tab"></h3>
     <div class="opt crow">
       <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
+      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
       <span id="setActiveAlphaVal" class="num">100%</span>
       <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
       <button type="button" id="setActiveBgReset" data-i18n="settings_default"></button>
@@ -251,12 +251,19 @@
     <label class="opt"><input type="checkbox" id="setBmButton"> <span data-i18n="bookmarks_add_bookmarks_button"></span></label>
     <div class="opt crow">
       <label for="setBmBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" data-i18n-aria="bookmarks_bookmarks_background_opacity">
+      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="bookmarks_bookmarks_background_opacity">
       <span id="setBmAlphaVal" class="num">100%</span>
       <input type="color" id="setBmBg" data-i18n-aria="bookmarks_background_of_bookmarks_in_the_bookmarks">
       <button type="button" id="setBmReset" data-i18n="settings_default"></button>
     </div>
     <!-- @end -->
+
+    <!-- the language of Tabaton's own words: Chrome's, or one picked here -->
+    <h2 class="part" data-i18n="settings_language"></h2>
+    <div class="opt">
+      <label for="setLang" class="grow" data-i18n="settings_language_of_tabaton"></label>
+      <select id="setLang"><option value="" data-i18n="settings_as_in_chrome"></option></select>
+    </div>
 
     <div id="setVersion" class="verline"></div>
   </main>
