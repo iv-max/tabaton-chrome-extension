@@ -293,7 +293,10 @@ function peekSync() {
     const rate = (f.info && f.info.rate) || 1;
     if (fr.kind === 'file') {
       const v = fr.el;
-      if (want && !want.live && v.readyState > 0 && Math.abs(v.currentTime - want.t) > 2) { try { v.currentTime = want.t; } catch (e) { /* not yet */ } }
+      if (want && !want.live && v.readyState > 0 && Math.abs(v.currentTime - want.t) > 0.5 && now - (fr.seekAt || 0) > 3000) {
+        fr.seekAt = now;
+        try { v.currentTime = want.t + (playing ? 0.1 * rate : 0); } catch (e) { /* not yet */ }
+      }
       if (v.playbackRate !== rate) v.playbackRate = rate;
       if (playing && v.paused) v.play().catch(() => {});
       if (!playing && !v.paused) v.pause();
@@ -306,13 +309,24 @@ function peekSync() {
     if (!want || want.live) continue;
     const moving = fr.heard ? fr.ownPlaying : playing;
     const own = fr.cur.t + (moving ? (now - fr.cur.at) / 1000 * rate : 0);
-    if (Math.abs(own - want.t) < 2.5 || now - fr.seekAt < 6000) continue;
+    const off = own - want.t;
+    // a player that tells where it is (YouTube, Vimeo) is kept within half a second; one that
+    // does not, or that keeps missing, only within a few
+    const fine = fr.kind !== 'twitch' && fr.heard;
+    const tol = !fine ? 2.5 : fr.tries >= 3 ? 1.2 : 0.4;
+    if (Math.abs(off) < tol) { if (now - fr.seekAt > 5000) fr.tries = 0; continue; }
+    if (now - fr.seekAt < (fine ? 4000 : 6000)) continue;
+    // a jump takes the player a moment: how far the last one landed from its aim is added to
+    // the aim of the next
+    if (fine && playing && fr.seekAt && now - fr.seekAt < 12000 && Math.abs(off) < 3) fr.lead = Math.max(0, Math.min(2, (fr.lead == null ? 0.3 : fr.lead) - off));
+    fr.tries = (fr.tries || 0) + 1;
     fr.seekAt = now;
-    fr.cur = { t: want.t, at: now };
+    const to = want.t + (fine && playing ? (fr.lead == null ? 0.3 : fr.lead) * rate : 0);
+    fr.cur = { t: to, at: now };
     if (fr.kind === 'twitch') {
       // Twitch's player takes no word from here: a video gone far off starts again at its place
       if (fr.src.video && Math.abs(own - want.t) > 15) { fr.el.src = peekUrl(fr.src, want.t); fr.loadAt = now; }
-    } else peekSay(fr, 'seek', want.t);
+    } else peekSay(fr, 'seek', to);
   }
 }
 

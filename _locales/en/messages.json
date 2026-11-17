@@ -3631,5 +3631,11 @@
   },
   "backup_one_window_with_groups": {
     "message": "One window with groups"
+  },
+  "sound_full_split": {
+    "message": "Video on top, the page below"
+  },
+  "sound_full_split_tip": {
+    "message": "Video on top with the page below it: drag the line between them. Press again for the whole tab"
   }
 }
