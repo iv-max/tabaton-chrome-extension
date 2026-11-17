@@ -2,13 +2,13 @@
 
 const COLORS = { grey: '#5f6368', blue: '#1a73e8', red: '#d93025', yellow: '#f9ab00', green: '#188038',
   pink: '#d01884', purple: '#a142f4', cyan: '#007b83', orange: '#fa903e' };
-const COLOR_NAMES = { grey: 'Grey', blue: 'Blue', red: 'Red', yellow: 'Yellow', green: 'Green',
-  pink: 'Pink', purple: 'Purple', cyan: 'Cyan', orange: 'Orange' };
+const COLOR_NAMES = { grey: tx('panel_grey'), blue: tx('panel_blue'), red: tx('panel_red'), yellow: tx('panel_yellow'), green: tx('panel_green'),
+  pink: tx('panel_pink'), purple: tx('panel_purple'), cyan: tx('panel_cyan'), orange: tx('panel_orange') };
 // the bookmark folder (in Other bookmarks) that groups are saved into; until 1.36 it was
 // "Tab groups backup", and an old one is renamed the first time it is used
 const BM_ROOT = 'Tabaton';
-const BM_ROOT_OLD = 'Tab groups backup';
-const CHROME_HINT = 'This group is closed. Open it from Chrome — the bookmarks bar or the tab groups menu. Its tabs become active here and the list refreshes.';
+const BM_ROOT_OLD = tx('panel_tab_groups_backup');
+const CHROME_HINT = tx('panel_this_group_is_closed_open_it');
 const DAY = 86400000;
 const ZOOM_MIN = 10, ZOOM_MAX = 22, ZOOM_DEFAULT = 14;
 const $ = (id) => document.getElementById(id);
@@ -22,7 +22,7 @@ const deep = { query: '', ids: new Set(), scanned: 0, total: 0, running: false }
 // (each feature's own settings sit between its marks, so a store build without the feature does
 // not carry them)
 const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, showTabs: true,
-  homeView: 'tabs', rememberView: false,
+  homeView: 'tabs', rememberView: false, lang: '',
   // @feature memory
   showMem: true, memAlert: false, memAlertMb: 500,
   // @end
@@ -44,7 +44,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   soundHints: true, soundColor: '#ff7f50',
   // @end
   // @feature playingTabsPlus
-  soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false,
+  soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false, autoPause: false,
   // @end
   // @feature closedView
   closedView: 'tabs',
@@ -64,7 +64,7 @@ let settings = { ...DEFAULT_SETTINGS };
 // Features (in features/, one folder each) plug into the panel through these hooks; the core calls
 // the hooks and never a feature by name, so a feature left out of a build leaves nothing behind.
 //   view() → the nodes of a feature's own view while it is open (bookmarks, sound), else null
-//   selection() → { size, noun, open, del, clear } while that view has things picked, else null
+//   selection() → { size, label ("2 closed windows"), open, del, clear } while that view has things picked, else null
 //   rendered() after every redraw · refreshed() after the numbers are fresh · visible() / hidden()
 //   tabMarks(t) / tabTail(t) → a node before / after a tab's buttons · tabEnd(t) → after the marks
 //   tabRight(t) → the very right edge of the row, after everything (it never moves on hover)
@@ -75,6 +75,9 @@ let settings = { ...DEFAULT_SETTINGS };
 //   sessionChanged(changes) → session storage changed · openView(name) → open that view ('sound', 'bookmarks')
 //   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
 //   closedHead(head, kind, key) → the header of a closed window, group or session ('windows', 'groups', 'sessions')
+//   undoWatch(fn) → runs fn (a click or a drop) and keeps what it changed, to take back (one feature)
+//   undoStep(view, step) → a change in a feature's own view ('sound', 'bookmarks'), to take back
+//   scope() → the choice under the search for a feature's own view: { label, changed, items }
 //   tabsPicked() → tabs were picked in the list (Cmd / Ctrl / Shift + click)
 //   tabPair(a, b, ctx) → one node for two neighbouring tabs drawn as one row (a split view), else null
 //   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before
@@ -107,7 +110,7 @@ function note(msg) {
 // a message with a way back: Undo next to it, for a few seconds longer than a plain message
 function noteUndo(msg, undo) {
   const t = $('toast');
-  const b = el('button', 'toastbtn', 'Undo');
+  const b = el('button', 'toastbtn', tx('panel_undo'));
   b.type = 'button';
   b.onclick = () => { t.hidden = true; run(undo); };
   t.replaceChildren(el('span', null, msg), b);
@@ -126,6 +129,22 @@ async function run(fn) {
   try { await fn(); } catch (e) { note(e.message || String(e)); }
   refresh(true);
 }
+
+// A click or a drop that may change tabs, groups, windows or the Recently closed lists: a feature
+// (undoRedo) may look at what it changed, to take it back later. Without one it just runs. Steps
+// inside a step (a merge that moves tabs) are part of it.
+let undoDepth = 0;
+async function undoable(fn) {
+  const watch = hooks.undoWatch && hooks.undoWatch[0];
+  if (!watch || undoDepth) return fn();
+  undoDepth++;
+  try { return await watch(fn); } finally { undoDepth--; }
+}
+
+// A change made in a feature's own view (the sound view, the bookmarks) that can be taken back:
+// { undoLabel, redoLabel, undo, redo }. Each view keeps a history of its own, in a feature
+// (undoRedo); without that feature nothing is kept.
+function undoStep(view, step) { callHooks('undoStep', view, step); }
 
 function fade(hex, a) {
   const n = parseInt(hex.slice(1), 16);
@@ -168,12 +187,12 @@ const slowPages = new Map();   // tabId -> until when it is left alone
 // world 'MAIN' runs it in the page's own world, where a player's own commands (YouTube's) live
 function visitPage(target, func, args = [], ms = 2500, world) {
   const id = target.tabId;
-  if ((slowPages.get(id) || 0) > Date.now()) return Promise.reject(new Error('The page is busy'));
+  if ((slowPages.get(id) || 0) > Date.now()) return Promise.reject(new Error(tx('panel_the_page_is_busy')));
   let timer;
   return Promise.race([
     chrome.scripting.executeScript({ target, func, args, injectImmediately: true, ...(world ? { world } : {}) }),
     new Promise((_, fail) => {
-      timer = setTimeout(() => { slowPages.set(id, Date.now() + 30000); fail(new Error('The page did not answer')); }, ms);
+      timer = setTimeout(() => { slowPages.set(id, Date.now() + 30000); fail(new Error(tx('panel_the_page_did_not_answer'))); }, ms);
     })
   ]).then((r) => { slowPages.delete(id); return r; }).finally(() => clearTimeout(timer));
 }

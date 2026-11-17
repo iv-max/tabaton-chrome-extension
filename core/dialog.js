@@ -4,6 +4,7 @@
 //
 //   await ask('Close this window?\n\nYou can bring it back.', { ok: 'Close', danger: true }) → true | false
 //   await askText('New tab name', 'Old name') → the text, or null when cancelled
+//   await ask('Move all 5 tabs…?', { ok: 'Merge', alt: 'Move as new group' }) → true | 'alt' | false
 //
 // The first line is the question, the lines after a blank one the small print. Enter answers yes,
 // Esc and a click beside the box answer no. Used by the panel and by the Settings window.
@@ -27,18 +28,23 @@ function askBuild() {
   input.type = 'text';
   input.spellcheck = false;
   const row = el('div', 'askrow');
-  const no = el('button', 'askno', 'Cancel');
+  const no = el('button', 'askno', tx('panel_cancel'));
   no.id = 'askNo';
   no.type = 'button';
-  const yes = el('button', 'askyes', 'OK');
+  // a third answer, when a question has one: "Merge" or "Move as new group"
+  const alt = el('button', 'askalt', '');
+  alt.id = 'askAlt';
+  alt.type = 'button';
+  const yes = el('button', 'askyes', tx('panel_ok'));
   yes.id = 'askOk';
   yes.type = 'button';
-  row.append(no, yes);
+  row.append(no, alt, yes);
   box.append(title, more, input, row);
   back.append(box);
   document.body.append(back);
   no.onclick = () => askEnd(false);
   yes.onclick = () => askEnd(true);
+  alt.onclick = () => askEnd('alt');
   back.addEventListener('mousedown', (e) => { if (e.target === back) askEnd(false); });
   // the keys belong to the question while it is up: nothing under it hears them
   document.addEventListener('keydown', (e) => {
@@ -48,13 +54,13 @@ function askBuild() {
     else if (e.key === 'Enter' && document.activeElement !== no) { e.preventDefault(); askEnd(true); }
     else if (e.key === 'Tab') {
       // the focus stays inside the box
-      const stops = [input, no, yes].filter((n) => !n.hidden);
+      const stops = [input, no, alt, yes].filter((n) => !n.hidden);
       const i = stops.indexOf(document.activeElement);
       e.preventDefault();
       stops[(i + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
     }
   }, true);
-  return { back, title, more, input, yes, no };
+  return { back, title, more, input, yes, no, alt };
 }
 
 function askEnd(yes) {
@@ -77,9 +83,11 @@ function askOpen(text, opts, value) {
   askBox.more.hidden = !rest.length;
   askBox.input.hidden = value == null;
   askBox.input.value = value == null ? '' : value;
-  askBox.yes.textContent = opts.ok || 'OK';
+  askBox.yes.textContent = opts.ok || tx('panel_ok');
   askBox.yes.classList.toggle('danger', !!opts.danger);
-  askBox.no.textContent = opts.cancel || 'Cancel';
+  askBox.no.textContent = opts.cancel || tx('panel_cancel');
+  askBox.alt.hidden = !opts.alt;
+  askBox.alt.textContent = opts.alt || '';
   return new Promise((done) => {
     askDone = done;
     askBox.back.hidden = false;

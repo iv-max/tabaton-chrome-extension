@@ -34,8 +34,8 @@ async function sleepTabs(ids) {
     try { await chrome.tabs.discard(id); done++; }
     catch (e) { /* the active tab cannot be unloaded */ }
   }
-  if (!done) note('Nothing to unload here: Chrome keeps the active tab in memory.');
-  else if (ids.length > 1) note('Unloaded from memory: ' + done);
+  if (!done) note(tx('panel_nothing_to_unload_here_chrome_keeps'));
+  else if (ids.length > 1) note(tx('panel_unloaded_count', done));
 }
 
 
@@ -57,7 +57,7 @@ async function groupTabs(ids) {
   }
   if (foreign.length) await chrome.tabs.move(foreign, { windowId: first.windowId, index: -1 });
   const gid = await chrome.tabs.group({ tabIds: ids, createProperties: { windowId: first.windowId } });
-  const name = await askText('Name for the new group', '', { ok: 'Name it', cancel: 'No name' });
+  const name = await askText(tx('panel_name_for_the_new_group'), '', { ok: tx('panel_name_it'), cancel: tx('panel_no_name') });
   if (name) await chrome.tabGroups.update(gid, { title: name.trim() });
   sel.clear();
 }
@@ -81,7 +81,7 @@ async function sleepWindow(w) {
 }
 
 async function closeWindow(w) {
-  if (w.tabCount > 1 && !(await ask(`Close ${windowName(w)} with ${w.tabCount} tabs?\n\nYou can bring it back from Closed windows.`, { ok: 'Close window', danger: true }))) return;
+  if (w.tabCount > 1 && !(await ask(txp('panel_close_with_tabs_you_can_bring', w.tabCount, windowName(w)), { ok: tx('panel_close_window'), danger: true }))) return;
   // make sure the saved copy is up to date before the window goes
   await send({ type: 'snapshot' });
   await chrome.windows.remove(w.id);
@@ -106,7 +106,7 @@ async function reorderWindow(id, targetId, zone) {
 // group the loose tabs join it at that spot and the window's groups follow it, nested in it.
 // Pinned tabs stay pinned and join the other window's pinned row.
 
-const gname = (it) => '"' + (it.title || 'no name') + '"';
+const gname = (it) => tx('panel_quoted_name', it.title || tx('panel_no_name'));
 
 async function wuidOf(winId) {
   const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
@@ -153,7 +153,7 @@ async function storedGroup(it) {
   await send({ type: 'snapshot' });
   data = await load();
   const again = Object.values(data.items).find((x) => x.live && x.live.id === it.live.id) || it;
-  if (isTmp(again.uid)) throw new Error('That group is brand new, try again in a second.');
+  if (isTmp(again.uid)) throw new Error(tx('panel_that_group_is_brand_new_try'));
   return again;
 }
 
@@ -161,7 +161,8 @@ async function storedGroup(it) {
 async function mergeWindow(srcId, dst) {
   const src = data.windows.find((w) => w.id === srcId);
   if (!src || src.id === dst.id) return;
-  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into ${windowName(dst)}?`, { ok: 'Move' }))) return;
+  const how = await askWindowMove(src, dst);
+  if (!how) return;
   const wuid = await wuidOf(src.id);
   for (const e of src.seq) {
     if (e.type === 'tab') {
@@ -171,9 +172,41 @@ async function mergeWindow(srcId, dst) {
       if (it && it.live) await tabOp(() => chrome.tabGroups.move(it.live.id, { windowId: dst.id, index: -1 }));
     }
   }
+  if (how === 'alt') await windowAsGroup(src, dst.id);
   showResult(dst.id);
   await forgetWindowRec(wuid);
-  note(`Moved ${src.tabCount} tabs into ${windowName(dst)}.`);
+  note(txp('panel_moved_tabs_into', src.tabCount, windowName(dst)));
+}
+
+// a whole window dropped on another one: Merge (its tabs and groups as they are), Move as new
+// group (see windowAsGroup) or Cancel → true | 'alt' | false
+const askWindowMove = (src, dst) =>
+  ask(txp('panel_move_all_tabs_from_into', src.tabCount, windowName(src), windowName(dst)), { ok: tx('panel_merge'), alt: tx('panel_move_as_new_group') });
+
+// "Move as new group": the window's loose tabs, already moved over, become one group named after
+// the window, and its groups go right after that one, nested inside it. A window of groups only
+// has nothing to make the new group of: its groups just stay as they came.
+async function windowAsGroup(src, winId) {
+  const { parts } = windowParts(src);
+  const loose = parts.filter((p) => p.tab).map((p) => p.tab);
+  const groups = parts.filter((p) => p.group).map((p) => p.group);
+  if (!loose.length) return;
+  const gid = await tabOp(() => chrome.tabs.group({ tabIds: loose, createProperties: { windowId: winId } }));
+  await chrome.tabGroups.update(gid, { title: windowName(src) });
+  const lastOf = async (id) => Math.max(...(await chrome.tabs.query({ groupId: id })).map((t) => t.index));
+  let last = await lastOf(gid);
+  for (const g of groups) {
+    await tabOp(() => chrome.tabGroups.move(g.live.id, { windowId: winId, index: last + 1 }));
+    last = await lastOf(g.live.id);
+  }
+  if (!groups.length) return;
+  await send({ type: 'snapshot' });
+  data = await load();
+  const outer = Object.values(data.items).find((x) => x.live && x.live.id === gid);
+  if (!outer || isTmp(outer.uid)) return;
+  for (const g of groups) if (!isTmp(g.uid)) data.parents[g.uid] = outer.uid;
+  await saveParents();
+  ui.expanded.add(outer.uid);
 }
 
 // dropped on the middle of a group header: every tab joins that group
@@ -182,8 +215,8 @@ async function mergeWindowIntoGroup(srcId, target) {
   if (!src || !target.live || src.id === target.live.windowId) return;
   const { pinned, parts } = windowParts(src);
   const dissolve = parts.filter((p) => p.group).map((p) => p.group);
-  const extra = dissolve.length ? `\n\nIts ${dissolve.length} group${dissolve.length > 1 ? 's merge' : ' merges'} into this one.` : '';
-  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into the group ${gname(target)}?${extra}`, { ok: 'Move' }))) return;
+  const extra = dissolve.length ? '\n\n' + txp('panel_its_groups_merge', dissolve.length) : '';
+  if (!(await ask(txp('panel_move_all_tabs_from_into_the', src.tabCount, windowName(src), gname(target), extra), { ok: tx('panel_move') }))) return;
   const wuid = await wuidOf(src.id);
   await movePinned(pinned, target.live.windowId);
   const ids = parts.flatMap((p) => (p.tab ? [p.tab] : p.group.tabs.map((t) => t.id)));
@@ -196,7 +229,7 @@ async function mergeWindowIntoGroup(srcId, target) {
   }
   showResult(target.live.windowId, target);
   await forgetWindowRec(wuid);
-  note(`Moved ${src.tabCount} tabs into ${gname(target)}.`);
+  note(txp('panel_moved_tabs_into_2', src.tabCount, gname(target)));
 }
 
 // dropped between two tabs of a group: the loose tabs join it right there,
@@ -210,8 +243,8 @@ async function insertWindowInGroup(srcId, tab, zone) {
   if (!src || !target || src.id === tab.windowId) return;
   const { pinned, parts } = windowParts(src);
   const groups = parts.filter((p) => p.group).map((p) => p.group);
-  const extra = groups.length ? `\n\nIts ${groups.length} group${groups.length > 1 ? 's go' : ' goes'} right after this one, nested inside it.` : '';
-  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into the group ${gname(target)}, at this spot?${extra}`, { ok: 'Move' }))) return;
+  const extra = groups.length ? '\n\n' + txp('panel_its_groups_go_after', groups.length) : '';
+  if (!(await ask(txp('panel_move_all_tabs_from_into_the_2', src.tabCount, windowName(src), gname(target), extra), { ok: tx('panel_move') }))) return;
   const wuid = await wuidOf(src.id);
   const winId = tab.windowId;
   await movePinned(pinned, winId);
@@ -230,7 +263,7 @@ async function insertWindowInGroup(srcId, tab, zone) {
   await saveParents();
   showResult(winId, target);
   await forgetWindowRec(wuid);
-  note(`Moved ${src.tabCount} tabs into ${gname(target)}.`);
+  note(txp('panel_moved_tabs_into_2', src.tabCount, gname(target)));
 }
 
 // dropped between rows outside any group, or on the edge of a group: tabs and groups
@@ -240,7 +273,8 @@ async function insertWindowAt(srcId, anchor, zone) {
   const src = data.windows.find((w) => w.id === srcId);
   const dst = data.windows.find((w) => w.id === winId);
   if (!src || !dst || src.id === winId) return;
-  if (!(await ask(`Move all ${src.tabCount} tabs from ${windowName(src)} into ${windowName(dst)}, at this spot?`, { ok: 'Move' }))) return;
+  const how = await askWindowMove(src, dst);
+  if (!how) return;
   const wuid = await wuidOf(src.id);
   const { pinned, parts } = windowParts(src);
   await movePinned(pinned, winId);
@@ -250,7 +284,7 @@ async function insertWindowAt(srcId, anchor, zone) {
     index = zone === 'before' ? t.index : t.index + 1;
   } else {
     const gt = (await chrome.tabs.query({ groupId: anchor.group.live.id })).sort((a, b) => a.index - b.index);
-    if (!gt.length) throw new Error('That group is gone.');
+    if (!gt.length) throw new Error(tx('panel_that_group_is_gone'));
     index = zone === 'before' ? gt[0].index : gt[gt.length - 1].index + 1;
   }
   for (const p of parts) {
@@ -263,9 +297,10 @@ async function insertWindowAt(srcId, anchor, zone) {
       index = Math.max(...gt.map((t) => t.index)) + 1;
     }
   }
+  if (how === 'alt') await windowAsGroup(src, winId);
   showResult(winId);
   await forgetWindowRec(wuid);
-  note(`Moved ${src.tabCount} tabs into ${windowName(dst)}.`);
+  note(txp('panel_moved_tabs_into', src.tabCount, windowName(dst)));
 }
 
 async function reopenClosedTab(rec) {
@@ -273,40 +308,40 @@ async function reopenClosedTab(rec) {
 }
 
 async function clearClosedTabs() {
-  if (!data.closedTabs.length) { note('No closed tabs in the list.'); return; }
-  if (!(await ask(`Remove all ${data.closedTabs.length} closed tabs from the list?`, { ok: 'Remove', danger: true }))) return;
+  if (!data.closedTabs.length) { note(tx('panel_no_closed_tabs_in_the_list')); return; }
+  if (!(await ask(txp('panel_remove_all_closed_tabs_from_the', data.closedTabs.length), { ok: tx('panel_remove'), danger: true }))) return;
   await send({ type: 'deleteClosedTabs', all: true });
 }
 
 async function clearClosedWindows() {
-  if (!data.closedWindows.length) { note('No closed windows in the list.'); return; }
-  if (!(await ask(`Remove all ${data.closedWindows.length} closed windows from the list?`, { ok: 'Remove', danger: true }))) return;
+  if (!data.closedWindows.length) { note(tx('panel_no_closed_windows_in_the_list')); return; }
+  if (!(await ask(txp('panel_remove_all_closed_windows_from_the', data.closedWindows.length), { ok: tx('panel_remove'), danger: true }))) return;
   await send({ type: 'deleteWindowRec', all: true });
 }
 
 function windowMenu(w) {
   return [
-    ['Focus this window', () => chrome.windows.update(w.id, { focused: true })],
-    ['New tab here', () => chrome.tabs.create({ windowId: w.id })],
-    ['Sleep this window', () => sleepWindow(w)],
-    ['Duplicate window', async () => {
-      if (!(await ask(`Open a copy of this window with ${w.tabCount} tabs?`, { ok: 'Duplicate' }))) return;
+    [tx('panel_focus_this_window'), () => chrome.windows.update(w.id, { focused: true })],
+    [tx('panel_new_tab_here'), () => chrome.tabs.create({ windowId: w.id })],
+    [tx('panel_sleep_this_window'), () => sleepWindow(w)],
+    [tx('panel_duplicate_window'), async () => {
+      if (!(await ask(txp('panel_open_a_copy_of_this_window', w.tabCount), { ok: tx('panel_duplicate') }))) return;
       await duplicateWindow(w);
     }],
     null,
-    ['Rename window', async () => {
-      const name = await askText('Window name\n\nShown in this panel only; it resets when Chrome restarts.', windowName(w), { ok: 'Rename' });
+    [tx('panel_rename_window'), async () => {
+      const name = await askText(tx('panel_window_name_shown_in_this_panel'), windowName(w), { ok: tx('panel_rename') });
       if (name === null) return;
       await setWindowName(w.id, name.trim());
     }],
-    ['Save every group here to bookmarks', async () => {
+    [tx('panel_save_every_group_here_to_bookmarks'), async () => {
       const uids = w.seq.filter((e) => e.type === 'group' && !nestedUnder(e.uid, w.id)).map((e) => e.uid);
-      if (!uids.length) { note('No groups in this window.'); return; }
+      if (!uids.length) { note(tx('panel_no_groups_in_this_window')); return; }
       await saveToBookmarks(uids);
     }],
-    ['Export window to file', () => exportWindow(w)],
+    [tx('panel_export_window_to_file'), () => exportWindow(w)],
     null,
-    ['Close window', () => closeWindow(w), null, 'close']
+    [tx('panel_close_window'), () => closeWindow(w), null, 'close']
   ];
 }
 
@@ -320,15 +355,16 @@ function groupMenu(it) {
   const g = it.live;
   const items = [];
   if (g) {
-    items.push(['Go to group', () => focusGroup(it)]);
-    items.push(['New tab in this group', () => newTabInGroup(it)]);
-    items.push(['Sleep this group', () => sleepTabs(it.tabs.map((x) => x.id))]);
+    items.push([tx('panel_go_to_group'), () => focusGroup(it)]);
+    items.push([tx('panel_new_tab_in_this_group'), () => newTabInGroup(it)]);
+    items.push([tx('panel_sleep_this_group'), () => sleepTabs(it.tabs.map((x) => x.id))]);
     const others = data.windows.filter((w) => w.id !== g.windowId);
     if (others.length) {
-      items.push(['Move to', null, others.map((w) => [windowName(w), () => sendGroupToWindow(it.uid, w.id)])]);
+      items.push([tx('panel_move_to'), null, others.map((w) => [windowName(w), () => sendGroupToWindow(it.uid, w.id)])]);
     }
   } else {
-    items.push(['How do I open this group?', async () => note(CHROME_HINT)]);
+    items.push([tx('panel_open_a_copy_here'), () => send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId }), null, 'restore']);
+    items.push([tx('panel_open_a_copy_in_a_new_window'), () => send({ type: 'restore', uid: it.uid, newWindow: true })]);
   }
   items.push(null);
   if (g) {
@@ -337,44 +373,48 @@ function groupMenu(it) {
       .filter((e) => e.type === 'group' && e.uid !== it.uid && !isDescendant(e.uid, it.uid) && !isTmp(e.uid))
       .map((e) => data.items[e.uid]);
     if (mates.length) {
-      items.push(['Nest into', null, mates.map((m) =>
-        [m.title || '(no name)', () => dropGroup(it.uid, m, 'into')])]);
+      items.push([tx('panel_nest_into'), null, mates.map((m) =>
+        [m.title || tx('panel_no_name_paren'), () => dropGroup(it.uid, m, 'into')])]);
     }
   }
   if (data.parents[it.uid]) {
-    items.push(['Move out of parent group', async () => {
+    items.push([tx('panel_move_out_of_parent_group'), async () => {
       delete data.parents[it.uid];
       await saveParents();
     }]);
   }
-  items.push(['Save to bookmarks', () => saveToBookmarks([it.uid])]);
-  items.push(['Export group to file', () => exportGroup(it)]);
+  items.push([tx('panel_save_to_bookmarks'), () => saveToBookmarks([it.uid])]);
+  items.push([tx('panel_export_group_to_file'), () => exportGroup(it)]);
   items.push(null);
   if (g) {
-    items.push(['Ungroup', async () => {
+    items.push([tx('panel_ungroup'), async () => {
       unlinkGroup(it.uid);
       await saveParents();
       // the group is gone on purpose, so it should not land in the closed list
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id, keepTabs: true });
     }]);
-    items.push(['Close group', async () => {
-      if (!(await ask(`Close "${it.title || 'no name'}" (${it.tabs.length} tabs)?`, { ok: 'Close group', danger: true }))) return;
+    items.push([tx('panel_close_group'), async () => {
+      if (!(await ask(txp('panel_close_group_ask', it.tabs.length, gname(it)), { ok: tx('panel_close_group'), danger: true }))) return;
       await chrome.tabs.remove(it.tabs.map((t) => t.id));
     }]);
-    items.push(['Delete group', async () => {
-      if (!(await ask(`Close "${it.title || 'no name'}" and drop it from this panel?\n\nIf Chrome has the group saved, delete it there too — the panel cannot do that.`, { ok: 'Delete group', danger: true }))) return;
+    items.push([tx('panel_delete_group'), async () => {
+      if (!(await ask(tx('panel_delete_group_ask', gname(it)), { ok: tx('panel_delete_group'), danger: true }))) return;
       unlinkGroup(it.uid);
       await saveParents();
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id });
     }, null, 'trash']);
   } else {
-    items.push(['Remove from this list', () => forgetClosedGroup(it), null, 'trash']);
-    items.push(['Open a copy in this window', async () => {
-      if (!(await ask('Open a copy of this group?\n\nIf Chrome still has this group saved, a second copy will appear there. Only do this if the group is gone from Chrome.', { ok: 'Open a copy' }))) return;
-      await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
-    }]);
+    items.push([tx('panel_remove_from_this_list'), () => forgetClosedGroup(it), null, 'trash']);
   }
   return items;
+}
+
+// a closed group: Chrome keeps the group itself (the bookmarks bar, the tab groups menu) and gives
+// an extension no way to open that one, so ↺ opens a copy, here or in a new window, and says so
+async function askOpenGroupCopy(it) {
+  const how = await ask(tx('panel_open_a_copy_of_this_group_ask', gname(it)), { ok: tx('panel_open_a_copy_here'), alt: tx('panel_open_a_copy_in_a_new_window') });
+  if (how === true) await send({ type: 'restore', uid: it.uid, windowId: data.currentWindowId });
+  else if (how === 'alt') await send({ type: 'restore', uid: it.uid, newWindow: true });
 }
 
 
@@ -392,7 +432,7 @@ async function bookmarksRoot() {
 
 async function writeFolder(parentId, uid) {
   const it = data.items[uid];
-  const folder = await chrome.bookmarks.create({ parentId, title: it.title || '(no name)' });
+  const folder = await chrome.bookmarks.create({ parentId, title: it.title || tx('panel_no_name_paren') });
   const kids = it.live ? childGroupsOf(uid, it.live.windowId) : closedChildren(uid);
   for (const c of kids) await writeFolder(folder.id, c);
   for (const t of it.tabs) {
@@ -405,11 +445,11 @@ async function writeFolder(parentId, uid) {
 async function saveToBookmarks(uids) {
   const root = await bookmarksRoot();
   for (const u of uids) await writeFolder(root.id, u);
-  note(`Saved to Other bookmarks > ${BM_ROOT}.`);
+  note(tx('panel_saved_to_other_bookmarks', BM_ROOT));
 }
 
 async function saveAllToBookmarks() {
-  if (!(await ask(`Save everything to bookmarks?\n\nThe folder "${BM_ROOT}" in Other bookmarks will be replaced.`, { ok: 'Save' }))) return;
+  if (!(await ask(tx('panel_save_everything_to_bookmarks_the_folder', BM_ROOT), { ok: tx('panel_save') }))) return;
   const root = await bookmarksRoot();
   for (const k of await chrome.bookmarks.getChildren(root.id)) {
     if (k.url) await chrome.bookmarks.remove(k.id); else await chrome.bookmarks.removeTree(k.id);
@@ -423,20 +463,20 @@ async function saveAllToBookmarks() {
     }
   }
   for (const u of closedTop()) if (!done.has(u)) await writeFolder(root.id, u);
-  note(`Everything saved to Other bookmarks > ${BM_ROOT}.`);
+  note(tx('panel_everything_saved_to_other_bookmarks', BM_ROOT));
 }
 
 async function purgeClosed(olderThanDays) {
   const stale = data.closed.filter((it) => !olderThanDays || Date.now() - it.lastSeen > olderThanDays * DAY);
-  if (!stale.length) { note('No matching closed groups.'); return; }
+  if (!stale.length) { note(tx('panel_no_matching_closed_groups')); return; }
   const what = olderThanDays
-    ? `Remove ${stale.length} closed groups not seen for over ${olderThanDays} days?`
-    : `Remove all ${stale.length} closed groups from the list?`;
-  if (!(await ask(what + '\n\nNothing is deleted in Chrome.', { ok: 'Remove', danger: true }))) return;
+    ? txp('panel_remove_closed_groups_not_seen_for', stale.length, olderThanDays)
+    : txp('panel_remove_all_closed_groups_from_the', stale.length);
+  if (!(await ask(what + '\n\n' + tx('panel_nothing_deleted_in_chrome'), { ok: tx('panel_remove'), danger: true }))) return;
   for (const it of stale) unlinkGroup(it.uid);
   await saveParents();
   await send({ type: 'deleteGroups', uids: stale.map((it) => it.uid) });
-  note('Removed from the list: ' + stale.length);
+  note(tx('panel_removed_from_list_count', stale.length));
 }
 
 // ---- export and import ----
@@ -510,29 +550,29 @@ async function exportAll() {
     sessions: st.sessions || []
   });
   note(`Session exported: ${data.windows.length} open windows, ${Object.keys(st.groups || {}).length} groups, ` +
-    `and Recently closed: ${data.closedWindows.length} windows, ${(st.closedTabs || []).length} tabs, ${(st.sessions || []).length} sessions.`);
+    txp('panel_and_recently_closed_windows_tabs_session', data.closedWindows.length, (st.closedTabs || []).length, (st.sessions || []).length));
 }
 
 async function exportWindow(w) {
   const st = await freshStore();
   const win = data.windows.find((x) => x.id === w.id);
-  if (!win) throw new Error('That window is gone.');
+  if (!win) throw new Error(tx('panel_that_window_is_gone'));
   const uids = win.seq.filter((e) => e.type === 'group').map((e) => e.uid);
   download('window-' + fileSafe(windowName(win)) + '-' + today() + '.json', {
     kind: 'window', windows: [windowRecord(win, st.idToWuid[win.id])], ...groupsSubset(st.groups || {}, st.parents, uids, st.nestAt)
   });
-  note(`Exported ${windowName(win)}: ${win.tabCount} tabs, ${uids.length} groups.`);
+  note(txp('panel_exported_tabs_groups', win.tabCount, windowName(win), uids.length));
 }
 
 async function exportGroup(it) {
   const st = await freshStore();
   const found = (it.live && Object.values(data.items).find((x) => x.live && x.live.id === it.live.id)) || data.items[it.uid];
-  if (!found || isTmp(found.uid)) throw new Error('That group is brand new, try again in a second.');
+  if (!found || isTmp(found.uid)) throw new Error(tx('panel_that_group_is_brand_new_try'));
   const uids = [found.uid, ...Object.keys(data.items).filter((u) => isDescendant(u, found.uid))];
   const subset = groupsSubset(st.groups || {}, st.parents, uids, st.nestAt);
   download('group-' + fileSafe(found.title) + '-' + today() + '.json', { kind: 'group', ...subset });
   const inside = Object.keys(subset.groups).length - 1;
-  note(`Exported ${gname(found)}` + (inside ? ` with ${inside} nested group${inside > 1 ? 's' : ''}.` : '.'));
+  note(inside ? txp('panel_exported_group_nested', inside, gname(found)) : tx('panel_exported_group', gname(found)));
 }
 
 $('importFile').onchange = (e) => {
@@ -541,8 +581,8 @@ $('importFile').onchange = (e) => {
   if (!file) return;
   run(async () => {
     let d;
-    try { d = JSON.parse(await file.text()); } catch (err) { throw new Error('That file is not an export from this extension.'); }
-    if (!d || d.app !== 'tab-groups-panel') throw new Error('That file is not an export from this extension.');
+    try { d = JSON.parse(await file.text()); } catch (err) { throw new Error(tx('panel_that_file_is_not_an_export')); }
+    if (!d || d.app !== 'tab-groups-panel') throw new Error(tx('panel_that_file_is_not_an_export'));
     const wins = Array.isArray(d.windows) ? d.windows.filter((r) => r && Array.isArray(r.tabs) && r.tabs.length) : [];
     const openWins = d.kind === 'window' ? wins : wins.filter((r) => r.open !== false);
     if (d.kind === 'group') { await importOpen(d, 'group'); return; }
@@ -554,8 +594,8 @@ $('importFile').onchange = (e) => {
 // a file with several windows: how to bring them in
 function askImport(d, n) {
   const form = el('div', 'formbox importask');
-  form.append(el('div', 'formhead', 'Import ' + n + ' windows'),
-    el('div', 'formsub', 'From ' + (d.kind === 'everything' ? 'a saved session' : 'a file') + '. What was closed goes to Recently closed.'));
+  form.append(el('div', 'formhead', txp('panel_import_windows', n)),
+    el('div', 'formsub', d.kind === 'everything' ? tx('panel_import_from_session') : tx('panel_import_from_file')));
   const btn = (text, title, mode) => {
     const b = el('button', 'importbtn', text);
     b.type = 'button';
@@ -564,9 +604,9 @@ function askImport(d, n) {
     return b;
   };
   form.append(
-    btn('Open them as they were', 'Every window opens as a window, with its groups', 'asIs'),
-    btn('Open in one window', 'One new window: each window becomes a group, its groups nested in it', 'oneWindow'),
-    btn('Only add to Recently closed', 'Nothing opens; the windows wait under Recently closed', 'closed'));
+    btn(tx('panel_open_them_as_they_were'), tx('panel_every_window_opens_as_a_window'), 'asIs'),
+    btn(tx('panel_open_in_one_window'), tx('panel_one_new_window_each_window_becomes'), 'oneWindow'),
+    btn(tx('panel_only_add_to_recently_closed'), tx('panel_nothing_opens_the_windows_wait_under'), 'closed'));
   openForm(form);
 }
 
@@ -617,7 +657,7 @@ async function importOpen(d, mode) {
     // each window becomes a group named after it; its own groups are nested in that group
     const list = [];
     openWins.forEach((r, i) => {
-      const name = r.name || 'Window ' + (i + 1);
+      const name = r.name || tx('panel_window_n', i + 1);
       const color = IMPORT_COLORS[i % IMPORT_COLORS.length];
       const loose = r.tabs.filter((t) => !t.group);
       let holder = null;
@@ -662,11 +702,11 @@ async function importOpen(d, mode) {
   const tabs = Array.isArray(d.closedTabs) ? await send({ type: 'importClosedTabs', tabs: d.closedTabs }) : 0;
   const sessions = Array.isArray(d.sessions) ? await send({ type: 'importSessions', sessions: d.sessions }) : 0;
   const parts = [];
-  if (opened) parts.push(mode === 'oneWindow' ? `${openWins.length} windows opened as groups in one window` : `${opened} window${opened > 1 ? 's' : ''} opened`);
-  if (closed) parts.push(`${closed} windows to Recently closed`);
-  if (mode !== 'oneWindow' && !opened && groups) parts.push(`${groups} groups`);
-  if (tabs) parts.push(`${tabs} closed tabs`);
-  if (sessions) parts.push(`${sessions} sessions`);
-  note(parts.length ? 'Imported: ' + parts.join(', ') + '.' : 'Nothing new in that file: everything in it is already here.');
+  if (opened) parts.push(mode === 'oneWindow' ? txp('panel_windows_opened_as_groups_in_one', openWins.length) : txp('panel_windows_opened', opened));
+  if (closed) parts.push(txp('panel_windows_to_recently_closed', closed));
+  if (mode !== 'oneWindow' && !opened && groups) parts.push(txp('panel_groups_3', groups));
+  if (tabs) parts.push(txp('panel_closed_tabs', tabs));
+  if (sessions) parts.push(txp('panel_sessions', sessions));
+  note(parts.length ? tx('panel_imported_list', parts.join(', ')) : tx('panel_nothing_new_in_that_file_everything'));
 }
 

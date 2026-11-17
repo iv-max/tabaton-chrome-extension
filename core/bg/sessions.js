@@ -66,7 +66,7 @@ async function endSession(lastOpen, store, taken) {
 async function restoreSession({ sid, wuid }) {
   const { sessions = [], windows = {} } = await chrome.storage.local.get(['sessions', 'windows']);
   const s = sessions.find((x) => x.sid === sid);
-  if (!s) throw new Error('That session is no longer in the list.');
+  if (!s) throw new Error(tx('panel_that_session_is_no_longer_in'));
   const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
   const open = new Set(Object.values(idToWuid));
   const todo = s.windows.filter((w) => (wuid ? w.wuid === wuid : !open.has(w.wuid)));
@@ -107,4 +107,73 @@ async function importSessions({ sessions: incoming }) {
   sessions.sort((a, b) => b.endedAt - a.endedAt);
   await chrome.storage.local.set({ sessions: sessions.slice(0, MAX_SESSIONS) });
   return added;
+}
+
+// one window taken out of a session (the rest of the session stays)
+async function deleteSessionWindow({ sid, index }) {
+  const { sessions = [] } = await chrome.storage.local.get('sessions');
+  const s = sessions.find((x) => x.sid === sid);
+  if (!s || !s.windows[index]) return;
+  s.windows.splice(index, 1);
+  await chrome.storage.local.set({ sessions: sessions.filter((x) => x.windows.length) });
+}
+
+// Windows of a record (a session, a closed window) opened as groups: each window's loose tabs
+// become one group named after the window, and the window's own groups are nested inside it
+// (Chrome cannot nest groups, the panel draws them so). In the given window, or in a new one.
+// parts: [{ title, tabs: [{ url, pinned, group: { title, color } | null }] }]
+const PART_COLORS = ['blue', 'green', 'purple', 'cyan', 'orange', 'pink', 'yellow', 'red', 'grey'];
+async function openAsGroups({ windowId, parts }) {
+  const made = [];
+  let winId = windowId || null;
+  for (const [pi, part] of (parts || []).entries()) {
+    for (const t of (part.tabs || []).filter((x) => x && x.url)) {
+      try {
+        let id;
+        if (!winId) {
+          const win = await chrome.windows.create({ url: String(t.url) });
+          winId = win.id;
+          id = win.tabs[0].id;
+        } else {
+          id = (await chrome.tabs.create({ windowId: winId, url: String(t.url), active: false })).id;
+        }
+        made.push({ pi, id, group: t.group && t.group.color ? t.group : null });
+      } catch (e) { /* some addresses cannot be opened */ }
+    }
+  }
+  const nest = [];
+  for (const [pi, part] of (parts || []).entries()) {
+    const own = made.filter((m) => m.pi === pi);
+    const loose = own.filter((m) => !m.group).map((m) => m.id);
+    let outer = null;
+    if (loose.length) {
+      outer = await chrome.tabs.group({ tabIds: loose, createProperties: { windowId: winId } });
+      await chrome.tabGroups.update(outer, { title: String(part.title || ''), color: PART_COLORS[pi % PART_COLORS.length] });
+    }
+    // the window's own groups, from neighbouring tabs that shared one, right after it
+    const runs = [];
+    let run = null;
+    for (const m of own) {
+      const key = m.group ? m.group.title + '|' + m.group.color : null;
+      if (key && run && run.key === key) run.ids.push(m.id);
+      else if (key) { run = { key, title: m.group.title, color: m.group.color, ids: [m.id] }; runs.push(run); }
+      else run = null;
+    }
+    for (const r of runs) {
+      const gid = await chrome.tabs.group({ tabIds: r.ids, createProperties: { windowId: winId } });
+      await chrome.tabGroups.update(gid, { title: String(r.title || ''), color: r.color });
+      if (outer != null) nest.push([gid, outer]);
+    }
+  }
+  // the nesting needs the groups' records: store them, then write who sits inside whom
+  if (nest.length) {
+    await snapshot();
+    const { idToUid = {} } = await chrome.storage.session.get('idToUid');
+    const { parents = {} } = await chrome.storage.local.get('parents');
+    for (const [child, parent] of nest) {
+      if (idToUid[child] && idToUid[parent]) parents[idToUid[child]] = idToUid[parent];
+    }
+    await chrome.storage.local.set({ parents });
+  }
+  return winId;
 }

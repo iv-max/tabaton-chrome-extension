@@ -1,6 +1,62 @@
 // toolbar, keyboard, keeping the list in sync with Chrome, start-up
 
-$('search').oninput = (e) => { ui.query = e.target.value.trim(); scheduleScan(); render(); keepSearchSoon(); };
+$('search').oninput = (e) => {
+  // one line of words: a pasted line break becomes a space (the field itself wraps long text)
+  if (/[\r\n]/.test(e.target.value)) e.target.value = e.target.value.replace(/[\r\n]+/g, ' ');
+  ui.query = e.target.value.trim(); scheduleScan(); render(); keepSearchSoon(); syncSearchRow();
+};
+// Enter has nothing to send: the list follows each letter already
+$('search').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+
+// Everywhere / This window / Closed only: a tag under Content, shown while searching or while it is
+// not Everywhere; a click opens its own short list (the browser's would look foreign)
+const SHOW_LABELS = { all: tx('panel_everywhere'), current: tx('panel_this_window'), closed: tx('panel_closed_only') };
+// a feature's view may have its own choice under the search (the bookmarks: what to look through):
+// scope() → { label, changed (not its first choice), items (menu items) } while it is open
+const ownScope = () => callHooks('scope').find(Boolean) || null;
+function syncSearchRow() {
+  const row = $('searchRow');
+  const own = ownScope();
+  row.classList.toggle('open', !!$('search').value || (own ? own.changed : ui.show !== 'all') || row.classList.contains('hold'));
+  $('scopeBtn').textContent = own ? own.label : SHOW_LABELS[ui.show] || SHOW_LABELS.all;
+  $('scopeBtn').classList.toggle('own', !!own);
+  // closed tabs keep no page text: Content searches open pages only
+  const closedOnly = ui.show === 'closed';
+  $('contentBtn').disabled = closedOnly;
+  $('contentBtn').title = closedOnly ? tx('panel_closed_tabs_keep_no_page_text')
+    : tx('panel_also_search_the_text_inside_open');
+}
+function setShow(v) {
+  ui.show = v;
+  $('show').value = v;
+  if (v === 'closed' && ui.deep) { ui.deep = false; deep.query = ''; deep.ids = new Set(); scheduleScan(); }
+  syncSearchRow();
+  render();
+}
+// in the search: one line taller, with the Everywhere tag. Leaving it, the row waits a moment
+// before it shrinks back, so the click that left it lands where it was aimed (not on what slid up)
+let searchLeave = 0;
+$('searchRow').addEventListener('focusin', () => { clearTimeout(searchLeave); $('searchRow').classList.add('focused'); });
+$('searchRow').addEventListener('focusout', () => {
+  clearTimeout(searchLeave);
+  searchLeave = setTimeout(() => { if (!$('searchRow').contains(document.activeElement)) $('searchRow').classList.remove('focused'); }, 400);
+});
+$('scopeBtn').onclick = (e) => {
+  const row = $('searchRow');
+  const r = $('scopeBtn').getBoundingClientRect();
+  // the tag stays while its list is up (the list takes the focus away from the search row)
+  row.classList.add('hold');
+  syncSearchRow();
+  const own = ownScope();
+  const items = own ? own.items : Object.entries(SHOW_LABELS).map(([v, label]) => [label, () => setShow(v), null, v === ui.show ? 'check' : 'none']);
+  openMenu({ clientX: r.left, clientY: r.bottom + 2, preventDefault() {}, stopPropagation() { e.stopPropagation(); } }, items);
+  const wait = setInterval(() => {
+    if (!menuEl(0).hidden) return;
+    clearInterval(wait);
+    row.classList.remove('hold');
+    syncSearchRow();
+  }, 150);
+};
 
 // ---- recent searches: the panel's own list instead of the browser's, so a click beside it
 // only closes it (like every other menu here) and never acts on the list underneath ----
@@ -27,9 +83,9 @@ async function showRecentSearches(e) {
     scheduleScan();
     render();
   }]);
-  items.push(null, ['Clear search history', () => chrome.storage.local.set({ searches: [] }), null, 'trash']);
+  items.push(null, [tx('panel_clear_search_history'), () => chrome.storage.local.set({ searches: [] }), null, 'trash']);
   openMenu({ clientX: r.left, clientY: r.bottom + 2, preventDefault() {}, stopPropagation() { e.stopPropagation(); } },
-    items, el('div', 'mhead', 'Recent searches'));
+    items, el('div', 'mhead', tx('panel_recent_searches')));
 }
 $('search').addEventListener('click', showRecentSearches);
 $('search').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && !$('search').value) showRecentSearches(e); });
@@ -39,7 +95,7 @@ $('contentBtn').onclick = () => {
   scheduleScan();
   render();
 };
-$('show').onchange = (e) => { ui.show = e.target.value; render(); };
+$('show').onchange = (e) => setShow(e.target.value);
 $('expandBtn').onclick = () => run(async () => {
   if (callHooks('expandAll').some(Boolean)) return;
   Object.keys(data.items).forEach((u) => ui.expanded.add(u));
@@ -58,21 +114,21 @@ $('collapseBtn').onclick = () => run(async () => {
 });
 $('zoomIn').onclick = () => setZoom(ui.zoom + 1);
 $('zoomOut').onclick = () => setZoom(ui.zoom - 1);
-$('barGroup').onclick = () => run(async () => {
+$('barGroup').onclick = () => run(() => undoable(async () => {
   const own = callHooks('selection').find(Boolean);
   if (own) { await own.open(); return; }
-  if (!sel.size) { note('No tabs selected.'); return; }
+  if (!sel.size) { note(tx('panel_no_tabs_selected')); return; }
   await groupTabs([...sel]);
-});
-$('barClose').onclick = () => run(async () => {
+}));
+$('barClose').onclick = () => run(() => undoable(async () => {
   const own = callHooks('selection').find(Boolean);
   if (own) { await own.del(); return; }
   const ids = [...sel];
-  if (!ids.length) { note('No tabs selected.'); return; }
-  if (!(await ask('Close ' + ids.length + ' selected tabs?', { ok: 'Close tabs', danger: true }))) return;
+  if (!ids.length) { note(tx('panel_no_tabs_selected')); return; }
+  if (!(await ask(txp('panel_close_selected_tabs', ids.length), { ok: tx('panel_close_tabs'), danger: true }))) return;
   sel.clear();
   await chrome.tabs.remove(ids);
-});
+}));
 $('barClear').onclick = () => {
   const own = callHooks('selection').find(Boolean);
   (own ? own : { clear: () => sel.clear() }).clear();
@@ -141,6 +197,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (changes.settings && area === 'local') {
     const old = settings;
     settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+    if (syncLanguage()) return;
     applyWindowStyle();
     callHooks('settingsChanged', old);
     redrawSoon();
@@ -153,10 +210,21 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { ap
 chrome.windows.onFocusChanged.addListener(() => refresh(false));
 applyZoom();
 refresh(true);
+// the language picked in Settings (empty: Chrome's own). Its words are read once, as the page
+// starts (core/i18n.js, from localStorage), so another language means starting the panel again
+function syncLanguage() {
+  const want = TABATON_LANGS[settings.lang] ? settings.lang : '';
+  if (want === i18n.asked) return false;
+  try { want ? localStorage.setItem('tabatonLang', want) : localStorage.removeItem('tabatonLang'); } catch (e) { return false; }
+  location.reload();
+  return true;
+}
 chrome.storage.local.get('settings').then(({ settings: saved }) => {
   settings = { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  if (syncLanguage()) return;
   applyWindowStyle();
   callHooks('start');
+  syncSearchRow();
   openHomeView();
 });
 

@@ -8,7 +8,7 @@ function serial(fn) {
 }
 
 // previous sessions and recognising windows Chrome reopens; the features load at the very end
-importScripts('core/bg/sessions.js');
+importScripts('core/i18n.js', 'core/bg/sessions.js');
 
 // what the features add: message handlers (HANDLERS, below) and these hooks
 const BG = { wake: [], tabRemoved: [] };
@@ -132,7 +132,7 @@ async function windowClosed(winId) {
 async function restoreClosedTab({ cid, windowId }) {
   const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   const rec = closedTabs.find((r) => r.cid === cid);
-  if (!rec) throw new Error('That tab is no longer in the list.');
+  if (!rec) throw new Error(tx('panel_that_tab_is_no_longer_in'));
   const props = { url: rec.url, active: true };
   if (windowId) props.windowId = windowId;
   await chrome.tabs.create(props);
@@ -210,7 +210,7 @@ async function snapshotWindows(tabs, liveGroups) {
 async function restoreWindow({ wuid }) {
   const { windows = {} } = await chrome.storage.local.get('windows');
   const rec = windows[wuid];
-  if (!rec || !rec.tabs.length) throw new Error('That window is no longer in the list.');
+  if (!rec || !rec.tabs.length) throw new Error(tx('panel_that_window_is_no_longer_in'));
   const id = await openWindowFromTabs(rec.tabs);
   delete windows[wuid];
   await chrome.storage.local.set({ windows });
@@ -287,16 +287,25 @@ async function deleteGroups({ uids }) {
   await chrome.storage.local.set({ groups });
 }
 
-async function restore({ uid, windowId }) {
+// a closed group opened again (a copy, where Chrome still keeps the group itself): in a window, or
+// in a new window of its own
+async function restore({ uid, windowId, newWindow }) {
   const { groups = {} } = await chrome.storage.local.get('groups');
   const s = groups[uid];
-  if (!s) throw new Error('Group not found.');
+  if (!s) throw new Error(tx('panel_group_not_found'));
   const ids = [];
-  for (const t of s.tabs) {
+  let first = 0;
+  if (newWindow && s.tabs.length) {
+    const win = await chrome.windows.create({ url: s.tabs[0].url });
+    windowId = win.id;
+    ids.push(win.tabs[0].id);
+    first = 1;
+  }
+  for (const t of s.tabs.slice(first)) {
     try { ids.push((await chrome.tabs.create({ url: t.url, active: false, windowId })).id); }
     catch (e) { /* some internal URLs cannot be opened */ }
   }
-  if (!ids.length) throw new Error('None of the tabs in this group could be opened.');
+  if (!ids.length) throw new Error(tx('panel_none_of_the_tabs_in_this'));
   const gid = await chrome.tabs.group({ tabIds: ids, createProperties: { windowId } });
   const { idToUid = {} } = await chrome.storage.session.get('idToUid');
   idToUid[gid] = uid;
@@ -407,7 +416,7 @@ async function applyRename(tabId, title) {
   let timer;
   await Promise.race([
     chrome.scripting.executeScript({ target: { tabId }, func: applyTitleInPage, args: [title], injectImmediately: true }),
-    new Promise((_, fail) => { timer = setTimeout(() => fail(new Error('The page did not answer')), 2500); })
+    new Promise((_, fail) => { timer = setTimeout(() => fail(new Error(tx('panel_the_page_did_not_answer'))), 2500); })
   ]).finally(() => clearTimeout(timer));
 }
 
@@ -417,7 +426,7 @@ async function renameTab({ tabId, title }) {
   await chrome.storage.session.set({ renames });
   if (title) {
     try { await applyRename(tabId, title); }
-    catch (e) { throw new Error('Saved in the panel, but Chrome does not allow changing the title on that page.'); }
+    catch (e) { throw new Error(tx('panel_saved_in_the_panel_but_chrome')); }
   } else {
     try { await chrome.tabs.reload(tabId); } catch (e) { /* not critical */ }
   }
@@ -445,7 +454,7 @@ chrome.tabs.onRemoved.addListener(async (tabId, info) => {
 
 const HANDLERS = { snapshot, restore, deleteGroups, deleteLiveGroup, forgetGroupRecord, importGroups, importWindows,
   importClosedTabs, renameTab, restoreWindow, deleteWindowRec, restoreClosedTab, deleteClosedTabs,
-  restoreSession, deleteSessions, importSessions, openTabLists };
+  restoreSession, deleteSessions, importSessions, openTabLists, deleteSessionWindow, openAsGroups };
 chrome.runtime.onMessage.addListener((msg, sender, send) => {
   const fn = HANDLERS[msg && msg.type];
   if (!fn) return false;

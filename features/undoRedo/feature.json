@@ -1,0 +1,9 @@
+{
+  "id": "undoRedo",
+  "name": "Undo / Redo of what was done to tabs, groups and windows, in the sound view and in the bookmarks",
+  "store": "1.2.2",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["undoStacks", "undoView", "undoKeep", "undoLook", "undoStepOf", "undoGo", "undoShow", "undoFlash", "placeTabs", "closeAgain", "UNDO_ICONS"]
+}

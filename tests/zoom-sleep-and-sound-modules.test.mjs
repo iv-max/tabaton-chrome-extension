@@ -101,7 +101,7 @@ const parts = await panel.evaluate(() => {
 });
 ok('the open tab: player and Volume (Playing Tabs), Ducker (Plus), then Bypass, Balance and Device (audio routing)',
   parts.solo && parts.ducker && parts.bypass && parts.route && JSON.stringify(parts.order) === '["sndbtns","sndopt","sndducker","sndbypass","sndroute"]', JSON.stringify(parts));
-ok('  ...the second row keeps its order across the three modules', JSON.stringify(parts.top) === '["sndDefault","sndBypass","sndPlayAll","sndDuckOff","sndSoloOff"]', JSON.stringify(parts.top));
+ok('  ...the second row keeps its order across the three modules', JSON.stringify(parts.top) === '["sndDefault","sndBypass","sndAutoAll","sndPlayAll","sndDuckOff","sndSoloOff"]', JSON.stringify(parts.top));
 const foot = await panel.evaluate(() => document.getElementById('stats').textContent);
 ok('  ...the bottom line counts the tabs with sound and those through the panel', /^Tabs with sound \d+ · through the panel \d+$/.test(foot), foot);
 
@@ -131,7 +131,7 @@ for (const v of ['1.6.0', '1.6.1']) {
       top: [...document.querySelector('.sndtools').children].map((b) => b.id), hint: document.getElementById('soundHint').textContent,
       foot: document.getElementById('stats').textContent };
   });
-  const want = v === '1.6.0' ? { solo: false, ducker: false, top: '["sndPlayAll"]' } : { solo: true, ducker: true, top: '["sndPlayAll","sndDuckOff","sndSoloOff"]' };
+  const want = v === '1.6.0' ? { solo: false, ducker: false, top: '["sndPlayAll"]' } : { solo: true, ducker: true, top: '["sndAutoAll","sndPlayAll","sndDuckOff","sndSoloOff"]' };
   ok(`store ${v}: the sound view lists the tab with its player and Volume` + (v === '1.6.0' ? ', no solo, ducker or Bypass' : ', solo and Ducker, no Bypass'),
     look.tabs === 1 && look.player && look.volume && look.solo === want.solo && look.ducker === want.ducker && !look.bypass && JSON.stringify(look.top) === want.top, JSON.stringify(look));
   ok(`  ...its hints and bottom line speak of nothing it does not have`, /the player's own/.test(look.hint) && !/Bypass|panel/.test(look.hint) && /^Tabs with sound 1$/.test(look.foot), JSON.stringify(look));

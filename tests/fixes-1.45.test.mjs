@@ -90,33 +90,20 @@ const kept = await panel.evaluate(async ([w]) => Object.values((await chrome.sto
 ok('  ...all three stay nested in Work', kept === 3, String(kept));
 await shot(panel, 'nested-groups');
 
-// ---- let go where nothing changes: the card goes back to its row ----
-async function dropOnSelf(loc) {
+// ---- let go where nothing changes: no card flies back, the row stands as it stood (1.5.2) ----
+{
+  const loc = tabRow('Page alpha');
   const a = await loc.boundingBox();
   await panel.mouse.move(a.x + 40, a.y + a.height / 2);
   await panel.mouse.down();
   await panel.mouse.move(a.x + 60, a.y + a.height / 2 + 30, { steps: 6 });
   await panel.mouse.move(a.x + 120, a.y + a.height / 2 + 4, { steps: 6 });
   await panel.mouse.up();
-  await wait(40);
-  const g = await panel.evaluate((tid) => {
-    const ghost = document.querySelector('.cardback');
-    if (!ghost) return null;
-    const row = document.querySelector('.tab[data-tid="' + tid + '"]');
-    const kf = ghost.getAnimations()[0].effect.getKeyframes();
-    const m = /translate\((-?[\d.]+)px, (-?[\d.]+)px\)/.exec(kf[kf.length - 1].transform);
-    const r = row.getBoundingClientRect();
-    return { endX: parseFloat(ghost.style.left) + Number(m[1]), endY: parseFloat(ghost.style.top) + Number(m[2]), rowTop: r.top,
-      rowMid: r.left + r.width / 2, w: ghost.getBoundingClientRect().width, opacity: kf[kf.length - 1].opacity, dur: ghost.getAnimations()[0].effect.getTiming().duration };
-  }, await loc.getAttribute('data-tid'));
-  await wait(700);
-  const gone = await panel.evaluate(() => !document.querySelector('.cardback'));
-  return { g, gone };
+  await wait(60);
+  const after = await panel.evaluate(() => ({ ghost: !!document.querySelector('.cardback'), carried: !!document.querySelector('.carried') }));
+  const b = await loc.boundingBox();
+  ok('a tab let go on itself: no card gliding back, the row is whole and where it was', !after.ghost && !after.carried && Math.abs(b.y - a.y) < 1, JSON.stringify(after));
 }
-const self = await dropOnSelf(tabRow('Page alpha'));
-ok('a tab let go on itself: the card glides back onto its own row and fades there, in about a quarter of a second',
-  self.g && Math.abs(self.g.endY - self.g.rowTop) < 2 && Math.abs(self.g.endX + self.g.w / 2 - self.g.rowMid) < 12 && Number(self.g.opacity) === 0 && self.g.dur <= 300 && self.gone,
-  JSON.stringify(self));
 await dragTo(tabRow('Page alpha'), tabRow('Page delta'), 0.8, { release: false });
 await panel.mouse.up();
 await wait(40);
@@ -262,7 +249,10 @@ const m120 = !err && JSON.parse(fs.readFileSync(path.join(tmp, 'b', 'manifest.js
 ok('  ...with the permissions of 1.0 and nothing more', m120 && JSON.stringify(m120.permissions) === JSON.stringify(['tabs', 'tabGroups', 'storage', 'sidePanel', 'favicon', 'bookmarks', 'scripting']) &&
   !m120.optional_permissions, JSON.stringify(m120 && m120.permissions));
 const news = !err && fs.readFileSync(path.join(tmp, 'b', 'panel.html'), 'utf8');
-const newsPart = news ? news.slice(news.indexOf('id="news"')) : '';
+// (1.5.0: the words come from _locales: put them back in place of their keys to read the page)
+const words = JSON.parse(fs.readFileSync(path.join(ROOT, '_locales/en/messages.json'), 'utf8'));
+const newsPart = news ? news.slice(news.indexOf('id="news"'))
+  .replace(/<(\w+)([^>]*?) data-i18n(?:-html)?="([^"]+)"([^>]*)><\/\1>/g, (m, tag, a, key, b) => `<${tag}${a}${b}>${(words[key] || {}).message || key}</${tag}>`) : '';
 ok('  ...What\'s new has the section "What\'s new in 1.2" with its lines; the 1.2.1 section is left out, and nothing of Full tab',
   news && /<h3>What's new in 1.2<\/h3>/.test(newsPart) && !/What's new in 1\.2\.1/.test(newsPart) && !/Full tab/.test(newsPart), '');
 

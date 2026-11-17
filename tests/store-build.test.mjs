@@ -66,7 +66,7 @@ const orphan = build('9.9.8', Object.keys(features).filter((id) => id !== 'playi
 ok('a feature without one it requires is refused (audio routing without Playing Tabs)', !!orphan.error && /requires|which it requires/.test(orphan.error), (orphan.error || '').split('\n')[0]);
 // a copy of the code where a feature asks for a permission the build has never seen
 const copy = path.join(tmp, 'code');
-for (const rel of ['tools', 'core', 'features', 'icons', 'store', 'background.js', 'panel.html', 'manifest.json']) fs.cpSync(path.join(ROOT, rel), path.join(copy, rel), { recursive: true });
+for (const rel of ['tools', 'core', 'features', 'icons', 'store', '_locales', 'background.js', 'panel.html', 'manifest.json']) fs.cpSync(path.join(ROOT, rel), path.join(copy, rel), { recursive: true });
 const zj = path.join(copy, 'features/zoom/feature.json');
 const zf = JSON.parse(fs.readFileSync(zj, 'utf8'));
 fs.writeFileSync(zj, JSON.stringify({ ...zf, permissions: ['pageCapture'], uses: { pageCapture: 'chrome.pageCapture' } }));
@@ -110,7 +110,7 @@ await wait(2000);
 const look = await panel.evaluate(() => ({
   windows: document.querySelectorAll('.winbox').length, group: !!document.querySelector('.ghead'),
   tabs: [...document.querySelectorAll('.tab .tname')].map((n) => n.textContent),
-  buttons: [...document.querySelectorAll('header .toolbar > button')].map((b) => b.id),
+  buttons: [...document.querySelectorAll('header .toolbar button')].map((b) => b.id),
   extra: ['bmBtn', 'soundBtn', 'perfBtn', 'soundBar'].filter((id) => document.getElementById(id)),
   foot: document.getElementById('stats').textContent,
 }));

@@ -18,7 +18,21 @@ function serve() {
   const server = http.createServer((req, res) => {
     const name = path.basename(decodeURIComponent(new URL(req.url, 'http://x').pathname));
     const file = path.join(root, name);
-    if (!name.endsWith('.html') || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    if (!/\.(html|webm)$/.test(name) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    if (name.endsWith('.webm')) {
+      // a small video file, with byte ranges, as a real server gives it (a player seeks with them)
+      const size = fs.statSync(file).size;
+      const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+      if (m) {
+        const start = m[1] ? Number(m[1]) : 0, end = m[2] ? Number(m[2]) : size - 1;
+        res.writeHead(206, { 'content-type': 'video/webm', 'accept-ranges': 'bytes', 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 });
+        fs.createReadStream(file, { start, end }).pipe(res);
+      } else {
+        res.writeHead(200, { 'content-type': 'video/webm', 'accept-ranges': 'bytes', 'content-length': size });
+        fs.createReadStream(file).pipe(res);
+      }
+      return;
+    }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     fs.createReadStream(file).pipe(res);
   });

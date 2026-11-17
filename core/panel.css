@@ -40,21 +40,39 @@ button:hover { filter: brightness(0.95); }
 
 /* ---------- top bar ---------- */
 header { position: sticky; top: 0; padding: 0.8em; border-bottom: 1px solid var(--line); z-index: 2; }
-.searchrow { display: flex; align-items: center; gap: 0.4em; padding: 0 0.4em 0 0.6em; border: 1px solid var(--line); border-radius: 6px; }
+.searchrow { display: flex; align-items: flex-start; gap: 0.4em; padding: 0 0.4em 0 0.6em; border: 1px solid var(--line); border-radius: 6px; }
 .searchrow:focus-within { border-color: var(--accent); }
-.sicon { width: 1.05em; height: 1.05em; flex: none; color: var(--muted); }
-input[type=search] { flex: 1; min-width: 0; border: 0; padding: 0.45em 0; background: none; }
-input[type=search]:focus { outline: none; }
-.content { display: flex; align-items: center; gap: 0.3em; flex: none; padding: 0.2em 0.5em; background: transparent; color: var(--muted); font-size: .92em; }
-.content svg { width: 1em; height: 1em; }
+.sicon { width: 1.05em; height: 1.05em; flex: none; color: var(--muted); margin-top: 0.55em; }
+/* the magnifier goes, like the word Search, as soon as something is typed */
+.searchrow:has(#search:not(:placeholder-shown)) .sicon { display: none; }
+/* a long search wraps onto more lines: the field grows down, Content and Everywhere stay up top */
+#search { flex: 1; min-width: 0; border: 0; padding: 0.45em 0; margin: 0; background: none; color: inherit; font: inherit;
+  line-height: 1.45; resize: none; field-sizing: content; min-height: 1.45em; overflow: hidden; }
+#search:focus { outline: none; }
+#search::placeholder { color: var(--muted); }
+.searchrow.open #search, .searchrow.focused #search { min-height: 2.9em; }
+.sopts { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15em; flex: none; padding: 0.25em 0; }
+.content { flex: none; padding: 0.2em 0.5em; background: transparent; color: var(--muted); font-size: .92em; }
 .content[aria-pressed=true] { background: var(--sel); color: var(--accent); }
-/* at a big text size in a narrow panel the buttons wrap onto a second line instead of being cut off */
-.toolbar { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.5em; align-items: center; }
+.content:disabled { opacity: .45; cursor: default; }
+/* Everywhere / This window / Closed only: a small blue tag under Content, there while searching
+   (or while it is not Everywhere, so a shorter list explains itself); a click opens its own list */
+.scope { display: none; padding: 0.05em 0.55em; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--sel); color: var(--accent); font-size: .92em; white-space: nowrap; }
+.searchrow.open .scope, .searchrow.focused .scope { display: block; }
+/* the buttons: pairs glued into one (back / forward, expand / collapse, smaller / larger), the rest
+   one by one; across the whole width, a little roomier when some are switched off */
+.toolbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.4em; margin-top: 0.5em; }
+.toolbar .pair { display: flex; flex: 2 1 0; min-width: 4.2em; max-width: 5.2em; border-radius: 6px; overflow: hidden; }
+.toolbar .pair .ico { flex: 1 1 0; min-width: 0; border-radius: 0; }
+.toolbar .pair .ico + .ico { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--fg) 12%, transparent); }
+.toolbar > .ico { flex: 1 1 0; max-width: 2.6em; min-width: 2.1em; }
+header .toolbar .ico { height: 2.15em; box-sizing: border-box; }
+.toolbar .ico:disabled { opacity: .4; cursor: default; filter: none; }
 /* the buttons up top grow with the text only while they still fit on one line across the panel
-   (about 23.9 of their own em: eight buttons and "Everywhere" at its 5em); past that they stay put
-   and only the list's text keeps growing */
+   (about 23.9 of their own em: three pairs and four buttons at their smallest); past that they
+   stay put and only the list's text keeps growing */
 header .toolbar, header .sndtools { font-size: min(1em, calc((100vw - 1.6em - 2px) / 23.9)); }
-.toolbar select { flex: 1 1 5em; min-width: 0; }
 .ico { flex: none; min-width: 2em; padding: 0.3em 0.4em; display: inline-flex; align-items: center; justify-content: center; }
 /* the buttons next to search take their colour from Settings */
 header .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
@@ -119,8 +137,10 @@ main { padding: 0.5em 0.8em 6.5em; }
 .wmain > .name { flex: 0 1 auto; max-width: 100%; padding: 0.05em 0.15em; border: 1px solid transparent; border-radius: 5px;
   white-space: normal; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-/* a fixed basis, so the buttons showing on hover never push the line around */
-.wtail { flex: 1 1 10em; min-width: 0; display: flex; align-items: center; gap: 0.4em; }
+/* a fixed basis, so the buttons showing on hover never push the line around; and one height, so
+   the preview giving way to the buttons on hover never makes the row shorter (the rows under it
+   would slide up, out from under the pointer, and back) */
+.wtail { flex: 1 1 10em; min-width: 0; min-height: 1.4em; display: flex; align-items: center; gap: 0.4em; }
 .wtail .rowcount { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: 0; }
 .whead.current .name { color: var(--head-accent, var(--accent)); border-color: var(--head-accent, var(--accent)); padding: 0.05em 0.45em; }
 .whead.closed .name { color: var(--muted); font-weight: 500; }
@@ -280,7 +300,6 @@ body.dragsoft .springring { border-color: var(--soft); }
   background: color-mix(in srgb, currentColor 14%, transparent); }
 @media (prefers-reduced-motion: reduce) { .carried-card { --card-tilt: 0deg; } }
 /* let go where nothing changes: the card glides back onto its row and fades there */
-.carried-card.cardback { position: fixed; z-index: 30; margin: 0; pointer-events: none; transform-origin: 30% 50%; }
 .mergelabel { position: fixed; z-index: 21; transform: translate(-50%, -50%); max-width: 90vw; overflow: hidden;
   white-space: nowrap; padding: 0.3em 0.7em; border-radius: 6px; background: var(--fg); color: var(--bg);
   font-weight: 600; font-size: .92em; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
@@ -390,3 +409,16 @@ mark.hit { display: inline-block; background: none; color: inherit; transform-or
 /* the way back to all tabs from a view of a feature (sound, bookmarks): the Tabaton T in white on
    grey, no wider than the buttons next to it, so nothing moves when it swaps in */
 .tlogo { display: none; width: 1.2em; height: 1.2em; }
+
+/* a window of a previous session, inside the session: a smaller window header that folds open */
+.sesswbox { margin: 0.15em 0 0.15em 0.6em; }
+.sesswbox > .sesshead { min-height: 1.9em; font-weight: normal; }
+.sesswbox.again > .sesshead { color: var(--muted); }
+.sesswbox.again > .sesshead img { filter: grayscale(1); opacity: .6; }
+.recgroup { margin: 0.2em 0.2em 0.2em 0.6em; }
+
+/* a window of a session stays on one line: its name gives way, the buttons keep their place */
+.sesshead .wmain { flex-wrap: nowrap; }
+.sesshead .wmain > .name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sesshead .wtail { flex: 1 1 3em; }
+.sesshead .wtail .actions { flex: none; }

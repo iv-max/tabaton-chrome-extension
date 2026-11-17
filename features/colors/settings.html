@@ -11,256 +11,264 @@
 </head>
 <body class="setpage">
   <main class="sheetbox">
-    <div class="sheethead"><h2 id="setTitle">Settings</h2><button id="setClose" aria-label="Close settings">×</button></div>
+    <div class="sheethead"><h2 id="setTitle" data-i18n="settings_settings"></h2><button id="setClose" data-i18n-aria="settings_close_settings">×</button></div>
 
-    <h3>Home view</h3>
-    <div class="opt homerow" role="radiogroup" aria-label="The view the panel opens on">
-      <label><input type="radio" name="homeView" value="tabs"> Tabs</label>
+    <h3 data-i18n="settings_home_view"></h3>
+    <div class="opt homerow" role="radiogroup" data-i18n-aria="settings_the_view_the_panel_opens_on">
+      <label><input type="radio" name="homeView" value="tabs"> <span data-i18n="settings_tabs"></span></label>
       <!-- @feature playingTabs -->
-      <label><input type="radio" name="homeView" value="sound"> Music</label>
+      <label><input type="radio" name="homeView" value="sound"> <span data-i18n="sound_music"></span></label>
       <!-- @end -->
       <!-- @feature bookmarks -->
-      <label><input type="radio" name="homeView" value="bookmarks"> Bookmarks</label>
+      <label><input type="radio" name="homeView" value="bookmarks"> <span data-i18n="bookmarks_bookmarks"></span></label>
       <!-- @end -->
-      <label class="remember" title="The panel opens on the view it was left in, for an hour; after that, on the home view again"><input type="checkbox" id="setRememberView"> Use last view</label>
+      <label class="remember" data-i18n-title="settings_the_panel_opens_on_the_view"><input type="checkbox" id="setRememberView"> <span data-i18n="settings_use_last_view"></span></label>
     </div>
     <!-- @feature zoom -->
-    <h3>Zoom</h3>
-    <label class="opt"><input type="checkbox" id="setZoomButton"> Add Zoom button</label>
+    <h3 data-i18n="zoom_zoom"></h3>
+    <label class="opt"><input type="checkbox" id="setZoomButton"> <span data-i18n="zoom_add_zoom_button"></span></label>
     <!-- @end -->
 
     <!-- @feature layouts -->
-    <h3>Layout</h3>
-    <div class="seg" role="radiogroup" aria-label="Layout">
-      <button type="button" role="radio" data-layout="classic">Classic</button>
-      <button type="button" role="radio" data-layout="compact">Compact</button>
-      <button type="button" role="radio" data-layout="edge">Edge to edge</button>
+    <h3 data-i18n="layouts_layout"></h3>
+    <div class="seg" role="radiogroup" data-i18n-aria="layouts_layout">
+      <button type="button" role="radio" data-layout="classic" data-i18n="layouts_classic"></button>
+      <button type="button" role="radio" data-layout="compact" data-i18n="layouts_compact"></button>
+      <button type="button" role="radio" data-layout="edge" data-i18n="layouts_edge_to_edge"></button>
     </div>
     <!-- @end -->
 
     <!-- @feature closedView -->
-    <h3>Closed lists</h3>
-    <div class="seg" role="radiogroup" aria-label="Closed lists">
-      <button type="button" role="radio" data-closed="separate">Separate</button>
-      <button type="button" role="radio" data-closed="tabs">Tab view</button>
+    <h3 data-i18n="closedview_closed_lists"></h3>
+    <div class="seg" role="radiogroup" data-i18n-aria="closedview_closed_lists">
+      <button type="button" role="radio" data-closed="separate" data-i18n="closedview_separate"></button>
+      <button type="button" role="radio" data-closed="tabs" data-i18n="closedview_tab_view"></button>
     </div>
     <!-- @end -->
 
-    <h3>Window headers</h3>
-    <label class="opt"><input type="checkbox" id="setPreviews"> Show what is inside</label>
-    <label class="opt sub">How many
+    <h3 data-i18n="settings_window_headers"></h3>
+    <label class="opt"><input type="checkbox" id="setPreviews"> <span data-i18n="settings_show_what_is_inside"></span></label>
+    <label class="opt sub"><span data-i18n="settings_how_many"></span>
       <select id="setPreviewCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
     </label>
 
-    <h3>Counters</h3>
-    <div class="opt sample">Looks like <span id="setSample" class="samplev"></span></div>
-    <label class="opt"><input type="checkbox" id="setTabs"> Number of tabs</label>
-    <label class="opt"><input type="checkbox" id="setGroups"> Number of groups</label>
+    <h3 data-i18n="settings_counters"></h3>
+    <div class="opt sample"><span data-i18n="settings_looks_like"></span> <span id="setSample" class="samplev"></span></div>
+    <label class="opt"><input type="checkbox" id="setTabs"> <span data-i18n="settings_number_of_tabs"></span></label>
+    <label class="opt"><input type="checkbox" id="setGroups"> <span data-i18n="settings_number_of_groups"></span></label>
     <!-- @feature memory -->
-    <label class="opt"><input type="checkbox" id="setMem"> Memory</label>
-    <label class="opt"><input type="checkbox" id="setAlert"> Alert about high memory</label>
+    <label class="opt"><input type="checkbox" id="setMem"> <span data-i18n="memory_memory"></span></label>
+    <label class="opt"><input type="checkbox" id="setAlert"> <span data-i18n="memory_alert_about_high_memory"></span></label>
     <div class="opt sub">
-      <label for="setAlertMb">When a tab uses over</label>
+      <label for="setAlertMb" data-i18n="memory_when_a_tab_uses_over"></label>
       <input type="number" id="setAlertMb" min="50" max="16000" step="50" class="mb">
-      <span>MB</span>
+      <span data-i18n="memory_mb"></span>
       <span id="setAlertSample" class="samplev"></span>
     </div>
     <!-- @end -->
 
     <!-- @feature backup -->
-    <h2 class="part">Automatic backup</h2>
+    <h2 class="part" data-i18n="backup_automatic_backup"></h2>
     <div class="roomy">
-    <label class="opt"><input type="checkbox" id="setBackup"> Save session backup automatically</label>
+    <label class="opt"><input type="checkbox" id="setBackup"> <span data-i18n="backup_save_session_backup_automatically"></span></label>
     <div class="opt sub">
-      <label for="setBackupFolder">Folder in Downloads</label>
+      <label for="setBackupFolder" data-i18n="backup_folder_in_downloads"></label>
       <input type="text" id="setBackupFolder" class="grow txt" spellcheck="false">
     </div>
-    <div class="opt sub" title="A backup is saved only if something changed">
-      <label for="setBackupEvery">Every</label>
+    <div class="opt sub" data-i18n-title="backup_a_backup_is_saved_only_if">
+      <label for="setBackupEvery" data-i18n="backup_every"></label>
       <input type="number" id="setBackupEvery" min="1" max="1000" class="mb">
-      <span>minutes</span>
+      <span data-i18n="backup_minutes"></span>
     </div>
     <div class="opt sub">
-      <label for="setBackupToday">Today keep up to</label>
+      <label for="setBackupToday" data-i18n="backup_today_keep_up_to"></label>
       <input type="number" id="setBackupToday" min="1" max="100" class="mb">
-      <span>files</span>
+      <span data-i18n="backup_files"></span>
     </div>
     <div class="opt sub">
-      <label for="setBackupDays">Keep</label>
+      <label for="setBackupDays" data-i18n="backup_keep"></label>
       <input type="number" id="setBackupDays" min="1" max="1000" class="mb">
-      <label for="setBackupPerDay">days,</label>
+      <label for="setBackupPerDay" data-i18n="backup_days"></label>
       <input type="number" id="setBackupPerDay" min="1" max="100" class="mb">
-      <span>per earlier day</span>
+      <span data-i18n="backup_per_earlier_day"></span>
     </div>
     <div class="opt sub">
-      <button type="button" id="setBackupNow">Back up now</button>
-      <button type="button" id="setBackupShow">Show in folder</button>
+      <button type="button" id="setBackupNow" data-i18n="backup_back_up_now"></button>
+      <button type="button" id="setBackupShow" data-i18n="backup_show_in_folder"></button>
     </div>
     <div class="opt sub sample" id="setBackupStatus"></div>
     </div>
     <!-- @end -->
 
     <div class="parthead">
-      <h2 class="part">Styles</h2>
+      <h2 class="part" data-i18n="settings_styles"></h2>
       <!-- back and forward through the last 20 changes of the look, in place of "are you sure?" -->
       <span class="histbtns">
-        <button type="button" id="histBack" class="step" aria-label="Undo the last change of the look" title="Back: undo the last change of the look (up to 20)">
+        <button type="button" id="histBack" class="step" data-i18n-aria="settings_undo_the_last_change_of_the" data-i18n-title="settings_back_undo_the_last_change_of">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M3 6.5h6a3.5 3.5 0 0 1 0 7H7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button type="button" id="histFwd" class="step" aria-label="Redo the change you undid" title="Forward: put back the change you undid">
+        <button type="button" id="histFwd" class="step" data-i18n-aria="settings_redo_the_change_you_undid" data-i18n-title="settings_forward_put_back_the_change_you">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H7a3.5 3.5 0 0 0 0 7h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </span>
     </div>
     <div class="presets">
-      <button type="button" id="preDefault" title="Tabaton's own colours; dark when your system is dark">Default</button>
-      <button type="button" id="preChrome" title="Chrome's soft look, light or dark with your system">Follow Chrome</button>
-      <button type="button" id="preDark" title="Always dark: for when Chrome itself is set to Dark and your system is not">Dark</button>
-      <span class="seedwrap" id="seedWrap" title="Chrome's look tinted by the colour in the box">
-        <button type="button" id="preSeed">Color</button>
-        <input type="color" id="setSeed" aria-label="The colour of the Color style">
+      <button type="button" id="preDefault" data-i18n-title="settings_tabatons_own_colours_dark_when_your" data-i18n="settings_default"></button>
+      <button type="button" id="preChrome" data-i18n-title="settings_chromes_soft_look_light_or_dark" data-i18n="settings_follow_chrome"></button>
+      <button type="button" id="preDark" data-i18n-title="settings_always_dark_for_when_chrome_itself" data-i18n="settings_dark"></button>
+      <span class="seedwrap" id="seedWrap" data-i18n-title="settings_chromes_look_tinted_by_the_colour">
+        <button type="button" id="preSeed" data-i18n="settings_color"></button>
+        <input type="color" id="setSeed" data-i18n-aria="settings_the_colour_of_the_color_style">
       </span>
     </div>
     <!-- @feature styles -->
-    <div id="slots" class="slots" aria-label="Your styles"></div>
+    <div id="slots" class="slots" data-i18n-aria="styles_your_styles"></div>
 
-    <h3>Text</h3>
+    <h3 data-i18n="settings_text"></h3>
     <div class="opt">
-      <span class="grow">Font size</span>
-      <button type="button" class="step" id="setFontDown" aria-label="Smaller text">−</button>
+      <span class="grow" data-i18n="styles_font_size"></span>
+      <button type="button" class="step" id="setFontDown" data-i18n-aria="styles_smaller_text">−</button>
       <span id="setFontVal" class="num">13</span>
-      <button type="button" class="step" id="setFontUp" aria-label="Larger text">+</button>
-      <button type="button" id="setFontReset">Default</button>
+      <button type="button" class="step" id="setFontUp" data-i18n-aria="styles_larger_text">+</button>
+      <button type="button" id="setFontReset" data-i18n="settings_reset_default"></button>
     </div>
-    <div class="opt" title="100% is the usual spacing for the letter height you have">
-      <span class="grow">Line height</span>
-      <button type="button" class="step" id="setLhDown" aria-label="Lines closer together">−</button>
+    <div class="opt" data-i18n-title="styles_100_is_the_usual_spacing_for">
+      <span class="grow" data-i18n="styles_line_height"></span>
+      <button type="button" class="step" id="setLhDown" data-i18n-aria="styles_lines_closer_together">−</button>
       <span id="setLhVal" class="num">100%</span>
-      <button type="button" class="step" id="setLhUp" aria-label="Lines further apart">+</button>
-      <button type="button" id="setLhReset">Default</button>
+      <button type="button" class="step" id="setLhUp" data-i18n-aria="styles_lines_further_apart">+</button>
+      <button type="button" id="setLhReset" data-i18n="settings_reset_default"></button>
     </div>
-    <div class="opt" title="Narrower letters fit more of a long name">
-      <span class="grow">Letter width</span>
-      <button type="button" class="step" id="setLwDown" aria-label="Narrower letters">−</button>
+    <div class="opt" data-i18n-title="styles_narrower_letters_fit_more_of_a">
+      <span class="grow" data-i18n="styles_letter_width"></span>
+      <button type="button" class="step" id="setLwDown" data-i18n-aria="styles_narrower_letters">−</button>
       <span id="setLwVal" class="num">100%</span>
-      <button type="button" class="step" id="setLwUp" aria-label="Wider letters">+</button>
-      <button type="button" id="setLwReset">Default</button>
+      <button type="button" class="step" id="setLwUp" data-i18n-aria="styles_wider_letters">+</button>
+      <button type="button" id="setLwReset" data-i18n="settings_reset_default"></button>
     </div>
-    <div class="opt" title="Lower or taller letters; the lines follow them">
-      <span class="grow">Letter height</span>
-      <button type="button" class="step" id="setLhsDown" aria-label="Lower letters">−</button>
+    <div class="opt" data-i18n-title="styles_lower_or_taller_letters_the_lines">
+      <span class="grow" data-i18n="styles_letter_height"></span>
+      <button type="button" class="step" id="setLhsDown" data-i18n-aria="styles_lower_letters">−</button>
       <span id="setLhsVal" class="num">100%</span>
-      <button type="button" class="step" id="setLhsUp" aria-label="Taller letters">+</button>
-      <button type="button" id="setLhsReset">Default</button>
+      <button type="button" class="step" id="setLhsUp" data-i18n-aria="styles_taller_letters">+</button>
+      <button type="button" id="setLhsReset" data-i18n="settings_reset_default"></button>
     </div>
     <!-- @end -->
 
-    <h3>Panel style</h3>
+    <h3 data-i18n="settings_panel_style"></h3>
     <div class="opt crow">
-      <label for="setPanelBg" class="lbl">Background</label>
-      <input type="range" id="setPanelAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Panel background opacity">
+      <label for="setPanelBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setPanelAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_panel_background_opacity">
       <span id="setPanelAlphaVal" class="num">0%</span>
-      <input type="color" id="setPanelBg" aria-label="Panel background colour">
-      <button type="button" id="setPanelReset">Default</button>
+      <input type="color" id="setPanelBg" data-i18n-aria="settings_panel_background_colour">
+      <button type="button" id="setPanelReset" data-i18n="settings_reset_default"></button>
     </div>
     <div class="opt wrap">
-      <label for="setBtnBg" class="grow">Buttons background</label>
+      <label for="setBtnBg" class="grow" data-i18n="settings_buttons_background"></label>
       <span class="tail">
-        <label class="link"><input type="checkbox" id="setBtnLink"> Same as header</label>
-        <input type="color" id="setBtnBg" aria-label="Background of the buttons next to search">
-        <button type="button" id="setBtnReset">Default</button>
+        <label class="link"><input type="checkbox" id="setBtnLink"> <span data-i18n="settings_same_as_header"></span></label>
+        <input type="color" id="setBtnBg" data-i18n-aria="settings_background_of_the_buttons_next_to">
+        <button type="button" id="setBtnReset" data-i18n="settings_reset_default"></button>
       </span>
     </div>
 
-    <h3>Window style</h3>
+    <h3 data-i18n="settings_window_style"></h3>
     <div class="opt wrap">
-      <label for="setFrame" class="grow">Frame colour</label>
+      <label for="setFrame" class="grow" data-i18n="settings_frame_colour"></label>
       <span class="tail">
-        <label class="link"><input type="checkbox" id="setFrameLink"> Same as header</label>
-        <input type="color" id="setFrame" aria-label="Window frame colour">
-        <button type="button" id="setFrameReset">Default</button>
+        <label class="link"><input type="checkbox" id="setFrameLink"> <span data-i18n="settings_same_as_header"></span></label>
+        <input type="color" id="setFrame" data-i18n-aria="settings_window_frame_colour">
+        <button type="button" id="setFrameReset" data-i18n="settings_reset_default"></button>
       </span>
     </div>
     <div class="opt">
-      <label for="setHead" class="grow">Header background</label>
-      <input type="color" id="setHead" aria-label="Window header background">
-      <button type="button" id="setHeadReset">Default</button>
+      <label for="setHead" class="grow" data-i18n="settings_header_background"></label>
+      <input type="color" id="setHead" data-i18n-aria="settings_window_header_background">
+      <button type="button" id="setHeadReset" data-i18n="settings_reset_default"></button>
     </div>
     <div class="opt crow">
-      <label for="setBg" class="lbl">Background</label>
-      <input type="range" id="setBgAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Window background opacity">
+      <label for="setBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setBgAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_window_background_opacity">
       <span id="setBgAlphaVal" class="num">0%</span>
-      <input type="color" id="setBg" aria-label="Window background colour">
-      <button type="button" id="setBgReset">Default</button>
+      <input type="color" id="setBg" data-i18n-aria="settings_window_background_colour">
+      <button type="button" id="setBgReset" data-i18n="settings_reset_default"></button>
     </div>
 
-    <h3>Groups</h3>
+    <h3 data-i18n="settings_groups"></h3>
     <div class="opt crow">
-      <label for="setGroupBg" class="lbl">Background</label>
-      <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity: how much the group covers the window behind it" aria-label="Group background opacity">
+      <label for="setGroupBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity_how_much_the_group_covers" data-i18n-aria="settings_group_background_opacity">
       <span id="setGroupAlphaVal" class="num">0%</span>
-      <input type="color" id="setGroupBg" aria-label="Background under a group's tabs">
-      <button type="button" id="setGroupReset">Default</button>
+      <input type="color" id="setGroupBg" data-i18n-aria="settings_background_under_a_groups_tabs">
+      <button type="button" id="setGroupReset" data-i18n="settings_reset_default"></button>
     </div>
-    <label class="opt"><input type="checkbox" id="setTint"> Faint group colour under its tabs</label>
+    <label class="opt"><input type="checkbox" id="setTint"> <span data-i18n="settings_faint_group_colour_under_its_tabs"></span></label>
     <div class="opt tree">
       <span class="branch" aria-hidden="true"></span>
-      <label for="setTintLevel" class="lbl">Strength</label>
+      <label for="setTintLevel" class="lbl" data-i18n="settings_strength"></label>
       <input type="range" id="setTintLevel" min="1" max="5" step="1" class="grow">
       <span id="setTintLevelVal" class="num">3</span>
     </div>
 
-    <h3>Active tab</h3>
+    <h3 data-i18n="settings_active_tab"></h3>
     <div class="opt crow">
-      <label for="setActiveBg" class="lbl">Background</label>
-      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Opacity of the open tab's background">
+      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
       <span id="setActiveAlphaVal" class="num">100%</span>
-      <input type="color" id="setActiveBg" aria-label="Background under the open tab">
-      <button type="button" id="setActiveBgReset">Default</button>
+      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
+      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
     </div>
     <div class="opt">
-      <label class="grow"><input type="checkbox" id="setActiveFrame"> Frame</label>
-      <input type="color" id="setActiveFrameColor" aria-label="Colour of the frame around the open tab">
-      <button type="button" id="setActiveFrameReset">Default</button>
+      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
+      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
+      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
     </div>
-    <div class="opt pulserow" title="About half a second every two seconds">
-      <span class="lbl">Add pulsation</span>
-      <label><input type="checkbox" id="setPulseText"> Text</label>
-      <label><input type="checkbox" id="setPulseBg"> Background</label>
-      <label><input type="checkbox" id="setPulseFrame"> Frame</label>
+    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
+      <span class="lbl" data-i18n="settings_add_pulsation"></span>
+      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
+      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
+      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
     </div>
 
     <!-- @feature playingTabs -->
-    <h2 class="part">Sound menu</h2>
-    <label class="opt"><input type="checkbox" id="setSoundHints"> Show hints on hover</label>
+    <h2 class="part" data-i18n="sound_sound_menu"></h2>
+    <label class="opt"><input type="checkbox" id="setSoundHints"> <span data-i18n="sound_show_hints_on_hover"></span></label>
     <!-- @end -->
     <!-- @feature playingTabsPlus -->
-    <label class="opt"><input type="checkbox" id="setShowTime"> Show time always</label>
-    <label class="opt"><input type="checkbox" id="setShowPlayer"> Always show the player's buttons and speed</label>
-    <label class="opt"><input type="checkbox" id="setShowVolume"> Always show Volume</label>
-    <label class="opt"><input type="checkbox" id="setShowDucker"> Always show Ducker</label>
+    <label class="opt"><input type="checkbox" id="setShowTime"> <span data-i18n="soundplus_show_time_always"></span></label>
+    <label class="opt"><input type="checkbox" id="setShowPlayer"> <span data-i18n="soundplus_always_show_the_players_buttons_and"></span></label>
+    <label class="opt"><input type="checkbox" id="setShowVolume"> <span data-i18n="soundplus_always_show_volume"></span></label>
+    <label class="opt"><input type="checkbox" id="setShowDucker"> <span data-i18n="soundplus_always_show_ducker"></span></label>
     <div class="opt">
-      <label for="setSoundColor" class="grow">Music page button</label>
-      <input type="color" id="setSoundColor" aria-label="Colour of the sound button and the sound view">
-      <button type="button" id="setSoundReset">Default</button>
+      <label for="setSoundColor" class="grow" data-i18n="soundplus_music_page_button"></label>
+      <input type="color" id="setSoundColor" data-i18n-aria="soundplus_colour_of_the_sound_button_and">
+      <button type="button" id="setSoundReset" data-i18n="settings_reset_default"></button>
     </div>
     <!-- @end -->
 
     <!-- @feature bookmarks -->
-    <h2 class="part">Bookmarks</h2>
-    <label class="opt"><input type="checkbox" id="setBmButton"> Add Bookmarks button</label>
+    <h2 class="part" data-i18n="bookmarks_bookmarks"></h2>
+    <label class="opt"><input type="checkbox" id="setBmButton"> <span data-i18n="bookmarks_add_bookmarks_button"></span></label>
     <div class="opt crow">
-      <label for="setBmBg" class="lbl">Background</label>
-      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-tip="Opacity" aria-label="Bookmarks background opacity">
+      <label for="setBmBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="bookmarks_bookmarks_background_opacity">
       <span id="setBmAlphaVal" class="num">100%</span>
-      <input type="color" id="setBmBg" aria-label="Background of bookmarks in the bookmarks view">
-      <button type="button" id="setBmReset">Default</button>
+      <input type="color" id="setBmBg" data-i18n-aria="bookmarks_background_of_bookmarks_in_the_bookmarks">
+      <button type="button" id="setBmReset" data-i18n="settings_reset_default"></button>
     </div>
     <!-- @end -->
+
+    <!-- the language of Tabaton's own words: Chrome's, or one picked here -->
+    <h2 class="part" data-i18n="settings_language"></h2>
+    <div class="opt">
+      <label for="setLang" class="grow" data-i18n="settings_language_of_tabaton"></label>
+      <select id="setLang"><option value="" data-i18n="settings_as_in_chrome"></option></select>
+    </div>
 
     <div id="setVersion" class="verline"></div>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
+  <script src="../../core/i18n.js"></script>
   <script src="../../core/core.js"></script>
   <script src="../../core/dialog.js"></script>
   <script src="colors.js"></script>

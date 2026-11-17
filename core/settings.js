@@ -4,14 +4,14 @@ $('moreBtn').onclick = (e) => {
   const top = callHooks('moreMenu').flat();
   openMenu(e, [
     ...top, ...(top.length ? [null] : []),
-    ['Save everything to bookmarks', saveAllToBookmarks],
-    ['Export session to file', exportAll],
-    ['Import from file', async () => $('importFile').click()],
+    [tx('panel_save_everything_to_bookmarks'), saveAllToBookmarks],
+    [tx('panel_export_session_to_file'), exportAll],
+    [tx('panel_import_from_file'), async () => $('importFile').click()],
     null,
-    ['Show tips', async () => openSheet('tips', 'tipsClose'), null, 'help'],
-    ["What's new", async () => openSheet('news', 'newsClose')],
-    ['Report a bug', reportBug],
-    ['Rate Tabaton', () => chrome.tabs.create({ url: STORE_PAGE + '/reviews' })]
+    [tx('panel_show_tips'), async () => openSheet('tips', 'tipsClose'), null, 'help'],
+    [tx('panel_whats_new'), async () => openSheet('news', 'newsClose')],
+    [tx('panel_report_a_bug'), reportBug],
+    [tx('panel_rate_tabaton'), () => chrome.tabs.create({ url: STORE_PAGE + '/reviews' })]
   ]);
 };
 
@@ -22,9 +22,9 @@ const HELP_MAIL = 'tabaton.help@gmail.com';
 // a letter in the person's own mail program, with the versions already written in; nothing is
 // sent by the extension itself
 async function reportBug() {
-  const chromeVer = (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || 'unknown';
-  const body = `What happened:\n\n\nWhat I expected:\n\n\n---\nTabaton ${chrome.runtime.getManifest().version}, Chrome ${chromeVer}`;
-  await chrome.tabs.create({ url: `mailto:${HELP_MAIL}?subject=${encodeURIComponent('Tabaton: bug report')}&body=${encodeURIComponent(body)}` });
+  const chromeVer = (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || tx('panel_unknown');
+  const body = tx('panel_bug_body', chrome.runtime.getManifest().version, chromeVer);
+  await chrome.tabs.create({ url: `mailto:${HELP_MAIL}?subject=${encodeURIComponent(tx('panel_bug_subject'))}&body=${encodeURIComponent(body)}` });
 }
 
 // the look lives in CSS variables and classes, so changing it needs no redraw: each feature

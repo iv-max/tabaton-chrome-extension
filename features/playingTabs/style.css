@@ -13,7 +13,7 @@ body.audioview, body.audioview header { background: linear-gradient(var(--sound-
    the grey T back to the tabs and a pressed Bypass keep their own colours */
 :root { --sound-soft: color-mix(in srgb, var(--sound, #ff7f50) 6.5%, var(--bg)); }
 body.audioview header .ico:not(#soundBtn), body.audioview .sndtop { background: var(--sound-soft); color: var(--fg); }
-body.audioview #show, body.audioview #contentBtn { display: none !important; }
+body.audioview #show, body.audioview #contentBtn, body.audioview #scopeBtn { display: none !important; }
 /* with the window filter gone, the buttons go to the right edge */
 body.audioview .toolbar { justify-content: flex-end; }
 /* every button up here is the same height, the A− / A+ height */
@@ -21,7 +21,8 @@ header .toolbar > button, header .sndtools > button, header .toolbar > select { 
 /* the sound buttons sit on their own row, only in the sound view */
 .sndtools { display: none; gap: 0.3em; margin-top: 0.35em; align-items: center; }
 body.audioview .sndtools { display: flex; }
-.sndtop { flex: 1; min-width: 0; justify-content: center; background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
+.sndtop { flex: 1; min-width: 0; justify-content: center; background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sndtools .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
 .sndtools button:disabled { opacity: .4; cursor: default; }
 .soundempty { padding: 1.2em 0.5em; text-align: center; }
@@ -69,6 +70,9 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrow { gap: 0.45em; padding: 0.3em 0.35em; }
 .sndrow img { width: 1.1em; height: 1.1em; flex: none; }
 .sndrow .text { flex: 1; min-width: 0; }
+/* a narrow panel or a big text: the name keeps a little room, the time gives way first */
+.sndrow .text { min-width: 3.2em; }
+.sndrow .sndtime { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: clip; }
 .sndrow .tname { display: block; }
 .sndfold { padding: 0; background: transparent; color: var(--muted); align-self: center; height: auto; }
 .sndfold.note { color: var(--sound, #ff7f50); }
@@ -81,12 +85,12 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndplay:hover { background: var(--hover); filter: none; }
 .sndplay.none { border: 0; }
 /* four corners: the video fills its tab; grey and only while the pointer is on the row, black while on */
-.sndfull { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+.sndfull, .sndsplit { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--muted); border-radius: 5px; visibility: hidden; }
-.sndfull svg { width: 1.05em; height: 1.05em; }
+.sndfull svg, .sndsplit svg { width: 1.05em; height: 1.05em; }
 .sndbox:hover .sndfull:not(.none), .sndfull.on { visibility: visible; }
-.sndfull.on { color: var(--fg); }
-.sndfull:hover { background: var(--hover); filter: none; }
+.sndfull.on, .sndsplit { color: var(--fg); }
+.sndfull:hover, .sndsplit:hover { background: var(--hover); filter: none; }
 .sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
 .sndx { opacity: .7; }
 .sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
@@ -132,3 +136,31 @@ body.audioview .foot { background: linear-gradient(var(--sound-bg), var(--sound-
   background: transparent; color: var(--fg); border-radius: 5px; }
 .tab .tabfull svg { width: 1.05em; height: 1.05em; }
 .tab .tabfull:hover { background: var(--hover); filter: none; }
+
+/* silenced in Chrome: a crossed speaker, one click unmutes */
+.sndmuted { flex: none; display: inline-flex; align-items: center; border: 0; background: none; padding: 0 0.15em; color: var(--fg); cursor: pointer; opacity: .8; }
+.sndmuted:hover { opacity: 1; }
+.sndmuted svg { width: 1.1em; height: 1.1em; }
+/* the tab that plays: a frame round it (its whole box when open, its row when folded), white on a
+   dark panel and the view's colour on a light one; every two seconds a brighter part runs round */
+@property --snd-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root { --snd-frame: var(--sound, #ff7f50); }
+body.sndframewhite { --snd-frame: #fff; }
+.sndbox.playing, .sndbox.open.playing { position: relative; border-color: color-mix(in srgb, var(--snd-frame) 65%, transparent); }
+.sndbox.playing::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--snd-a), transparent 0 68%, var(--snd-frame) 86%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; animation: sndrun 2s linear infinite; }
+@keyframes sndrun { 0%, 62% { --snd-a: 0deg; opacity: 0; } 66%, 96% { opacity: 1; } 100% { --snd-a: 360deg; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sndbox.playing::after { animation: none; } }
+/* the tab that plays is also a touch lighter than the rest (1.5.3) */
+/* the tab that plays is a touch lighter than the rest: its box (folded, against the view's tint)
+   and, open, its title row (against the faint pink of the others) (1.5.3) */
+.sndbox.playing, .sndbox.open.playing { background: color-mix(in srgb, #fff 45%, var(--bg)); }
+.sndbox.open.playing > .sndrow { background: color-mix(in srgb, #fff 55%, var(--sound-soft)); }
+body.sndframewhite .sndbox.playing, body.sndframewhite .sndbox.open.playing { background: color-mix(in srgb, #fff 9%, var(--bg)); }
+body.sndframewhite .sndbox.open.playing > .sndrow { background: color-mix(in srgb, #fff 8%, var(--sound-soft)); }
+/* under the pointer it takes the faint pink like any tab, so it is clear which rows are its own */
+.sndbox.playing:hover, body.sndframewhite .sndbox.playing:hover { background: var(--sound-soft); }
+.sndsplit { visibility: visible; }
+.sndsplit[aria-pressed=false] { opacity: .55; }

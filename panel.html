@@ -12,54 +12,71 @@
 <link rel="stylesheet" href="features/playingTabs/style.css">
 <link rel="stylesheet" href="features/playingTabsPlus/style.css">
 <link rel="stylesheet" href="features/audioRouting/style.css">
+<link rel="stylesheet" href="features/videoPeek/style.css">
 <link rel="stylesheet" href="features/memory/style.css">
 <link rel="stylesheet" href="features/zoom/style.css">
 <link rel="stylesheet" href="features/splitView/style.css">
+<link rel="stylesheet" href="features/undoRedo/style.css">
 </head>
 <body>
   <header>
-    <div class="searchrow">
+    <div class="searchrow" id="searchRow">
       <svg class="sicon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off">
-      <button id="contentBtn" class="content" aria-pressed="false" title="Also search the text inside open pages">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span id="contentLabel">Content</span>
-      </button>
+      <textarea id="search" rows="1" data-i18n-placeholder="panel_search" data-i18n-aria="panel_search" autocomplete="off" spellcheck="false"></textarea>
+      <!-- what to search: page text too, and where (shown while searching, or while it is not Everywhere) -->
+      <div class="sopts">
+        <button id="contentBtn" class="content" type="button" aria-pressed="false" data-i18n-title="panel_also_search_the_text_inside_open"><span id="contentLabel" data-i18n="panel_content"></span></button>
+        <button id="scopeBtn" class="scope" type="button" aria-haspopup="menu" data-i18n-title="panel_what_to_show_everywhere_this_window" data-i18n="panel_everywhere"></button>
+        <select id="show" data-i18n-aria="panel_what_to_show" hidden>
+          <option value="all" data-i18n="panel_everywhere"></option>
+          <option value="current" data-i18n="panel_this_window"></option>
+          <option value="closed" data-i18n="panel_closed_only"></option>
+        </select>
+      </div>
     </div>
     <div class="toolbar">
-      <select id="show" aria-label="What to show">
-        <option value="all">Everywhere</option>
-        <option value="current">This window</option>
-        <option value="closed">Closed only</option>
-      </select>
-      <button id="expandBtn" class="ico" title="Expand all" aria-label="Expand all">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 5 4.5h6zM8 14.5l-3-3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>
-      </button>
-      <button id="collapseBtn" class="ico" title="Collapse all" aria-label="Collapse all">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 6.5 5 3.5h6zM8 9.5l-3 3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>
-      </button>
-      <button id="zoomOut" class="ico" aria-label="Smaller" title="Smaller">A−</button>
-      <button id="zoomIn" class="ico" aria-label="Larger" title="Larger">A+</button>
+      <!-- @feature undoRedo -->
+      <span class="pair" id="undoPair">
+        <button id="undoBtn" class="ico" type="button" data-i18n-aria="panel_undo" data-i18n-title="undo_nothing_to_undo" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 3.4 2.6 6.4l3 3M3 6.4h7a3.4 3.4 0 0 1 0 6.8H7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="redoBtn" class="ico" type="button" data-i18n-aria="undo_redo" data-i18n-title="undo_nothing_to_redo" disabled>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.4 3.4l3 3-3 3M13 6.4H6a3.4 3.4 0 0 0 0 6.8h2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </span>
+      <!-- @end -->
+      <span class="pair">
+        <button id="expandBtn" class="ico" data-i18n-title="panel_expand_all" data-i18n-aria="panel_expand_all">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 5 4.5h6zM8 14.5l-3-3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="collapseBtn" class="ico" data-i18n-title="panel_collapse_all" data-i18n-aria="panel_collapse_all">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 6.5 5 3.5h6zM8 9.5l-3 3h6zM2 8h12" stroke="currentColor" stroke-width="1.5" fill="currentColor" stroke-linejoin="round"/></svg>
+        </button>
+      </span>
+      <span class="pair">
+      <button id="zoomOut" class="ico" data-i18n-aria="panel_smaller" data-i18n-title="panel_smaller">A−</button>
+      <button id="zoomIn" class="ico" data-i18n-aria="panel_larger" data-i18n-title="panel_larger">A+</button>
+      </span>
       <!-- @feature zoom -->
-      <button id="zoomBtn" class="ico" aria-pressed="false" aria-label="Zoom of each tab" title="Zoom of each tab: change one tab, not the whole site">
+      <button id="zoomBtn" class="ico" aria-pressed="false" data-i18n-aria="zoom_zoom_of_each_tab" data-i18n-title="zoom_zoom_of_each_tab_change_one_2">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.3 10.3 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
       </button>
       <!-- @end -->
       <!-- @feature bookmarks -->
-      <button id="bmBtn" class="ico" aria-pressed="false" aria-label="Bookmarks" title="Bookmarks: Chrome's own, to open from here">
+      <button id="bmBtn" class="ico" aria-pressed="false" data-i18n-aria="bookmarks_bookmarks" data-i18n-title="bookmarks_bookmarks_chromes_own_to_open_from">
         <span class="blabel">B</span>
         <!-- in the bookmarks view: the Tabaton T, back to all tabs -->
         <svg class="tlogo" viewBox="1.7 2 12.6 12.6" aria-hidden="true"><path d="M2.2 7.2C3 7.2 3.4 6.8 3.4 6.1V4.6C3.4 3.6 4 3 5 3h6c1 0 1.6.6 1.6 1.6v1.5c0 .7.4 1.1 1.2 1.1z" fill="currentColor"/><path d="M7.3 7.2h1.4l.2 3.4H7.1z" fill="currentColor"/><circle cx="8" cy="11.8" r="1.8" fill="currentColor"/></svg>
       </button>
       <!-- @end -->
       <!-- @feature playingTabs -->
-      <button id="soundBtn" class="ico" aria-pressed="false" aria-label="Sound view" title="Sound: tabs that play, or hold paused audio or video">
+      <button id="soundBtn" class="ico" aria-pressed="false" data-i18n-aria="sound_sound_view" data-i18n-title="sound_sound_tabs_that_play_or_hold">
         <svg class="notesvg" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.3V3.7l7-1.5v8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="4.4" cy="12.4" rx="2" ry="1.6" fill="currentColor"/><ellipse cx="11.4" cy="10.8" rx="2" ry="1.6" fill="currentColor"/></svg>
         <!-- in the sound view: the Tabaton T, back to all tabs -->
         <svg class="tlogo tlabel" viewBox="1.7 2 12.6 12.6" aria-hidden="true"><path d="M2.2 7.2C3 7.2 3.4 6.8 3.4 6.1V4.6C3.4 3.6 4 3 5 3h6c1 0 1.6.6 1.6 1.6v1.5c0 .7.4 1.1 1.2 1.1z" fill="currentColor"/><path d="M7.3 7.2h1.4l.2 3.4H7.1z" fill="currentColor"/><circle cx="8" cy="11.8" r="1.8" fill="currentColor"/></svg>
       </button>
       <!-- @end -->
-      <button id="moreBtn" class="ico" aria-label="More actions" title="More actions">⋯</button>
+      <button id="moreBtn" class="ico" data-i18n-aria="panel_more_actions" data-i18n-title="panel_more_actions">⋯</button>
     </div>
     <!-- @feature playingTabs -->
     <!-- the sound view's own buttons, on a row of their own (the three sound modules each bring
@@ -67,17 +84,20 @@
     <div class="sndtools">
     <!-- @end -->
       <!-- @feature audioRouting -->
-      <button id="sndDefault" class="sndtop" type="button" title="Every tab back to normal">Default</button>
-      <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" title="Bypass all: every tab straight to the system">Bypass</button>
-      <!-- @end -->
-      <!-- @feature playingTabs -->
-      <button id="sndPlayAll" class="ico" type="button" title="Pause everything that plays" aria-label="Pause everything that plays"></button>
+      <button id="sndDefault" class="sndtop" type="button" data-i18n-title="routing_every_tab_back_to_normal" data-i18n="routing_default"></button>
+      <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" data-i18n-title="routing_bypass_all_every_tab_straight_to_2" data-i18n="routing_bypass"></button>
       <!-- @end -->
       <!-- @feature playingTabsPlus -->
-      <button id="sndDuckOff" class="ico" type="button" title="Remove every ducker" aria-label="Remove every ducker">
+      <button id="sndAutoAll" class="sndtop sndautoall" type="button" aria-pressed="false" data-i18n-title="soundplus_autopause_for_every_tab"></button>
+      <!-- @end -->
+      <!-- @feature playingTabs -->
+      <button id="sndPlayAll" class="ico" type="button" data-i18n-title="sound_pause_everything_that_plays" data-i18n-aria="sound_pause_everything_that_plays"></button>
+      <!-- @end -->
+      <!-- @feature playingTabsPlus -->
+      <button id="sndDuckOff" class="ico" type="button" data-i18n-title="soundplus_remove_every_ducker_2" data-i18n-aria="soundplus_remove_every_ducker_2">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/><circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/><path d="M2 2l12 12" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
-      <button id="sndSoloOff" class="ico" type="button" title="Take every S off" aria-label="Take every S off">
+      <button id="sndSoloOff" class="ico" type="button" data-i18n-title="soundplus_take_every_s_off" data-i18n-aria="soundplus_take_every_s_off">
         <svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.3" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">S</text><path d="M2.5 2.5l11 11" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
       <!-- @end -->
@@ -92,7 +112,7 @@
   <footer id="foot" class="foot">
     <span id="stats" class="stats"></span>
     <!-- @feature memory -->
-    <button id="perfBtn" class="ico" aria-pressed="false" aria-label="Show the load" title="Show the load: CPU of the computer and of the tabs, every 5 s">
+    <button id="perfBtn" class="ico" aria-pressed="false" data-i18n-aria="memory_show_the_load" data-i18n-title="memory_show_the_load_cpu_of_the">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 11a5.5 5.5 0 1 1 11 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M8 11l2.6-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="1.1" fill="currentColor"/></svg>
     </button>
     <!-- @end -->
@@ -101,7 +121,7 @@
   <div id="soundBar" class="soundbar" hidden>
     <div class="soundnotice" hidden>
       <span id="soundNote"></span>
-      <span class="soundnotebtns"><button id="soundGo" type="button" hidden>Go to tab</button><button id="soundNoteClose" type="button" aria-label="Hide this message">×</button></span>
+      <span class="soundnotebtns"><button id="soundGo" type="button" hidden data-i18n="panel_go_to_tab"></button><button id="soundNoteClose" type="button" data-i18n-aria="sound_hide_this_message">×</button></span>
     </div>
     <div id="soundHint" class="soundhint"></div>
   </div>
@@ -109,187 +129,212 @@
   <div id="bar" class="bar" hidden>
     <div id="barText" class="bartext"></div>
     <div class="barbtns">
-      <button id="barGroup">Add to new group</button>
-      <button id="barClose">Close</button>
-      <button id="barClear">Clear selection</button>
+      <button id="barGroup" data-i18n="panel_add_to_new_group"></button>
+      <button id="barClose" data-i18n="panel_close"></button>
+      <button id="barClear" data-i18n="panel_clear_selection"></button>
     </div>
   </div>
   <div id="menu" class="menu" role="menu" hidden></div>
   <div id="menu2" class="menu" role="menu" hidden></div>
   <div id="tips" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tipsTitle" hidden>
     <div class="sheetbox">
-      <div class="sheethead"><h2 id="tipsTitle">Tips</h2><button id="tipsClose" aria-label="Close tips">×</button></div>
-      <h3>Order and moving</h3>
+      <div class="sheethead"><h2 id="tipsTitle" data-i18n="panel_tips"></h2><button id="tipsClose" data-i18n-aria="panel_close_tips">×</button></div>
+      <h3 data-i18n="panel_order_and_moving"></h3>
       <ul>
-        <li>Windows, groups and tabs follow the same order as Chrome.</li>
-        <li>Drag a group onto the top or bottom of another group to move it there.</li>
-        <li>Drag a group into an open group to nest it anywhere among that group's tabs: the line shows where it lands, and it stays there (also after a restart, in exported files and backups). On the middle of a group header it goes to the top of that group. The top or bottom edge of a nested group puts it right before or after that one. Drop it on the gap under a group, or on a window header, to take it out again.</li>
-        <li>Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window.</li>
-        <li>Drag a whole window by its header: onto another window's header or a group's header to merge everything into it, or between rows to put its tabs and groups right there. Dropped inside a group, its own groups land nested in that group.</li>
-        <li>Cmd or Ctrl and click selects several tabs, Shift and click selects a range.</li>
+        <li data-i18n="panel_windows_groups_and_tabs_follow_the"></li>
+        <li data-i18n="panel_drag_a_group_onto_the_top"></li>
+        <li data-i18n="panel_drag_a_group_into_an_open"></li>
+        <li data-i18n="panel_drag_tabs_onto_the_middle_of"></li>
+        <li data-i18n="panel_drag_a_whole_window_by_its"></li>
+        <li data-i18n="panel_cmd_or_ctrl_and_click_selects"></li>
         <!-- @feature splitView -->
-        <li>Two tabs Chrome shows side by side (split view) are one row, split in half. Point at a half: the other one shrinks to its icon, and this one shows its name and buttons. Drag the row to move the pair; drag ✋, the first of a half's buttons, to pull that tab out, anywhere, also right above or below the pair. ⇄ in the middle swaps the halves.</li>
-        <li>From Chrome 155: drop a tab on the middle of a half to put it in that half's place (the tab that was there goes right under the pair), or hold a tab over another one until the row splits, then drop it to make a pair.</li>
+        <li data-i18n="split_two_tabs_chrome_shows_side_by"></li>
+        <li data-i18n="split_from_chrome_155_drop_a_tab"></li>
         <!-- @end -->
       </ul>
-      <h3>Menus and buttons</h3>
+      <h3 data-i18n="panel_menus_and_buttons"></h3>
       <ul>
-        <li>Right click any window, group or tab for its menu. The group menu starts with its name and colour. While a menu is open, a click anywhere else only closes it.</li>
-        <li>Export session to file (⋯ menu) saves all open windows and groups, and everything under Recently closed. A window's or a group's own menu exports just that one.</li>
-        <li>Import from file opens what the file holds: a group or a window opens in a new window. A file with several windows asks first: open them as they were, all in one window (each window becomes a group, its groups nested in it), or only add them to Recently closed. What was closed goes back to Recently closed.</li>
-        <li>Hover a row to see its buttons: sleep, duplicate, reload, close.</li>
-        <li>The moon puts tabs to sleep, so they stop using memory until opened.</li>
+        <li data-i18n="panel_right_click_any_window_group_or"></li>
+        <li data-i18n="panel_export_session_to_file_menu_saves"></li>
+        <li data-i18n="panel_import_from_file_opens_what_the"></li>
+        <li data-i18n="panel_hover_a_row_to_see_its"></li>
+        <li data-i18n="panel_the_moon_puts_tabs_to_sleep"></li>
+        <!-- @feature undoRedo -->
+        <li data-i18n="undo_tip_undo"></li>
+        <!-- @end -->
       </ul>
-      <h3>Recently closed</h3>
+      <h3 data-i18n="panel_recently_closed"></h3>
       <ul>
-        <li>Under the line, Recently closed holds the windows, groups and tabs you closed. Windows Chrome reopens by itself are recognised and do not show up a second time.</li>
+        <li data-i18n="panel_under_the_line_recently_closed_holds"></li>
         <!-- @feature backup -->
-        <li>Sessions: the windows that were open when Chrome last closed, to bring back in one go.</li>
+        <li data-i18n="backup_sessions_the_windows_that_were_open"></li>
         <!-- @end -->
         <!-- @feature closedView -->
-        <li>Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs.</li>
+        <li data-i18n="closedview_settings_closed_lists_separate_shows_fou"></li>
         <!-- @end -->
-        <li>Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead.</li>
+        <li data-i18n="panel_tabs_keeps_tabs_you_closed_one"></li>
         <!-- @feature closedSelect -->
-        <li>Cmd or Ctrl and click picks several closed tabs, Shift and click a run. The bar at the bottom opens them together in a new group, or deletes them from the list (Undo brings them back). Closed windows, groups and sessions are picked the same way, by their headers: the bar restores them or deletes them from the list. Esc lets go.</li>
+        <li data-i18n="closedselect_cmd_or_ctrl_and_click_picks"></li>
         <!-- @end -->
-        <li>Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu. The × only removes them from this list.</li>
-        <li>A closed window can be restored with all its tabs and groups. Clicking one of its tabs opens just that tab.</li>
+        <li data-i18n="panel_closed_groups_are_read_only_open"></li>
+        <li data-i18n="panel_a_closed_window_can_be_restored"></li>
       </ul>
       <!-- @feature memory -->
-      <h3>Memory and CPU</h3>
+      <h3 data-i18n="memory_memory_and_cpu"></h3>
       <ul>
-        <li>Counters read tabs, groups, memory: 16t/2g/0.3G. G is memory in gigabytes: 0.1G is about 100 MB, refreshed every 30 seconds. Settings, in the ⋯ menu, choose which counters to show.</li>
-        <li>The line at the very bottom counts windows, groups and tabs, then the computer's memory in use of all it has, and the tabs' share of it. The speedometer at its end adds the load: CPU of the computer and of the tabs, read every 5 seconds.</li>
-        <li>A tab's memory counts its scripts, pictures, video and the page itself. Tabs you have not looked at for a while are checked every few minutes, sleeping tabs not at all, so 100 tabs cost the computer next to nothing.</li>
-        <li>With the memory alert on, a tab over the limit pulses red, and so do its group and window, so the heavy tab is easy to track down.</li>
+        <li data-i18n="memory_counters_read_tabs_groups_memory_16t"></li>
+        <li data-i18n="memory_the_line_at_the_very_bottom"></li>
+        <li data-i18n="memory_a_tabs_memory_counts_its_scripts"></li>
+        <li data-i18n="memory_with_the_memory_alert_on_a"></li>
       </ul>
       <!-- @end -->
-      <h3>Sound (♪)</h3>
+      <h3 data-i18n="panel_sound"></h3>
       <ul>
         <!-- @feature playingTabs -->
-        <li>♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal.</li>
-        <li>A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left.</li>
-        <li>Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it.</li>
-        <li>Volume sets the player's own volume, so the site's own slider moves with it. Double-click it to put it back to 100%.</li>
-        <li>The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Top right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back. Press again, or Esc in that tab, to go back; a reload of the page also puts it back.</li>
-        <li>A tab whose video fills it shows the four corners at the end of its row in the tab list too; a press there puts the video back.</li>
-        <li>The play/pause on the second row pauses everything that plays and, pressed again, plays the same tabs again.</li>
+        <li data-i18n="sound_shows_only_tabs_that_play_sound"></li>
+        <li data-i18n="sound_a_thin_line_under_a_tab"></li>
+        <li data-i18n="sound_open_a_tab_its_arrow_for"></li>
+        <li data-i18n="sound_volume_sets_the_players_own_volume"></li>
+        <li data-i18n="sound_the_four_corners_left_of_play"></li>
+        <li data-i18n="sound_a_tab_whose_video_fills_it"></li>
+        <li data-i18n="sound_the_play_pause_on_the_second"></li>
         <!-- @end -->
         <!-- @feature playingTabsPlus -->
-        <li>Under a tab's line its player's buttons and Volume are always there, without opening it; Settings › Sound menu › Always show picks which (Ducker too). Show time always keeps the time in sight.</li>
-        <li>Ducker: while that tab plays, the others get quieter, down to "Dim others to" (9 barely, 0 silent).</li>
-        <li>S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again.</li>
-        <li>On the second row the crossed duck removes all duckers, the crossed S takes every S off.</li>
+        <li data-i18n="soundplus_under_a_tabs_line_its_players"></li>
+        <li data-i18n="soundplus_ducker_while_that_tab_plays_the"></li>
+        <li data-i18n="soundplus_s_next_to_play_is_solo"></li>
+        <li data-i18n="soundplus_on_the_second_row_the_crossed"></li>
+        <li data-i18n="soundplus_tip_autopause"></li>
+        <!-- @end -->
+        <!-- @feature videoPeek -->
+        <li data-i18n="videopeek_tip"></li>
         <!-- @end -->
         <!-- @feature audioRouting -->
-        <li>Bypass, on by default, sends a tab's sound straight to your system with no delay; Volume then works through the player. Untick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt (Option)+Shift+S, or right-click the page).</li>
-        <li>On the second row Default puts every tab back to normal, Bypass sends them all straight to the system. Double-click Balance or Device to reset it.</li>
+        <li data-i18n="routing_bypass_on_by_default_sends_a"></li>
+        <li data-i18n="routing_on_the_second_row_default_puts"></li>
         <!-- @end -->
       </ul>
       <!-- @feature backup -->
-      <h3>Backup</h3>
+      <h3 data-i18n="backup_backup"></h3>
       <ul>
-        <li>Settings › Automatic backup saves the same file as "Export session to file" into a folder in Downloads every few minutes, only when something changed, and keeps fewer files for older days.</li>
+        <li data-i18n="backup_settings_automatic_backup_saves_the_same"></li>
       </ul>
       <!-- @end -->
-      <h3>Look</h3>
+      <h3 data-i18n="panel_look"></h3>
       <ul>
         <!-- @feature colors -->
-        <li>Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge.</li>
-        <li>Styles: Default (Tabaton's own colours; dark when your system is dark), Follow Chrome (Chrome's soft look, light or dark with the system), Dark (always dark, for when only Chrome itself is set to Dark) and Color (Chrome's look tinted by the colour in the box). The arrows next to the heading step back and forward through your last 20 changes.</li>
-        <li>Below the styles, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue.</li>
-        <li>Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse (Text sends a wave along its name, letter by letter, like a magnifier).</li>
+        <li data-i18n="settings_settings_open_in_a_window_glued"></li>
+        <li data-i18n="settings_styles_default_tabatons_own_colours_dark"></li>
+        <li data-i18n="settings_below_the_styles_five_slots_the"></li>
+        <li data-i18n="settings_styles_active_tab_the_open_tab"></li>
         <!-- @end -->
         <!-- @feature styles -->
-        <li>Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them).</li>
+        <li data-i18n="styles_styles_text_font_size_line_height"></li>
         <!-- @end -->
         <!-- @feature bookmarks -->
-        <li>B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks). A click opens one in this window; search looks through them. The Tabaton T in its place takes you back.</li>
-        <li>Bookmarks and folders can be dragged: between rows to move them there, onto the middle of a folder to put them inside. Hold over a folded folder and it opens. Cmd or Ctrl and click picks several bookmarks, Shift and click a range; they move, open or go together. The trash can on a row deletes it, with Undo for a few seconds.</li>
+        <li data-i18n="bookmarks_b_next_to_the_text_size"></li>
+        <li data-i18n="bookmarks_bookmarks_and_folders_can_be_dragged"></li>
+        <li data-i18n="bookmarks_tip_search"></li>
         <!-- @end -->
       </ul>
-      <h3>Search and size</h3>
+      <h3 data-i18n="panel_search_and_size"></h3>
       <ul>
-        <li>The Content button also searches the text inside open pages.</li>
+        <li data-i18n="panel_the_content_button_also_searches_the"></li>
         <!-- @feature reload -->
-        <li>Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed. Hover the green sign on the tab for the time left; its × stops it.</li>
+        <li data-i18n="reload_auto_reload_a_tabs_menu_reloads"></li>
         <!-- @end -->
-        <li>While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside. Let go where nothing changes, and the row glides back to its place.</li>
-        <li>Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it.</li>
-        <li>In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame.</li>
+        <li data-i18n="panel_while_dragging_hold_over_a_folded"></li>
+        <li data-i18n="panel_click_the_empty_search_field_for"></li>
+        <li data-i18n="panel_in_the_results_the_matching_part"></li>
         <!-- @feature zoom -->
-        <li>The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back; the magnifier again hides the numbers, and the zooms stay.</li>
+        <li data-i18n="zoom_the_magnifier_shows_each_tabs_own"></li>
         <!-- @end -->
-        <li>A− and A+, or Cmd with + and −, change the text size of this panel.</li>
+        <li data-i18n="panel_a_and_a_or_cmd_with"></li>
       </ul>
     </div>
   </div>
   <!-- What's new (⋯ menu): the latest changes, newest first; a feature's lines come and go with it -->
   <div id="news" class="sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle" hidden>
     <div class="sheetbox">
-      <div class="sheethead"><h2 id="newsTitle">What's new</h2><button id="newsClose" aria-label="Close what's new">×</button></div>
+      <div class="sheethead"><h2 id="newsTitle" data-i18n="panel_whats_new"></h2><button id="newsClose" data-i18n-aria="panel_close_whats_new">×</button></div>
       <!-- a heading whose list the build leaves empty is dropped with it (tools/build-store.mjs) -->
-      <h3>What's new in 1.2.1</h3>
+      <h3 data-i18n="panel_whats_new_in_1_2_5"></h3>
+      <ul>
+        <!-- @feature playingTabs -->
+        <li data-i18n="sound_whats_new_playing_tabs"></li>
+        <!-- @end -->
+        <!-- @feature zoom -->
+        <li data-i18n="zoom_whats_new_zoom_of_each_tab"></li>
+        <!-- @end -->
+        <!-- @feature undoRedo -->
+        <li data-i18n="undo_whats_new_undo_redo"></li>
+        <!-- @end -->
+        <li data-i18n="panel_whats_new_sessions_fold_open"></li>
+        <li data-i18n="panel_whats_new_window_on_window"></li>
+        <li data-i18n="panel_whats_new_search_bar"></li>
+        <li data-i18n="panel_whats_new_languages"></li>
+      </ul>
+      <h3 data-i18n="panel_whats_new_in_1_2_1"></h3>
       <ul>
         <!-- @feature backup -->
-        <li>Automatic backup: Settings › Automatic backup saves your windows, groups and tabs to a file in a folder in Downloads every few minutes, only when something changed. Older days keep fewer files; Back up now saves one at once.</li>
-        <li>Sessions: under Recently closed, the windows of your last session that did not come back, to restore in one go.</li>
+        <li data-i18n="backup_automatic_backup_settings_automatic_back"></li>
+        <li data-i18n="backup_sessions_under_recently_closed_the_windo"></li>
         <!-- @end -->
         <!-- @feature reload -->
-        <li>More reloads in a tab's menu: Reload (ignore cache), Hard reload (clear site data) and Auto-reload, every so often, also with the panel closed.</li>
+        <li data-i18n="reload_more_reloads_in_a_tabs_menu"></li>
         <!-- @end -->
         <!-- @feature memory -->
-        <li>Memory: how much each tab, group and window uses, and an alert that makes a heavy tab pulse red (Settings). The speedometer at the bottom shows the computer's memory and CPU, and the tabs' share.</li>
+        <li data-i18n="memory_memory_how_much_each_tab_group"></li>
         <!-- @end -->
       </ul>
-      <h3>What's new in 1.2</h3>
+      <h3 data-i18n="panel_whats_new_in_1"></h3>
       <ul>
         <!-- @feature colors -->
-        <li>Make it yours: a Settings window with colors for the header, frame, buttons, groups and background, each with its own opacity.</li>
-        <li>Four looks in one click (Default, Follow Chrome, Dark and your own Color) and back / forward arrows to undo any change.</li>
+        <li data-i18n="settings_make_it_yours_a_settings_window"></li>
+        <li data-i18n="settings_four_looks_in_one_click_default"></li>
         <!-- @end -->
         <!-- @feature layouts -->
-        <li>Three layouts: Classic, Compact and Edge to edge.</li>
+        <li data-i18n="layouts_three_layouts_classic_compact_and_edge"></li>
         <!-- @end -->
         <!-- @feature styles -->
-        <li>Text size, line height and letter width, saved in five style slots.</li>
+        <li data-i18n="styles_text_size_line_height_and_letter"></li>
         <!-- @end -->
         <!-- @feature splitView -->
-        <li>Split view: two tabs side by side show as one row; swap the halves or pull a tab out. Making and parting pairs from the panel needs Chrome 155 or newer.</li>
+        <li data-i18n="split_split_view_two_tabs_side_by"></li>
         <!-- @end -->
         <!-- @feature closedView -->
-        <li>Recently closed as a list or as tabs.</li>
+        <li data-i18n="closedview_recently_closed_as_a_list_or"></li>
         <!-- @end -->
         <!-- @feature closedSelect -->
-        <li>Pick several closed tabs at once and reopen them as a new group; closed windows, groups and sessions too, to restore or delete together.</li>
+        <li data-i18n="closedselect_pick_several_closed_tabs_at_once"></li>
         <!-- @end -->
       </ul>
-      <h3>Smoother</h3>
+      <h3 data-i18n="panel_smoother"></h3>
       <ul>
-        <li>Questions such as "Close this window?" now appear inside the panel, in its own look. Enter answers yes, Esc no.</li>
-        <li>A tab that has just opened slides into the list. New in the ⋯ menu: What's new, Report a bug and Rate Tabaton.</li>
-        <li>Held over a folded window or group, a drag opens it sooner. A group dropped into an open group can go anywhere among its tabs: the line shows the spot, and the group stays there.</li>
-        <li>Let go where nothing changes, a dragged row glides back to its place.</li>
-        <li>The panel does less work on every change in Chrome, so it stays light with many tabs open.</li>
+        <li data-i18n="panel_questions_such_as_close_this_window"></li>
+        <li data-i18n="panel_a_tab_that_has_just_opened"></li>
+        <li data-i18n="panel_held_over_a_folded_window_or"></li>
+        <li data-i18n="panel_let_go_where_nothing_changes_a"></li>
+        <li data-i18n="panel_the_panel_does_less_work_on"></li>
       </ul>
       <!-- @feature playingTabs -->
-      <h3>Full tab</h3>
+      <h3 data-i18n="sound_full_tab"></h3>
       <ul>
-        <li>Play / pause and the speed sit right on the video, next to the button that puts it back.</li>
+        <li data-i18n="sound_play_pause_and_the_speed_sit"></li>
       </ul>
       <!-- @end -->
-      <h3>Earlier</h3>
+      <h3 data-i18n="panel_earlier"></h3>
       <ul>
-        <li>What you drag lifts off the list as a card: a tab, a group or a whole window.</li>
-        <li>A group can be dropped between loose tabs, in its own window or another one.</li>
-        <li>Larger text by default; A− and A+ change it.</li>
+        <li data-i18n="panel_what_you_drag_lifts_off_the"></li>
+        <li data-i18n="panel_a_group_can_be_dropped_between"></li>
+        <li data-i18n="panel_larger_text_by_default_a_and"></li>
       </ul>
     </div>
   </div>
   <div id="toast" class="toast" role="status" hidden></div>
   <input id="importFile" type="file" accept="application/json,.json" hidden>
   <!-- one scope shared by plain scripts, loaded in this order; main.js starts everything -->
+  <script src="core/i18n.js"></script>
   <script src="core/core.js"></script>
   <script src="core/pieces.js"></script>
   <script src="core/dialog.js"></script>
@@ -317,10 +362,12 @@
   <script src="features/playingTabs/panel.js"></script>
   <script src="features/playingTabsPlus/panel.js"></script>
   <script src="features/audioRouting/panel.js"></script>
+  <script src="features/videoPeek/panel.js"></script>
   <script src="features/memory/panel.js"></script>
   <script src="features/zoom/panel.js"></script>
   <script src="features/splitView/panel.js"></script>
   <script src="features/startFont/panel.js"></script>
+  <script src="features/undoRedo/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>
 </body>

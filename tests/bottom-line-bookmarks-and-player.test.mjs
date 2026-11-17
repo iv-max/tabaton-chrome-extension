@@ -165,7 +165,8 @@ const ctl = await row.evaluate((b) => ({
 }));
 const btn = (label) => ctl.btns.find((x) => x[0] === label);
 ok('open: previous, back 10, the time played of the whole, forward 10, next and speed, above Bypass; no second progress bar', ctl.pos &&
-  ctl.line.slice(0, 5).join('|') === 'Previous|Back 10 seconds|sndclock|Forward 10 seconds|Next' && /^0:\d\d \/ 0:30$/.test(ctl.clock || '') && ctl.btns.length === 4 &&
+  ctl.line.slice(0, 5).join('|') === 'Previous|Back 10 seconds|sndclock|Forward 10 seconds|Next' && /^0:\d\d \/ 0:30$/.test(ctl.clock || '') &&
+  ctl.btns.filter((x) => x[0] !== 'Show video').length === 4 &&
   !btn('Back 10 seconds')[1] && !btn('Forward 10 seconds')[1] && !ctl.speed &&
   ctl.order.indexOf('sndbtns') < ctl.order.indexOf('sndbypass') && ctl.order.indexOf('sndroute') > ctl.order.indexOf('sndbypass'), JSON.stringify(ctl));
 ok('  ...next works through the page\'s own media key; previous, which the page lacks, is greyed out with a note', !btn('Next')[1] &&

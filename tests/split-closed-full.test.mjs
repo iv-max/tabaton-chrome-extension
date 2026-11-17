@@ -326,8 +326,8 @@ const bits = await player().evaluate(() => {
     right: Math.round(innerWidth - b.getBoundingClientRect().right), top: Math.round(b.getBoundingClientRect().top) }));
   return { parts, shown: getComputedStyle(root.querySelector('.bar')).opacity, speed: root.querySelector('select').value };
 });
-ok('Full tab: top right on the video, play / pause and the speed next to the button that puts it back',
-  bits && JSON.stringify(bits.parts.map((p) => p.k)) === '["pp","select","out"]' && bits.parts[2].right === 12 && bits.parts.every((p) => p.top === 12) && bits.shown === '1',
+ok('Full tab: top right on the video, play / pause, the speed and video on top (1.5.3) next to the button that puts it back',
+  bits && JSON.stringify(bits.parts.map((p) => p.k)) === '["pp","select","half","out"]' && bits.parts[3].right === 12 && bits.parts.every((p) => p.top === 12) && bits.shown === '1',
   JSON.stringify(bits));
 const pp = await player().evaluate(() => { const b = document.querySelector('tabaton-exit').shadowRoot.querySelector('.pp').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
 // the player sits in frames, but it fills the whole tab, so its corner is the tab's corner

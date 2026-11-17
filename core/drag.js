@@ -35,9 +35,6 @@ function startDrag(e, d) {
 
 function endDrag(e) {
   stopSpring();
-  // let go where nothing changes (on itself, its own spot, outside the list, Esc): the card goes
-  // back to its row and fades out there, instead of fading where the pointer was
-  if (e && e.type === 'dragend' && card.src && e.dataTransfer && e.dataTransfer.dropEffect === 'none') settleCard(e);
   dropCard();
   if (!drag) return;
   drag = null;
@@ -50,6 +47,15 @@ function endDrag(e) {
   if (renderWaiting) { renderWaiting = false; render(); callHooks('refreshed'); }
 }
 document.addEventListener('dragend', endDrag, true);
+// let go where nothing changes (on itself, its own spot, an empty part of the panel): the drop is
+// taken and nothing is done, so the system does not fly the card back and the row never blinks:
+// the card is gone, the row stands where it stood
+document.addEventListener('dragover', (e) => {
+  if (!drag || e.defaultPrevented) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+});
+document.addEventListener('drop', (e) => { if (drag && !e.defaultPrevented) e.preventDefault(); });
 document.addEventListener('drop', () => setTimeout(endDrag, 0), true);
 
 // ---- the carried card: what is dragged lifts off the list, as on the Tabaton website: a little
@@ -106,33 +112,6 @@ function dropCard() {
   if (card.src) card.src.classList.remove('carried');
   card.src = null;
   card.node = null;
-}
-
-// the card, let go where nothing changes, glides back onto its row (straightening as it goes) and
-// fades out there: a quarter of a second, with a soft start and stop
-function settleCard(e) {
-  if (!card.node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const row = card.src.isConnected ? card.src : document.querySelector(card.key);
-  if (!row) return;
-  const has = e.clientX || e.clientY;
-  const [px, py] = has && e.clientX >= 0 && e.clientY >= 0 && e.clientX <= innerWidth && e.clientY <= innerHeight ? [e.clientX, e.clientY] : (dragAt || [0, 0]);
-  const r = row.getBoundingClientRect();
-  const w = parseFloat(card.node.style.width) || r.width;
-  const from = { x: px - card.offX, y: py + card.offY };
-  const to = { x: r.left + (r.width - w) / 2, y: r.top };
-  const ghost = card.node.cloneNode(true);
-  ghost.classList.add('cardback');
-  ghost.style.left = from.x + 'px';
-  ghost.style.top = from.y + 'px';
-  document.body.append(ghost);
-  const tilt = getComputedStyle(ghost).getPropertyValue('--card-tilt').trim() || '-1.5deg';
-  const anim = ghost.animate([
-    { transform: `translate(0, 0) rotate(${tilt})`, opacity: 1 },
-    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) rotate(0deg)`, opacity: 0.85, offset: 0.7 },
-    { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) rotate(0deg)`, opacity: 0 }
-  ], { duration: 260, easing: 'cubic-bezier(.45, 0, .55, 1)', fill: 'forwards' });
-  anim.onfinish = () => ghost.remove();
-  setTimeout(() => ghost.remove(), 600);
 }
 
 const dropLine = el('div', 'dropline');
@@ -315,18 +294,18 @@ function dropTarget(node, cfg) {
       // before they move, a feature may free them first (a tab pulled out of a split view: Chrome
       // keeps a tab set right beside its other half in the pair)
       if (ids.length) {
-        setTimeout(() => run(async () => {
+        setTimeout(() => run(() => undoable(async () => {
           try {
             await Promise.all(callHooks('tabsDropping', ids));
             await tabOp(() => cfg.onTabs(ids, z));
           } finally { await Promise.all(callHooks('tabsDropped', ids)); }
-        }), 60);
+        })), 60);
       }
     } else if (uid && cfg.onGroup) {
-      setTimeout(() => run(() => tabOp(() => cfg.onGroup(uid, z))), 60);
+      setTimeout(() => run(() => undoable(() => tabOp(() => cfg.onGroup(uid, z)))), 60);
     } else if (win && cfg.onWin) {
       // a merge asks first, so it is not retried behind the person's back
-      setTimeout(() => run(() => cfg.onWin(win, z)), 60);
+      setTimeout(() => run(() => undoable(() => cfg.onWin(win, z))), 60);
     }
   });
 }
@@ -356,7 +335,7 @@ async function moveTabsBesideGroup(ids, group, zone) {
   const start = [];
   for (const id of ids) start.push(await chrome.tabs.get(id));
   if (start.some((t) => t.pinned)) {
-    throw new Error('Pinned tabs live in their own row and cannot be placed here.');
+    throw new Error(tx('panel_pinned_tabs_live_in_their_own'));
   }
   // leaving the group first, otherwise Chrome drags the tab back next to it
   const grouped = start.filter((t) => t.groupId !== -1).map((t) => t.id);
@@ -378,7 +357,7 @@ async function moveTabsOutOfGroups(ids, winId) {
   const start = [];
   for (const id of ids) start.push(await chrome.tabs.get(id));
   if (start.some((t) => t.pinned)) {
-    throw new Error('Pinned tabs live in their own row and cannot be placed here.');
+    throw new Error(tx('panel_pinned_tabs_live_in_their_own'));
   }
   const grouped = start.filter((t) => t.groupId !== -1).map((t) => t.id);
   if (grouped.length) await tabOp(() => chrome.tabs.ungroup(grouped));
@@ -393,7 +372,7 @@ async function moveTabsNear(ids, target, zone) {
   const moving = [];
   for (const id of ids) moving.push(await chrome.tabs.get(id));
   if (moving.some((t) => t.pinned) !== tgt.pinned) {
-    throw new Error('Pinned tabs live in their own row, they cannot be mixed with the rest.');
+    throw new Error(tx('panel_pinned_tabs_live_in_their_own_2'));
   }
 
   const foreign = moving.filter((t) => t.windowId !== tgt.windowId).map((t) => t.id);
@@ -422,7 +401,7 @@ async function moveTabsNear(ids, target, zone) {
 // it leaves its parent group and lands at the bottom of that window
 async function sendGroupToWindow(uid, winId) {
   const it = data.items[uid];
-  if (!it || !it.live) throw new Error('Only open groups can be moved between windows.');
+  if (!it || !it.live) throw new Error(tx('panel_only_open_groups_can_be_moved'));
   if (data.parents[uid]) {
     delete data.parents[uid];
     await saveParents();
@@ -435,9 +414,9 @@ async function sendGroupToWindow(uid, winId) {
 // in it come along, right after it
 async function moveGroupNear(uid, target, zone) {
   const it = data.items[uid];
-  if (!it || !it.live) throw new Error('Only open groups can be placed between tabs.');
+  if (!it || !it.live) throw new Error(tx('panel_only_open_groups_can_be_placed'));
   const tgt = await chrome.tabs.get(target.id);
-  if (tgt.pinned) throw new Error('Pinned tabs live in their own row; a group cannot go there.');
+  if (tgt.pinned) throw new Error(tx('panel_pinned_tabs_live_in_their_own_3'));
   if (tgt.groupId !== -1) return;
   const ofGroup = async (id) => (await chrome.tabs.query({ groupId: id })).sort((a, b) => a.index - b.index);
   const own = await ofGroup(it.live.id);
@@ -505,7 +484,7 @@ async function nestAtSlot(uid, parent, slot, end) {
   const ref = at.length ? data.items[end === 'first' ? at[0] : at[at.length - 1]] : null;
   if (ref && ref.live) {
     await dropGroup(uid, ref, end === 'first' ? 'before' : 'after');
-    note(`"${moving.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+    note(tx('panel_now_inside', gname(moving), gname(parent)));
   } else {
     await dropGroup(uid, parent, 'into');
   }
@@ -552,7 +531,7 @@ async function dropGroup(dragUid, target, zone) {
       await chrome.tabGroups.move(child.live.id, { windowId: parent.live.windowId, index: -1 });
     }
     if (!!child.live !== !!parent.live) {
-      throw new Error('An open group can only go inside an open group, and a closed one inside a closed one.');
+      throw new Error(tx('panel_an_open_group_can_only_go'));
     }
     data.parents[dragUid] = parent.uid;
     delete data.nestAt[dragUid];
@@ -560,14 +539,14 @@ async function dropGroup(dragUid, target, zone) {
     // open the parent, otherwise the nested group seems to vanish inside it
     ui.expanded.add(parent.uid);
     if (parent.live) await chrome.tabGroups.update(parent.live.id, { collapsed: false }).catch(() => {});
-    note(`"${child.title || 'no name'}" is now inside "${parent.title || 'no name'}".`);
+    note(tx('panel_now_inside', gname(child), gname(parent)));
     return;
   }
 
   // reordering means moving the group inside Chrome itself
   const a = moving.live, b = target.live;
   if (!a || !b || !moving.tabs.length || !target.tabs.length) {
-    throw new Error('Closed groups keep the order Chrome gives them.');
+    throw new Error(tx('panel_closed_groups_keep_the_order_chrome'));
   }
   const tFirst = target.tabs[0].index;
   const tLast = target.tabs[target.tabs.length - 1].index;

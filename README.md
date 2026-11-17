@@ -22,15 +22,22 @@ Keep the folder in the same place: Chrome ties the extension's saved data to the
   Recently closed, files, sleeping tabs. `core/feature.json` lists the permissions it uses.
 - `features/<id>/` — one folder per feature of the store roadmap (`colors`, `layouts`, `styles`,
   `closedView`, `closedSelect`, `backup`, `reload`, `zoom`, `splitView`, `bookmarks`, `playingTabs`,
-  `playingTabsPlus`, `audioRouting`, `memory`). Each has a `feature.json` (its permissions, which store version brings
+  `playingTabsPlus`, `audioRouting`, `memory`, `undoRedo`, `startFont`, `videoPeek`). Each has a `feature.json` (its permissions, which store version brings
   it, and the features it `requires`), its panel script, background script and styles. The core
   never calls a feature by name: features plug in through hooks (`hook(...)` in `core/core.js`,
   `HANDLERS` and `BG` in `background.js`). Where a page holds a feature's part inline, it is marked
   `@feature <id>` … `@end`; the marks stay flat, one after another, never one inside another.
-- Sound is three features: `playingTabs` (the ♪ view: play/pause, the player, volume through the
-  player, Full tab), `playingTabsPlus` (solo, the ducker, Always show) and `audioRouting` (Bypass,
-  balance, device, the engine page). The last two plug into the first through `soundHook(...)` in
-  its panel script and `SOUND_BG` in its background script, so either can be left out.
+- Sound is four features: `playingTabs` (the ♪ view: play/pause, the player, volume through the
+  player, Full tab), `playingTabsPlus` (solo, the ducker, Autopause, Always show), `audioRouting`
+  (Bypass, balance, device, the engine page) and `videoPeek` (Show video, a trial: the tab's video,
+  small, under its name). The others plug into the first through `soundHook(...)` in its panel
+  script and `SOUND_BG` in its background script, so any of them can be left out. Autopause puts its
+  small listener into pages (`autopause-watch.js`) only while it is on somewhere.
+- Undo / Redo (`undoRedo`) keeps one history per view: the tabs (read from what a click or a drop
+  changed, `undoable`), the ♪ view and the bookmarks (their steps come through the core's `undoStep`).
+- Words: every visible text is a key in `_locales/en/messages.json`, translated in `ru`, `es`, `de`.
+  Settings › Language picks Tabaton's own language (else Chrome's); `TABATON_LANGS` in `core/i18n.js`
+  lists the languages.
 - Split view (`splitView`) draws two tabs Chrome shows side by side as one row through the core's
   `tabPair` hook, takes the drops on its halves itself (`ownDrop`), sends the other half along in a
   drag (`dragIds`) and puts a pair back together after a move (`tabsDropped`); a tab held over a tab

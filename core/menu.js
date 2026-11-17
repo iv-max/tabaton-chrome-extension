@@ -26,8 +26,8 @@ function menuEditor(it) {
   const wrap = el('div', 'meditor');
   const input = el('input');
   input.value = it.title;
-  input.placeholder = 'Group name';
-  input.setAttribute('aria-label', 'Group name');
+  input.placeholder = tx('panel_group_name');
+  input.setAttribute('aria-label', tx('panel_group_name'));
   input.onclick = (e) => e.stopPropagation();
   input.onkeydown = (e) => {
     e.stopPropagation();
@@ -90,7 +90,7 @@ function openMenu(e, items, header, level = 0) {
       b.onclick = (ev) => { ev.stopPropagation(); openSub(); };
     } else {
       b.onmouseenter = () => { if (!level) menuEl(1).hidden = true; };
-      b.onclick = (ev) => { ev.stopPropagation(); closeMenu(); run(fn); };
+      b.onclick = (ev) => { ev.stopPropagation(); closeMenu(); run(() => undoable(fn)); };
     }
     m.append(b);
   }

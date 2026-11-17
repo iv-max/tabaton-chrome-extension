@@ -2,7 +2,7 @@
 // its own player.
 //
 // The settings of every tab with sound are kept in the session (storage "audio"), in one shape
-// for all three sound modules: volume (this module), ducker and dim, solo (Playing Tabs Plus),
+// for all three sound modules: volume (this module), ducker, dim, autopause and solo (Playing Tabs Plus),
 // bypass, balance, device and routed (audio routing). A tab is on Bypass by default: its sound
 // goes straight to the system, and its volume is the player's own, so the site's own slider
 // moves with it.
@@ -14,13 +14,14 @@
 //   gone(tabId, was, a) → a closed tab: it clears its own part of the state (a) and may hand back
 //     a function to run once the state is saved
 
-const AUDIO_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3 };
+const AUDIO_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3, autopause: false };
 const SOUND_BG = { volume: [], changed: [], gone: [] };
 
 async function audioState() {
   const { audio } = await chrome.storage.session.get('audio');
   const a = audio || {};
-  return { tabs: a.tabs || {}, bypassAll: !!a.bypassAll, routedBefore: a.routedBefore || [],
+  // (what another module keeps here, Autopause's own list, stays as it is)
+  return { ...a, tabs: a.tabs || {}, bypassAll: !!a.bypassAll, routedBefore: a.routedBefore || [],
     solo: a.solo || [], held: a.held || {} };
 }
 const saveAudio = (a) => chrome.storage.session.set({ audio: a });
@@ -90,7 +91,7 @@ async function inPage(tabId, func, args = [], world) {
   try {
     const res = await Promise.race([
       chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func, args, injectImmediately: true, ...(world ? { world } : {}) }),
-      new Promise((_, fail) => { timer = setTimeout(() => { slowTabs.set(tabId, Date.now() + 30000); fail(new Error('no answer')); }, 2000); })
+      new Promise((_, fail) => { timer = setTimeout(() => { slowTabs.set(tabId, Date.now() + 30000); fail(new Error(tx('sound_no_answer'))); }, 2000); })
     ]);
     slowTabs.delete(tabId);
     return res.map((r) => r && r.result);
