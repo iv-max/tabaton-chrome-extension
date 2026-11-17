@@ -85,12 +85,12 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndplay:hover { background: var(--hover); filter: none; }
 .sndplay.none { border: 0; }
 /* four corners: the video fills its tab; grey and only while the pointer is on the row, black while on */
-.sndfull { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+.sndfull, .sndsplit { flex: none; width: 1.6em; height: 1.6em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--muted); border-radius: 5px; visibility: hidden; }
-.sndfull svg { width: 1.05em; height: 1.05em; }
+.sndfull svg, .sndsplit svg { width: 1.05em; height: 1.05em; }
 .sndbox:hover .sndfull:not(.none), .sndfull.on { visibility: visible; }
-.sndfull.on { color: var(--fg); }
-.sndfull:hover { background: var(--hover); filter: none; }
+.sndfull.on, .sndsplit { color: var(--fg); }
+.sndfull:hover, .sndsplit:hover { background: var(--hover); filter: none; }
 .sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
 .sndx { opacity: .7; }
 .sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
@@ -153,3 +153,14 @@ body.sndframewhite { --snd-frame: #fff; }
   opacity: 0; animation: sndrun 2s linear infinite; }
 @keyframes sndrun { 0%, 62% { --snd-a: 0deg; opacity: 0; } 66%, 96% { opacity: 1; } 100% { --snd-a: 360deg; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sndbox.playing::after { animation: none; } }
+/* the tab that plays is also a touch lighter than the rest (1.5.3) */
+/* the tab that plays is a touch lighter than the rest: its box (folded, against the view's tint)
+   and, open, its title row (against the faint pink of the others) (1.5.3) */
+.sndbox.playing, .sndbox.open.playing { background: color-mix(in srgb, #fff 45%, var(--bg)); }
+.sndbox.open.playing > .sndrow { background: color-mix(in srgb, #fff 55%, var(--sound-soft)); }
+body.sndframewhite .sndbox.playing, body.sndframewhite .sndbox.open.playing { background: color-mix(in srgb, #fff 9%, var(--bg)); }
+body.sndframewhite .sndbox.open.playing > .sndrow { background: color-mix(in srgb, #fff 8%, var(--sound-soft)); }
+/* under the pointer it takes the faint pink like any tab, so it is clear which rows are its own */
+.sndbox.playing:hover, body.sndframewhite .sndbox.playing:hover { background: var(--sound-soft); }
+.sndsplit { visibility: visible; }
+.sndsplit[aria-pressed=false] { opacity: .55; }

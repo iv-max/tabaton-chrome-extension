@@ -214,7 +214,8 @@ ok('  ...every button up top wears the faint pink, the T stays grey', look.btns.
 const sbox = panel.locator('.sndbox', { has: panel.locator('.sndrow[title$="long.html"]') });
 await sbox.locator('.sndfold').click();
 await wait(700);
-const head = await sbox.evaluate((b) => getComputedStyle(b.querySelector(':scope > .sndrow')).backgroundColor);
+// (a tab that plays has it a touch lighter since 1.5.3; the colour is read with it paused)
+const head = await sbox.evaluate((b) => { b.classList.remove('playing'); const c = getComputedStyle(b.querySelector(':scope > .sndrow')).backgroundColor; return c; });
 ok('  ...an open tab\'s title row: the same faint pink (no longer grey)', head === pink, JSON.stringify({ head, pink }));
 await shot(panel, 'sound-pink', { clip: { x: 0, y: 0, width: 360, height: 300 } });
 

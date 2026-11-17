@@ -3549,5 +3549,11 @@
   },
   "backup_one_window_with_groups": {
     "message": "Ein Fenster mit Gruppen"
+  },
+  "sound_full_split": {
+    "message": "Video oben, Seite darunter"
+  },
+  "sound_full_split_tip": {
+    "message": "Video oben, die Seite darunter: Die Linie dazwischen lässt sich ziehen. Erneut drücken für den ganzen Tab"
   }
 }

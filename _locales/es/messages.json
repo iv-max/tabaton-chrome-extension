@@ -3546,5 +3546,11 @@
   },
   "backup_one_window_with_groups": {
     "message": "Una ventana con grupos"
+  },
+  "sound_full_split": {
+    "message": "Vídeo arriba, la página debajo"
+  },
+  "sound_full_split_tip": {
+    "message": "Vídeo arriba con la página debajo: arrastra la línea entre ambos. Pulsa otra vez para toda la pestaña"
   }
 }
