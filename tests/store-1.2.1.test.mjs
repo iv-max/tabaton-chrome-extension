@@ -3,6 +3,8 @@
 // bookmarks or sound. The new permissions give no new install warning; the downloads
 // permission is asked for only when the backup is switched on. The built extension opens,
 // What's new starts with 1.2.1 and every heading it shows has its lines.
+// (1.5.3: store/release.json moved on to 1.2.5, so 1.2.1 is built from a release file of its own;
+// the core's own lines of 1.2.5 come along, so its section may stand above 1.2.1)
 
 import { launch, ok, finish } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
@@ -15,13 +17,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-121-'));
 const dir = path.join(tmp, 'b');
 let out = '', err = '';
-try { out = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), path.join(ROOT, 'store/release.json'), dir], { encoding: 'utf8' }); }
+const rel121 = path.join(tmp, 'release-1.2.1.json');
+fs.writeFileSync(rel121, JSON.stringify({ version: '1.2.1' }));
+try { out = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), rel121, dir], { encoding: 'utf8' }); }
 catch (e) { err = String(e.stderr || e.message); }
 const withList = (out.match(/^Built [^:]+: (.*)$/m) || [])[1] || err;
 
-const rel = JSON.parse(fs.readFileSync(path.join(ROOT, 'store/release.json'), 'utf8'));
-ok('store/release.json is 1.2.1 and its build brings 1.2.0 plus backup, reload and memory',
-  rel.version === '1.2.1' && !err &&
+ok('the store build 1.2.1 brings 1.2.0 plus backup, reload and memory',
+  !err &&
   ['colors', 'layouts', 'styles', 'closedView', 'closedSelect', 'splitView', 'backup', 'reload', 'memory'].every((f) => new RegExp('\\b' + f + '\\b').test(withList)),
   withList);
 ok('  ...and nothing of zoom, bookmarks, Playing Tabs or audio routing', !err && !/zoom|bookmarks|playingTabs|audioRouting/.test(withList), withList);
@@ -55,12 +58,14 @@ const news = await panel.evaluate(async () => {
   return {
     heads: shown.map((h) => h.textContent),
     empty: shown.filter((h) => { const ul = h.nextElementSibling; return !ul || !ul.querySelector('li'); }).map((h) => h.textContent),
-    first: [...(shown[0] && shown[0].nextElementSibling ? shown[0].nextElementSibling.querySelectorAll('li') : [])].map((li) => li.textContent.split(':')[0])
+    // the section of 1.2.1 (the core's lines of 1.2.5 may stand above it)
+    first: (() => { const h = shown.find((x) => x.textContent === "What's new in 1.2.1"); return h ? [...h.nextElementSibling.querySelectorAll('li')].map((li) => li.textContent.split(':')[0]) : []; })()
   };
 });
-ok('What\'s new opens with "What\'s new in 1.2.1": backup, sessions, reloads, memory', news.heads[0] === "What's new in 1.2.1" &&
+const at121 = news.heads.indexOf("What's new in 1.2.1");
+ok('What\'s new has "What\'s new in 1.2.1": backup, sessions, reloads, memory', at121 >= 0 &&
   JSON.stringify(news.first) === JSON.stringify(['Automatic backup', 'Sessions', "More reloads in a tab's menu", 'Memory']), JSON.stringify(news));
-ok('  ...then 1.2, and every heading shown has its lines (no Full tab)', news.heads[1] === "What's new in 1.2" &&
+ok('  ...then 1.2, and every heading shown has its lines (no Full tab)', news.heads[at121 + 1] === "What's new in 1.2" &&
   !news.empty.length && !news.heads.includes('Full tab'), JSON.stringify(news.heads));
 const parts = await panel.evaluate(() => ({
   speedometer: !!document.getElementById('perfBtn'),

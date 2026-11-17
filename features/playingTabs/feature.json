@@ -1,7 +1,7 @@
 {
   "id": "playingTabs",
   "name": "Playing Tabs: the sound view",
-  "store": "1.6.0",
+  "store": "1.2.5",
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],

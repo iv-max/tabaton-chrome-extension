@@ -1,7 +1,7 @@
 {
   "extName": {
-    "message": "Tabaton",
-    "description": "The extension name (Chrome, the store). Keep it Tabaton."
+    "message": "Tabaton — Tab Groups & Window Manager",
+    "description": "The extension name (Chrome, the store): Tabaton, then what it is, for the store search. At most 75 characters."
   },
   "extDescription": {
     "message": "Tabaton is built to conduct hundreds of tabs, dozens of groups and many windows: one side panel to drag, merge, search and restore.",
@@ -3637,5 +3637,29 @@
   },
   "sound_full_split_tip": {
     "message": "Video on top with the page below it: drag the line between them. Press again for the whole tab"
+  },
+  "panel_whats_new_in_1_2_5": {
+    "message": "What's new in 1.2.5"
+  },
+  "zoom_whats_new_zoom_of_each_tab": {
+    "message": "Zoom of each tab: the magnifier at the top shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site (Settings › Add Zoom button)."
+  },
+  "sound_whats_new_playing_tabs": {
+    "message": "♪ Playing Tabs: only the tabs that play sound, each with play / pause, volume, the time played, back and forward 10 seconds, the speed, and Full tab for a video."
+  },
+  "undo_whats_new_undo_redo": {
+    "message": "↶ ↷ take back and do again moving, closing and restoring tabs, groups and windows, up to 20 steps."
+  },
+  "panel_whats_new_sessions_fold_open": {
+    "message": "Sessions fold open: the windows and groups inside a session show their tabs, and ↺ asks whether to open a window as a new window or as a group."
+  },
+  "panel_whats_new_window_on_window": {
+    "message": "A window dropped on another: Merge, or Move as new group."
+  },
+  "panel_whats_new_search_bar": {
+    "message": "A new search bar: Content on its right, and Everywhere, This window or Closed only."
+  },
+  "panel_whats_new_languages": {
+    "message": "Tabaton speaks Russian, Spanish and German too: as Chrome does, or as picked in Settings › Language."
   }
 }
