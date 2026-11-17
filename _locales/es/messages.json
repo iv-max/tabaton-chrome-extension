@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Tabaton"
+    "message": "Tabaton — Gestor de grupos de pestañas y ventanas"
   },
   "extDescription": {
     "message": "Tabaton dirige cientos de pestañas, decenas de grupos y muchas ventanas: un panel lateral para mover, unir, buscar y restaurar."
@@ -3552,5 +3552,29 @@
   },
   "sound_full_split_tip": {
     "message": "Vídeo arriba con la página debajo: arrastra la línea entre ambos. Pulsa otra vez para toda la pestaña"
+  },
+  "panel_whats_new_in_1_2_5": {
+    "message": "Novedades de la 1.2.5"
+  },
+  "zoom_whats_new_zoom_of_each_tab": {
+    "message": "Zoom de cada pestaña: la lupa de arriba muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio (Settings › Add Zoom button)."
+  },
+  "sound_whats_new_playing_tabs": {
+    "message": "♪ Playing Tabs: solo las pestañas que suenan, cada una con reproducir / pausa, volumen, el tiempo reproducido, 10 segundos atrás y adelante, la velocidad y Full tab para un vídeo."
+  },
+  "undo_whats_new_undo_redo": {
+    "message": "↶ ↷ deshacen y rehacen mover, cerrar y restaurar pestañas, grupos y ventanas, hasta 20 pasos."
+  },
+  "panel_whats_new_sessions_fold_open": {
+    "message": "Las sesiones se despliegan: las ventanas y grupos de una sesión muestran sus pestañas, y ↺ pregunta si abrir una ventana como ventana nueva o como grupo."
+  },
+  "panel_whats_new_window_on_window": {
+    "message": "Una ventana soltada sobre otra: unir, o mover como grupo nuevo."
+  },
+  "panel_whats_new_search_bar": {
+    "message": "Nueva barra de búsqueda: Content a la derecha, y en todas partes, en esta ventana o solo en las cerradas."
+  },
+  "panel_whats_new_languages": {
+    "message": "Tabaton habla también ruso, español y alemán: como Chrome, o como se elija en Settings › Language."
   }
 }

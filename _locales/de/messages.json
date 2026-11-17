@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Tabaton"
+    "message": "Tabaton — Tab-Gruppen- und Fenster-Manager"
   },
   "extDescription": {
     "message": "Tabaton dirigiert Hunderte Tabs, Dutzende Gruppen und Fenster: ein Seitenbereich zum Ziehen, Verbinden, Suchen und Wiederherstellen."
@@ -3555,5 +3555,29 @@
   },
   "sound_full_split_tip": {
     "message": "Video oben, die Seite darunter: Die Linie dazwischen lässt sich ziehen. Erneut drücken für den ganzen Tab"
+  },
+  "panel_whats_new_in_1_2_5": {
+    "message": "Neu in 1.2.5"
+  },
+  "zoom_whats_new_zoom_of_each_tab": {
+    "message": "Zoom für jeden Tab: Die Lupe oben zeigt den eigenen Zoom jedes Tabs mit − und +. Sie ändert nur diesen Tab, auch wenn andere Tabs dieselbe Website zeigen (Settings › Add Zoom button)."
+  },
+  "sound_whats_new_playing_tabs": {
+    "message": "♪ Playing Tabs: nur die Tabs, die Ton abspielen, jeder mit Wiedergabe / Pause, Lautstärke, der gespielten Zeit, 10 Sekunden zurück und vor, der Geschwindigkeit und Full tab für ein Video."
+  },
+  "undo_whats_new_undo_redo": {
+    "message": "↶ ↷ machen Verschieben, Schließen und Wiederherstellen von Tabs, Gruppen und Fenstern rückgängig und wieder, bis zu 20 Schritte."
+  },
+  "panel_whats_new_sessions_fold_open": {
+    "message": "Sitzungen klappen auf: Fenster und Gruppen in einer Sitzung zeigen ihre Tabs, und ↺ fragt, ob ein Fenster als neues Fenster oder als Gruppe geöffnet wird."
+  },
+  "panel_whats_new_window_on_window": {
+    "message": "Ein Fenster auf ein anderes gezogen: Zusammenführen oder als neue Gruppe verschieben."
+  },
+  "panel_whats_new_search_bar": {
+    "message": "Neue Suchleiste: Content rechts, und überall, in diesem Fenster oder nur in geschlossenen."
+  },
+  "panel_whats_new_languages": {
+    "message": "Tabaton spricht auch Russisch, Spanisch und Deutsch: wie Chrome oder wie in Settings › Language gewählt."
   }
 }

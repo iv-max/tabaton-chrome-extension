@@ -17,7 +17,7 @@ const look = await panel.evaluate(() => ({
   name: chrome.runtime.getManifest().name, plural: [txp('panel_picked_tabs', 1), txp('panel_picked_tabs', 5)], missing: tx('panel_no_such_key')
 }));
 ok('the pages show words, not keys; the name comes from the messages', look.ph === 'Search' && look.content === 'Content' && look.expand === 'Expand all' &&
-  look.keys === 0 && look.name === 'Tabaton', JSON.stringify(look));
+  look.keys === 0 && look.name === 'Tabaton — Tab Groups & Window Manager', JSON.stringify(look));
 ok('a count picks its form (1 tab, 5 tabs); a key nobody wrote shows as itself', look.plural.join('|') === '1 tab|5 tabs' && look.missing === 'panel_no_such_key', JSON.stringify(look));
 await finish(run);
 console.log(out.trim());
