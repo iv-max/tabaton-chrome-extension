@@ -203,6 +203,12 @@ function fill() {
   $('setPreviews').checked = s.previews;
   $('setPreviewCount').value = String(s.previewCount);
   $('setPreviewCount').disabled = !s.previews;
+  // @feature idleRun
+  $('setFunButtons').checked = s.funButtons !== false;
+  $('setIdleRun').checked = s.idleRun !== false;
+  $('setIdleRunMin').value = String(s.idleRunMin || 3);
+  $('setIdleRunMin').disabled = s.idleRun === false;
+  // @end
   // @feature iconScroll
   $('setIconScroll').checked = s.iconScroll !== false;
   $('setIconScrollSpeed').value = String(s.iconScrollSpeed || 2);
@@ -505,6 +511,11 @@ showBackupStatus();
 // @end
 $('setPreviews').onchange = (e) => save({ previews: e.target.checked });
 $('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.value) });
+// @feature idleRun
+$('setFunButtons').onchange = (e) => save({ funButtons: e.target.checked });
+$('setIdleRun').onchange = (e) => save({ idleRun: e.target.checked });
+$('setIdleRunMin').onchange = (e) => save({ idleRunMin: Number(e.target.value) });
+// @end
 // @feature iconScroll
 $('setIconScroll').onchange = (e) => save({ iconScroll: e.target.checked });
 $('setIconScrollSpeed').onchange = (e) => save({ iconScrollSpeed: Number(e.target.value) });

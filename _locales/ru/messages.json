@@ -2542,6 +2542,30 @@
   "iconscroll_speed_follows_the_pointer": {
     "message": "Скорость зависит от положения мыши"
   },
+  "idlerun_fun": {
+    "message": "Развлечения"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Показывать кнопки для развлечений"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Вкладки бегают, если ничего не делать"
+  },
+  "idlerun_after": {
+    "message": "через"
+  },
+  "idlerun_min": {
+    "message": "мин"
+  },
+  "idlerun_let_the_tabs_run_round": {
+    "message": "Пусть вкладки побегают по краю панели"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Вернуть вкладки на место"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Магнит: тяните — вкладки соберутся вокруг; отпустите — побегут дальше"
+  },
   "settings_how_many": {
     "message": "Сколько"
   },

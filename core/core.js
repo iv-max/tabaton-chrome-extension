@@ -49,6 +49,9 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature windowMark
   winNumIcon: true,
   // @end
+  // @feature idleRun
+  funButtons: true, idleRun: true, idleRunMin: 3,
+  // @end
   // @feature iconScroll
   iconScroll: true, iconScrollSpeed: 2, iconZoom: true, iconPace: true,
   // @end
