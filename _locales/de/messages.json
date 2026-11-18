@@ -2447,8 +2447,14 @@
   "zoom_add_zoom_button": {
     "message": "Zoom-Schaltfläche hinzufügen"
   },
-  "settings_show_what_is_inside": {
-    "message": "Inhalt anzeigen"
+  "settings_show_icons": {
+    "message": "Symbole anzeigen"
+  },
+  "iconscroll_scroll_icons_on_hover": {
+    "message": "Symbole beim Darüberfahren durchlaufen lassen"
+  },
+  "iconscroll_speed": {
+    "message": "Geschwindigkeit"
   },
   "settings_how_many": {
     "message": "Wie viele"

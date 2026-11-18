@@ -203,6 +203,11 @@ function fill() {
   $('setPreviews').checked = s.previews;
   $('setPreviewCount').value = String(s.previewCount);
   $('setPreviewCount').disabled = !s.previews;
+  // @feature iconScroll
+  $('setIconScroll').checked = s.iconScroll !== false;
+  $('setIconScrollSpeed').value = String(s.iconScrollSpeed || 2);
+  $('setIconScrollSpeed').disabled = s.iconScroll === false;
+  // @end
   $('setGroups').checked = s.showGroups;
   $('setTabs').checked = s.showTabs;
   // @feature memory
@@ -496,6 +501,10 @@ showBackupStatus();
 // @end
 $('setPreviews').onchange = (e) => save({ previews: e.target.checked });
 $('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.value) });
+// @feature iconScroll
+$('setIconScroll').onchange = (e) => save({ iconScroll: e.target.checked });
+$('setIconScrollSpeed').onchange = (e) => save({ iconScrollSpeed: Number(e.target.value) });
+// @end
 $('setGroups').onchange = (e) => save({ showGroups: e.target.checked });
 $('setTabs').onchange = (e) => save({ showTabs: e.target.checked });
 // @feature memory

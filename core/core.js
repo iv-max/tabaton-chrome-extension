@@ -49,6 +49,9 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature windowMark
   winNumIcon: true,
   // @end
+  // @feature iconScroll
+  iconScroll: true, iconScrollSpeed: 2,
+  // @end
   // @feature playingTabsPlus
   soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false, autoPause: false,
   // @end
