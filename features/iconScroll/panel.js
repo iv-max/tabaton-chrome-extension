@@ -7,7 +7,7 @@
 // it moves by a transform alone. A window with one tab, or one whose icons all show already,
 // keeps its header as it is.
 
-const ISC_SPEED = [5, 8, 12, 18]; // letters (em) a second; Settings › Speed 1–4, 2 is normal
+// (the speeds and the running itself: strip.js)
 
 function iscWorth(w) {
   if (w.tabCount < 2) return false;
@@ -35,15 +35,7 @@ function iscStart(head, w) {
   track.append(part);
   strip.append(track);
   tail.append(strip);
-  // all of it fits: it stays still
-  if (part.offsetWidth <= strip.clientWidth) return;
-  part.classList.add('loop');
-  track.append(part.cloneNode(true));
-  const dist = part.offsetWidth;
-  const v = ISC_SPEED[(Number(settings.iconScrollSpeed) || 2) - 1] || ISC_SPEED[1];
-  const px = v * parseFloat(getComputedStyle(strip).fontSize);
-  track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-dist}px)` }],
-    { duration: (dist / px) * 1000, iterations: Infinity });
+  iscRoll(strip, track, part, settings.iconScrollSpeed);
 }
 
 function iscStop(head) {

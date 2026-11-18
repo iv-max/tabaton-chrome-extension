@@ -10,3 +10,5 @@
   border-radius: 0.75em; color: #fff; font-size: .85em; font-weight: 600; line-height: 1; }
 .iscg.dark { color: #202124; }
 .iscg img { width: 1.25em; height: 1.25em; }
+/* Settings: the strip shown in place of the words while the speed is being picked */
+.iscdemo { flex: none; display: inline-flex; font-size: 1em; }

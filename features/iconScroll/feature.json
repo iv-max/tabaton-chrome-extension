@@ -5,5 +5,5 @@
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["iscStart", "iscStop", "iscContent"]
+  "symbols": ["iscStart", "iscStop", "iscContent", "iscRoll", "ISC_SPEED", "iscDemo"]
 }

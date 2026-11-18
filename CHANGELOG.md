@@ -3,6 +3,12 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.23
+- Settings › Window headers: How many sits on the line of Show icons, and Speed on the line of Scroll icons on hover (each drops under when there is no room).
+- With the pointer on Speed (or while picking it), the words Scroll icons on hover give way to a strip of icons from the open tabs, running at the chosen speed.
+- Speeds are faster at the top: 4 is about half again as fast as before; 2 and 3 sit in between.
+- A fresh install starts in the Compact layout (an update keeps the layout chosen).
+
 ## 1.5.22
 - Zoom: with the magnifier off, a tab whose zoom is not the normal one keeps its − 100% + on its row, and the magnifier's icon stays blue (on a plain button) while any tab is zoomed.
 - Zoom: hold the magnifier down — an outline draws itself round it, as round a header held over in a drag — and every tab goes back to normal zoom.
