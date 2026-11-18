@@ -3,6 +3,12 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.10
+- The window's number on Tabaton's icon is Chrome's own badge now, as other extensions show a count: big, at the bottom right, in the window's colour; the icon stays whole.
+- Window colours stronger.
+- The line around the name of the panel's own window is back; no line around a whole window.
+- Window headers keep Chrome's colours: the one in focus a little bluer, the others paler.
+
 ## 1.5.9
 - The window's number on the toolbar icon is about twice as big (the mark at the bottom right is larger).
 

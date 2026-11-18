@@ -1,13 +1,13 @@
 // Window colour and number, the background's part. Every window gets a calm colour (none of them
 // red) and keeps it: for as long as Chrome runs by the window's id, and across a restart by the
 // window's record (the wuid the background already keeps). With two windows or more, the
-// toolbar icon of each window is Tabaton's own icon with a small round mark at its bottom right,
-// as a count of new messages: the window's colour with its number in white (a pinned icon shows
-// it; the number is the one in "Win 3"). Only the icon of each
+// toolbar icon of each window carries Chrome's badge with the window's number, in the window's
+// colour (a pinned icon shows it; the number is the one in "Win 3"); wmDraw stays for drawing
+// the mark itself. Only the icon of each
 // window's active tab is drawn, again whenever that changes.
 
 // calm colours, a little saturated, that keep a white digit readable
-const WM_COLORS = ['#b5874a', '#769047', '#4a7ca5', '#53936a', '#b97446', '#826aa9', '#438289', '#978444', '#6379b6', '#94639c'];
+const WM_COLORS = ['#b87c2e', '#6f9130', '#2f77b1', '#53936a', '#c66b2f', '#784ebc', '#29848e', '#a1862b', '#4165c8', '#9649a2'];
 
 // every open window's colour and number: { winId: { num, color } }. `change` sets one window's
 // colour (the next free one after its own, or a given index)
@@ -107,6 +107,18 @@ async function wmDraw(num, color) {
 }
 
 const WM_PLAIN = { 16: 'icons/icon16.png', 32: 'icons/icon32.png' };
+// the window's number as Chrome's own badge on Tabaton's icon (as other extensions show a count):
+// big, at the icon's bottom right, in the window's colour; the icon itself stays whole
+async function wmBadge(tabId, m) {
+  const a = chrome.action;
+  if (!m) return a.setBadgeText({ tabId, text: '' }).catch(() => {});
+  await Promise.all([
+    a.setIcon({ tabId, path: WM_PLAIN }).catch(() => {}),
+    a.setBadgeBackgroundColor({ tabId, color: m.color }).catch(() => {}),
+    a.setBadgeTextColor ? a.setBadgeTextColor({ tabId, color: '#ffffff' }).catch(() => {}) : null,
+    a.setBadgeText({ tabId, text: String(m.num) }).catch(() => {}),
+  ]);
+}
 let wmTimer = null;
 const wmSoon = () => { clearTimeout(wmTimer); wmTimer = setTimeout(wmApply, 250); };
 const wmDrawn = new Set(); // tabs whose icon is drawn now: set back when it is no longer needed
@@ -121,14 +133,14 @@ async function wmApply() {
       if (!m) continue;
       if (many) {
         now.add(t.id);
-        await chrome.action.setIcon({ tabId: t.id, imageData: await wmDraw(m.num, m.color) }).catch(() => {});
+        await wmBadge(t.id, m);
       } else if (wmDrawn.has(t.id)) {
-        await chrome.action.setIcon({ tabId: t.id, path: WM_PLAIN }).catch(() => {});
+        await wmBadge(t.id, null);
       }
     }
     // a tab that is no longer the active one keeps its icon: put it back when it comes up again
     for (const id of wmDrawn) {
-      if (!now.has(id) && !active.some((t) => t.id === id)) chrome.action.setIcon({ tabId: id, path: WM_PLAIN }).catch(() => {});
+      if (!now.has(id) && !active.some((t) => t.id === id)) wmBadge(id, null);
     }
     wmDrawn.clear();
     for (const id of now) wmDrawn.add(id);
