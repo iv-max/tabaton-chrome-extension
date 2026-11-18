@@ -12,6 +12,7 @@
   border-radius: 999px; background: var(--zoom-bg); color: var(--zoom); font-size: .85em; font-variant-numeric: tabular-nums; }
 .zoomrow button { background: transparent; color: inherit; padding: 0 0.35em; line-height: 1.5; font-weight: 600; }
 .zoomrow .zoomval { min-width: 3em; font-weight: 600; }
+.zoomrow.locked { padding: 0 0.55em; font-weight: 600; opacity: .7; cursor: help; }
 .zoomrow button:hover { background: color-mix(in srgb, var(--zoom) 15%, transparent); filter: none; }
 /* while the zooms are shown the auto-reload sign steps aside, so the row stays short */
 /* @feature reload */

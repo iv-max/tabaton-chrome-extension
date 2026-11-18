@@ -3242,6 +3242,9 @@
   "zoom_zoom_in_this_tab": {
     "message": "Увеличить эту вкладку"
   },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome не даёт расширениям менять масштаб этой страницы: на самой странице ⌘/Ctrl и + − 0"
+  },
   "split_swap_the_two_halves": {
     "message": "Поменять половины местами"
   },

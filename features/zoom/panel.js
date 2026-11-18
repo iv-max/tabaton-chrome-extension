@@ -4,6 +4,8 @@
 // even with the magnifier off, and the magnifier's icon stays blue while any tab is so. Held down
 // (as long as a held drag takes to open a header), the magnifier puts every tab back to normal.
 // The zooms are read once, then followed by Chrome's zoom events; a new tab is read as it comes.
+// A page Chrome keeps from extensions (its own pages, the Web Store) shows its zoom, but only as a
+// number with a tip: it is zoomed with the keys on the page itself.
 
 const ZOOM_STEP = 0.05, ZOOM_LOW = 0.25, ZOOM_HIGH = 3;
 const zoomUi = { on: false, levels: new Map(), def: 0, held: false, timer: 0 };   // tabId -> factor
@@ -14,6 +16,17 @@ const zoomChanged = (id) => {
   const z = zoomUi.levels.get(id);
   return z != null && Math.abs(z - zoomNormal()) > 0.001;
 };
+// pages Chrome keeps from extensions (its own pages, the Web Store, other extensions' pages): their
+// zoom can be read but not changed from here, only with the keys or Chrome's menu on the page
+const ZOOM_OWN = chrome.runtime.getURL('');
+function zoomLocked(t) {
+  const u = (t && (t.url || t.pendingUrl)) || '';
+  if (/^(chrome|chrome-untrusted|chrome-search|devtools|edge|about|view-source):/i.test(u)) return true;
+  if (/^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)/i.test(u)) return true;
+  return u.startsWith('chrome-extension://') && !u.startsWith(ZOOM_OWN);
+}
+// zoomed, and a zoom this panel can put back: shown with the magnifier off, and makes it blue
+const zoomShows = (id) => zoomChanged(id) && !!data && !!data.tabById[id] && !zoomLocked(data.tabById[id]);
 
 function setZoomMode(on) {
   zoomUi.on = on;
@@ -26,7 +39,7 @@ function setZoomMode(on) {
 // the magnifier off, but some tab still zoomed: its icon stays blue
 function zoomMark() {
   let left = false;
-  if (!zoomUi.on && data) for (const id of zoomUi.levels.keys()) if (data.tabById[id] && zoomChanged(id)) { left = true; break; }
+  if (!zoomUi.on && data) for (const id of zoomUi.levels.keys()) if (zoomShows(id)) { left = true; break; }
   $('zoomBtn').classList.toggle('zoomleft', left);
 }
 
@@ -41,7 +54,7 @@ async function readZooms(onlyNew) {
     zoomUi.def = (s && s.defaultZoomFactor) || 1;
   }
   await Promise.all(ids.map((id) => chrome.tabs.getZoom(id).then((z) => zoomUi.levels.set(id, z)).catch(() => {})));
-  return ids.some(zoomChanged);
+  return ids.some(zoomShows);
 }
 
 const zoomText = (z) => Math.round(z * 100) + '%';
@@ -49,11 +62,24 @@ const zoomText = (z) => Math.round(z * 100) + '%';
 // one tab's zoom: − 100% +; a click on the number puts the site's own zoom back.
 // With the magnifier off only a tab that is zoomed shows it.
 function zoomRow(t) {
-  if (zoomOff() || t.discarded || !(zoomUi.on || zoomChanged(t.id))) return null;
+  if (zoomOff() || t.discarded || !(zoomUi.on || zoomShows(t.id))) return null;
   const z = zoomUi.levels.get(t.id);
+  // a page Chrome keeps to itself: only its number, and a tip on how to zoom it there
+  if (zoomLocked(t)) {
+    const box = el('span', 'zoomrow locked', z ? zoomText(z) : '…');
+    box.title = tx('zoom_chrome_does_not_let_extensions_zoom');
+    box.addEventListener('click', (e) => e.stopPropagation());
+    return box;
+  }
   const box = el('span', 'zoomrow');
+  // refused (a page that became one Chrome keeps to itself): the number shows the zoom it really has
   const set = (factor) => run(async () => {
-    const got = await send({ type: 'zoomSet', tabId: t.id, factor });
+    let got;
+    try { got = await send({ type: 'zoomSet', tabId: t.id, factor }); }
+    catch (e) {
+      zoomFollow(t.id, await chrome.tabs.getZoom(t.id).catch(() => 1));
+      throw new Error(tx('zoom_chrome_does_not_let_extensions_zoom'));
+    }
     zoomFollow(t.id, got || await chrome.tabs.getZoom(t.id).catch(() => 1));
   });
   const step = (d) => {
@@ -79,9 +105,9 @@ function paintZooms() {
 // zoomed (or normal again) gains (or loses) its row
 let zoomRedraw = 0;
 function zoomFollow(id, z) {
-  const was = zoomChanged(id);
+  const was = zoomShows(id);
   zoomUi.levels.set(id, z);
-  if (!zoomUi.on && was !== zoomChanged(id)) {
+  if (!zoomUi.on && was !== zoomShows(id)) {
     clearTimeout(zoomRedraw);
     zoomRedraw = setTimeout(render, 60);
   } else paintZooms();

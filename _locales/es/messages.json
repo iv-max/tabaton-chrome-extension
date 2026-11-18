@@ -3159,6 +3159,9 @@
   "zoom_zoom_in_this_tab": {
     "message": "Acercar esta pestaña"
   },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome no deja a las extensiones cambiar el zoom de esta página: en la propia página usa ⌘/Ctrl con + − 0"
+  },
   "split_swap_the_two_halves": {
     "message": "Intercambiar las dos mitades"
   },

@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.27
+- Fixed: on a page Chrome keeps from extensions (the Chrome Web Store, Chrome's own pages, other extensions' pages) the zoom could look stuck: − / + and the reset did nothing, with "The extensions gallery cannot be scripted". Such a page now shows its zoom only as a number with a tip (zoom it with ⌘/Ctrl and + − 0 on the page); it does not keep the magnifier blue; a zoom refused by Chrome is no longer kept to be put back at every load.
+
 ## 1.5.26
 - Zoom icons on hover works like a Mac's dock: the icons near the pointer grow and push the others apart, so no two grown icons lie over each other; a group's pale wash stretches to keep its name and icons inside.
 
