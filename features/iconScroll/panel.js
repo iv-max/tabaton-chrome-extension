@@ -6,7 +6,8 @@
 // Light: the strip is made only for the header under the pointer and taken away when it leaves;
 // it moves by a transform alone. A window with one tab, or one whose icons all show already,
 // keeps its header as it is. With Zoom icons on hover the icons near the pointer grow, as in a
-// Mac's dock, a touch past the header's own height (then every window of two tabs or more has it).
+// Mac's dock, a touch past the header's own height, and push the others apart (then every window
+// of two tabs or more has it).
 // With Speed follows the pointer the strip creeps with the pointer near the header's left edge
 // (to 10 % of its width), speeds up from there and runs at the chosen speed from 45 % to 60 %.
 
@@ -60,22 +61,43 @@ function iscPace(head, r) {
   if (a.playbackRate !== rate) a.updatePlaybackRate(rate);
 }
 
-// the icons near the pointer grow (the nearest the most, up to a touch past the header's height),
-// followed every frame while the strip runs under a still pointer; all reads first, then the writes
+// the icons near the pointer grow (the nearest the most, up to a touch past the header's height)
+// and, as in a Mac's dock, push the others apart, so no two grown icons lie over each other.
+// Each thing in the strip (an icon, a group's name) moves by how much everything between it and the
+// pointer has grown; the strip's start stays put, so all of it is pushed to the right. A group's
+// pale wash stretches to keep its name and icons inside. Followed every frame while the pointer is
+// on the header (the strip may run under a still pointer); all reads first, then the writes.
 function iscZoom(head, strip) {
-  const imgs = [...strip.querySelectorAll('img')];
-  if (!imgs.length) return;
-  const ih = imgs[0].getBoundingClientRect().height || 16;
+  const atoms = [...strip.querySelectorAll('img, .iscgn')];
+  const pills = [...strip.querySelectorAll('.iscg')];
+  const img0 = strip.querySelector('img');
+  if (!img0) return;
+  const ih = img0.getBoundingClientRect().height || 16;
   const max = Math.min(3, Math.max(1.6, (head.getBoundingClientRect().height * 1.12) / ih));
-  const reach = ih * 2.6;
+  const reach = ih * 3;
+  const grow = (d) => (d >= reach ? 1 : 1 + (max - 1) * (0.5 + 0.5 * Math.cos(Math.PI * d / reach)));
+  // how far a point at distance u from the pointer is pushed: all the growth between them
+  const push = (u) => { const v = Math.min(u, reach); return (max - 1) * (v / 2 + (reach / (2 * Math.PI)) * Math.sin(Math.PI * v / reach)); };
+  const shift = (c, x) => Math.sign(c - x) * push(Math.abs(c - x));
+  const was = new Float64Array(atoms.length);   // each one's own shift of the last frame
   const tick = () => {
     const x = head.iscX;
-    const scales = imgs.map((img) => {
-      const r = img.getBoundingClientRect();
-      const d = Math.abs(r.left + r.width / 2 - x);
-      return d >= reach ? 1 : 1 + (max - 1) * (0.5 + 0.5 * Math.cos(Math.PI * d / reach));
+    const left = strip.getBoundingClientRect().left;
+    const rs = atoms.map((a) => a.getBoundingClientRect());
+    const ps = pills.map((p) => p.getBoundingClientRect());
+    const base = shift(left, x);
+    atoms.forEach((a, i) => {
+      const c = rs[i].left + rs[i].width / 2 - was[i];
+      const sh = shift(c, x) - base;
+      was[i] = sh;
+      const k = a.tagName === 'IMG' ? grow(Math.abs(c - x)) : 1;
+      a.style.transform = Math.abs(sh) < 0.2 && k < 1.01 ? ''
+        : `translateX(${sh.toFixed(1)}px)` + (k > 1.01 ? ` scale(${k.toFixed(3)})` : '');
     });
-    imgs.forEach((img, i) => { img.style.transform = scales[i] > 1.01 ? `scale(${scales[i].toFixed(3)})` : ''; });
+    pills.forEach((p, i) => {
+      p.style.setProperty('--gl', (shift(ps[i].left, x) - base).toFixed(1) + 'px');
+      p.style.setProperty('--gr', (shift(ps[i].right, x) - base).toFixed(1) + 'px');
+    });
     head.iscRaf = requestAnimationFrame(tick);
   };
   head.iscRaf = requestAnimationFrame(tick);
