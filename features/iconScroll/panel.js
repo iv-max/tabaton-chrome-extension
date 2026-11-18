@@ -7,6 +7,8 @@
 // it moves by a transform alone. A window with one tab, or one whose icons all show already,
 // keeps its header as it is. With Zoom icons on hover the icons near the pointer grow, as in a
 // Mac's dock, a touch past the header's own height (then every window of two tabs or more has it).
+// With Speed follows the pointer the strip creeps with the pointer near the header's left edge
+// (to 10 % of its width), speeds up from there and runs at the chosen speed from 45 % to 60 %.
 
 // (the speeds and the running itself: strip.js)
 
@@ -23,7 +25,7 @@ hook('winHead', (w, head, box) => {
     head.iscX = e.clientX;
     const r = head.getBoundingClientRect();
     const left = e.clientX < r.left + r.width * 0.6;
-    if (left === head.classList.contains('iscl')) return;
+    if (left === head.classList.contains('iscl')) { if (left) iscPace(head, r); return; }
     if (left) iscStart(head, w); else iscStop(head);
   }, { passive: true });
   head.addEventListener('mouseleave', () => iscStop(head));
@@ -39,8 +41,23 @@ function iscStart(head, w) {
   track.append(part);
   strip.append(track);
   tail.append(strip);
-  iscRoll(strip, track, part, settings.iconScrollSpeed);
+  head.iscAnim = iscRoll(strip, track, part, settings.iconScrollSpeed);
+  iscPace(head, head.getBoundingClientRect());
   if (iscZoomOn()) iscZoom(head, strip);
+}
+
+// the strip's speed from where the pointer is along the header: slowest to 10 % of its width,
+// then faster and faster (smoothly) up to the chosen speed at 45 %, which holds to 60 %
+const ISC_CREEP = 1.2; // em a second
+function iscPace(head, r) {
+  const a = head.iscAnim;
+  if (!a || settings.iconPace === false) return;
+  const max = ISC_SPEED[(Number(settings.iconScrollSpeed) || 2) - 1] || ISC_SPEED[1];
+  const p = (head.iscX - r.left) / r.width;
+  const k = p <= 0.1 ? 0 : p >= 0.45 ? 1 : (p - 0.1) / 0.35;
+  const v = ISC_CREEP + (max - ISC_CREEP) * k * k * (3 - 2 * k);
+  const rate = Math.round((v / max) * 100) / 100;
+  if (a.playbackRate !== rate) a.updatePlaybackRate(rate);
 }
 
 // the icons near the pointer grow (the nearest the most, up to a touch past the header's height),
@@ -66,6 +83,7 @@ function iscZoom(head, strip) {
 
 function iscStop(head) {
   cancelAnimationFrame(head.iscRaf);
+  head.iscAnim = null;
   head.classList.remove('iscl');
   const strip = head.querySelector('.iscstrip');
   if (!strip) return;

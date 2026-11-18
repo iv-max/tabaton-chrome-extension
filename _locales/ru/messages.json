@@ -2539,6 +2539,9 @@
   "iconscroll_zoom_icons_on_hover": {
     "message": "Увеличивать значки под мышью"
   },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "Скорость зависит от положения мыши"
+  },
   "settings_how_many": {
     "message": "Сколько"
   },

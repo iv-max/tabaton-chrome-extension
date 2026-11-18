@@ -2459,6 +2459,9 @@
   "iconscroll_zoom_icons_on_hover": {
     "message": "Symbole unter dem Mauszeiger vergrößern"
   },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "Tempo folgt dem Mauszeiger"
+  },
   "settings_how_many": {
     "message": "Wie viele"
   },

@@ -16,6 +16,12 @@
    the header, drawn over the rows around it */
 .row.whead.iscl { z-index: 4; }
 .iscstrip { overflow-x: clip; overflow-y: visible; }
+/* running, its two ends fade out as a tab's name does at its end; the strip's box reaches well
+   above and below it (and lets the pointer through), so the fade never cuts a grown icon off */
+.iscstrip { padding: 1.3em 0; margin: -1.3em 0; pointer-events: none; }
+.iscstrip.run { -webkit-mask-image: linear-gradient(to right, transparent, #000 1em, #000 calc(100% - 1.8em), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1em, #000 calc(100% - 1.8em), transparent); }
+.iscstrip.run .isctrack { padding-left: 1em; }
 .iscpart img { transform-origin: center; }
 .iscg img { width: 1.25em; height: 1.25em; }
 /* Settings: the strip shown in place of the words while the speed is being picked */
