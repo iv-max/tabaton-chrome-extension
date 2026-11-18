@@ -2529,8 +2529,14 @@
   "zoom_add_zoom_button": {
     "message": "Add Zoom button"
   },
-  "settings_show_what_is_inside": {
-    "message": "Show what is inside"
+  "settings_show_icons": {
+    "message": "Show icons"
+  },
+  "iconscroll_scroll_icons_on_hover": {
+    "message": "Scroll icons on hover"
+  },
+  "iconscroll_speed": {
+    "message": "Speed"
   },
   "settings_how_many": {
     "message": "How many"

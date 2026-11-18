@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.21
+- Settings › Window headers: Show what is inside is now Show icons.
+- New: Scroll icons on hover, with Speed 1–4 (2 is normal). With the pointer in the left part of a folded window's header, a strip runs at once with everything in the window: up to two groups each show their full name on the group's colour with their tabs' icons, more groups show their names only; tabs outside groups show their icons. The window's buttons show in the right 40 % of the header. A window with one tab, or one whose icons all show already, is left as it was.
+
 ## 1.5.20
 - Settings › Window headers › Show what is inside: How many now goes up to 6; what does not fit on the header is cut off on the right.
 

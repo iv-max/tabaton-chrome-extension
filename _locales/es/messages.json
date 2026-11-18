@@ -2447,8 +2447,14 @@
   "zoom_add_zoom_button": {
     "message": "Añadir botón de zoom"
   },
-  "settings_show_what_is_inside": {
-    "message": "Mostrar lo que hay dentro"
+  "settings_show_icons": {
+    "message": "Mostrar iconos"
+  },
+  "iconscroll_scroll_icons_on_hover": {
+    "message": "Desplazar los iconos al pasar el ratón"
+  },
+  "iconscroll_speed": {
+    "message": "Velocidad"
   },
   "settings_how_many": {
     "message": "Cuántos"

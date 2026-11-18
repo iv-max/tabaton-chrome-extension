@@ -1,0 +1,12 @@
+/* Scroll icons on hover: with the pointer in the left part of a folded window's header the
+   counters, icons and buttons give way to a running strip of what is in the window */
+.row.whead.iscl .wtail > :not(.iscstrip) { display: none; }
+.iscstrip { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.isctrack { display: inline-flex; align-items: center; flex: none; will-change: transform; }
+.iscpart { display: inline-flex; align-items: center; gap: 0.35em; flex: none; white-space: nowrap; }
+.iscpart.loop { padding-right: 2em; }
+.iscpart img { width: 1.1em; height: 1.1em; border-radius: 2px; flex: none; }
+.iscg { display: inline-flex; align-items: center; gap: 0.3em; flex: none; height: 1.45em; padding: 0 0.45em;
+  border-radius: 0.75em; color: #fff; font-size: .85em; font-weight: 600; line-height: 1; }
+.iscg.dark { color: #202124; }
+.iscg img { width: 1.25em; height: 1.25em; }
