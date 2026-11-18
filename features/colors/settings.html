@@ -131,11 +131,24 @@
     </div>
     <!-- @end -->
 
-    <!-- the language of Tabaton's own words: Chrome's, or one picked here -->
-    <h2 class="part" data-i18n="settings_language"></h2>
+    <h2 class="part" data-i18n="settings_active_tab"></h2>
+    <div class="opt crow">
+      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
+      <span id="setActiveAlphaVal" class="num">100%</span>
+      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
+      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
+    </div>
     <div class="opt">
-      <label for="setLang" class="grow" data-i18n="settings_language_of_tabaton"></label>
-      <select id="setLang"><option value="" data-i18n="settings_as_in_chrome"></option></select>
+      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
+      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
+      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
+      <span class="lbl" data-i18n="settings_add_pulsation"></span>
+      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
+      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
+      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
     </div>
 
     <div class="parthead">
@@ -248,24 +261,11 @@
       <span id="setTintLevelVal" class="num">3</span>
     </div>
 
-    <h3 data-i18n="settings_active_tab"></h3>
-    <div class="opt crow">
-      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
-      <span id="setActiveAlphaVal" class="num">100%</span>
-      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
-      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
-    </div>
+    <!-- the language of Tabaton's own words: Chrome's, or one picked here -->
+    <h2 class="part" data-i18n="settings_language"></h2>
     <div class="opt">
-      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
-      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
-      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
-      <span class="lbl" data-i18n="settings_add_pulsation"></span>
-      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
-      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
-      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
+      <label for="setLang" class="grow" data-i18n="settings_language_of_tabaton"></label>
+      <select id="setLang"><option value="" data-i18n="settings_as_in_chrome"></option></select>
     </div>
 
     <div id="setVersion" class="verline"></div>
