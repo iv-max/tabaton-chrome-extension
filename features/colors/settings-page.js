@@ -206,8 +206,8 @@ function fill() {
   // @feature idleRun
   $('setFunButtons').checked = s.funButtons !== false;
   $('setIdleRun').checked = s.idleRun !== false;
-  $('setIdleRunMin').value = String(s.idleRunMin || 3);
-  $('setIdleRunMin').disabled = s.idleRun === false;
+  $('setIdleRunSec').value = String(s.idleRunSec >= 1 ? s.idleRunSec : (s.idleRunMin || 3) * 60);
+  $('setIdleRunSec').disabled = s.idleRun === false;
   // @end
   // @feature iconScroll
   $('setIconScroll').checked = s.iconScroll !== false;
@@ -514,7 +514,11 @@ $('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.valu
 // @feature idleRun
 $('setFunButtons').onchange = (e) => save({ funButtons: e.target.checked });
 $('setIdleRun').onchange = (e) => save({ idleRun: e.target.checked });
-$('setIdleRunMin').onchange = (e) => save({ idleRunMin: Number(e.target.value) });
+$('setIdleRunSec').onchange = (e) => {
+  const v = Math.round(Math.min(600, Math.max(1, Number(e.target.value) || 180)));
+  e.target.value = String(v);
+  save({ idleRunSec: v });
+};
 // @end
 // @feature iconScroll
 $('setIconScroll').onchange = (e) => save({ iconScroll: e.target.checked });

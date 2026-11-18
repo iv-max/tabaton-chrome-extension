@@ -2474,8 +2474,8 @@
   "idlerun_after": {
     "message": "nach"
   },
-  "idlerun_min": {
-    "message": "Min."
+  "idlerun_sec": {
+    "message": "Sek."
   },
   "idlerun_let_the_tabs_run_round": {
     "message": "Tabs am Rand des Panels laufen lassen"

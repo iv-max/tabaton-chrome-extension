@@ -2474,8 +2474,8 @@
   "idlerun_after": {
     "message": "tras"
   },
-  "idlerun_min": {
-    "message": "min"
+  "idlerun_sec": {
+    "message": "s"
   },
   "idlerun_let_the_tabs_run_round": {
     "message": "Que las pestañas corran por el borde del panel"
