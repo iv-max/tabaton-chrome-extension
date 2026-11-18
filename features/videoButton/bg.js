@@ -16,6 +16,20 @@ async function vbSync() {
 }
 chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.settings) vbSync(); });
 BG.wake.push(vbSync);
+// tabs already open when the extension was installed, updated or reloaded get the button too,
+// without a reload of the page (the script itself runs only once per page)
+BG.wake.push(async () => {
+  try {
+    const { settings } = await chrome.storage.local.get('settings');
+    if (settings && settings.fullButton === false) return;
+    for (const t of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) {
+      if (t.discarded) continue;
+      chrome.scripting.executeScript({ target: { tabId: t.id, allFrames: true }, files: ['features/videoButton/hover.js'] }).catch(() => {});
+    }
+  } catch (e) { /* not now */ }
+});
+// and the registration is checked each time the background starts, not only on install
+vbSync();
 
 // the button was pressed in a frame of a tab: that frame's player fills the tab
 async function vbFull(tabId, frameId) {
