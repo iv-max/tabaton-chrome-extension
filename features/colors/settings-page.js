@@ -207,6 +207,8 @@ function fill() {
   $('setIconScroll').checked = s.iconScroll !== false;
   $('setIconScrollSpeed').value = String(s.iconScrollSpeed || 2);
   $('setIconScrollSpeed').disabled = s.iconScroll === false;
+  $('setIconZoom').checked = s.iconZoom !== false;
+  $('setIconZoom').disabled = s.iconScroll === false;
   // @end
   $('setGroups').checked = s.showGroups;
   $('setTabs').checked = s.showTabs;
@@ -504,6 +506,7 @@ $('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.valu
 // @feature iconScroll
 $('setIconScroll').onchange = (e) => save({ iconScroll: e.target.checked });
 $('setIconScrollSpeed').onchange = (e) => save({ iconScrollSpeed: Number(e.target.value) });
+$('setIconZoom').onchange = (e) => save({ iconZoom: e.target.checked });
 // @end
 $('setGroups').onchange = (e) => save({ showGroups: e.target.checked });
 $('setTabs').onchange = (e) => save({ showTabs: e.target.checked });

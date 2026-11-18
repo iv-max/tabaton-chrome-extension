@@ -2536,6 +2536,9 @@
   "iconscroll_speed": {
     "message": "Скорость"
   },
+  "iconscroll_zoom_icons_on_hover": {
+    "message": "Увеличивать значки под мышью"
+  },
   "settings_how_many": {
     "message": "Сколько"
   },

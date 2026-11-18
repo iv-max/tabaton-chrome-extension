@@ -25,8 +25,8 @@ async function iscDemoPart() {
   for (const it of list) {
     if (it.group) {
       const color = COLORS[it.group.color] || COLORS.grey;
-      const pill = el('span', 'iscg' + (needsDarkText(color) ? ' dark' : ''), it.group.title);
-      pill.style.background = color;
+      const pill = el('span', 'iscg', it.group.title);
+      pill.style.setProperty('--gc', color);
       part.append(pill);
       continue;
     }
