@@ -240,11 +240,14 @@ function pageFull(mode, speeds, words, split, force) {
     if (!vh || W !== W.top || !W.__tgpFull || !box || !box.isConnected || !body) { dispatchEvent(new Event('resize')); return 0; }
     // the page as it was before the first time, to give it back exactly
     if (!before && W.__tgpScroll0 == null) W.__tgpScroll0 = scrollY;
+    // by default (1.5.11) the page keeps only a tenth of the tab below the video; a height pulled by
+    // hand is kept for this tab (not for the site), until the page is loaded again
     if (vh < 0) {
-      vh = Math.round(innerWidth * (W.__tgpRatio || 9 / 16) / innerHeight * 10000) / 100;
-      if (vh >= 88 && !force) { dispatchEvent(new Event('resize')); return 0; }
+      const fit = innerWidth * (W.__tgpRatio || 9 / 16) / innerHeight * 100;
+      if (fit >= 90 && !force) { dispatchEvent(new Event('resize')); return 0; }
+      vh = W.__tgpSplitUser || 90;
     }
-    vh = Math.max(15, Math.min(88, vh));
+    vh = Math.max(15, Math.min(90, vh));
     const ks = (W.__tgpSplitEls = []);
     const setS = (el, props) => {
       ks.push({ el, style: el.getAttribute('style') });
@@ -285,13 +288,13 @@ function pageFull(mode, speeds, words, split, force) {
     d.onpointerdown = (e) => { e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('on'); };
     d.onpointermove = (e) => {
       if (!d.hasPointerCapture(e.pointerId)) return;
-      const v = Math.round(Math.max(15, Math.min(88, e.clientY / innerHeight * 100)));
+      const v = Math.round(Math.max(15, Math.min(90, e.clientY / innerHeight * 100)));
       if (v === W.__tgpSplit) return;
       W.__tgpSplit = W.__tgpSplitLast = v;
       W.__tgpSplitDrag = 1;
       root.style.setProperty('--tgp-h', v + 'vh', 'important');
     };
-    d.onpointerup = d.onpointercancel = () => { d.classList.remove('on'); dispatchEvent(new Event('resize')); };
+    d.onpointerup = d.onpointercancel = () => { d.classList.remove('on'); if (W.__tgpSplitDrag) W.__tgpSplitUser = W.__tgpSplit; dispatchEvent(new Event('resize')); };
     root.append(h);
     try { h.setAttribute('popover', 'manual'); h.showPopover(); } catch (e) { h.removeAttribute('popover'); }
     W.__tgpSplitBar = h;

@@ -49,14 +49,16 @@ header { position: sticky; top: 0; padding: 0.8em; border-bottom: 1px solid var(
 #search { flex: 1; min-width: 0; border: 0; padding: 0.45em 0; margin: 0; background: none; color: inherit; font: inherit;
   line-height: 1.45; resize: none; field-sizing: content; min-height: 1.45em; overflow: hidden; }
 #search:focus { outline: none; }
-/* the × that empties the search: there only while something is typed */
-.sclear { display: none; flex: none; width: 1.5em; height: 1.5em; margin-top: 0.4em; padding: 0; border-radius: 50%; background: transparent;
+/* the × that empties the search: next to Content, there only while something is typed */
+.sclear { display: none; grid-row: 1; grid-column: 1; width: 1.5em; height: 1.5em; margin: 0; padding: 0; border-radius: 50%; background: transparent;
   color: var(--muted); font-size: 1.1em; line-height: 1; }
 .sclear:hover { background: var(--sel); color: var(--fg); }
 .searchrow:has(#search:not(:placeholder-shown)) .sclear { display: block; }
 #search::placeholder { color: var(--muted); }
 .searchrow.open #search, .searchrow.focused #search { min-height: 2.9em; }
-.sopts { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15em; flex: none; padding: 0.25em 0; }
+.sopts { display: grid; grid-template-columns: auto auto; justify-items: end; align-items: center; column-gap: 0.1em; row-gap: 0.15em; flex: none; padding: 0.25em 0; }
+.sopts .content { grid-row: 1; grid-column: 2; }
+.sopts .scope, .sopts select { grid-column: 1 / -1; }
 .content { flex: none; padding: 0.2em 0.5em; background: transparent; color: var(--muted); font-size: .92em; }
 .content[aria-pressed=true] { background: var(--sel); color: var(--accent); }
 .content:disabled { opacity: .45; cursor: default; }
@@ -82,6 +84,9 @@ header .toolbar, header .sndtools { font-size: min(1em, calc((100vw - 1.6em - 2p
 /* the buttons next to search take their colour from Settings */
 header .ico { background: var(--btn-bg, var(--btn)); color: var(--btn-fg, var(--fg)); }
 .ico svg { width: 1.1em; height: 1.1em; }
+/* the buttons up top: their signs a step bigger (1.5.11) */
+header .toolbar .ico svg { width: 1.22em; height: 1.22em; }
+header .toolbar #zoomOut, header .toolbar #zoomIn, header .toolbar .blabel { font-size: 1.08em; }
 
 
 /* ---------- list ---------- */
@@ -207,8 +212,13 @@ main { padding: 0.5em 0.8em 6.5em; }
    picks: the background dims, the frame dims (or, while the frame is off, shows), and a wave runs
    along the name, left to right, like a magnifier: each letter grows a little and settles, the
    next one a moment later (drawn bigger, the row keeps its size) */
-body.activepulse .tab.active::before, body.pulseframe.activeframe .tab.active::after { animation: activepulse 2s ease-in-out infinite; }
-body.pulseframe:not(.activeframe) .tab.active::after { border: 1.5px solid var(--active-frame-c, var(--accent)); animation: framein 2s ease-in-out infinite; }
+body.activepulse .tab.active::before { animation: activepulse 2s ease-in-out infinite; }
+/* the frame's pulse (1.5.11): a line runs once around the tab from its top left corner, closes the
+   ring and fades; the same two-second beat */
+body.pulseframe .tab.active::after { border: 0; background: var(--active-frame-c, var(--accent));
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><rect x='1' y='1' rx='5' style='width:calc(100%25 - 2px);height:calc(100%25 - 2px)' fill='none' stroke='%23000' stroke-width='1.8' pathLength='100' stroke-dasharray='100 100'><animate attributeName='stroke-dashoffset' dur='2s' repeatCount='indefinite' values='100;100;0;0;0' keyTimes='0;0.3;0.75;0.92;1'/><animate attributeName='opacity' dur='2s' repeatCount='indefinite' values='1;1;1;0;0' keyTimes='0;0.3;0.75;0.95;1'/></rect></svg>") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><rect x='1' y='1' rx='5' style='width:calc(100%25 - 2px);height:calc(100%25 - 2px)' fill='none' stroke='%23000' stroke-width='1.8' pathLength='100' stroke-dasharray='100 100'><animate attributeName='stroke-dashoffset' dur='2s' repeatCount='indefinite' values='100;100;0;0;0' keyTimes='0;0.3;0.75;0.92;1'/><animate attributeName='opacity' dur='2s' repeatCount='indefinite' values='1;1;1;0;0' keyTimes='0;0.3;0.75;0.95;1'/></rect></svg>") 0 0 / 100% 100% no-repeat; }
+body.pulseframe.activeframe .tab.active::after { background: var(--active-frame, var(--accent)); }
 body.pulsetext .tab.active .tname:not(.wave) { transform-origin: left center; animation: textpulse 2s ease-in-out infinite; }
 .tname .wl { display: inline-block; white-space: pre; }
 body.pulsetext .tab.active .tname .wl { transform-origin: 50% 75%; animation: letterwave 2s var(--ease-move) infinite;

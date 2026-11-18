@@ -147,7 +147,7 @@ async function fullTab(t, on) {
     if (!best) { note(tx('sound_no_video_to_stretch_on_this')); return; }
     // a video inside frames: every frame gets ready to stretch the one that holds it
     // always the video at the width of the tab with the page below it (the height pulled by hand on this site, if any)
-    const split = fullSplit.h[hostOf(t)] || -1;
+    const split = -1;   // the page keeps a height pulled by hand for its own tab
     if (best.frameId !== 0) await visitPage({ tabId: t.id, allFrames: true }, pageFull, ['arm', null, null, split], 2500, 'MAIN');
     // the player's commands stay in its frame first, for the speed button on the video
     await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageMedia, ['keep'], 2500, 'MAIN').catch(() => {});
@@ -195,7 +195,7 @@ function splitSeen(id, vh, dragged) {
 }
 async function splitTab(t) {
   const on = !splitTabs.get(t.id);
-  const res = await visitPage({ tabId: t.id, frameIds: [0] }, pageFull, ['split', null, null, on ? fullSplit.h[hostOf(t)] || -1 : 0, true], 2500, 'MAIN');
+  const res = await visitPage({ tabId: t.id, frameIds: [0] }, pageFull, ['split', null, null, on ? -1 : 0, true], 2500, 'MAIN');
   splitSeen(t.id, (res[0] && res[0].result) || 0, false);
   render();
 }

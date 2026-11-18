@@ -21,11 +21,8 @@ BG.wake.push(vbSync);
 async function vbFull(tabId, frameId) {
   const go = (target, func, args) => chrome.scripting.executeScript({ target, func, args, injectImmediately: true, world: 'MAIN' });
   const tab = await chrome.tabs.get(tabId);
-  let host = '';
-  try { host = new URL(tab.url).hostname; } catch (e) { /* no address */ }
-  const { fullSplit } = await chrome.storage.local.get('fullSplit');
-  // the video at the width of the tab, the page below it (the height pulled by hand on this site, if any)
-  const split = (fullSplit && fullSplit.h && fullSplit.h[host]) || -1;
+  // the video on top, a tenth of the tab left to the page (the page keeps a height pulled by hand for this tab)
+  const split = -1;
   if (frameId !== 0) await go({ tabId, allFrames: true }, pageFull, ['arm', null, null, split]);
   await go({ tabId, frameIds: [frameId] }, pageMedia, ['keep']).catch(() => {});
   await go({ tabId, frameIds: [frameId] }, pageFull, ['video', SPEEDS, { pause: tx('sound_pause'), play: tx('sound_play'), split: tx('sound_full_split_tip'),
