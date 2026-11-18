@@ -3591,5 +3591,8 @@
   },
   "winmark_show_number_on": {
     "message": "Mostrar el número de la ventana en"
+  },
+  "closedview_show_hide_list": {
+    "message": "Mostrar u ocultar la lista de cerradas"
   }
 }

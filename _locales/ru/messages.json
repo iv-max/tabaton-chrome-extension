@@ -4936,5 +4936,8 @@
   },
   "winmark_show_number_on": {
     "message": "Показывать номер окна на"
+  },
+  "closedview_show_hide_list": {
+    "message": "Показать или скрыть список закрытых"
   }
 }

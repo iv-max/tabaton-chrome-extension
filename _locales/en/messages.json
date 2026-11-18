@@ -3676,5 +3676,8 @@
   },
   "winmark_show_number_on": {
     "message": "Show the window's number on"
+  },
+  "closedview_show_hide_list": {
+    "message": "Show or hide the closed list"
   }
 }
