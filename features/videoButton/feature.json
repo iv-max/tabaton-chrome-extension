@@ -1,0 +1,10 @@
+{
+  "id": "videoButton",
+  "name": "Full tab button on a video, right on the page",
+  "store": "1.3.0",
+  "requires": ["playingTabs"],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["vbSync", "vbFull"]
+}

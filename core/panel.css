@@ -49,6 +49,11 @@ header { position: sticky; top: 0; padding: 0.8em; border-bottom: 1px solid var(
 #search { flex: 1; min-width: 0; border: 0; padding: 0.45em 0; margin: 0; background: none; color: inherit; font: inherit;
   line-height: 1.45; resize: none; field-sizing: content; min-height: 1.45em; overflow: hidden; }
 #search:focus { outline: none; }
+/* the × that empties the search: there only while something is typed */
+.sclear { display: none; flex: none; width: 1.5em; height: 1.5em; margin-top: 0.4em; padding: 0; border-radius: 50%; background: transparent;
+  color: var(--muted); font-size: 1.1em; line-height: 1; }
+.sclear:hover { background: var(--sel); color: var(--fg); }
+.searchrow:has(#search:not(:placeholder-shown)) .sclear { display: block; }
 #search::placeholder { color: var(--muted); }
 .searchrow.open #search, .searchrow.focused #search { min-height: 2.9em; }
 .sopts { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15em; flex: none; padding: 0.25em 0; }

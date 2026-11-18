@@ -49,17 +49,7 @@ function render() {
   if (view) {
     nodes.push(...view);
   } else if (ui.query) {
-    const groups = Object.values(data.items).filter(matchesGroup);
-    if (groups.length) nodes.push(sectionHead(tx('panel_groups')));
-    for (const it of groups) nodes.push(renderGroup(it, { flat: true }));
-    const loose = [];
-    for (const w of data.windows) {
-      for (const e of w.seq) if (e.type === 'tab' && matchesTab(e.tab)) loose.push(e.tab);
-    }
-    if (loose.length) {
-      nodes.push(sectionHead(tx('panel_tabs_outside_groups')));
-      for (const t of loose) nodes.push(renderTab(t, { live: true }));
-    }
+    nodes.push(...renderFound());
   } else {
     if (ui.show !== 'closed') {
       for (const w of data.windows) {
@@ -136,6 +126,7 @@ function renderWindow(w) {
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, windowMenu(w));
   windowHeadDrag(head, box, w);
+  callHooks('winHead', w, head, box);
   box.append(head);
   if (open) box.append(windowBody(w));
   return box;

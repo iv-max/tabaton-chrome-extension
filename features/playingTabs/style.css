@@ -43,22 +43,22 @@ body.audioview .sndtools { display: flex; }
 .sndbox:hover .sndtime { display: inline; }
 /* progress: a thin line along the bottom of the row, thicker under the pointer; click or drag to move */
 .sndrow { position: relative; }
-.progbar { display: block; position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
+.progbar { display: block; position: relative; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
   cursor: pointer; touch-action: none; }
 .progbar .progfill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--sound, #ff7f50); }
-.sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
-.sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
+.sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 4px; transition: height .12s; }
+.sndprog:hover, .sndprog.dragging { height: 8px; bottom: 0; }
 /* previous, back 10, the time played of the whole, forward 10, next; speed */
-.sndclock { flex: none; min-width: 5.6em; padding: 0 0.6em; text-align: center; font-size: .82em; color: var(--muted);
+.sndclock { flex: none; min-width: 5.6em; padding: 0 0.6em; text-align: center; font-size: .9em; color: var(--muted);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sndclock.live { color: var(--sound, #ff7f50); font-weight: 600; }
 .sndbtns { gap: 0.2em; flex-wrap: wrap; row-gap: 0.25em; }
 /* previous, back 10, the time, forward 10, next and the speed keep to one line at the panel's
-   narrowest: past the width they need (about 18.4 of their own em) they stop growing */
-.sndctl .sndbtns { font-size: min(1em, calc((100vw - 5.4em - 2px) / 18.4)); }
-.sndctrl { flex: none; width: 1.8em; height: 1.8em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+   narrowest: past the width they need (about 20.6 of their own em) they stop growing */
+.sndctl .sndbtns { font-size: min(1em, calc((100vw - 5.4em - 2px) / 20.6)); }
+.sndctrl { flex: none; width: 2.1em; height: 2.1em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--fg); border-radius: 6px; }
-.sndctrl svg { width: 1.2em; height: 1.2em; }
+.sndctrl svg { width: 1.4em; height: 1.4em; }
 .sndctrl:hover:not(:disabled) { background: var(--hover); filter: none; }
 .sndctrl:disabled { opacity: .3; cursor: default; }
 .sndspeed { flex: none; padding: 0.05em 0.1em; font-size: .85em; }
@@ -112,6 +112,13 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrange::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.85em; height: 0.85em; margin-top: calc(1.5px - 0.425em);
   border-radius: 50%; background: var(--bg); border: 2px solid var(--sound, #ff7f50); box-sizing: border-box; }
 .sndrange:disabled { cursor: default; }
+/* Volume: grey, a dark fill and a light rest (the other way round on the dark theme), a round dot */
+.sndvol { --vf: color-mix(in srgb, var(--fg) 58%, var(--bg)); --vr: color-mix(in srgb, var(--fg) 17%, var(--bg)); height: 1.3em; }
+.sndvol::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--vf) var(--p, 0%), var(--vr) var(--p, 0%)); }
+.sndvol::-webkit-slider-thumb { width: 1em; height: 1em; margin-top: calc(2px - 0.5em); background: var(--vf); border: 0; }
+.sndvol:disabled::-webkit-slider-runnable-track { background: var(--vr); }
+.sndvol:disabled::-webkit-slider-thumb { background: var(--vr); }
+.sndvol:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
 .sndrange:disabled::-webkit-slider-runnable-track { background: var(--line); }
 .sndrange:disabled::-webkit-slider-thumb { border-color: var(--muted); }
 .sndrange:focus-visible { outline: none; }

@@ -3579,5 +3579,17 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton spricht auch Russisch, Spanisch und Deutsch: wie Chrome oder wie in Settings › Language gewählt."
+  },
+  "panel_clear_search": {
+    "message": "Suche leeren"
+  },
+  "winmark_change_colour": {
+    "message": "Fensterfarbe wechseln"
+  },
+  "videobtn_title": {
+    "message": "Video auf den ganzen Tab bringen"
+  },
+  "videobtn_setting": {
+    "message": "Schaltfläche „Ganzer Tab“ auf Videos"
   }
 }

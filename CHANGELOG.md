@@ -1,0 +1,19 @@
+# Tabaton: what changed in each version
+
+The newest version is first. Each version is a short list; the store description is put together from
+these lists before a release. (Older history is in the project notes.)
+
+## 1.5.4
+- Search finds closed tabs, groups and windows too: Everywhere shows the open ones, then Recently closed with what was found (closed windows and sessions open with just the tabs found); This window shows only open tabs of this window; Closed only shows only closed ones.
+- × next to Content (and Esc) empties the search.
+- ↶ ↷ in the tabs view also take back and redo closing and opening of tabs done in Chrome itself (a window or several tabs at once are one step).
+- Every window has a colour (calm, never red) and a number: a round mark in its header and on the Tabaton toolbar icon (with two windows or more). A click in another window opens it in the list and draws it in full colour with a faint shadow; the others fade. The colour is changed in the window's menu. (new module windowMark)
+- Sound view: bigger player buttons and time, a thicker progress line, a grey Volume bar with a round dot.
+- Sound view: a player of a known video or lesson service that makes its video only after the first press (Kaltura, Panopto, Canvas Studio, YouTube, Vimeo, Wistia, Brightcove, JW Player) is shown with its play button; play presses the player's big button.
+- Full tab: the video always takes the width of the tab and the height of its picture, with the page below it when there is room (the whole tab when the picture is as tall as the tab); the button on the video switches between the top part and the whole tab; a height pulled by hand is kept for the site.
+- Full tab fixed on YouTube: the buttons on the video were missing (the page refuses HTML put in as a string) and the video could sit lower than the top and sink with every switch (the page sets the video's place again after a resize; what Tabaton sets now stays set, and the page is given back at the same scroll).
+- A Full tab button right on a big video while the pointer is on it (Settings › Full tab button on videos, on by default). (new module videoButton)
+- The parts of the sound view that run inside a page moved to features/playingTabs/page.js, shared by the panel and the background.
+
+## 1.5.3
+- The sound view shows a video nobody has started yet; a speed picked here is not lost on a click on the video; the playing tab is lighter; Full tab with the video on top and the page below; Show video keeps closer to the tab's time.

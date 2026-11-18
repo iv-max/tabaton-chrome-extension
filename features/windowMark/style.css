@@ -1,0 +1,9 @@
+/* the round mark with the window's number, in the window's colour */
+.wmdot { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none; min-width: 1.5em; height: 1.5em;
+  padding: 0 0.3em; margin-right: 0.45em; border-radius: 999px; background: var(--wc); color: #fff; font-weight: 700; font-size: 0.88em; line-height: 1;
+  vertical-align: middle; }
+.winbox.wm, .winbox.wm.open { border-color: color-mix(in srgb, var(--wc) 28%, var(--win-frame, var(--wline))); transition: box-shadow .2s, border-color .2s; }
+/* the window in focus: more colour, a faint shadow, no outline; the others fade toward grey */
+.winbox.wm.focus, .winbox.wm.focus.open { border-color: var(--wc); box-shadow: 0 1px 7px color-mix(in srgb, var(--wc) 38%, transparent); }
+.winbox.wm:not(.focus) .wmdot { filter: saturate(0.4); opacity: 0.72; }
+.winbox.wm.focus .wmdot { font-weight: 800; }

@@ -3576,5 +3576,17 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton habla también ruso, español y alemán: como Chrome, o como se elija en Settings › Language."
+  },
+  "panel_clear_search": {
+    "message": "Borrar búsqueda"
+  },
+  "winmark_change_colour": {
+    "message": "Cambiar el color de la ventana"
+  },
+  "videobtn_title": {
+    "message": "Ocupar toda la pestaña con este vídeo"
+  },
+  "videobtn_setting": {
+    "message": "Botón «pestaña completa» en los vídeos"
   }
 }

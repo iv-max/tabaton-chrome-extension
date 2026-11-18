@@ -41,29 +41,70 @@ async function undoLook() {
   return { t, g, st, wuid: ss.idToWuid || {}, uid: ss.idToUid || {} };
 }
 
-hook('undoWatch', async (fn) => {
-  const a = await undoLook();
-  let out;
-  try { out = await fn(); } finally {
-    const b = await undoLook();
-    const step = undoStepOf(a, b);
-    if (step) undoKeep('tabs', step);
+// Tabs closed or opened in Chrome itself (the tab's own ×, Cmd / Ctrl + W, a new tab, a window
+// closed) are steps too, while the panel is open. Only the closing and opening are noted, not the
+// moving, and not what the panel itself did (that is noted by its own click, below). The picture
+// of where everything is is taken again only when the set of tabs has changed.
+let undoBase = null, undoIds = '', undoBusy = 0;
+const undoIdsOf = (look) => [...look.t.keys()].sort((x, y) => x - y).join(',');
+async function undoQuiet(fn) {
+  undoBusy++;
+  try { return await fn(); } finally {
+    try { undoBase = await undoLook(); undoIds = undoIdsOf(undoBase); } catch (e) { undoBase = null; }
+    undoBusy--;
   }
-  return out;
+}
+hook('refreshed', async () => {
+  if (undoBusy || !data) return;
+  const ids = Object.keys(data.tabById).join(',');
+  if (undoBase && ids === undoIds) return;
+  const prev = undoBase;
+  const now = await undoLook();
+  if (undoBusy) return;
+  undoBase = now;
+  undoIds = undoIdsOf(now);
+  if (!prev) return;
+  const { gone, came } = undoDiff(prev, now);
+  const step = came.length ? restoreStep(now, came) : gone.length ? closeStep(prev, now, gone) : null;
+  if (step) undoKeep('tabs', step);
+});
+// the panel was out of sight: what changed meanwhile is not one step
+hook('hidden', () => { undoBase = null; undoIds = ''; });
+
+hook('undoWatch', async (fn) => {
+  undoBusy++;
+  try {
+    const a = await undoLook();
+    let out;
+    try { out = await fn(); } finally {
+      const b = await undoLook();
+      undoBase = b;
+      undoIds = undoIdsOf(b);
+      const step = undoStepOf(a, b);
+      if (step) undoKeep('tabs', step);
+    }
+    return out;
+  } finally { undoBusy--; }
 });
 
 
-// what one click or drop did, as a step that can be taken back
-function undoStepOf(a, b) {
+// the tabs that went and the tabs that came between two looks
+function undoDiff(a, b) {
   let gone = [...a.t.values()].filter((x) => !b.t.has(x.id));
   let came = [...b.t.values()].filter((x) => !a.t.has(x.id));
   // a tab put to sleep or woken comes back with a new id at the same address: not a close
   const left = new Map();
   for (const x of came) left.set(x.url, (left.get(x.url) || 0) + 1);
-  gone = gone.filter((x) => { const n = left.get(x.url); if (n) { left.set(x.url, n - 1); return false; } return true; });
   const goneUrls = new Map();
-  for (const x of [...a.t.values()].filter((y) => !b.t.has(y.id))) goneUrls.set(x.url, (goneUrls.get(x.url) || 0) + 1);
+  for (const x of gone) goneUrls.set(x.url, (goneUrls.get(x.url) || 0) + 1);
+  gone = gone.filter((x) => { const n = left.get(x.url); if (n) { left.set(x.url, n - 1); return false; } return true; });
   came = came.filter((x) => { const n = goneUrls.get(x.url); if (n) { goneUrls.set(x.url, n - 1); return false; } return true; });
+  return { gone, came };
+}
+
+// what one click or drop did, as a step that can be taken back
+function undoStepOf(a, b) {
+  const { gone, came } = undoDiff(a, b);
 
   if (came.length) return restoreStep(b, came);
   if (gone.length) return closeStep(a, b, gone);
@@ -339,7 +380,7 @@ async function undoGo(from, to, which) {
   undoShow();
   const label = which === 'undo' ? step.undoLabel : step.redoLabel;
   try {
-    await step[which]();
+    await undoQuiet(() => step[which]());
     to.push(step);
     undoFlash(which, label);
   } catch (e) {

@@ -4,9 +4,9 @@
 
 // ---- sessions: the windows that were open when Chrome last closed ----
 
-function renderSession(s) {
+function renderSession(s, found) {
   const key = 'ss:' + s.sid;
-  const open = ui.expanded.has(key);
+  const open = ui.expanded.has(key) || !!found;
   const box = el('div', 'wbox closedwin sessbox' + (open ? ' open' : ''));
   box.dataset.fold = key;
   const head = el('div', 'row whead closed');
@@ -46,7 +46,7 @@ function renderSession(s) {
   box.append(head);
   if (open) {
     const inner = el('div', 'inner');
-    s.windows.forEach((w, i) => inner.append(renderSessionWindow(s, w, i)));
+    s.windows.forEach((w, i) => { if (!found || found.has(i)) inner.append(renderSessionWindow(s, w, i, found && found.get(i))); });
     box.append(inner);
   }
   return box;
@@ -54,9 +54,9 @@ function renderSession(s) {
 
 // a window of a session: it folds open like any window (its groups, which fold open too, and its
 // tabs); the ↺ on its row brings it back as a window. One already open again is grey, without ↺.
-function renderSessionWindow(s, w, i) {
+function renderSessionWindow(s, w, i, shown) {
   const key = 'ssw:' + s.sid + ':' + (w.wuid || i);
-  const open = ui.expanded.has(key);
+  const open = ui.expanded.has(key) || !!shown;
   const isOpen = !!(w.wuid && data.openWuids.has(w.wuid));
   const label = sessionWindowName(w, i);
   const box = el('div', 'wbox closedwin sesswbox' + (open ? ' open' : '') + (isOpen ? ' again' : ''));
@@ -81,7 +81,7 @@ function renderSessionWindow(s, w, i) {
     [tx('backup_remove_from_this_session'), () => send({ type: 'deleteSessionWindow', sid: s.sid, index: i }), null, 'trash']
   ]);
   box.append(head);
-  if (open) box.append(recordTabs(w.tabs, key));
+  if (open) box.append(recordTabs(shown || w.tabs, key));
   return box;
 }
 
@@ -99,5 +99,11 @@ async function clearSessions() {
 
 CLOSED_KINDS.push(withMenu({ key: 'sessions', name: tx('backup_sessions'), many: (n) => txp('backup_n_sessions', n), count: () => data.sessions.length,
   list: () => data.sessions.map((s) => renderSession(s)),
+  // search: the windows of a session that hold what was found, with just those tabs
+  found: () => data.sessions.map((s) => {
+    const f = new Map();
+    s.windows.forEach((w, i) => { const t = savedFound(w.tabs, w.name); if (t.length) f.set(i, t); });
+    return f.size ? renderSession(s, f) : null;
+  }).filter(Boolean),
   own: (n) => [[tx('backup_clear_sessions_list'), clearSessions, null, 'trash', !n]],
   clearAll: () => send({ type: 'deleteSessions', all: true }) }));

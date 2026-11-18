@@ -7,15 +7,19 @@
 const CLOSED_KINDS = [
   { key: 'windows', name: tx('closed_windows'), many: (n) => txp('closed_n_closed_windows', n), count: () => data.closedWindows.length,
     list: () => data.closedWindows.map((rec) => renderClosedWindow(rec)),
+    found: () => data.closedWindows.map((rec) => [rec, savedFound(rec.tabs, rec.name)]).filter(([, f]) => f.length)
+      .map(([rec, f]) => renderClosedWindow(rec, f)),
     own: (n) => [[tx('closed_clear_closed_windows_list'), clearClosedWindows, null, 'trash', !n]] },
   { key: 'groups', name: tx('closed_groups'), many: (n) => txp('closed_n_closed_groups', n), count: () => closedTop().length,
     list: () => closedTop().map((u) => renderGroup(data.items[u], {})),
+    found: () => data.closed.filter(matchesGroup).map((it) => renderGroup(it, { flat: true })),
     own: (n) => [
       [tx('closed_clear_closed_groups_list'), () => purgeClosed(0), null, 'trash', !n],
       [tx('closed_remove_closed_groups_older_than_30'), () => purgeClosed(30), null, null, !n]
     ] },
   { key: 'tabs', name: tx('closed_tabs'), many: (n) => txp('closed_n_closed_tabs', n), count: () => data.closedTabs.length,
     list: () => data.closedTabs.map((rec) => renderClosedTab(rec)),
+    found: () => data.closedTabs.filter(savedHit).map((rec) => renderClosedTab(rec)),
     own: (n) => [[tx('closed_clear_closed_tabs_list'), clearClosedTabs, null, 'trash', !n]] }
 ];
 // (a feature adds its own list here with withMenu: previous sessions come with the backup)
@@ -44,6 +48,44 @@ async function clearAllClosed() {
   if (data.closedTabs.length) await send({ type: 'deleteClosedTabs', all: true });
   for (const k of CLOSED_KINDS) if (k.clearAll && k.count()) await k.clearAll();
   note(tx('closed_the_closed_lists_are_cleared'));
+}
+
+// Search: what the text found. Open tabs and groups first (Everywhere, This window), then a
+// "Recently closed" part with what was found among the closed ones (Everywhere, Closed only).
+// A closed window or session shows only the tabs that were found, its buttons act on all of it.
+function savedHit(t) {
+  const q = ui.query.toLowerCase();
+  return (t.title || '').toLowerCase().includes(q) || (t.url || '').toLowerCase().includes(q);
+}
+function savedFound(tabs, name) {
+  return (name || '').toLowerCase().includes(ui.query.toLowerCase()) ? tabs : tabs.filter(savedHit);
+}
+function renderFound() {
+  const nodes = [];
+  if (ui.show !== 'closed') {
+    const here = ui.show === 'current';
+    const groups = Object.values(data.items).filter((it) => it.live && (!here || it.live.windowId === data.currentWindowId) && matchesGroup(it));
+    if (groups.length) nodes.push(sectionHead(tx('panel_groups')));
+    for (const it of groups) nodes.push(renderGroup(it, { flat: true }));
+    const loose = [];
+    for (const w of data.windows) {
+      if (here && !w.current) continue;
+      for (const e of w.seq) if (e.type === 'tab' && matchesTab(e.tab)) loose.push(e.tab);
+    }
+    if (loose.length) {
+      nodes.push(sectionHead(tx('panel_tabs_outside_groups')));
+      for (const t of loose) nodes.push(renderTab(t, { live: true }));
+    }
+  }
+  if (ui.show !== 'current') {
+    const parts = [];
+    for (const k of CLOSED_KINDS) {
+      const found = k.found ? k.found() : [];
+      if (found.length) parts.push(sectionHead(k.name), ...found);
+    }
+    if (parts.length) nodes.push(el('div', 'closedhead', tx('closed_recently_closed')), ...parts);
+  }
+  return nodes;
 }
 
 function renderClosedArea() {
@@ -89,9 +131,9 @@ function renderSection(key, name, count, children, menu) {
   return box;
 }
 
-function renderClosedWindow(rec) {
+function renderClosedWindow(rec, shown) {
   const key = 'cw:' + rec.wuid;
-  const open = ui.expanded.has(key);
+  const open = ui.expanded.has(key) || !!shown;
   const box = el('div', 'wbox closedwin' + (open ? ' open' : ''));
   box.dataset.fold = key;
   const head = el('div', 'row whead closed');
@@ -129,7 +171,7 @@ function renderClosedWindow(rec) {
 
   if (open) {
     const inner = el('div', 'inner');
-    for (const t of rec.tabs) inner.append(renderSavedTab(t));
+    for (const t of shown || rec.tabs) inner.append(renderSavedTab(t));
     box.append(inner);
   }
   return box;
@@ -172,7 +214,7 @@ function recordTabs(tabs, keyBase) {
 }
 
 function recordGroup(g, tabs, key) {
-  const open = ui.expanded.has(key);
+  const open = ui.expanded.has(key) || !!ui.query;
   const color = COLORS[g.color] || COLORS.grey;
   const box = el('div', 'gbox closedbox recgroup' + (open ? ' open' : ''));
   box.style.borderColor = fade(color, 0.45);

@@ -168,6 +168,9 @@ function fill() {
   // @feature playingTabs
   $('setSoundHints').checked = s.soundHints !== false;
   // @end
+  // @feature videoButton
+  $('setFullButton').checked = s.fullButton !== false;
+  // @end
   // @feature playingTabsPlus
   $('setShowTime').checked = !!s.showTime;
   $('setShowPlayer').checked = s.soundShowPlayer !== false;
@@ -382,6 +385,9 @@ $('setLhsReset').onclick = () => save({ letterHeight: 100 });
 // @feature playingTabs
 // ---- the sound menu ----
 $('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
+// @end
+// @feature videoButton
+$('setFullButton').onchange = (e) => save({ fullButton: e.target.checked });
 // @end
 // @feature playingTabsPlus
 $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });

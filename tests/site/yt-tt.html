@@ -1,0 +1,31 @@
+<!doctype html><title>Watch like YouTube</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  #masthead { position: fixed; top: 0; left: 0; right: 0; height: 56px; background: #fff; z-index: 2020; border-bottom: 1px solid #ccc; }
+  /* the app box has a transform, like the real page's boxes have; the player sets its video by itself */
+  ytd-app { display: block; margin-top: 56px; will-change: transform; }
+  #player { width: 100%; height: 400px; position: relative; background: #000; }
+  #movie_player { position: absolute; inset: 0; overflow: hidden; }
+  .html5-video-container { position: absolute; inset: 0; }
+  video.html5-main-video { position: absolute; background: #000; }
+  .ytp-chrome { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: rgba(0,0,0,.4); }
+  #comments { height: 3000px; background: linear-gradient(#eee, #ccc); padding: 20px; }
+</style>
+<div id="masthead">masthead</div>
+<ytd-app>
+  <div id="player"><div id="movie_player"><div class="html5-video-container"><video class="html5-main-video" id="v" src="clip.webm" muted loop playsinline></video></div><div class="ytp-chrome"></div></div></div>
+  <div id="comments"><a id="next" href="#c">Comments</a></div>
+</ytd-app>
+<script>
+// like the real player: on every resize the video is placed by the player itself, at its own pixel size,
+// centred in the player's box, with offsets of its own
+const lay = () => {
+  const box = document.getElementById('movie_player').getBoundingClientRect();
+  const v = document.getElementById('v');
+  const w = box.width, h = Math.min(box.height, w * 9 / 16);
+  v.style.width = w + 'px'; v.style.height = h + 'px';
+  v.style.left = '0px'; v.style.top = Math.max(0, (box.height - h) / 2) + 'px';
+};
+addEventListener('resize', lay); lay();
+document.getElementById('v').play().catch(() => {});
+</script>

@@ -334,6 +334,7 @@ function windowMenu(w) {
       if (name === null) return;
       await setWindowName(w.id, name.trim());
     }],
+    ...callHooks('winMenu', w).flat(),
     [tx('panel_save_every_group_here_to_bookmarks'), async () => {
       const uids = w.seq.filter((e) => e.type === 'group' && !nestedUnder(e.uid, w.id)).map((e) => e.uid);
       if (!uids.length) { note(tx('panel_no_groups_in_this_window')); return; }
