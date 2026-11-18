@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.19
+- Sleep on a window or a group no longer unloads the open tab of a window; only a window put away in the dock or taskbar (minimized) goes to sleep whole.
+
 ## 1.5.18
 - Settings › Counters: Show the window's number on [icon] now comes after Memory and the high-memory alert.
 - Settings › Home view: Use last view moves up beside the heading when it would not fit on the row.

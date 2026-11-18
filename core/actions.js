@@ -28,11 +28,19 @@ async function focusGroup(it) {
   await chrome.windows.update(g.windowId, { focused: true });
 }
 
+// the open tab of each window stays awake (the one being looked at); only a window put away in
+// the dock / taskbar can be put to sleep whole (1.5.19)
 async function sleepTabs(ids) {
   let done = 0;
+  const away = new Map();
   for (const id of ids) {
+    const t = data.tabById[id];
+    if (t && t.active) {
+      if (!away.has(t.windowId)) away.set(t.windowId, await chrome.windows.get(t.windowId).then((w) => w.state === 'minimized').catch(() => false));
+      if (!away.get(t.windowId)) continue;
+    }
     try { await chrome.tabs.discard(id); done++; }
-    catch (e) { /* the active tab cannot be unloaded */ }
+    catch (e) { /* Chrome would not unload it */ }
   }
   if (!done) note(tx('panel_nothing_to_unload_here_chrome_keeps'));
   else if (ids.length > 1) note(tx('panel_unloaded_count', done));
