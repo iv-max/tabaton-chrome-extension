@@ -156,6 +156,7 @@ main { padding: 0.5em 0.8em 6.5em; }
 .whead.closed .name { color: var(--muted); font-weight: 500; }
 .whead:hover .preview, .whead:focus-within .preview { display: none; }
 .preview { display: flex; align-items: center; gap: 0.25em; flex: none; max-width: 50%; overflow: hidden; }
+.preview > * { flex: none; }
 .preview img { width: 1.1em; height: 1.1em; border-radius: 2px; }
 .chip { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.2em;
   padding: 0 0.25em; border-radius: 10px; color: #fff; font-size: .78em; font-weight: 600; }

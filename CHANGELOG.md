@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.20
+- Settings › Window headers › Show what is inside: How many now goes up to 6; what does not fit on the header is cut off on the right.
+
 ## 1.5.19
 - Sleep on a window or a group no longer unloads the open tab of a window; only a window put away in the dock or taskbar (minimized) goes to sleep whole.
 
