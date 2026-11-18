@@ -1,20 +1,28 @@
-// Tabs at play (Settings › Fun). Left alone for a few minutes (Run when idle), or from the little
-// fun button at the bottom, the tabs' icons run out of the list, from the bottom window up: first
-// each window's own tabs, then its groups whole. They run round the panel's edge, against the
-// clock, each one jiggling a little as molecules do; the list behind them fades. Under the pointer
-// they grow; moving the pointer up drives them one way, down the other, and left alone they run
-// on at an easy pace. A magnet waits at the bottom: drag it and they all gather round it; let go
-// and they run again. The pointer resting on a window, a click in the list or Esc calls them home:
-// they speed up and are back in their places in about two seconds.
-// Light: nothing runs until it starts; then one frame loop moves at most 48 icons by transforms,
-// and it pauses while the panel is out of sight.
+// Tabs at play (Settings › Fun). Left alone for a few minutes (Run when idle), or from the magic
+// wand at the bottom, the tabs run out of their windows, from the bottom window up: each tab leaves
+// its row, runs out through its window's header (its door) and on round the panel's edge, against
+// the clock, jiggling a little as molecules do; first a window's own tabs, then its groups, each
+// group as its name and its tabs one after another on a pale band of its colour that follows them.
+// The list behind fades. Under the pointer they grow. With the pointer high in the panel they speed
+// up one way, low the other way, and in the middle (or away) they run at an easy pace. A magnet
+// waits at the bottom: drag it and they chase it, each on a path of its own, lagging behind and
+// overshooting; let go and they run on. Coming home they run back to their window's door and in to
+// their places, in about two seconds: started from the wand, a click on a window or a group calls
+// them; started by themselves, the pointer coming over the windows does (and any click, or Esc).
+// The buttons up top run out with them, after the tabs, and come back to their places too.
+// Light: nothing runs until it starts; then one frame loop moves the icons by transforms, and it
+// pauses while the panel is out of sight.
 
-const IR_MAX = 48;
-const IR_SPEED = 3.4;   // em a second round the panel, left alone
-const IR = { on: false, phase: '', sprites: [], raf: 0, t0: 0, last: 0, off: 0, vel: 0, dir: 1, em: 13,
-  px: -1, py: -1, mag: null, layer: null, magnet: null, wakeTimer: 0, active: Date.now(), path: null };
+const IR_MAX = 90;
+const IR_SPEED = 3.4;   // em a second round the edge, at an easy pace
+const IR_FAST = 24;     // em a second with the pointer high or low in the panel
+const IR_OUT = 40;      // em a second on the way out of the list
+const IR_EXIT = 12;     // em a second round the edge while they are still coming out, in a line
+const IR = { on: false, manual: false, phase: '', sprites: [], bands: [], raf: 0, t0: 0, last: 0, vel: 0, dir: 1,
+  em: 13, px: -1, py: -1, mag: null, layer: null, svg: null, magnet: null, wakeTimer: 0, active: Date.now(), path: null };
 
 const irEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+const irDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 // the panel's edge, inset a little, as a loop against the clock from the top right corner
 function irPath() {
@@ -32,26 +40,93 @@ function irAt(s, p) {
   s -= p.w;
   return [p.m + p.w, p.m + p.h - s];
 }
+// the place on the loop nearest a point
+function irNear(x, y, p) {
+  const c = (v, a, b) => Math.max(a, Math.min(b, v));
+  const opts = [
+    [Math.abs(y - p.m), c(p.m + p.w - x, 0, p.w)],
+    [Math.abs(x - p.m), p.w + c(y - p.m, 0, p.h)],
+    [Math.abs(y - p.m - p.h), p.w + p.h + c(x - p.m, 0, p.w)],
+    [Math.abs(x - p.m - p.w), 2 * p.w + p.h + c(p.m + p.h - y, 0, p.h)]];
+  return opts.sort((a, b) => a[0] - b[0])[0][1];
+}
+// a point along a line of points, at a share u of its length
+function irAlong(pts, u) {
+  const lens = [];
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) { const l = irDist(pts[i - 1], pts[i]); lens.push(l); total += l; }
+  let d = Math.max(0, Math.min(1, u)) * total;
+  for (let i = 0; i < lens.length; i++) {
+    if (d <= lens[i] || i === lens.length - 1) {
+      const k = lens[i] ? Math.min(1, d / lens[i]) : 1;
+      return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
+    }
+    d -= lens[i];
+  }
+  return pts[pts.length - 1];
+}
+const irLen = (pts) => pts.slice(1).reduce((n, q, i) => n + irDist(pts[i], q), 0);
 
-// where a tab or a group sits in the list now: its icon, its group's header, or its window's header
-function irHome(sp) {
-  const seen = (r) => r && r.width && r.bottom > 0 && r.top < innerHeight;
-  const list = $('list');
+const irSeen = (r) => r && r.width && r.bottom > 0 && r.top < innerHeight;
+// a window's door: its header, near its name; and where its tabs come out on the edge: the right
+// edge, level with the door
+function irDoor(winId) {
+  const wh = $('list').querySelector(`.winbox[data-win="${winId}"] > .whead`);
+  const r = wh && wh.getBoundingClientRect();
+  if (!irSeen(r)) return null;
+  const y = Math.max(IR.path.m, Math.min(IR.path.m + IR.path.h, r.top + r.height / 2));
+  return { door: [r.left + IR.em * 2.4, r.top + r.height / 2], exit: [IR.path.m + IR.path.w, y],
+    exitS: 2 * IR.path.w + IR.path.h + (IR.path.m + IR.path.h - y) };
+}
+// where a tab or a group's name sits in the list now (its window's door when it cannot be seen)
+function irHome(sp, d) {
   let r = null;
+  const list = $('list');
   if (sp.tabId != null) {
     const img = list.querySelector(`.tab[data-tid="${sp.tabId}"] img`);
     r = img && img.getBoundingClientRect();
   } else {
     const head = list.querySelector(`.gbox[data-uid="${CSS.escape(sp.uid)}"] > .ghead`);
-    if (head) { const g = head.getBoundingClientRect(); r = { left: g.left, top: g.top, width: sp.w, height: g.height, bottom: g.bottom }; }
+    const g = head && head.getBoundingClientRect();
+    if (g) r = { left: g.left + IR.em * 0.6, top: g.top, width: sp.w, height: g.height, bottom: g.bottom };
   }
-  if (!seen(r)) {
-    const wh = list.querySelector(`.winbox[data-win="${sp.winId}"] > .whead`);
-    const g = wh && wh.getBoundingClientRect();
-    if (seen(g)) return [g.left + IR.em * 2.6, g.top + g.height / 2];
-    return null;
+  if (irSeen(r)) return [r.left + r.width / 2, r.top + r.height / 2];
+  return d ? d.door : null;
+}
+// the way out of the list (and, backwards, the way home); a button up top goes straight up
+function irWay(sp) {
+  if (sp.btn) {
+    const r = sp.btn.getBoundingClientRect();
+    const home = [r.left + r.width / 2, r.top + r.height / 2];
+    return { pts: [home, [home[0], IR.path.m]], exitS: irNear(home[0], IR.path.m, IR.path) };
   }
-  return [r.left + r.width / 2, r.top + r.height / 2];
+  const d = irDoor(sp.winId);
+  const home = irHome(sp, d);
+  if (d && home) return { pts: [home, d.door, d.exit], exitS: d.exitS };
+  const at = home || [innerWidth / 2, innerHeight / 2];
+  const s = irNear(at[0], at[1], IR.path);
+  return { pts: [at, irAt(s, IR.path)], exitS: s };
+}
+
+// a running copy of a button up top, looking as it does there
+function irButton(b) {
+  const r = b.getBoundingClientRect();
+  const cs = getComputedStyle(b);
+  const node = b.cloneNode(true);
+  node.removeAttribute('id');
+  for (const n of node.querySelectorAll('[id]')) n.removeAttribute('id');
+  node.disabled = false;
+  node.className = 'irbutton';
+  const bg = cs.backgroundColor;
+  Object.assign(node.style, { width: r.width + 'px', height: r.height + 'px', color: cs.color, fontSize: cs.fontSize,
+    fontWeight: cs.fontWeight, fontFamily: cs.fontFamily, opacity: cs.opacity,
+    background: !bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)' ? 'var(--hover, #f1f3f4)' : bg });
+  const svgs = b.querySelectorAll('svg');
+  node.querySelectorAll('svg').forEach((v, i) => {
+    const q = svgs[i] && svgs[i].getBoundingClientRect();
+    if (q) { v.style.width = q.width + 'px'; v.style.height = q.height + 'px'; }
+  });
+  return node;
 }
 
 function irIcon(url) {
@@ -61,15 +136,20 @@ function irIcon(url) {
   return img;
 }
 
-// what runs: from the bottom window up, each window's own tabs first, then its groups whole
+// who runs: from the bottom window up, each window's own tabs first, then each group: its name,
+// then its tabs
 function irMake() {
   const out = [];
+  const add = (sp) => { if (out.length < IR_MAX) out.push(sp); };
   for (const w of [...data.windows].reverse()) {
-    for (const e of w.seq) if (e.type === 'tab' && out.length < IR_MAX) out.push({ tabId: e.tab.id, winId: w.id, url: e.tab.url });
+    for (const e of w.seq) if (e.type === 'tab') add({ tabId: e.tab.id, winId: w.id, url: e.tab.url });
     for (const e of w.seq) {
-      if (e.type !== 'group' || out.length >= IR_MAX) continue;
+      if (e.type !== 'group') continue;
       const g = data.items[e.uid];
-      if (g) out.push({ uid: e.uid, winId: w.id, title: g.title || tx('panel_no_name_paren'), color: COLORS[g.color] || COLORS.grey, urls: (g.tabs || []).slice(0, 4).map((t) => t.url) });
+      if (!g) continue;
+      const color = COLORS[g.color] || COLORS.grey;
+      add({ uid: e.uid, winId: w.id, title: g.title || tx('panel_no_name_paren'), color, band: e.uid });
+      for (const t of g.tabs || []) add({ tabId: t.id, winId: w.id, url: t.url, color, band: e.uid });
     }
   }
   return out;
@@ -80,50 +160,73 @@ function irCan() {
     data.windows.reduce((n, w) => n + w.tabCount, 0) > 1;
 }
 
-function irStart() {
+function irStart(manual) {
   if (!irCan()) return;
   IR.em = parseFloat(getComputedStyle(document.body).fontSize) || 13;
   IR.path = irPath();
+  // after the tabs, the buttons up top, left to right
+  const buttons = [...document.querySelectorAll('header .toolbar button')]
+    .filter((b) => !b.hidden && b.getBoundingClientRect().width > 0).map((b) => ({ btn: b }));
   const layer = el('div', 'irlayer');
   layer.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.classList.add('irbands');
+  layer.append(svg);
   document.body.append(layer);
-  IR.layer = layer;
-  IR.sprites = irMake().map((sp) => {
+  IR.layer = layer; IR.svg = svg;
+  IR.sprites = [...irMake(), ...buttons].map((sp) => {
     let node;
-    if (sp.tabId != null) node = irIcon(sp.url);
-    else {
-      node = el('span', 'irg');
-      node.style.setProperty('--gc', sp.color);
-      node.append(el('span', 'irgn', sp.title), ...sp.urls.map(irIcon));
-    }
+    if (sp.btn) node = irButton(sp.btn);
+    else if (sp.tabId != null) node = irIcon(sp.url);
+    else { node = el('span', 'irgn' + (needsDarkText(sp.color) ? ' dark' : ''), sp.title); node.style.setProperty('--gc', sp.color); }
     node.classList.add('irs');
+    node.style.opacity = '0';
     layer.append(node);
-    return Object.assign(sp, { node, mode: 'wait', x: 0, y: 0, ph: [Math.random() * 6.3, Math.random() * 6.3, Math.random() * 6.3, Math.random() * 6.3], fq: 0.8 + Math.random() * 0.9 });
+    return Object.assign(sp, { node, mode: 'wait', x: 0, y: 0, s: 0, vx: 0, vy: 0,
+      ph: [0, 1, 2, 3, 4].map(() => Math.random() * 6.3), fq: 0.8 + Math.random() * 0.9,
+      k: 5 + Math.random() * 8, spd: 0.6 + Math.random() * 0.4 });
   });
-  // their places in the train round the edge; what would not fit round it stays home
-  let o = 0;
-  const gap = IR.em * 0.55;
+  // they come out evenly spaced: each leaves its row so as to reach the edge one gap after the one
+  // before; what would not fit round the edge stays home
+  const gap = IR.em * 0.5;
+  const v0 = IR_SPEED * IR.em, vo = IR_OUT * IR.em, ve = IR_EXIT * IR.em;
+  let room = 0, at = 0;
   IR.sprites = IR.sprites.filter((sp, i) => {
     sp.w = sp.node.offsetWidth || IR.em * 1.3;
     sp.h = sp.node.offsetHeight || IR.em * 1.3;
-    if (i) o += sp.w / 2 + gap;
-    sp.o = o;
-    o += sp.w / 2;
-    if (o > IR.path.P - gap) { sp.node.remove(); return false; }
-    const home = irHome(sp) || [innerWidth / 2, innerHeight / 2];
-    sp.x = home[0]; sp.y = home[1];
+    const step = i ? IR.sprites[i - 1].w / 2 + gap + sp.w / 2 : 0;
+    room += step;
+    if (room + sp.w > IR.path.P) { sp.node.remove(); return false; }
+    at += step / ve;
+    const way = irWay(sp);
+    sp.pts = way.pts; sp.exitS = way.exitS;
+    sp.dur = irLen(sp.pts) / vo;
+    sp.go = at - sp.dur;
+    [sp.x, sp.y] = sp.pts[0];
     return true;
   });
-  // the first out reaches the edge where the bottom of the list is, then runs on from there
-  IR.off = innerWidth * 0.5 + IR.path.w + IR.path.h;
-  const stagger = Math.min(0.09, 3 / Math.max(1, IR.sprites.length));
-  IR.sprites.forEach((sp, i) => { sp.go = 0.15 + i * stagger; });
-  IR.vel = IR_SPEED * IR.em; IR.dir = 1; IR.mag = null;
+  const first = Math.min(0, ...IR.sprites.map((sp) => sp.go));
+  for (const sp of IR.sprites) sp.go += 0.15 - first;
+  // a pale band of its colour under each group's name and tabs
+  const bands = new Map();
+  for (const sp of IR.sprites) {
+    if (!sp.band) continue;
+    if (!bands.has(sp.band)) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.style.setProperty('--gc', sp.color);
+      svg.append(path);
+      bands.set(sp.band, { path, members: [] });
+    }
+    bands.get(sp.band).members.push(sp);
+  }
+  IR.bands = [...bands.values()];
+  IR.vel = ve; IR.dir = 1; IR.mag = null; IR.manual = !!manual; IR.outLeft = IR.sprites.length;
   IR.on = true; IR.phase = 'run';
   IR.t0 = IR.last = performance.now();
   document.body.classList.add('irun');
   irMagnet();
   addEventListener('pointermove', irPointer, { passive: true });
+  document.documentElement.addEventListener('pointerleave', irAway);
   addEventListener('keydown', irKey, true);
   $('list').addEventListener('click', irClick, true);
   $('list').addEventListener('contextmenu', irClick, true);
@@ -138,134 +241,152 @@ function irJiggle(sp, t) {
     a * (0.65 * Math.sin(t * 1.7 * sp.fq + sp.ph[2]) + 0.35 * Math.sin(t * 4.7 * sp.fq + sp.ph[3]))];
 }
 
-// where one is headed now
-function irTarget(sp, t) {
-  if (sp.to === 'home') return sp.home;
-  if (sp.to === 'mag' && IR.mag) {
-    // round the magnet, packed close as seeds in a sunflower
-    const r = IR.em * 1.05 * Math.sqrt(sp.k + 0.6);
-    const a = sp.k * 2.39996;
-    return [IR.mag.x + r * Math.cos(a), IR.mag.y + r * Math.sin(a)];
-  }
-  return irAt(IR.off - sp.o, IR.path);
-}
-
-function irFly(sp, to, t, dur) {
-  sp.mode = 'fly'; sp.to = to; sp.from = [sp.x, sp.y]; sp.start = t; sp.dur = dur;
+// the speed round the edge: high in the panel fast one way, low fast the other, else easy
+// (while they are still coming out, quicker, so the line comes out at once, evenly spaced)
+function irWant() {
+  const v0 = IR_SPEED * IR.em, vf = IR_FAST * IR.em;
+  const easy = IR.dir * (IR.outLeft ? IR_EXIT * IR.em : v0);
+  if (IR.phase !== 'run' || IR.py < 0) return easy;
+  const q = IR.py / innerHeight;
+  if (q < 0.35) return v0 + (vf - v0) * irEase((0.35 - q) / 0.25);
+  if (q > 0.65) return -(v0 + (vf - v0) * irEase((q - 0.65) / 0.25));
+  return easy;
 }
 
 function irFrame(now) {
   if (!IR.on) return;
-  const dt = Math.min(0.05, (now - IR.last) / 1000);
+  const dt = Math.min(0.1, (now - IR.last) / 1000);
   IR.last = now;
   const t = (now - IR.t0) / 1000;
   IR.path = irPath();
   const v0 = IR_SPEED * IR.em;
-  const want = IR.phase === 'home' ? IR.dir * v0 * 6 : IR.dir * v0;
-  IR.vel += (want - IR.vel) * (1 - Math.exp(-dt * 1.4));
+  IR.outLeft = IR.sprites.filter((sp) => sp.mode === 'wait' || sp.mode === 'out').length;
+  IR.vel += (irWant() - IR.vel) * (1 - Math.exp(-dt * 3));
   if (Math.abs(IR.vel) > v0 * 0.5) IR.dir = Math.sign(IR.vel);
-  IR.off += IR.vel * dt;
   const reach = IR.em * 3.6;
   let left = 0;
   for (const sp of IR.sprites) {
-    if (sp.mode === 'wait') {
-      if (t < sp.go) { sp.node.style.opacity = '0'; left++; continue; }
-      sp.node.style.opacity = '';
-      irFly(sp, 'loop', t, 0.95);
-    }
     if (sp.mode === 'gone') continue;
     left++;
-    const T = irTarget(sp, t);
-    if (sp.mode === 'fly') {
-      const u = (t - sp.start) / sp.dur;
-      const k = irEase(u);
-      sp.x = sp.from[0] + (T[0] - sp.from[0]) * k;
-      sp.y = sp.from[1] + (T[1] - sp.from[1]) * k;
-      if (u >= 1) {
-        if (sp.to === 'home') { sp.mode = 'gone'; sp.node.style.opacity = '0'; continue; }
-        sp.mode = 'follow';
-      }
-    } else {
-      const k = 1 - Math.exp(-dt * 14);
-      sp.x += (T[0] - sp.x) * k;
-      sp.y += (T[1] - sp.y) * k;
+    if (sp.mode === 'wait') {
+      if (t < sp.go) continue;
+      sp.mode = 'out'; sp.start = sp.go;
+      sp.node.style.opacity = '';
+      if (sp.btn) sp.btn.classList.add('iraway');
     }
-    // jiggling while it runs or waits by the magnet, not on its way home
-    const j = sp.to === 'home' ? [0, 0] : irJiggle(sp, t);
-    // a wide one (a group) keeps all of itself inside the panel at the corners
+    let p;
+    let jig = true;
+    if (sp.mode === 'out') {
+      const u = (t - sp.start) / sp.dur;
+      p = irAlong(sp.pts, u);
+      jig = false;
+      if (u >= 1) { sp.mode = 'loop'; sp.s = sp.exitS; }
+    } else if (sp.mode === 'loop' || sp.mode === 'rejoin') {
+      sp.s += IR.vel * dt;
+      const q = irAt(sp.s, IR.path);
+      if (sp.mode === 'rejoin') {
+        const u = (t - sp.start) / 0.9;
+        const k = irEase(u);
+        p = [sp.from[0] + (q[0] - sp.from[0]) * k, sp.from[1] + (q[1] - sp.from[1]) * k];
+        if (u >= 1) sp.mode = 'loop';
+      } else p = q;
+    } else if (sp.mode === 'mag') {
+      // each chases its place round the magnet on a spring of its own, nudged by a slow wander,
+      // so they lag, overshoot and come in on paths of their own
+      const r = IR.em * 1.05 * Math.sqrt(sp.slot + 0.6);
+      const a = sp.slot * 2.39996;
+      const tx = (IR.mag ? IR.mag.x : innerWidth / 2) + r * Math.cos(a), ty = (IR.mag ? IR.mag.y : innerHeight / 2) + r * Math.sin(a);
+      const c = 2 * Math.sqrt(sp.k) * 0.42;
+      const wander = IR.em * 22;
+      sp.vx += ((tx - sp.x) * sp.k - sp.vx * c + wander * Math.sin(t * 1.3 * sp.fq + sp.ph[4])) * dt;
+      sp.vy += ((ty - sp.y) * sp.k - sp.vy * c + wander * Math.cos(t * 1.1 * sp.fq + sp.ph[0])) * dt;
+      const vmax = IR.em * 45 * sp.spd, v = Math.hypot(sp.vx, sp.vy);
+      if (v > vmax) { sp.vx *= vmax / v; sp.vy *= vmax / v; }
+      p = [sp.x + sp.vx * dt, sp.y + sp.vy * dt];
+    } else if (sp.mode === 'home') {
+      const u = (t - sp.start) / sp.dur;
+      p = irAlong(sp.pts, irEase(u));
+      jig = false;
+      if (u >= 1) { sp.mode = 'gone'; sp.node.style.opacity = '0'; if (sp.btn) sp.btn.classList.remove('iraway'); continue; }
+    }
+    [sp.x, sp.y] = p;
+    const j = jig ? irJiggle(sp, t) : [0, 0];
+    // a wide one (a group's name) keeps all of itself inside the panel at the corners
     const x = Math.min(innerWidth - sp.w / 2 - 2, Math.max(sp.w / 2 + 2, sp.x + j[0]));
     const y = Math.min(innerHeight - sp.h / 2 - 2, Math.max(sp.h / 2 + 2, sp.y + j[1]));
+    sp.dx = x; sp.dy = y;
     const d = Math.hypot(x - IR.px, y - IR.py);
     const s = IR.phase === 'home' || d >= reach ? 1 : 1 + 1.25 * irEase(1 - d / reach);
     sp.node.style.transform = `translate(${(x - sp.w / 2).toFixed(1)}px, ${(y - sp.h / 2).toFixed(1)}px)` + (s > 1.01 ? ` scale(${s.toFixed(3)})` : '');
     sp.node.style.zIndex = s > 1.01 ? '2' : '';
   }
+  // each group's band runs through its name and its tabs, wherever they are
+  for (const b of IR.bands) {
+    const pts = b.members.filter((sp) => sp.mode !== 'wait' && sp.mode !== 'gone').map((sp) => sp.dx.toFixed(1) + ' ' + sp.dy.toFixed(1));
+    b.path.setAttribute('d', pts.length ? 'M' + pts.join(' L') + (pts.length === 1 ? ' l0.1 0' : '') : '');
+  }
   if (IR.phase === 'home' && (!left || t > IR.homeBy)) { irEnd(); return; }
   IR.raf = requestAnimationFrame(irFrame);
 }
 
-// home: a short dash round the edge, then each flies back to its place; the list comes back
+// home: each runs back to its window's door and in to its place; the list comes back
 function irWake() {
   if (!IR.on || IR.phase === 'home') return;
   IR.phase = 'home';
+  IR.mag = null;
   irMagnetHome();
   if (IR.magnet) IR.magnet.classList.add('gone');
+  document.body.classList.remove('irun');
   const t = (performance.now() - IR.t0) / 1000;
-  IR.homeBy = t + 2.6;
-  setTimeout(() => {
-    if (!IR.on) return;
-    document.body.classList.remove('irun');
-    const now = (performance.now() - IR.t0) / 1000;
-    IR.sprites.forEach((sp, i) => {
-      const home = irHome(sp);
-      if (sp.mode === 'wait') { sp.mode = 'gone'; sp.node.style.opacity = '0'; return; }
-      if (!home) { sp.mode = 'gone'; sp.node.style.opacity = '0'; return; }
-      sp.home = home;
-      irFly(sp, 'home', now + Math.min(0.35, i * 0.012), 1.0);
-      sp.start = now + Math.min(0.35, i * 0.012);
-      sp.from = [sp.x, sp.y];
-    });
-  }, 550);
+  IR.homeBy = t + 2.4;
+  IR.sprites.forEach((sp, i) => {
+    if (sp.mode === 'wait' || sp.mode === 'gone') { sp.mode = 'gone'; sp.node.style.opacity = '0'; return; }
+    const way = irWay(sp);
+    sp.pts = [[sp.x, sp.y], ...way.pts.slice(1).reverse(), way.pts[0]];
+    sp.mode = 'home';
+    sp.start = t + Math.min(0.3, i * 0.008);
+    sp.dur = 1.6;
+  });
 }
 
 function irEnd() {
   cancelAnimationFrame(IR.raf);
+  for (const b of document.querySelectorAll('.iraway')) b.classList.remove('iraway');
   IR.on = false; IR.phase = '';
   document.body.classList.remove('irun');
   if (IR.layer) IR.layer.remove();
-  IR.layer = null; IR.magnet = null; IR.sprites = [];
+  IR.layer = null; IR.svg = null; IR.magnet = null; IR.sprites = []; IR.bands = [];
   removeEventListener('pointermove', irPointer);
+  document.documentElement.removeEventListener('pointerleave', irAway);
   removeEventListener('keydown', irKey, true);
   $('list').removeEventListener('click', irClick, true);
   $('list').removeEventListener('contextmenu', irClick, true);
   clearTimeout(IR.wakeTimer);
+  IR.wakeTimer = 0;
   IR.active = Date.now();
   irPaintBtn();
 }
 
-// the pointer: they grow under it; up drives them one way, down the other; resting on a window
-// calls them home
+// the pointer: they grow under it, and its height sets their speed; run out by themselves, they
+// go home as soon as it comes over the windows
 function irPointer(e) {
-  if (IR.py >= 0 && IR.phase === 'run' && !IR.mag) {
-    const dy = e.clientY - IR.py;
-    const cap = IR_SPEED * IR.em * 12;
-    IR.vel = Math.max(-cap, Math.min(cap, IR.vel - dy * 4));
-  }
   IR.px = e.clientX; IR.py = e.clientY;
-  const onWin = IR.phase === 'run' && !IR.mag && e.target.closest && e.target.closest('#list .winbox');
-  if (onWin && !IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; irWake(); }, 320);
+  const onWin = !IR.manual && IR.phase === 'run' && !IR.mag && e.target.closest && e.target.closest('#list .winbox');
+  if (onWin && !IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; irWake(); }, 120);
   if (!onWin && IR.wakeTimer) { clearTimeout(IR.wakeTimer); IR.wakeTimer = 0; }
 }
+function irAway() { IR.px = IR.py = -1; }
 function irKey(e) { if (e.key === 'Escape') { e.preventDefault(); irWake(); } }
-// a click in the list while they run only calls them home
+// a click in the list while they run does nothing else; it calls them home when it lands on a
+// window or a group (run out by themselves: anywhere)
 function irClick(e) {
   if (!IR.on) return;
   e.preventDefault();
   e.stopPropagation();
-  irWake();
+  if (!IR.manual || (e.target.closest && e.target.closest('.winbox, .gbox'))) irWake();
 }
 
-// ---- the magnet: waits at the bottom; dragged, they gather round it; let go, they run again ----
+// ---- the magnet: waits at the bottom; dragged, they chase it; let go, they run again ----
 const IR_MAGNET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v8.5a2 2 0 0 0 4 0V3h5v8.5a7 7 0 0 1-14 0z" fill="#e5484d"/><path d="M5 3h5v3.6H5zM14 3h5v3.6h-5z" fill="#d7dade"/></svg>';
 function irMagnet() {
   const b = el('button', 'irmagnet');
@@ -282,9 +403,13 @@ function irMagnet() {
     b.classList.add('held');
     IR.mag = { x: e.clientX, y: e.clientY };
     irMagnetAt(e.clientX, e.clientY);
-    const t = (performance.now() - IR.t0) / 1000;
     let k = 0;
-    for (const sp of IR.sprites) if (sp.mode !== 'wait' && sp.mode !== 'gone') { sp.k = k++; irFly(sp, 'mag', t, 0.55); }
+    for (const sp of IR.sprites) {
+      if (sp.mode === 'wait' || sp.mode === 'gone') continue;
+      sp.slot = k++;
+      sp.mode = 'mag';
+      sp.vx = (Math.random() - 0.5) * IR.em * 10; sp.vy = (Math.random() - 0.5) * IR.em * 10;
+    }
   });
   b.addEventListener('pointermove', (e) => {
     if (!IR.mag) return;
@@ -296,7 +421,11 @@ function irMagnet() {
     IR.mag = null;
     irMagnetHome();
     const t = (performance.now() - IR.t0) / 1000;
-    for (const sp of IR.sprites) if (sp.to === 'mag') irFly(sp, 'loop', t, 0.9);
+    for (const sp of IR.sprites) {
+      if (sp.mode !== 'mag') continue;
+      sp.mode = 'rejoin'; sp.start = t; sp.from = [sp.x, sp.y];
+      sp.s = irNear(sp.x, sp.y, IR.path);
+    }
   };
   b.addEventListener('pointerup', drop);
   b.addEventListener('pointercancel', drop);
@@ -314,12 +443,12 @@ function irMagnetHome() {
   b.style.left = b.style.top = b.style.bottom = '';
 }
 
-// ---- the fun button at the bottom; Run when idle ----
+// ---- the magic wand at the bottom; Run when idle ----
 const irBtn = el('button', 'ico irbtn');
 irBtn.id = 'irBtn';
 irBtn.type = 'button';
-irBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.3 3.6 3.6 1.3-3.6 1.3L8 11.4 6.7 7.8 3.1 6.5l3.6-1.3z" fill="currentColor"/><circle cx="13" cy="12.6" r="1.1" fill="currentColor"/><circle cx="3.4" cy="12.2" r=".8" fill="currentColor"/></svg>';
-irBtn.onclick = () => (IR.on ? irWake() : irStart());
+irBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 13.4l7.6-7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.9 7.1l1.3-1.3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><path d="M12.2 1.4l.55 1.3 1.3.55-1.3.55-.55 1.3-.55-1.3-1.3-.55 1.3-.55z" fill="currentColor"/><circle cx="14" cy="7.2" r=".75" fill="currentColor"/><circle cx="8.6" cy="2.2" r=".6" fill="currentColor"/></svg>';
+irBtn.onclick = () => (IR.on ? irWake() : irStart(true));
 $('foot').append(irBtn);
 function irPaintBtn() {
   irBtn.hidden = settings.funButtons === false;
@@ -342,5 +471,5 @@ document.addEventListener('visibilitychange', () => {
 setInterval(() => {
   if (IR.on || settings.idleRun === false) return;
   const min = Number(settings.idleRunMin) || 3;
-  if (Date.now() - IR.active >= min * 60000) irStart();
+  if (Date.now() - IR.active >= min * 60000) irStart(false);
 }, 10000);
