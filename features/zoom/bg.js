@@ -32,6 +32,27 @@ async function zoomSet({ tabId, factor }) {
   return factor;
 }
 
+// from the panel (the magnifier held down): every tab back to its normal zoom, those zoomed from
+// the panel and those zoomed for their whole site (with the keys or Chrome's menu) alike
+async function zoomResetAll() {
+  const own = await zoomState();
+  await chrome.storage.session.set({ zoomTabs: {} });
+  const tabs = await chrome.tabs.query({});
+  await Promise.all(tabs.filter((t) => !t.discarded).map(async (t) => {
+    const [z, s] = await Promise.all([chrome.tabs.getZoom(t.id).catch(() => null), chrome.tabs.getZoomSettings(t.id).catch(() => null)]);
+    if (z == null) return;
+    const normal = (s && s.defaultZoomFactor) || 1;
+    if (!own[t.id] && Math.abs(z - normal) < 0.001) return;
+    zoomApplying.add(t.id);
+    try {
+      if (own[t.id] || (s && s.scope === 'per-tab')) await chrome.tabs.setZoomSettings(t.id, { mode: 'automatic', scope: 'per-origin' });
+      await chrome.tabs.setZoom(t.id, 0);
+    } catch (e) { /* a page Chrome keeps to itself */ }
+    finally { setTimeout(() => zoomApplying.delete(t.id), 300); }
+  }));
+  return true;
+}
+
 // a page loaded in a zoomed tab: its zoom comes back
 chrome.tabs.onUpdated.addListener(async (tabId, info) => {
   if (info.status !== 'complete') return;
@@ -55,4 +76,4 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
   if (all[tabId]) { delete all[tabId]; await chrome.storage.session.set({ zoomTabs: all }); }
 });
 
-Object.assign(HANDLERS, { zoomSet });
+Object.assign(HANDLERS, { zoomSet, zoomResetAll });

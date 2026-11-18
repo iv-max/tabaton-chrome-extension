@@ -3,6 +3,8 @@
 :root.dark { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; }
 @media (prefers-color-scheme: dark) { :root { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; } }
 #zoomBtn[aria-pressed=true] { background: var(--zoom-bg); color: var(--zoom); }
+/* the magnifier off while some tab is still zoomed: a plain button with a blue icon */
+#zoomBtn.zoomleft { color: var(--zoom); }
 #zoomBtn svg { width: 1.1em; height: 1.1em; }
 /* a tab's zoom, light blue: − 100% +, at the right end of its row; the memory and, on hover, the
    buttons sit left of it, so it never moves */

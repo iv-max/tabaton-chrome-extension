@@ -1247,8 +1247,8 @@
   "zoom_zoom_of_each_tab": {
     "message": "Zoom of each tab"
   },
-  "zoom_zoom_of_each_tab_change_one_2": {
-    "message": "Zoom of each tab: change one tab, not the whole site"
+  "zoom_zoom_each_tab_hold_to_reset": {
+    "message": "Zoom each tab\nHold to reset zoom"
   },
   "bookmarks_bookmarks": {
     "message": "Bookmarks"
@@ -1476,7 +1476,7 @@
     "message": "In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back; the magnifier again hides the numbers, and the zooms stay."
+    "message": "The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back. The magnifier again hides the numbers of the tabs at normal zoom; a zoomed tab keeps its number, and the magnifier stays blue. Hold the magnifier down to put every tab back to normal zoom."
   },
   "panel_a_and_a_or_cmd_with": {
     "message": "A− and A+, or Cmd with + and −, change the text size of this panel."
@@ -3231,12 +3231,6 @@
         "content": "$1"
       }
     }
-  },
-  "zoom_hide_the_zoom_of_each_tab": {
-    "message": "Hide the zoom of each tab (each keeps its zoom)"
-  },
-  "zoom_zoom_of_each_tab_change_one": {
-    "message": "Zoom of each tab: change one tab, not the whole site"
   },
   "zoom_zoom_out_this_tab": {
     "message": "Zoom out this tab"
