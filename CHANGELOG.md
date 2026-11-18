@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.13
+- Settings: Layout and Closed lists sit under Bookmarks, above Active tab.
+
 ## 1.5.12
 - Settings: Active tab now sits just above Styles; Language is at the very bottom.
 - The frame's pulse is a line of light: it comes up softly with a faint glow, runs around the tab at the same speed and fades slowly until the next round.
