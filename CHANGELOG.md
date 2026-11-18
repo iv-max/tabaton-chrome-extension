@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.26
+- Zoom icons on hover works like a Mac's dock: the icons near the pointer grow and push the others apart, so no two grown icons lie over each other; a group's pale wash stretches to keep its name and icons inside.
+
 ## 1.5.25
 - Scroll icons on hover: while the strip runs, its two ends fade out, as a tab's name does at its end; the first icon starts just past the fade.
 - New: Speed follows the pointer (on by default; needs Scroll icons on hover). With the pointer near the header's left edge (to 10 % of its width) the strip creeps; it speeds up smoothly from there and runs at the chosen speed from 45 % to 60 % (the buttons' part begins at 60 %).
