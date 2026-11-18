@@ -3,6 +3,14 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.11
+- Search: the × that empties it sits next to Content, above Everywhere.
+- The buttons up top: their signs a step bigger.
+- Settings › Styles: bigger words on Default, Follow Chrome (two lines when needed), Dark, Color.
+- Pulse of the open tab's frame: a line runs once around the tab, closes the ring and fades; the same two-second beat.
+- Settings in a new order: Home view, Zoom, Window headers, Counters, Layout, Closed lists, Sound menu, Automatic backup, Bookmarks, Language, then Styles.
+- Full tab, video on top: by default the page keeps a tenth of the tab below the video; a height pulled by hand is kept for that tab only (no longer for the whole site); the video can take up to nine tenths.
+
 ## 1.5.10
 - The window's number on Tabaton's icon is Chrome's own badge now, as other extensions show a count: big, at the bottom right, in the window's colour; the icon stays whole.
 - Window colours stronger.

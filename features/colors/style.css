@@ -30,7 +30,9 @@ body.setpage { background: var(--menu); }
    wrap; before, the row took one line or two at the same width, depending on a scroll bar).
    A name that does not fit its place gets smaller letters rather than a second line. */
 .presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3em; align-items: stretch; container-type: inline-size; }
-.presets button { min-width: 0; padding: 0.3em 0.1em; white-space: nowrap; overflow: hidden; font-size: min(1em, 3.1cqw); }
+/* the four looks: bigger words; Follow Chrome may take two lines (1.5.11) */
+.presets button { min-width: 0; padding: 0.3em 0.15em; white-space: normal; line-height: 1.15; overflow: hidden; overflow-wrap: anywhere; font-size: min(1.05em, 4.6cqw); }
+.presets button#preChrome { overflow-wrap: normal; }
 /* Color is one thing: the word and its colour box share one button-like place, picked together */
 .seedwrap { display: flex; align-items: stretch; min-width: 0; border-radius: 6px; background: var(--btn); overflow: hidden; }
 .seedwrap button { flex: 1; background: transparent; border-radius: 0; }
