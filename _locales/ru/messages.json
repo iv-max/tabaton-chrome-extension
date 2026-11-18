@@ -4933,5 +4933,8 @@
   },
   "videobtn_setting": {
     "message": "Кнопка «во всю вкладку» на видео"
+  },
+  "winmark_show_number_on": {
+    "message": "Показывать номер окна на"
   }
 }

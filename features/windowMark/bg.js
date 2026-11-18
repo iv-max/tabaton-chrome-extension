@@ -124,8 +124,18 @@ const wmSoon = () => { clearTimeout(wmTimer); wmTimer = setTimeout(wmApply, 250)
 const wmDrawn = new Set(); // tabs whose icon is drawn now: set back when it is no longer needed
 async function wmApply() {
   try {
-    const marks = await wmMarks();
-    const many = Object.keys(marks).length > 1;
+    const [marks, { settings = {} }, { wmShown }] = await Promise.all([wmMarks(), chrome.storage.local.get('settings'), chrome.storage.session.get('wmShown')]);
+    // only with two windows or more, and while Settings › Counters asks for it
+    const many = Object.keys(marks).length > 1 && settings.winNumIcon !== false;
+    if (!many) {
+      if (wmShown !== false) {
+        for (const t of await chrome.tabs.query({})) wmBadge(t.id, null);
+        await chrome.storage.session.set({ wmShown: false });
+      }
+      wmDrawn.clear();
+      return;
+    }
+    if (!wmShown) await chrome.storage.session.set({ wmShown: true });
     const active = await chrome.tabs.query({ active: true });
     const now = new Set();
     for (const t of active) {
@@ -158,4 +168,5 @@ chrome.tabs.onActivated.addListener(wmSoon);
 chrome.tabs.onAttached.addListener(wmSoon);
 chrome.tabs.onUpdated.addListener((id, info) => { if (info.status === 'loading' || info.url) wmSoon(); });
 BG.wake.push(wmSoon);
+chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.settings) wmSoon(); });
 wmSoon();

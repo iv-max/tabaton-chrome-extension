@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.14
+- Settings: a line between Bookmarks and Layout.
+- Settings › Counters › Show the window's number on [Tabaton's icon]: on by default; off, the icon carries no number. With one window there is never a number.
+
 ## 1.5.13
 - Settings: Layout and Closed lists sit under Bookmarks, above Active tab.
 

@@ -170,6 +170,9 @@ function fill() {
   // @end
   // @feature videoButton
   $('setFullButton').checked = s.fullButton !== false;
+  // @feature windowMark
+  $('setWinNumIcon').checked = s.winNumIcon !== false;
+  // @end
   // @end
   // @feature playingTabsPlus
   $('setShowTime').checked = !!s.showTime;
@@ -388,6 +391,9 @@ $('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
 // @end
 // @feature videoButton
 $('setFullButton').onchange = (e) => save({ fullButton: e.target.checked });
+// @feature windowMark
+$('setWinNumIcon').onchange = (e) => save({ winNumIcon: e.target.checked });
+// @end
 // @end
 // @feature playingTabsPlus
 $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });

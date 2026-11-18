@@ -98,3 +98,12 @@ body.setpage { background: var(--menu); }
 /* what a slider is, over the pointer */
 .tipfloat { position: fixed; z-index: 40; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; white-space: nowrap;
   padding: 0.15em 0.5em; border-radius: 5px; background: var(--fg); color: var(--bg); font-size: .85em; }
+/* a line above a part that has no big heading of its own (Layout, under Bookmarks) */
+.setpage h3.sepline { margin-top: 1.5em; padding-top: 0.9em; border-top: 1px solid var(--line); }
+/* @feature windowMark */
+/* Tabaton's icon with a number on it, as the toolbar shows it */
+.wmiconsample { position: relative; display: inline-block; width: 1.25em; height: 1.25em; margin-left: 0.2em; vertical-align: -0.25em; }
+.wmiconsample img { width: 100%; height: 100%; display: block; }
+.wmiconsample b { position: absolute; right: -0.45em; bottom: -0.3em; min-width: 0.95em; padding: 0 0.15em; box-sizing: border-box; border-radius: 0.5em;
+  background: #2f77b1; color: #fff; font-size: 0.62em; line-height: 1.35; text-align: center; }
+/* @end */

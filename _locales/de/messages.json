@@ -3591,5 +3591,8 @@
   },
   "videobtn_setting": {
     "message": "Schaltfläche „Ganzer Tab“ auf Videos"
+  },
+  "winmark_show_number_on": {
+    "message": "Fensternummer zeigen auf"
   }
 }

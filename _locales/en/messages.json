@@ -3673,5 +3673,8 @@
   },
   "videobtn_setting": {
     "message": "Full tab button on videos"
+  },
+  "winmark_show_number_on": {
+    "message": "Show the window's number on"
   }
 }
