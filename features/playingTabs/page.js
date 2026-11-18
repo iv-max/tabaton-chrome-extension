@@ -256,6 +256,15 @@ function pageFull(mode, speeds, words, split, force) {
       'min-height': '0', 'max-height': 'none', overflow: 'auto' });
     setS(box, { height: 'var(--tgp-h)' });
     body.scrollTop = y;
+    // the page below starts after the place the player had: that place stays empty while the video
+    // is on top (on YouTube it keeps the video's height), so it is scrolled past, unless the page
+    // was already further down. Only a place about the player's size counts (not a whole column).
+    const slot = up(box);
+    if (slot && slot !== body && slot !== root) {
+      const s = slot.getBoundingClientRect(), b = body.getBoundingClientRect();
+      const end = s.bottom - b.top + body.scrollTop;
+      if (s.height > 0 && s.height <= (W.__tgpBoxH || innerHeight) * 1.5 + 48 && end > body.scrollTop) body.scrollTop = end;
+    }
     W.__tgpSplit = vh;
     if (vh !== W.__tgpSplitLast) W.__tgpSplitDrag = 0;
     W.__tgpSplitLast = vh;
@@ -392,6 +401,7 @@ function pageFull(mode, speeds, words, split, force) {
   // description and the comments as well, and one of them keeps the video's place with a padding
   // as tall as the video (stretched, it pushed the video down by that much)
   const r = v.getBoundingClientRect();
+  W.__tgpBoxH = r.height;
   let box = (v.closest && v.closest('.html5-video-player')) || v;
   if (box === v) {
     for (let p = up(v); p && p !== document.body && p !== document.documentElement; p = up(p)) {

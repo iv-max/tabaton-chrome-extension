@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.8
+- Full tab on YouTube: the player's own box fills the tab. Before, a box around it was taken, one that keeps the video's place with a space as tall as the video: the video was pushed half out of sight below a black strip.
+- Full tab: no scroll bar of the page behind while the video fills the tab.
+- Video on top: the page below starts right after the place the player had (on YouTube, at the title), not at that empty place.
+
 ## 1.5.7
 - Windows: the round mark takes the number's place in "Win 2" (after the name of a named window); the colours are a little stronger.
 - Windows: the one in focus has its colour in full, a faint tint and a faint shadow, no outline; the others fade a little. Nothing folds by itself any more, and coming back to the panel's window moves nothing in the list.
