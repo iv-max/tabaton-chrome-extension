@@ -2462,6 +2462,30 @@
   "iconscroll_speed_follows_the_pointer": {
     "message": "Tempo folgt dem Mauszeiger"
   },
+  "idlerun_fun": {
+    "message": "Spaß"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Spaß-Knöpfe anzeigen"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Tabs laufen herum, wenn nichts passiert"
+  },
+  "idlerun_after": {
+    "message": "nach"
+  },
+  "idlerun_min": {
+    "message": "Min."
+  },
+  "idlerun_let_the_tabs_run_round": {
+    "message": "Tabs am Rand des Panels laufen lassen"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Tabs zurückrufen"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Magnet: ziehen, und die Tabs sammeln sich; loslassen, und sie laufen weiter"
+  },
   "settings_how_many": {
     "message": "Wie viele"
   },

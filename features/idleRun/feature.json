@@ -1,0 +1,9 @@
+{
+  "id": "idleRun",
+  "name": "Tabs at play: when the panel is left alone (or from the fun button) the tabs' icons run round the panel",
+  "store": "1.3.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["irStart", "irWake", "irFrame", "irBtn"]
+}

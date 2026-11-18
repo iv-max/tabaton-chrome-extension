@@ -2462,6 +2462,30 @@
   "iconscroll_speed_follows_the_pointer": {
     "message": "La velocidad sigue al ratón"
   },
+  "idlerun_fun": {
+    "message": "Diversión"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Mostrar botones divertidos"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Las pestañas corren si no haces nada"
+  },
+  "idlerun_after": {
+    "message": "tras"
+  },
+  "idlerun_min": {
+    "message": "min"
+  },
+  "idlerun_let_the_tabs_run_round": {
+    "message": "Que las pestañas corran por el borde del panel"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Devolver las pestañas a su sitio"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Imán: arrástralo y las pestañas se juntan; suéltalo y siguen corriendo"
+  },
   "settings_how_many": {
     "message": "Cuántos"
   },

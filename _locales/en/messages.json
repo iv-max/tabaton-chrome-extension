@@ -2544,6 +2544,30 @@
   "iconscroll_speed_follows_the_pointer": {
     "message": "Speed follows the pointer"
   },
+  "idlerun_fun": {
+    "message": "Fun"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Show fun buttons"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Tabs run round when idle"
+  },
+  "idlerun_after": {
+    "message": "after"
+  },
+  "idlerun_min": {
+    "message": "min"
+  },
+  "idlerun_let_the_tabs_run_round": {
+    "message": "Let the tabs run round the panel"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Call the tabs home"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Magnet: drag it and the tabs gather round; let go and they run on"
+  },
   "settings_how_many": {
     "message": "How many"
   },

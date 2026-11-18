@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.29
+- New: Tabs at play. Left alone for a few minutes (Settings › Fun › Tabs run round when idle, after 1–4 min, 3 by default), or from the little fun button at the bottom, the tabs' icons run out of the list from the bottom window up — first each window's own tabs, then its groups whole — and run round the panel's edge against the clock, jiggling a little like molecules, while the list fades behind them. They grow under the pointer; moving the pointer up drives them one way, down the other. A magnet waits at the bottom: drag it and they gather round it; let go and they run on. Resting the pointer on a window, a click in the list or Esc calls them home in about two seconds.
+- Settings › Fun (at the very bottom, under Language): Show fun buttons; Tabs run round when idle, after N min.
+
 ## 1.5.28
 - Speed follows the pointer: the strip creeps to 25 % of the header's width (was 10 %), speeds up to 45 %, and runs at the chosen speed from 45 % to 65 % (was 60 %); the window's buttons now show in the right 35 % of the header.
 

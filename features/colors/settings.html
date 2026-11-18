@@ -285,6 +285,17 @@
       <select id="setLang"><option value="" data-i18n="settings_as_in_chrome"></option></select>
     </div>
 
+    <!-- @feature idleRun -->
+    <h2 class="part" data-i18n="idlerun_fun"></h2>
+    <label class="opt"><input type="checkbox" id="setFunButtons"> <span data-i18n="idlerun_show_fun_buttons"></span></label>
+    <div class="opt pair">
+      <label><input type="checkbox" id="setIdleRun"> <span data-i18n="idlerun_run_when_idle"></span></label>
+      <label><span data-i18n="idlerun_after"></span>
+        <select id="setIdleRunMin"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+        <span data-i18n="idlerun_min"></span></label>
+    </div>
+    <!-- @end -->
+
     <div id="setVersion" class="verline"></div>
   </main>
   <div id="toast" class="toast" role="status" hidden></div>
