@@ -46,6 +46,9 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature videoButton
   fullButton: true,
   // @end
+  // @feature windowMark
+  winNumIcon: true,
+  // @end
   // @feature playingTabsPlus
   soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false, autoPause: false,
   // @end

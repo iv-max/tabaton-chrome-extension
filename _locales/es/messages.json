@@ -3588,5 +3588,8 @@
   },
   "videobtn_setting": {
     "message": "Botón «pestaña completa» en los vídeos"
+  },
+  "winmark_show_number_on": {
+    "message": "Mostrar el número de la ventana en"
   }
 }
