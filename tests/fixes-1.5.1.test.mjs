@@ -46,7 +46,7 @@ ok('  ...off again: both play side by side', !(await paused(first)) && !(await p
 await second.evaluate(() => document.getElementById('a').pause());
 await wait(800);
 
-// one tab's own Autopause, in its Ducker row: "Dim others to" 1–9 first, then Autopause, then Ducker
+// one tab's own Autopause, in its Ducker row: Ducker, "Dim others to" 1–9, then Autopause (1.5.6)
 await rowOf('media.html?paused').locator('.sndfold').click();
 await wait(600);
 const drow = await panel.evaluate(() => {
@@ -56,8 +56,8 @@ const drow = await panel.evaluate(() => {
     : c.classList.contains('dimval') ? 'n' : c.classList.contains('spacer') ? '' : c.textContent.trim())).filter(Boolean);
   return { parts, min: range.min, max: range.max };
 });
-ok('a tab\'s Ducker row: "Dim others to" with its slider 1–9, then Autopause, then Ducker',
-  JSON.stringify(drow.parts) === '["dim","slider","n","Auto","Ducker"]' && drow.min === '1' && drow.max === '9', JSON.stringify(drow));
+ok('a tab\'s Ducker row: Ducker, "Dim others to" with its slider 1–9, then Autopause',
+  JSON.stringify(drow.parts) === '["Ducker","dim","slider","n","Auto"]' && drow.min === '1' && drow.max === '9', JSON.stringify(drow));
 await panel.locator('.sndbox.open .sndducker .sndautobox').locator('input').check();
 await wait(1200);
 const mark = await panel.evaluate(() => !!document.querySelector('.sndbox.open .sndrow .sndauto'));

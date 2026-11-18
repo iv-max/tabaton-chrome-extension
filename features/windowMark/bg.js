@@ -1,12 +1,13 @@
 // Window colour and number, the background's part. Every window gets a calm colour (none of them
 // red) and keeps it: for as long as Chrome runs by the window's id, and across a restart by the
 // window's record (the wuid the background already keeps). With two windows or more, the
-// toolbar icon of each window is drawn as a round mark: the window's colour with its number in
-// white (a pinned icon shows it; the number is the one in "Win 3"). Only the icon of each
+// toolbar icon of each window is Tabaton's own icon with a small round mark at its bottom right,
+// as a count of new messages: the window's colour with its number in white (a pinned icon shows
+// it; the number is the one in "Win 3"). Only the icon of each
 // window's active tab is drawn, again whenever that changes.
 
-// muted, "nude" colours that keep a white digit readable
-const WM_COLORS = ['#a38b6b', '#7e8f5f', '#6f8aa0', '#7b9484', '#a9795a', '#8b809d', '#6a8c90', '#8d8466', '#7f8cb0', '#9b9158'];
+// calm colours, a little saturated, that keep a white digit readable
+const WM_COLORS = ['#b5874a', '#769047', '#4a7ca5', '#53936a', '#b97446', '#826aa9', '#438289', '#978444', '#6379b6', '#94639c'];
 
 // every open window's colour and number: { winId: { num, color } }. `change` sets one window's
 // colour (the next free one after its own, or a given index)
@@ -58,23 +59,46 @@ async function wmMarks(change) {
   return out;
 }
 
-// the round mark, drawn at the two sizes the toolbar uses
+// Tabaton's icon with the round mark at its bottom right, at the two sizes the toolbar uses
 const wmCache = new Map();
-function wmDraw(num, color) {
+const wmLogo = {};
+async function wmLogoAt(s) {
+  if (!wmLogo[s]) wmLogo[s] = fetch(chrome.runtime.getURL(`icons/icon${s}.png`)).then((r) => r.blob()).then((b) => createImageBitmap(b));
+  return wmLogo[s];
+}
+async function wmDraw(num, color) {
   const key = num + color;
   if (wmCache.has(key)) return wmCache.get(key);
   const out = {};
   for (const s of [16, 32]) {
     const g = new OffscreenCanvas(s, s).getContext('2d');
+    try { g.drawImage(await wmLogoAt(s), 0, 0, s, s); } catch (e) { /* the mark alone */ }
+    const text = String(num);
+    const r = s * 0.24;                                   // the mark's half height
+    const w = text.length > 1 ? s * 0.17 : 0;             // a wider pill for two digits
+    const cx = s - r - w, cy = s - r;                     // right in the corner
+    const pill = (pad) => {
+      g.beginPath();
+      g.moveTo(cx - w, cy - r - pad);
+      g.lineTo(cx + w, cy - r - pad);
+      g.arc(cx + w, cy, r + pad, -Math.PI / 2, Math.PI / 2);
+      g.lineTo(cx - w, cy + r + pad);
+      g.arc(cx - w, cy, r + pad, Math.PI / 2, Math.PI * 1.5);
+      g.closePath();
+    };
+    // a thin clear ring between the icon and the mark, whatever the toolbar's colour
+    g.globalCompositeOperation = 'destination-out';
+    pill(s * 0.05);
+    g.fill();
+    g.globalCompositeOperation = 'source-over';
     g.fillStyle = color;
-    g.beginPath();
-    g.arc(s / 2, s / 2, s / 2 - 0.5, 0, Math.PI * 2);
+    pill(0);
     g.fill();
     g.fillStyle = '#fff';
-    g.font = `bold ${Math.round(s * (num > 9 ? 0.58 : 0.78))}px Arial, Helvetica, sans-serif`;
+    g.font = `bold ${Math.round(r * 2 * (text.length > 1 ? 0.78 : 0.86))}px Arial, Helvetica, sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText(String(num), s / 2, s / 2 + s * 0.05);
+    g.fillText(text, cx, cy + r * 0.1);
     out[s] = g.getImageData(0, 0, s, s);
   }
   wmCache.set(key, out);
@@ -97,7 +121,7 @@ async function wmApply() {
       if (!m) continue;
       if (many) {
         now.add(t.id);
-        await chrome.action.setIcon({ tabId: t.id, imageData: wmDraw(m.num, m.color) }).catch(() => {});
+        await chrome.action.setIcon({ tabId: t.id, imageData: await wmDraw(m.num, m.color) }).catch(() => {});
       } else if (wmDrawn.has(t.id)) {
         await chrome.action.setIcon({ tabId: t.id, path: WM_PLAIN }).catch(() => {});
       }
