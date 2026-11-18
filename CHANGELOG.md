@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.15
+- The Full tab button on videos now reaches the tabs already open when Tabaton is installed, updated or reloaded (before, only pages loaded afterwards had it), and its script is checked each time the background starts.
+
 ## 1.5.14
 - Settings: a line between Bookmarks and Layout.
 - Settings › Counters › Show the window's number on [Tabaton's icon]: on by default; off, the icon carries no number. With one window there is never a number.
