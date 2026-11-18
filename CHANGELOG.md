@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.5
+- Sound view: the progress line is thin again (2 px, 6 px under the pointer), as before 1.5.4.
+- Sound view: Volume is a thin grey line with a small dot; under the pointer the line and the dot grow a little.
+- Sound view: more room between the tabs.
+
 ## 1.5.4
 - Search finds closed tabs, groups and windows too: Everywhere shows the open ones, then Recently closed with what was found (closed windows and sessions open with just the tabs found); This window shows only open tabs of this window; Closed only shows only closed ones.
 - × next to Content (and Esc) empties the search.
