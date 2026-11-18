@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.9
+- The window's number on the toolbar icon is about twice as big (the mark at the bottom right is larger).
+
 ## 1.5.8
 - Full tab on YouTube: the player's own box fills the tab. Before, a box around it was taken, one that keeps the video's place with a space as tall as the video: the video was pushed half out of sight below a black strip.
 - Full tab: no scroll bar of the page behind while the video fills the tab.

@@ -74,8 +74,8 @@ async function wmDraw(num, color) {
     const g = new OffscreenCanvas(s, s).getContext('2d');
     try { g.drawImage(await wmLogoAt(s), 0, 0, s, s); } catch (e) { /* the mark alone */ }
     const text = String(num);
-    const r = s * 0.24;                                   // the mark's half height
-    const w = text.length > 1 ? s * 0.17 : 0;             // a wider pill for two digits
+    const r = s * 0.34;                                   // the mark's half height
+    const w = text.length > 1 ? s * 0.12 : 0;             // a wider pill for two digits
     const cx = s - r - w, cy = s - r;                     // right in the corner
     const pill = (pad) => {
       g.beginPath();
@@ -95,7 +95,7 @@ async function wmDraw(num, color) {
     pill(0);
     g.fill();
     g.fillStyle = '#fff';
-    g.font = `bold ${Math.round(r * 2 * (text.length > 1 ? 0.78 : 0.86))}px Arial, Helvetica, sans-serif`;
+    g.font = `bold ${Math.round(r * 2 * (text.length > 1 ? 0.8 : 0.95))}px Arial, Helvetica, sans-serif`;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(text, cx, cy + r * 0.1);
