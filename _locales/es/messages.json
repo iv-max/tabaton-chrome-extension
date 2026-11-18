@@ -1235,8 +1235,8 @@
   "zoom_zoom_of_each_tab": {
     "message": "Zoom de cada pestaña"
   },
-  "zoom_zoom_of_each_tab_change_one_2": {
-    "message": "Zoom de cada pestaña: cambia una pestaña, no todo el sitio"
+  "zoom_zoom_each_tab_hold_to_reset": {
+    "message": "Zoom de cada pestaña\nMantén pulsado para restablecer el zoom"
   },
   "bookmarks_bookmarks": {
     "message": "Marcadores"
@@ -1464,7 +1464,7 @@
     "message": "En los resultados, la parte coincidente de un nombre late. Una pestaña cuya página o dirección coincide recibe un marco que late."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "La lupa muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio, y la pestaña lo conserva al ir a otra página. Un clic en el número devuelve el zoom normal; la lupa de nuevo oculta los números, y los zooms se quedan."
+    "message": "La lupa muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio, y la pestaña lo conserva al ir a otra página. Un clic en el número devuelve el zoom normal. La lupa de nuevo oculta los números de las pestañas con el zoom normal; una pestaña con otro zoom conserva su número, y la lupa sigue azul. Mantén pulsada la lupa para devolver el zoom normal a todas las pestañas."
   },
   "panel_a_and_a_or_cmd_with": {
     "message": "A− y A+, o Cmd con + y −, cambian el tamaño del texto de este panel."
@@ -3146,12 +3146,6 @@
         "content": "$1"
       }
     }
-  },
-  "zoom_hide_the_zoom_of_each_tab": {
-    "message": "Ocultar el zoom de cada pestaña (cada una conserva su zoom)"
-  },
-  "zoom_zoom_of_each_tab_change_one": {
-    "message": "Zoom de cada pestaña: cambia una pestaña, no todo el sitio"
   },
   "zoom_zoom_out_this_tab": {
     "message": "Alejar esta pestaña"

@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.22
+- Zoom: with the magnifier off, a tab whose zoom is not the normal one keeps its − 100% + on its row, and the magnifier's icon stays blue (on a plain button) while any tab is zoomed.
+- Zoom: hold the magnifier down — an outline draws itself round it, as round a header held over in a drag — and every tab goes back to normal zoom.
+- The magnifier's tip is now: Zoom each tab / Hold to reset zoom.
+
 ## 1.5.21
 - Settings › Window headers: Show what is inside is now Show icons.
 - New: Scroll icons on hover, with Speed 1–4 (2 is normal). With the pointer in the left part of a folded window's header, a strip runs at once with everything in the window: up to two groups each show their full name on the group's colour with their tabs' icons, more groups show their names only; tabs outside groups show their icons. The window's buttons show in the right 40 % of the header. A window with one tab, or one whose icons all show already, is left as it was.

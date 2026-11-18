@@ -1235,8 +1235,8 @@
   "zoom_zoom_of_each_tab": {
     "message": "Zoom je Tab"
   },
-  "zoom_zoom_of_each_tab_change_one_2": {
-    "message": "Zoom je Tab: einen Tab ändern, nicht die ganze Website"
+  "zoom_zoom_each_tab_hold_to_reset": {
+    "message": "Zoom für jeden Tab\nGedrückt halten, um den Zoom zurückzusetzen"
   },
   "bookmarks_bookmarks": {
     "message": "Lesezeichen"
@@ -1464,7 +1464,7 @@
     "message": "In den Ergebnissen pulsiert der passende Teil eines Namens. Ein Tab, dessen Seite oder Adresse passt, erhält einen pulsierenden Rahmen."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +. Er ändert nur diesen Tab, auch wenn andere Tabs dieselbe Website zeigen, und der Tab behält ihn, wenn er zu einer anderen Seite wechselt. Ein Klick auf die Zahl stellt den normalen Zoom wieder her; die Lupe blendet die Zahlen wieder aus, die Zooms bleiben."
+    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +. Er ändert nur diesen Tab, auch wenn andere Tabs dieselbe Website zeigen, und der Tab behält ihn, wenn er zu einer anderen Seite wechselt. Ein Klick auf die Zahl stellt den normalen Zoom wieder her. Die Lupe blendet die Zahlen der Tabs mit normalem Zoom wieder aus; ein gezoomter Tab behält seine Zahl, und die Lupe bleibt blau. Die Lupe gedrückt halten, um alle Tabs auf den normalen Zoom zurückzusetzen."
   },
   "panel_a_and_a_or_cmd_with": {
     "message": "A− und A+ oder Cmd mit + und − ändern die Textgröße dieses Bereichs."
@@ -3149,12 +3149,6 @@
         "content": "$1"
       }
     }
-  },
-  "zoom_hide_the_zoom_of_each_tab": {
-    "message": "Zoom je Tab ausblenden (jeder behält seinen Zoom)"
-  },
-  "zoom_zoom_of_each_tab_change_one": {
-    "message": "Zoom je Tab: einen Tab ändern, nicht die ganze Website"
   },
   "zoom_zoom_out_this_tab": {
     "message": "Diesen Tab verkleinern"
