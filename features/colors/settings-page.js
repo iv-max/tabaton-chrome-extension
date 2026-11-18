@@ -675,3 +675,17 @@ chrome.storage.local.get(['settings', 'styleSlots', 'zoom']).then(({ settings: s
   // @end
   fill();
 });
+
+// Home view: "Use last view" goes up beside the heading when it would wrap onto a line of its own,
+// and back down when there is room again
+(() => {
+  const row = document.querySelector('.homerow'), head = document.querySelector('.homehead'), rem = document.querySelector('.remember');
+  if (!row || !head || !rem) return;
+  const fit = () => {
+    if (rem.parentElement !== row) row.append(rem);
+    const first = row.querySelector('label');
+    if (first && rem.offsetTop > first.offsetTop + 2) head.append(rem);
+  };
+  new ResizeObserver(fit).observe(head);
+  fit();
+})();
