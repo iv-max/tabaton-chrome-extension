@@ -103,6 +103,18 @@ function soundProbe() {
       return r.width >= 200 && r.height >= 110 && r.bottom > 0 && r.right > 0;
     });
   }
+  // a known lesson / video service's player that has not made its video yet (it comes with the first
+  // press): its big play button is enough, shown as paused, with no clock
+  if (!els.length && window.innerWidth >= 300 && window.innerHeight >= 170 &&
+    /(^|\.)(kaltura\.com|panopto\.(com|eu)|instructuremedia\.com|youtube(-nocookie)?\.com|vimeo\.com|wistia\.(com|net)|brightcove\.(net|com)|jwplayer\.com|jwplatform\.com)$/.test(location.hostname)) {
+    for (const b of document.querySelectorAll('[class*="big-play" i], [class*="pre-playback" i], [class*="play-button" i], [class*="playbutton" i], .vjs-big-play-button, .plyr__control--overlaid, .ytp-large-play-button, button[aria-label^="Play" i], button[title^="Play" i], [role=button][aria-label^="Play" i]')) {
+      const r = b.getBoundingClientRect();
+      const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+      if (r.width >= 36 && r.height >= 36 && cx > innerWidth * 0.25 && cx < innerWidth * 0.75 && cy > innerHeight * 0.2 && cy < innerHeight * 0.8) {
+        return { playing: false, video: true, full: !!window.__tgpFull, soon: true };
+      }
+    }
+  }
   if (!els.length) return window.__tgpFull ? { playing: false, video: true, full: true, quiet: true } : null;
   // the one that matters: a playing one first, then the longest
   const m = els.slice().sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || ((b.duration || 0) - (a.duration || 0)))[0];
@@ -126,397 +138,6 @@ function soundProbe() {
       prev: (ytOk && playlist) || !!keys.previoustrack, yt: ytOk } };
 }
 
-// a command for the player: seek, speed, next or previous (the page's own world, the frame that plays).
-// It stays in the frame afterwards (window.__tgpMediaAct), so the speed picked on a full tab's own
-// buttons holds the same way as the speed picked in the panel ('keep' only leaves it there)
-function pageMedia(cmd, arg) {
-  const act = (cmd, arg) => {
-    if (cmd === 'keep') return true;
-    const out = [];
-    const walk = (r) => { for (const x of r.querySelectorAll('video, audio')) out.push(x); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
-    walk(document);
-    const els = out.filter((x) => x.readyState > 0);
-    const m = els.sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || ((b.duration || 0) - (a.duration || 0)))[0];
-    const yt = /(^|\.)youtube\.com$/.test(location.hostname) && document.getElementById('movie_player');
-    const ytOk = !!(yt && typeof yt.getCurrentTime === 'function');
-    const keys = (navigator.mediaSession && navigator.mediaSession.__tgp) || {};
-    const end = m && Number.isFinite(m.duration) ? m.duration : Infinity;
-    if (cmd === 'seek') {
-      if (ytOk) yt.seekTo(Math.max(0, yt.getCurrentTime() + arg), true);
-      else if (m) m.currentTime = Math.max(0, Math.min(end, m.currentTime + arg));
-    } else if (cmd === 'seekTo') {
-      if (ytOk) yt.seekTo(arg, true);
-      else if (m) m.currentTime = Math.max(0, Math.min(end, arg));
-    } else if (cmd === 'rate') {
-      const rates = ytOk && yt.getAvailablePlaybackRates ? yt.getAvailablePlaybackRates() : [];
-      if (ytOk && rates.includes(arg)) yt.setPlaybackRate(arg);
-      else if (m) {
-        // a player that puts its own speed back (Panopto does) cannot: while the speed picked here
-        // holds, the player's own setting of it is let through only when the person just pressed
-        // something in the page (its speed menu), and that ends the hold. The next video of the
-        // page gets the same speed.
-        const H = window.__tgpRate || (window.__tgpRate = { rate: 0, touched: 0, seen: new WeakSet() });
-        H.rate = arg;
-        const native = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'playbackRate');
-        const hold = (x) => {
-          if (H.seen.has(x)) return;
-          H.seen.add(x);
-          try {
-            Object.defineProperty(x, 'playbackRate', { configurable: true, get() { return native.get.call(this); },
-              set(val) {
-                if (H.rate && val !== H.rate) {
-                  if (Date.now() - H.touched > 1500) return;
-                  H.rate = val;   // picked in the player's own menu: that speed is the one held now
-                }
-                native.set.call(this, val);
-              } });
-          } catch (e) {}
-        };
-        hold(m);
-        // the page's own player first, where it has a known way to set the speed (its menu then
-        // shows the new speed too): Plyr, video.js, JW Player, Kaltura
-        try {
-          if (m.plyr) m.plyr.speed = arg;
-          const vjs = window.videojs && window.videojs.getPlayers ? Object.values(window.videojs.getPlayers())
-            .find((p) => p && typeof p.el === 'function' && p.el() && p.el().contains(m)) : null;
-          if (vjs) vjs.playbackRate(arg);
-          const jw = typeof window.jwplayer === 'function' ? window.jwplayer() : null;
-          if (jw && jw.setPlaybackRate && jw.getContainer && jw.getContainer() && jw.getContainer().contains(m)) jw.setPlaybackRate(arg);
-          if (window.KalturaPlayer && window.KalturaPlayer.getPlayers) for (const p of Object.values(window.KalturaPlayer.getPlayers())) if (p) p.playbackRate = arg;
-        } catch (e) {}
-        m.playbackRate = arg;
-        if (!H.wired) {
-          H.wired = true;
-          // only a press on a control counts (the player's speed menu), not one on the video or
-          // on an empty place: some players put their old speed back on any click
-          // (a "button" as big as the video is the player's click layer, not a control)
-          const CONTROL = 'button, select, input, a, li, [role=menuitem], [role=menuitemradio], [role=option], [role=button], [role=radio]';
-          const touch = (e) => {
-            const x = e.composedPath ? e.composedPath()[0] : e.target;
-            const c = x && x.nodeType === 1 && x.tagName !== 'VIDEO' && x.closest ? x.closest(CONTROL) : null;
-            if (e.type === 'keydown') {
-              // the speed keys of players (< >), or Enter / space on a control (a menu item)
-              if (e.key === '<' || e.key === '>' || (c && (e.key === 'Enter' || e.key === ' '))) H.touched = Date.now();
-              return;
-            }
-            if (!c) return;
-            const r = c.getBoundingClientRect();
-            const layer = [...document.querySelectorAll('video')].some((v) => {
-              const q = v.getBoundingClientRect();
-              return q.width * q.height > 0 && r.width * r.height >= q.width * q.height * 0.5 &&
-                r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top;
-            });
-            if (!layer) H.touched = Date.now();
-          };
-          addEventListener('pointerdown', touch, true);
-          addEventListener('keydown', touch, true);
-          document.addEventListener('play', (e) => {
-            const x = e.target;
-            if (!H.rate || !x || !('playbackRate' in x)) return;
-            hold(x);
-            if (native.get.call(x) !== H.rate) native.set.call(x, H.rate);
-          }, true);
-        }
-      }
-    } else if (cmd === 'next') {
-      if (ytOk) yt.nextVideo(); else if (keys.nexttrack) keys.nexttrack({ action: 'nexttrack' }); else return false;
-    } else if (cmd === 'prev') {
-      if (ytOk) yt.previousVideo(); else if (keys.previoustrack) keys.previoustrack({ action: 'previoustrack' }); else return false;
-    }
-    return true;
-  };
-  window.__tgpMediaAct = act;
-  return act(cmd, arg);
-}
-
-// ---- Full tab: a video player stretched edge to edge inside its own tab ----
-
-// the best video of a frame: a playing one first, then the biggest
-function pageVideoInfo() {
-  const vids = [];
-  const walk = (r) => { for (const v of r.querySelectorAll('video')) vids.push(v); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
-  walk(document);
-  const area = (v) => { const r = v.getBoundingClientRect(); return r.width * r.height; };
-  const shown = vids.filter((v) => area(v) > 0);
-  if (!shown.length) return null;
-  return { playing: shown.some((v) => !v.paused && !v.ended), area: Math.max(...shown.map(area)) };
-}
-
-// Full tab inside the page; every frame of the tab runs this same code:
-//   'arm'   gets a frame ready to stretch the frame (iframe) its video sits in, for a few seconds
-//   'video' stretches this frame's player, adds our buttons (play / pause, the speed, and the one
-//           that puts it back), and asks the frame around it (if any) to stretch this frame, which
-//           asks the one around it, up to the top
-//   'off'   puts this frame back
-// speeds: the speeds the speed button offers (the panel's own list)
-// What is stretched goes into the page's top layer (where Chrome draws full-screen elements and
-// popovers): nothing of the page is drawn over it then, however the page stacks its own parts.
-// Esc anywhere in the tab, or our button, tells the top frame, which tells every frame, so the
-// whole tab goes back at once. Nothing is kept: a reload of the page also puts it back.
-// split (the top frame only): the video takes the top part of the tab, that many hundredths of its
-// height (below zero: a height that fits the video), and the page stays below it, scrolled by
-// itself, with a line between them to drag; 0 is the whole tab. 'split' changes it on a full tab.
-function pageFull(mode, speeds, words, split) {
-  const W = window;
-  const kept = W.__tgpFullEls || (W.__tgpFullEls = []);
-  const set = (el, props) => {
-    kept.push({ el, style: el.getAttribute('style') });
-    for (const [k, val] of Object.entries(props)) el.style.setProperty(k, val, 'important');
-  };
-  const up = (n) => n.parentElement || (n.getRootNode && n.getRootNode().host) || null;
-  const FILL = { position: 'fixed', inset: '0', top: '0', left: '0', right: 'auto', bottom: 'auto', width: '100vw', height: '100vh',
-    'max-width': 'none', 'max-height': 'none', margin: '0', padding: '0', border: '0', 'z-index': '2147483647',
-    background: '#000', transform: 'none', overflow: 'hidden', opacity: '1', visibility: 'visible' };
-  // into the top layer (a page's own popover is left as it is); without it, the boxes around that
-  // would trap a stretched box or draw over it are undone instead
-  const lift = (el) => {
-    if (typeof el.showPopover === 'function' && !el.hasAttribute('popover')) {
-      try {
-        el.setAttribute('popover', 'manual');
-        el.showPopover();
-        kept.push({ el, pop: true });
-        return;
-      } catch (e) { el.removeAttribute('popover'); }
-    }
-    for (let n = up(el); n && n !== document.documentElement; n = up(n)) {
-      const cs = getComputedStyle(n);
-      if (cs.transform !== 'none' || cs.filter !== 'none' || cs.perspective !== 'none' || (cs.contain && cs.contain !== 'none') ||
-        cs.willChange !== 'auto' || Number(cs.opacity) < 1 || cs.isolation === 'isolate' || cs.mixBlendMode !== 'normal') {
-        set(n, { transform: 'none', filter: 'none', perspective: 'none', contain: 'none', 'will-change': 'auto', opacity: '1',
-          isolation: 'auto', 'mix-blend-mode': 'normal' });
-      }
-      if (cs.position !== 'static') set(n, { 'z-index': '2147483647' });
-    }
-  };
-  // video on top, the page below: the stretched box gets a height, the page's body becomes the
-  // part under it with its own scrolling (nothing of the page is moved, only styles, as above)
-  const splitOff = () => {
-    const ks = W.__tgpSplitEls;
-    if (!ks) return;
-    const y = document.body ? document.body.scrollTop : 0;
-    for (let i = ks.length - 1; i >= 0; i--) { const k = ks[i]; if (k.style == null) k.el.removeAttribute('style'); else k.el.setAttribute('style', k.style); }
-    W.__tgpSplitEls = null;
-    clearInterval(W.__tgpSplitWatch);
-    if (W.__tgpSplitBar) { W.__tgpSplitBar.remove(); W.__tgpSplitBar = null; }
-    W.__tgpSplit = 0;
-    scrollTo(0, y);
-  };
-  const splitSet = (vh) => {
-    splitOff();
-    const box = W.__tgpTopBox, root = document.documentElement, body = document.body;
-    if (!vh || W !== W.top || !W.__tgpFull || !box || !box.isConnected || !body) { dispatchEvent(new Event('resize')); return 0; }
-    if (vh < 0) vh = Math.round(Math.max(25, Math.min(70, innerWidth * 9 / 16 / innerHeight * 100)));
-    vh = Math.max(15, Math.min(88, vh));
-    const ks = (W.__tgpSplitEls = []);
-    const setS = (el, props) => {
-      ks.push({ el, style: el.getAttribute('style') });
-      for (const [k, val] of Object.entries(props)) el.style.setProperty(k, val, 'important');
-    };
-    const y = scrollY;
-    setS(root, { '--tgp-h': vh + 'vh', overflow: 'hidden', height: '100vh' });
-    setS(body, { position: 'fixed', top: 'var(--tgp-h)', left: '0', right: '0', bottom: '0', width: 'auto', height: 'auto',
-      'min-height': '0', 'max-height': 'none', overflow: 'auto' });
-    setS(box, { height: 'var(--tgp-h)' });
-    body.scrollTop = y;
-    W.__tgpSplit = W.__tgpSplitLast = vh;
-    // the video gone from the page (a "Next" that changes the page without loading it): the page
-    // is given back its whole height, nothing is left on top
-    W.__tgpSplitWatch = setInterval(() => { if (!box.isConnected) offEverywhere(); }, 1000);
-    // the line between the two, dragged up and down
-    const h = document.createElement('tabaton-split');
-    const r = h.attachShadow({ mode: 'closed' });
-    r.innerHTML = '<style>div{height:100%;display:grid;align-items:center;cursor:ns-resize;touch-action:none}' +
-      'i{display:block;height:4px;background:rgba(128,128,128,.6)}div:hover i,div.on i{background:#8ab4f8}</style><div><i></i></div>';
-    h.setAttribute('style', 'position:fixed!important;inset:calc(var(--tgp-h) - 6px) 0 auto 0!important;width:100vw!important;height:12px!important;' +
-      'margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;' +
-      'z-index:2147483647!important;display:block!important;opacity:1!important;visibility:visible!important');
-    const d = r.querySelector('div');
-    d.onpointerdown = (e) => { e.preventDefault(); d.setPointerCapture(e.pointerId); d.classList.add('on'); };
-    d.onpointermove = (e) => {
-      if (!d.hasPointerCapture(e.pointerId)) return;
-      const v = Math.round(Math.max(15, Math.min(88, e.clientY / innerHeight * 100)));
-      if (v === W.__tgpSplit) return;
-      W.__tgpSplit = W.__tgpSplitLast = v;
-      root.style.setProperty('--tgp-h', v + 'vh', 'important');
-    };
-    d.onpointerup = d.onpointercancel = () => { d.classList.remove('on'); dispatchEvent(new Event('resize')); };
-    root.append(h);
-    try { h.setAttribute('popover', 'manual'); h.showPopover(); } catch (e) { h.removeAttribute('popover'); }
-    W.__tgpSplitBar = h;
-    dispatchEvent(new Event('resize'));
-    return vh;
-  };
-  W.__tgpSplitSet = splitSet;
-  const restore = () => {
-    splitOff();
-    W.__tgpWantSplit = 0;
-    W.__tgpTopBox = null;
-    for (let i = kept.length - 1; i >= 0; i--) {
-      const k = kept[i];
-      if (k.pop) {
-        try { if (k.el.matches(':popover-open')) k.el.hidePopover(); } catch (e) {}
-        k.el.removeAttribute('popover');
-      } else if (k.style == null) k.el.removeAttribute('style');
-      else k.el.setAttribute('style', k.style);
-    }
-    kept.length = 0;
-    if (W.__tgpExit) {
-      W.__tgpExit.remove();
-      W.__tgpExit = null;
-      removeEventListener('pointermove', W.__tgpExitMove, true);
-      if (W.__tgpExitUnwatch) W.__tgpExitUnwatch();
-      W.__tgpExitUnwatch = null;
-    }
-    const was = W.__tgpFull;
-    W.__tgpFull = false;
-    if (was) dispatchEvent(new Event('resize'));
-  };
-  // the word goes to the top frame, which passes it to every frame
-  const offEverywhere = () => {
-    restore();
-    try { W.top.postMessage({ tabaton: 'full-off' }, '*'); } catch (e) {}
-  };
-  const askParent = () => { if (W !== W.top) try { W.parent.postMessage({ tabaton: 'full-frame' }, '*'); } catch (e) {} };
-  W.__tgpFullOff = restore;
-  W.__tgpFullEsc = offEverywhere;
-  W.__tgpFullFrame = (f) => {
-    set(f, FILL);
-    lift(f);
-    W.__tgpFull = true;
-    W.__tgpTopBox = f;
-    if (W === W.top && W.__tgpWantSplit) splitSet(W.__tgpWantSplit);
-    askParent();
-  };
-  if (!W.__tgpFullWired) {
-    W.__tgpFullWired = true;
-    addEventListener('message', (e) => {
-      const m = e.data;
-      if (!m || typeof m !== 'object' || typeof m.tabaton !== 'string') return;
-      if (m.tabaton === 'full-off') {
-        W.__tgpFullOff();
-        for (let i = 0; i < frames.length; i++) try { frames[i].postMessage({ tabaton: 'full-off' }, '*'); } catch (err) {}
-      } else if (m.tabaton === 'full-split') {
-        // the button on the video: the top part of the tab, or the whole of it again
-        if (W === W.top && W.__tgpFull) W.__tgpSplitSet(W.__tgpSplit ? 0 : (W.__tgpSplitLast || -1));
-      } else if (m.tabaton === 'full-frame' && (W.__tgpArmed || 0) > Date.now()) {
-        const f = [...document.querySelectorAll('iframe, frame')].find((x) => x.contentWindow === e.source);
-        if (f) W.__tgpFullFrame(f);
-      }
-    });
-    addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !W.__tgpFull) return;
-      e.stopPropagation();
-      W.__tgpFullEsc();
-    }, true);
-  }
-
-  if (mode === 'off') { restore(); return false; }
-  if (mode === 'arm') { W.__tgpArmed = Date.now() + 8000; W.__tgpWantSplit = W === W.top ? split || 0 : 0; return true; }
-  if (mode === 'split') return W === W.top && W.__tgpFull ? splitSet(split || 0) : 0;
-  if (W.__tgpFull) return true;
-  const vids = [];
-  const walk = (r) => { for (const v of r.querySelectorAll('video')) vids.push(v); for (const e of r.querySelectorAll('*')) if (e.shadowRoot) walk(e.shadowRoot); };
-  walk(document);
-  const area = (v) => { const r = v.getBoundingClientRect(); return r.width * r.height; };
-  const v = vids.filter((x) => area(x) > 0).sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || (area(b) - area(a)))[0];
-  if (!v) return false;
-  // the player: the highest box around the video that is still about its size, so the player's
-  // own buttons, drawn over the video, come along
-  const r = v.getBoundingClientRect();
-  let box = v;
-  for (let p = up(v); p && p !== document.body && p !== document.documentElement; p = up(p)) {
-    const q = p.getBoundingClientRect();
-    if (q.width > r.width * 1.15 + 24 || q.height > r.height * 1.35 + 48) break;
-    box = p;
-  }
-  set(box, FILL);
-  for (let n = v; n && n !== box; n = up(n)) set(n, { width: '100%', height: '100%', 'max-width': 'none', 'max-height': 'none' });
-  set(v, { 'object-fit': 'contain' });
-  lift(box);
-  W.__tgpFull = true;
-  W.__tgpTopBox = box;
-
-  // our buttons, top right: play / pause, the speed, top part / whole tab, and the one that puts the video back; shown
-  // while the pointer moves, gone a moment after it stops; their own little world, so the page's
-  // styles cannot touch them, and in the top layer after the player. A page that has no buttons of
-  // its own over the video (a course's player, say) can be paused and sped up right there.
-  const host = document.createElement('tabaton-exit');
-  const root = host.attachShadow({ mode: 'closed' });
-  const ICON = { play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
-    pause: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/>' };
-  root.innerHTML = '<style>.bar{display:flex;gap:6px;opacity:0;transition:opacity .25s}' +
-    '.bar.on,.bar:hover,.bar:focus-within{opacity:1}' +
-    'button,select{all:initial;box-sizing:border-box;height:36px;border-radius:8px;cursor:pointer;' +
-    'background:rgba(0,0,0,.55);color:#fff;font:600 14px/36px system-ui,sans-serif}' +
-    'button{width:36px;display:grid;place-items:center}select{padding:0 10px;text-align:center}' +
-    'button:hover,select:hover{background:rgba(0,0,0,.75)}option{color:#000;background:#fff}' +
-    'button:focus-visible,select:focus-visible{outline:2px solid #fff}svg{width:20px;height:20px;display:block}</style>' +
-    '<div class="bar"><button type="button" class="pp"></button><select title="Playback speed" aria-label="Playback speed"></select>' +
-    '<button type="button" class="half"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">' +
-    '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 13h16"/><path d="M5 5h14v7H5z" fill="currentColor" stroke="none"/></svg></button>' +
-    '<button type="button" class="out" title="Put the video back (Esc)" aria-label="Put the video back"><svg viewBox="0 0 24 24" fill="none" ' +
-    'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button></div>';
-  host.setAttribute('style', 'position:fixed!important;inset:12px 12px auto auto!important;width:auto!important;height:36px!important;' +
-    'margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important;' +
-    'z-index:2147483647!important;display:block!important;opacity:1!important;visibility:visible!important');
-  const bar = root.querySelector('.bar');
-  const btn = root.querySelector('.out');
-  btn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); offEverywhere(); };
-  const half = root.querySelector('.half');
-  half.title = (words || {}).split || '';
-  half.setAttribute('aria-label', half.title);
-  half.onclick = (e) => { e.preventDefault(); e.stopPropagation(); try { W.top.postMessage({ tabaton: 'full-split' }, '*'); } catch (err) {} };
-  // play / pause: the stretched video itself
-  const pp = root.querySelector('.pp');
-  const showPlay = () => {
-    const on = !v.paused && !v.ended;
-    pp.innerHTML = '<svg viewBox="0 0 24 24">' + (on ? ICON.pause : ICON.play) + '</svg>';
-    pp.title = on ? (words || {}).pause || '' : (words || {}).play || '';
-    pp.setAttribute('aria-label', pp.title);
-  };
-  pp.onclick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (v.paused || v.ended) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
-  };
-  // the speed: through the same command as the panel's speed, so a player that puts its own speed
-  // back keeps this one too (the press on our button is not taken for the player's own menu)
-  const sp = root.querySelector('select');
-  const showRate = () => {
-    const now = Math.round(v.playbackRate * 100) / 100;
-    const list = [...new Set([...(speeds && speeds.length ? speeds : [1]), now])].sort((a, b) => a - b);
-    sp.replaceChildren(...list.map((r) => { const o = document.createElement('option'); o.value = String(r); o.textContent = r + '×'; return o; }));
-    sp.value = String(now);
-  };
-  sp.onchange = (e) => {
-    e.stopPropagation();
-    const r = Number(sp.value);
-    if (W.__tgpRate) W.__tgpRate.touched = 0;
-    if (typeof W.__tgpMediaAct === 'function') W.__tgpMediaAct('rate', r); else v.playbackRate = r;
-    if (W.__tgpRate) W.__tgpRate.touched = 0;
-  };
-  for (const ev of ['click', 'pointerdown', 'keydown']) sp.addEventListener(ev, (e) => e.stopPropagation());
-  showPlay();
-  showRate();
-  const evs = [['play', showPlay], ['pause', showPlay], ['ended', showPlay], ['ratechange', showRate]];
-  for (const [ev, fn] of evs) v.addEventListener(ev, fn);
-  W.__tgpExitUnwatch = () => { for (const [ev, fn] of evs) v.removeEventListener(ev, fn); };
-  let hideAt = 0;
-  W.__tgpExitMove = () => {
-    bar.classList.add('on');
-    const at = (hideAt = Date.now() + 2500);
-    setTimeout(() => { if (hideAt === at) bar.classList.remove('on'); }, 2600);
-  };
-  addEventListener('pointermove', W.__tgpExitMove, true);
-  document.documentElement.append(host);
-  try { host.setAttribute('popover', 'manual'); host.showPopover(); } catch (e) { host.removeAttribute('popover'); }
-  W.__tgpExit = host;
-
-  askParent();
-  if (W === W.top && split) splitSet(split); else dispatchEvent(new Event('resize'));
-  return true;
-}
-
 async function fullTab(t, on) {
   if (!on) await visitPage({ tabId: t.id, allFrames: true }, pageFull, ['off'], 2500, 'MAIN');
   else {
@@ -525,12 +146,13 @@ async function fullTab(t, on) {
       .sort((a, b) => (b.result.playing - a.result.playing) || (b.result.area - a.result.area))[0];
     if (!best) { note(tx('sound_no_video_to_stretch_on_this')); return; }
     // a video inside frames: every frame gets ready to stretch the one that holds it
-    const split = fullSplit.on ? fullSplit.h[hostOf(t)] || -1 : 0;
+    // always the video at the width of the tab with the page below it (the height pulled by hand on this site, if any)
+    const split = fullSplit.h[hostOf(t)] || -1;
     if (best.frameId !== 0) await visitPage({ tabId: t.id, allFrames: true }, pageFull, ['arm', null, null, split], 2500, 'MAIN');
     // the player's commands stay in its frame first, for the speed button on the video
     await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageMedia, ['keep'], 2500, 'MAIN').catch(() => {});
-    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFull, ['video', SPEEDS, { pause: tx('sound_pause'), play: tx('sound_play'), split: tx('sound_full_split_tip') }, split], 2500, 'MAIN');
-    split ? splitTabs.set(t.id, split) : splitTabs.delete(t.id);
+    await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageFull, ['video', SPEEDS, { pause: tx('sound_pause'), play: tx('sound_play'), split: tx('sound_full_split_tip'),
+      out: tx('sound_put_the_video_back_from_full'), speed: tx('sound_playback_speed') }, split], 2500, 'MAIN');
   }
   if (!on) splitTabs.delete(t.id);
   sound.touched.set(t.id, Date.now());
@@ -538,6 +160,7 @@ async function fullTab(t, on) {
   on ? fullTabs.add(t.id) : fullTabs.delete(t.id);
   saveFullTabs();
   render();
+  if (on) checkFullTabs();
 }
 
 // ---- a full tab seen from the tab list too: its four corners at the end of its row, black,
@@ -556,12 +179,12 @@ const fullSplit = { on: false, h: {} };
 const splitTabs = new Map();
 chrome.storage.local.get('fullSplit').then(({ fullSplit: s }) => { if (s && s.h) Object.assign(fullSplit, s); }).catch(() => {});
 const hostOf = (t) => { try { return new URL(t.url).hostname; } catch (e) { return ''; } };
-function splitSeen(id, vh) {
+function splitSeen(id, vh, dragged) {
   if ((splitTabs.get(id) || 0) === vh) return false;
   vh ? splitTabs.set(id, vh) : splitTabs.delete(id);
-  fullSplit.on = !!vh;
   const host = hostOf(data.tabById[id] || {});
-  if (vh > 0 && host) {
+  // only a height pulled by hand is kept for the site; the one the video gave is worked out again each time
+  if (vh > 0 && host && dragged) {
     delete fullSplit.h[host];
     fullSplit.h[host] = vh;
     const all = Object.keys(fullSplit.h);
@@ -572,11 +195,11 @@ function splitSeen(id, vh) {
 }
 async function splitTab(t) {
   const on = !splitTabs.get(t.id);
-  const res = await visitPage({ tabId: t.id, frameIds: [0] }, pageFull, ['split', null, null, on ? fullSplit.h[hostOf(t)] || -1 : 0], 2500, 'MAIN');
-  splitSeen(t.id, (res[0] && res[0].result) || 0);
+  const res = await visitPage({ tabId: t.id, frameIds: [0] }, pageFull, ['split', null, null, on ? fullSplit.h[hostOf(t)] || -1 : 0, true], 2500, 'MAIN');
+  splitSeen(t.id, (res[0] && res[0].result) || 0, false);
   render();
 }
-const pageIsFull = () => (window.__tgpFull ? (window === window.top && window.__tgpSplit) || true : false);
+const pageIsFull = () => (window.__tgpFull ? (window === window.top && window.__tgpSplit ? { vh: window.__tgpSplit, drag: !!window.__tgpSplitDrag } : true) : false);
 let fullChecking = false;
 async function checkFullTabs() {
   if (fullChecking || !fullTabs.size) return;
@@ -584,15 +207,15 @@ async function checkFullTabs() {
   let changed = false;
   try {
     for (const id of [...fullTabs]) {
-      let full = false, vh = 0;
+      let full = false, vh = 0, drag = false;
       try {
         const res = await visitPage({ tabId: id, allFrames: true }, pageIsFull, [], 1500, 'MAIN');
         full = res.some((r) => r && r.result);
         const top = res.find((r) => r && r.frameId === 0);
-        vh = top && typeof top.result === 'number' ? top.result : 0;
+        if (top && top.result && typeof top.result === 'object') { vh = top.result.vh; drag = top.result.drag; }
       } catch (e) { full = false; }
       if (!full) { fullTabs.delete(id); splitTabs.delete(id); changed = true; }
-      else if (splitSeen(id, vh)) changed = true;
+      else if (splitSeen(id, vh, drag)) changed = true;
     }
   } finally { fullChecking = false; }
   if (changed) { saveFullTabs(); render(); }
@@ -628,7 +251,20 @@ function soundToggle(play) {
     const ready = (m) => { if (m.tagName !== 'VIDEO' || m.loop) return false; const r = m.getBoundingClientRect(); return r.width >= 200 && r.height >= 110; };
     const last = window.__tgpPaused && window.__tgpPaused.isConnected ? window.__tgpPaused
       : els.find((m) => m.currentTime > 0) || all.find(ready) || els[0];
-    if (!last) return false;
+    if (!last) {
+      // no video yet (a known service's player): its big play button starts it
+      if (!(window.innerWidth >= 300 && window.innerHeight >= 170) ||
+        !/(^|\.)(kaltura\.com|panopto\.(com|eu)|instructuremedia\.com|youtube(-nocookie)?\.com|vimeo\.com|wistia\.(com|net)|brightcove\.(net|com)|jwplayer\.com|jwplatform\.com)$/.test(location.hostname)) return false;
+      for (const b of document.querySelectorAll('[class*="big-play" i], [class*="pre-playback" i], [class*="play-button" i], [class*="playbutton" i], .vjs-big-play-button, .plyr__control--overlaid, .ytp-large-play-button, button[aria-label^="Play" i], button[title^="Play" i], [role=button][aria-label^="Play" i]')) {
+        const r = b.getBoundingClientRect();
+        const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+        if (r.width >= 36 && r.height >= 36 && cx > innerWidth * 0.25 && cx < innerWidth * 0.75 && cy > innerHeight * 0.2 && cy < innerHeight * 0.8) {
+          if (!window.__tgpSoon || Date.now() - window.__tgpSoon > 1500) { window.__tgpSoon = Date.now(); b.click(); }
+          return true;
+        }
+      }
+      return false;
+    }
     let pressed = false;
     const big = () => {
       // it would not start by itself: the player's own big play button is pressed (once)
@@ -997,8 +633,6 @@ function range(min, max, step, value) {
   return i;
 }
 
-const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3];
-
 // ---- the rows a sound tab can show: the player (buttons, time, speed) and Volume; in its open
 // settings (and, with Playing Tabs Plus, under its name while folded) ----
 
@@ -1056,6 +690,7 @@ function volumeRow(t, st) {
   const f = sound.found[t.id] || {};
   const bypassed = st.bypass || sound.state.bypassAll;
   const vol = range(0, 100, 1, st.volume);
+  vol.classList.add('sndvol');
   const volVal = el('span', 'num', st.volume + '%');
   const volOk = !bypassed || f.media;
   vol.disabled = !volOk;

@@ -33,7 +33,9 @@ function serve() {
       }
       return;
     }
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    // a page named *-tt.html comes with the rule YouTube has: no HTML put in as a string (Trusted Types)
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8',
+      ...(name.endsWith('-tt.html') ? { 'content-security-policy': "require-trusted-types-for 'script'" } : {}) });
     fs.createReadStream(file).pipe(res);
   });
   return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));

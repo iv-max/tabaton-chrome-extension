@@ -6,7 +6,19 @@ $('search').oninput = (e) => {
   ui.query = e.target.value.trim(); scheduleScan(); render(); keepSearchSoon(); syncSearchRow();
 };
 // Enter has nothing to send: the list follows each letter already
-$('search').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+// Esc, and the × beside Content, empty the search (Everywhere / This window / Content stay as they are)
+function clearSearch() {
+  const box = $('search');
+  box.value = '';
+  box.oninput({ target: box });
+  box.focus();
+}
+$('search').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') e.preventDefault();
+  if (e.key === 'Escape' && hasSearchText()) { e.preventDefault(); clearSearch(); }
+});
+const hasSearchText = () => !!$('search').value;
+$('clearSearch').onclick = clearSearch;
 
 // Everywhere / This window / Closed only: a tag under Content, shown while searching or while it is
 // not Everywhere; a click opens its own short list (the browser's would look foreign)

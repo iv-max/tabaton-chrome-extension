@@ -1,0 +1,125 @@
+// Window colour and number, the background's part. Every window gets a calm colour (none of them
+// red) and keeps it: for as long as Chrome runs by the window's id, and across a restart by the
+// window's record (the wuid the background already keeps). With two windows or more, the
+// toolbar icon of each window is drawn as a round mark: the window's colour with its number in
+// white (a pinned icon shows it; the number is the one in "Win 3"). Only the icon of each
+// window's active tab is drawn, again whenever that changes.
+
+// muted, "nude" colours that keep a white digit readable
+const WM_COLORS = ['#a38b6b', '#7e8f5f', '#6f8aa0', '#7b9484', '#a9795a', '#8b809d', '#6a8c90', '#8d8466', '#7f8cb0', '#9b9158'];
+
+// every open window's colour and number: { winId: { num, color } }. `change` sets one window's
+// colour (the next free one after its own, or a given index)
+async function wmMarks(change) {
+  const wins = (await chrome.windows.getAll({ windowTypes: ['normal'] })).sort((a, b) => a.id - b.id);
+  const [ss, ls] = await Promise.all([chrome.storage.session.get(['idToWuid', 'winColor']), chrome.storage.local.get('winColors')]);
+  const idToWuid = ss.idToWuid || {};
+  const byId = {};
+  const byWuid = ls.winColors || {};
+  const had = JSON.stringify([ss.winColor || {}, byWuid]);
+  const own = (w) => {
+    const wuid = idToWuid[w.id];
+    const c = wuid && byWuid[wuid] != null ? byWuid[wuid] : (ss.winColor || {})[w.id];
+    return Number.isInteger(c) && c >= 0 && c < WM_COLORS.length ? c : null;
+  };
+  for (const w of wins) { const c = own(w); if (c != null) byId[w.id] = c; }
+  // the colour asked for, else the next one nobody else has
+  if (change && change.winId != null && wins.some((w) => w.id === change.winId)) {
+    const others = new Set(wins.filter((w) => w.id !== change.winId).map((w) => byId[w.id]));
+    let c = byId[change.winId] != null ? byId[change.winId] : -1;
+    for (let k = 1; k <= WM_COLORS.length; k++) {
+      const n = (c + k) % WM_COLORS.length;
+      if (!others.has(n)) { c = n; break; }
+    }
+    byId[change.winId] = c;
+    const wuid = idToWuid[change.winId];
+    if (wuid) byWuid[wuid] = c;
+  }
+  // new windows: a random colour that no other window has (the least used, if all are taken)
+  for (const w of wins) {
+    if (byId[w.id] != null) continue;
+    const used = WM_COLORS.map((_, i) => wins.filter((x) => byId[x.id] === i).length);
+    const least = Math.min(...used);
+    const pick = used.map((n, i) => (n === least ? i : -1)).filter((i) => i >= 0);
+    byId[w.id] = pick[Math.floor(Math.random() * pick.length)];
+  }
+  // kept: by id for now, by record for the next start (only the last 100 records)
+  for (const w of wins) {
+    const wuid = idToWuid[w.id];
+    if (wuid && byWuid[wuid] !== byId[w.id]) byWuid[wuid] = byId[w.id];
+  }
+  const keys = Object.keys(byWuid);
+  for (const k of keys.slice(0, Math.max(0, keys.length - 100))) delete byWuid[k];
+  if (JSON.stringify([byId, byWuid]) !== had) {
+    await Promise.all([chrome.storage.session.set({ winColor: byId }), chrome.storage.local.set({ winColors: byWuid })]);
+  }
+  const out = {};
+  wins.forEach((w, i) => { out[w.id] = { num: i + 1, color: WM_COLORS[byId[w.id]] }; });
+  return out;
+}
+
+// the round mark, drawn at the two sizes the toolbar uses
+const wmCache = new Map();
+function wmDraw(num, color) {
+  const key = num + color;
+  if (wmCache.has(key)) return wmCache.get(key);
+  const out = {};
+  for (const s of [16, 32]) {
+    const g = new OffscreenCanvas(s, s).getContext('2d');
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(s / 2, s / 2, s / 2 - 0.5, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#fff';
+    g.font = `bold ${Math.round(s * (num > 9 ? 0.58 : 0.78))}px Arial, Helvetica, sans-serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(String(num), s / 2, s / 2 + s * 0.05);
+    out[s] = g.getImageData(0, 0, s, s);
+  }
+  wmCache.set(key, out);
+  if (wmCache.size > 60) wmCache.delete(wmCache.keys().next().value);
+  return out;
+}
+
+const WM_PLAIN = { 16: 'icons/icon16.png', 32: 'icons/icon32.png' };
+let wmTimer = null;
+const wmSoon = () => { clearTimeout(wmTimer); wmTimer = setTimeout(wmApply, 250); };
+const wmDrawn = new Set(); // tabs whose icon is drawn now: set back when it is no longer needed
+async function wmApply() {
+  try {
+    const marks = await wmMarks();
+    const many = Object.keys(marks).length > 1;
+    const active = await chrome.tabs.query({ active: true });
+    const now = new Set();
+    for (const t of active) {
+      const m = marks[t.windowId];
+      if (!m) continue;
+      if (many) {
+        now.add(t.id);
+        await chrome.action.setIcon({ tabId: t.id, imageData: wmDraw(m.num, m.color) }).catch(() => {});
+      } else if (wmDrawn.has(t.id)) {
+        await chrome.action.setIcon({ tabId: t.id, path: WM_PLAIN }).catch(() => {});
+      }
+    }
+    // a tab that is no longer the active one keeps its icon: put it back when it comes up again
+    for (const id of wmDrawn) {
+      if (!now.has(id) && !active.some((t) => t.id === id)) chrome.action.setIcon({ tabId: id, path: WM_PLAIN }).catch(() => {});
+    }
+    wmDrawn.clear();
+    for (const id of now) wmDrawn.add(id);
+  } catch (e) { /* a window closed in the middle of it */ }
+}
+
+HANDLERS.windowMarks = async (msg) => {
+  const marks = await wmMarks(msg && msg.next != null ? { winId: msg.next } : null);
+  wmSoon();
+  return marks;
+};
+chrome.windows.onCreated.addListener(wmSoon);
+chrome.windows.onRemoved.addListener(wmSoon);
+chrome.tabs.onActivated.addListener(wmSoon);
+chrome.tabs.onAttached.addListener(wmSoon);
+chrome.tabs.onUpdated.addListener((id, info) => { if (info.status === 'loading' || info.url) wmSoon(); });
+BG.wake.push(wmSoon);
+wmSoon();

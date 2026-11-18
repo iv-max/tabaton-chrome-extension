@@ -17,12 +17,14 @@
 <link rel="stylesheet" href="features/zoom/style.css">
 <link rel="stylesheet" href="features/splitView/style.css">
 <link rel="stylesheet" href="features/undoRedo/style.css">
+<link rel="stylesheet" href="features/windowMark/style.css">
 </head>
 <body>
   <header>
     <div class="searchrow" id="searchRow">
       <svg class="sicon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <textarea id="search" rows="1" data-i18n-placeholder="panel_search" data-i18n-aria="panel_search" autocomplete="off" spellcheck="false"></textarea>
+      <button id="clearSearch" class="sclear" type="button" data-i18n-aria="panel_clear_search" data-i18n-title="panel_clear_search">×</button>
       <!-- what to search: page text too, and where (shown while searching, or while it is not Everywhere) -->
       <div class="sopts">
         <button id="contentBtn" class="content" type="button" aria-pressed="false" data-i18n-title="panel_also_search_the_text_inside_open"><span id="contentLabel" data-i18n="panel_content"></span></button>
@@ -359,6 +361,7 @@
   <script src="features/backup/panel.js"></script>
   <script src="features/reload/panel.js"></script>
   <script src="features/bookmarks/panel.js"></script>
+  <script src="features/playingTabs/page.js"></script>
   <script src="features/playingTabs/panel.js"></script>
   <script src="features/playingTabsPlus/panel.js"></script>
   <script src="features/audioRouting/panel.js"></script>
@@ -367,6 +370,8 @@
   <script src="features/zoom/panel.js"></script>
   <script src="features/splitView/panel.js"></script>
   <script src="features/startFont/panel.js"></script>
+  <script src="features/videoButton/panel.js"></script>
+  <script src="features/windowMark/panel.js"></script>
   <script src="features/undoRedo/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>

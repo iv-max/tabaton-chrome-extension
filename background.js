@@ -501,4 +501,4 @@ chrome.tabGroups.onRemoved.addListener((group) => {
 
 // ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
 // (one line: a store build takes out the files of the features it leaves out)
-importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/startFont/bg.js');
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js');

@@ -3661,5 +3661,17 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton speaks Russian, Spanish and German too: as Chrome does, or as picked in Settings › Language."
+  },
+  "panel_clear_search": {
+    "message": "Clear search"
+  },
+  "winmark_change_colour": {
+    "message": "Change window colour"
+  },
+  "videobtn_title": {
+    "message": "Fill the tab with this video"
+  },
+  "videobtn_setting": {
+    "message": "Full tab button on videos"
   }
 }

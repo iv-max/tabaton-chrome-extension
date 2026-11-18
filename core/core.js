@@ -43,6 +43,9 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature playingTabs
   soundHints: true, soundColor: '#ff7f50',
   // @end
+  // @feature videoButton
+  fullButton: true,
+  // @end
   // @feature playingTabsPlus
   soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false, autoPause: false,
   // @end
@@ -74,6 +77,7 @@ let settings = { ...DEFAULT_SETTINGS };
 //   style(root) → CSS variables and classes from Settings · settingsChanged(old) · start()
 //   sessionChanged(changes) → session storage changed · openView(name) → open that view ('sound', 'bookmarks')
 //   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
+//   winHead(w, head, box) → after a window's header is built (a mark on it) · winMenu(w) → items for its menu
 //   closedHead(head, kind, key) → the header of a closed window, group or session ('windows', 'groups', 'sessions')
 //   undoWatch(fn) → runs fn (a click or a drop) and keeps what it changed, to take back (one feature)
 //   undoStep(view, step) → a change in a feature's own view ('sound', 'bookmarks'), to take back

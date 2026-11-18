@@ -4921,5 +4921,17 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton говорит по-русски, по-испански и по-немецки: как Chrome или как выбрано в Settings › Language."
+  },
+  "panel_clear_search": {
+    "message": "Очистить поиск"
+  },
+  "winmark_change_colour": {
+    "message": "Сменить цвет окна"
+  },
+  "videobtn_title": {
+    "message": "Развернуть видео на всю вкладку"
+  },
+  "videobtn_setting": {
+    "message": "Кнопка «во всю вкладку» на видео"
   }
 }
