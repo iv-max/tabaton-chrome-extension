@@ -3594,5 +3594,8 @@
   },
   "winmark_show_number_on": {
     "message": "Fensternummer zeigen auf"
+  },
+  "closedview_show_hide_list": {
+    "message": "Liste der geschlossenen ein- oder ausblenden"
   }
 }

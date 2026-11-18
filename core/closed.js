@@ -92,7 +92,12 @@ function renderClosedArea() {
   const heading = el('div', 'closedhead', tx('closed_recently_closed'));
   // Tab view (Settings › Closed lists), when that feature is part of this build
   const tabbed = callHooks('closedArea').find(Boolean);
-  if (tabbed) return [heading, tabbed];
+  if (tabbed) {
+    // the arrow at the end of the heading that folds the list (Tab view)
+    const fold = callHooks('closedHeadFold').find(Boolean);
+    if (fold) { heading.classList.add('withfold'); heading.append(fold); }
+    return [heading, tabbed];
+  }
   return [heading, ...CLOSED_KINDS.map((k) => renderSection(k.key, k.name, k.count(), k.list, k.menu()))];
 }
 

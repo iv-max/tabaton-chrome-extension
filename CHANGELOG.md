@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.16
+- Recently closed (Tab view): an arrow at the end of the heading folds the list. Folded, the counts of windows, groups, tabs and sessions stay and nothing is picked; unfolded (or a click on one of them), the last picked list shows again, Windows the first time. Remembered.
+
 ## 1.5.15
 - The Full tab button on videos now reaches the tabs already open when Tabaton is installed, updated or reloaded (before, only pages loaded afterwards had it), and its script is checked each time the background starts.
 
