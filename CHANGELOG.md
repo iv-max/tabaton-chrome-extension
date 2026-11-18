@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.24
+- Scroll icons on hover: a group in the strip sits on a pale wash of its colour (its name in a deeper shade), so its tabs' icons are easy to see on any group colour.
+- New: Zoom icons on hover (on by default; needs Scroll icons on hover). In the strip the icons near the pointer grow, as in a Mac's dock, a touch past the header; it works on a window of two tabs or more, even when the strip does not need to run.
+
 ## 1.5.23
 - Settings › Window headers: How many sits on the line of Show icons, and Speed on the line of Scroll icons on hover (each drops under when there is no room).
 - With the pointer on Speed (or while picking it), the words Scroll icons on hover give way to a strip of icons from the open tabs, running at the chosen speed.

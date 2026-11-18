@@ -2538,6 +2538,9 @@
   "iconscroll_speed": {
     "message": "Speed"
   },
+  "iconscroll_zoom_icons_on_hover": {
+    "message": "Zoom icons on hover"
+  },
   "settings_how_many": {
     "message": "How many"
   },

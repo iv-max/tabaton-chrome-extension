@@ -5,18 +5,22 @@
 // window's buttons show only with the pointer in the right 40 % of the header.
 // Light: the strip is made only for the header under the pointer and taken away when it leaves;
 // it moves by a transform alone. A window with one tab, or one whose icons all show already,
-// keeps its header as it is.
+// keeps its header as it is. With Zoom icons on hover the icons near the pointer grow, as in a
+// Mac's dock, a touch past the header's own height (then every window of two tabs or more has it).
 
 // (the speeds and the running itself: strip.js)
 
+const iscZoomOn = () => settings.iconZoom !== false;
+
 function iscWorth(w) {
   if (w.tabCount < 2) return false;
-  return w.groupCount > 0 || !settings.previews || w.seq.length > settings.previewCount;
+  return iscZoomOn() || w.groupCount > 0 || !settings.previews || w.seq.length > settings.previewCount;
 }
 
 hook('winHead', (w, head, box) => {
   if (settings.iconScroll === false || box.classList.contains('open') || !iscWorth(w)) return;
   head.addEventListener('mousemove', (e) => {
+    head.iscX = e.clientX;
     const r = head.getBoundingClientRect();
     const left = e.clientX < r.left + r.width * 0.6;
     if (left === head.classList.contains('iscl')) return;
@@ -36,9 +40,32 @@ function iscStart(head, w) {
   strip.append(track);
   tail.append(strip);
   iscRoll(strip, track, part, settings.iconScrollSpeed);
+  if (iscZoomOn()) iscZoom(head, strip);
+}
+
+// the icons near the pointer grow (the nearest the most, up to a touch past the header's height),
+// followed every frame while the strip runs under a still pointer; all reads first, then the writes
+function iscZoom(head, strip) {
+  const imgs = [...strip.querySelectorAll('img')];
+  if (!imgs.length) return;
+  const ih = imgs[0].getBoundingClientRect().height || 16;
+  const max = Math.min(3, Math.max(1.6, (head.getBoundingClientRect().height * 1.12) / ih));
+  const reach = ih * 2.6;
+  const tick = () => {
+    const x = head.iscX;
+    const scales = imgs.map((img) => {
+      const r = img.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - x);
+      return d >= reach ? 1 : 1 + (max - 1) * (0.5 + 0.5 * Math.cos(Math.PI * d / reach));
+    });
+    imgs.forEach((img, i) => { img.style.transform = scales[i] > 1.01 ? `scale(${scales[i].toFixed(3)})` : ''; });
+    head.iscRaf = requestAnimationFrame(tick);
+  };
+  head.iscRaf = requestAnimationFrame(tick);
 }
 
 function iscStop(head) {
+  cancelAnimationFrame(head.iscRaf);
   head.classList.remove('iscl');
   const strip = head.querySelector('.iscstrip');
   if (!strip) return;
@@ -53,8 +80,8 @@ function iscContent(w) {
     if (e.type === 'tab') { part.append(iscIcon(e.tab.url)); continue; }
     const g = data.items[e.uid] || { title: '', color: 'grey', tabs: [] };
     const color = COLORS[g.color] || COLORS.grey;
-    const pill = el('span', 'iscg' + (needsDarkText(color) ? ' dark' : ''));
-    pill.style.background = color;
+    const pill = el('span', 'iscg');
+    pill.style.setProperty('--gc', color);
     pill.append(el('span', 'iscgn', g.title || tx('panel_no_name_paren')));
     if (few) for (const t of g.tabs || []) pill.append(iscIcon(t.url));
     part.append(pill);
@@ -64,7 +91,8 @@ function iscContent(w) {
 
 function iscIcon(url) {
   const img = el('img');
-  img.src = favicon(url);
+  // sharper when it grows
+  img.src = iscZoomOn() ? favicon(url).replace('size=16', 'size=32') : favicon(url);
   img.alt = '';
   return img;
 }

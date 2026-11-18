@@ -2456,6 +2456,9 @@
   "iconscroll_speed": {
     "message": "Geschwindigkeit"
   },
+  "iconscroll_zoom_icons_on_hover": {
+    "message": "Symbole unter dem Mauszeiger vergrößern"
+  },
   "settings_how_many": {
     "message": "Wie viele"
   },

@@ -6,9 +6,17 @@
 .iscpart { display: inline-flex; align-items: center; gap: 0.35em; flex: none; white-space: nowrap; }
 .iscpart.loop { padding-right: 2em; }
 .iscpart img { width: 1.1em; height: 1.1em; border-radius: 2px; flex: none; }
+/* a group: its name and its tabs' icons on a pale wash of its colour, so the icons stay easy to see */
 .iscg { display: inline-flex; align-items: center; gap: 0.3em; flex: none; height: 1.45em; padding: 0 0.45em;
-  border-radius: 0.75em; color: #fff; font-size: .85em; font-weight: 600; line-height: 1; }
-.iscg.dark { color: #202124; }
+  border-radius: 0.75em; font-size: .85em; font-weight: 600; line-height: 1;
+  background: color-mix(in srgb, var(--gc, #5f6368) 24%, var(--bg, #fff));
+  color: color-mix(in srgb, var(--gc, #5f6368) 62%, var(--fg, #202124));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gc, #5f6368) 45%, transparent); }
+/* Zoom icons on hover: the strip clips only at its sides, so a grown icon may rise a touch past
+   the header, drawn over the rows around it */
+.row.whead.iscl { z-index: 4; }
+.iscstrip { overflow-x: clip; overflow-y: visible; }
+.iscpart img { transform-origin: center; }
 .iscg img { width: 1.25em; height: 1.25em; }
 /* Settings: the strip shown in place of the words while the speed is being picked */
 .iscdemo { flex: none; display: inline-flex; font-size: 1em; }
