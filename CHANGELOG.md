@@ -3,6 +3,15 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.30
+- Tabs at play: each tab now leaves its row and runs out through its window's header, in a line, then round the edge; coming home, it runs back to its window's header and in to its place, in about two seconds.
+- Groups run too: a group's name leads, its tabs follow, all on a pale band of its colour that follows them as they run.
+- The buttons up top run out with them, after the tabs, and come back to their places.
+- Speed by the pointer's height: high in the panel they speed up one way, low the other (fast, as Speed 4), in the middle (or away) they run at an easy pace.
+- The magnet: they chase it, each on a spring of its own — lagging, overshooting, coming in on paths of their own — instead of holding round it in a cloud.
+- Calling them home: started from the button, only a click on a window or a group does it (a click elsewhere in the list does nothing); started by themselves, the pointer coming over the windows does.
+- The fun button is now a magic wand.
+
 ## 1.5.29
 - New: Tabs at play. Left alone for a few minutes (Settings › Fun › Tabs run round when idle, after 1–4 min, 3 by default), or from the little fun button at the bottom, the tabs' icons run out of the list from the bottom window up — first each window's own tabs, then its groups whole — and run round the panel's edge against the clock, jiggling a little like molecules, while the list fades behind them. They grow under the pointer; moving the pointer up drives them one way, down the other. A magnet waits at the bottom: drag it and they gather round it; let go and they run on. Resting the pointer on a window, a click in the list or Esc calls them home in about two seconds.
 - Settings › Fun (at the very bottom, under Language): Show fun buttons; Tabs run round when idle, after N min.

@@ -2,13 +2,19 @@
 .irlayer { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
 .irs { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity .35s; transform-origin: center; }
 img.irs { width: 1.3em; height: 1.3em; border-radius: 3px; }
-/* a group runs whole: its name and its first icons on a pale wash of its colour */
-.irg { display: inline-flex; align-items: center; gap: 0.3em; height: 1.55em; padding: 0 0.5em; border-radius: 0.8em;
-  font-size: .85em; font-weight: 600; white-space: nowrap;
-  background: color-mix(in srgb, var(--gc, #5f6368) 24%, var(--bg, #fff));
-  color: color-mix(in srgb, var(--gc, #5f6368) 62%, var(--fg, #202124));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gc, #5f6368) 45%, transparent), 0 1px 3px rgba(0,0,0,.12); }
-.irg img { width: 1.3em; height: 1.3em; border-radius: 2px; }
+/* a group: its name on its colour leads, its tabs follow, all on a pale band of its colour that
+   runs through them wherever they are */
+.irgn { display: inline-flex; align-items: center; height: 1.45em; padding: 0 0.5em; border-radius: 0.75em;
+  font-size: .82em; font-weight: 600; white-space: nowrap; background: var(--gc, #5f6368); color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.irgn.dark { color: #202124; }
+.irbands { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.irbands path { fill: none; stroke: color-mix(in srgb, var(--gc, #5f6368) 32%, var(--bg, #fff)); stroke-width: 1.95em;
+  stroke-linecap: round; stroke-linejoin: round; opacity: .92; }
+/* a button up top running with them (its place up top stays empty until it is back) */
+.irbutton { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0;
+  border: 0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.18); line-height: 1; }
+.iraway { visibility: hidden; }
 /* the list behind fades while they run */
 #list { transition: opacity .6s; }
 body.irun #list { opacity: .22; }
