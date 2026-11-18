@@ -256,6 +256,15 @@ function pageFull(mode, speeds, words, split, force) {
       'min-height': '0', 'max-height': 'none', overflow: 'auto' });
     setS(box, { height: 'var(--tgp-h)' });
     body.scrollTop = y;
+    // the page below starts after the place the player had: that place stays empty while the video
+    // is on top (on YouTube it keeps the video's height), so it is scrolled past, unless the page
+    // was already further down. Only a place about the player's size counts (not a whole column).
+    const slot = up(box);
+    if (slot && slot !== body && slot !== root) {
+      const s = slot.getBoundingClientRect(), b = body.getBoundingClientRect();
+      const end = s.bottom - b.top + body.scrollTop;
+      if (s.height > 0 && s.height <= (W.__tgpBoxH || innerHeight) * 1.5 + 48 && end > body.scrollTop) body.scrollTop = end;
+    }
     W.__tgpSplit = vh;
     if (vh !== W.__tgpSplitLast) W.__tgpSplitDrag = 0;
     W.__tgpSplitLast = vh;
@@ -341,6 +350,7 @@ function pageFull(mode, speeds, words, split, force) {
   W.__tgpFullEsc = offEverywhere;
   W.__tgpFullFrame = (f) => {
     set(f, FILL);
+    set(document.documentElement, { overflow: 'hidden' });
     lift(f);
     W.__tgpFull = true;
     W.__tgpTopBox = f;
@@ -386,15 +396,23 @@ function pageFull(mode, speeds, words, split, force) {
     : vids.filter((x) => area(x) > 0).sort((a, b) => ((b.paused ? 0 : 1) - (a.paused ? 0 : 1)) || (area(b) - area(a)))[0];
   if (!v) return false;
   // the player: the highest box around the video that is still about its size, so the player's
-  // own buttons, drawn over the video, come along
+  // own buttons, drawn over the video, come along. On YouTube it is the player's own box: the boxes
+  // around it are about the video's size too in a wide window, but they hold the title, the
+  // description and the comments as well, and one of them keeps the video's place with a padding
+  // as tall as the video (stretched, it pushed the video down by that much)
   const r = v.getBoundingClientRect();
-  let box = v;
-  for (let p = up(v); p && p !== document.body && p !== document.documentElement; p = up(p)) {
-    const q = p.getBoundingClientRect();
-    if (q.width > r.width * 1.15 + 24 || q.height > r.height * 1.35 + 48) break;
-    box = p;
+  W.__tgpBoxH = r.height;
+  let box = (v.closest && v.closest('.html5-video-player')) || v;
+  if (box === v) {
+    for (let p = up(v); p && p !== document.body && p !== document.documentElement; p = up(p)) {
+      const q = p.getBoundingClientRect();
+      if (q.width > r.width * 1.15 + 24 || q.height > r.height * 1.35 + 48) break;
+      box = p;
+    }
   }
   set(box, FILL);
+  // the page behind gives up its scroll bar while the video fills the tab
+  set(document.documentElement, { overflow: 'hidden' });
   // (a player that places its video by itself, with an offset of its own, is put back at the corner)
   for (let n = v; n && n !== box; n = up(n)) set(n, { width: '100%', height: '100%', 'max-width': 'none', 'max-height': 'none', top: '0', left: '0' });
   set(v, { 'object-fit': 'contain' });
