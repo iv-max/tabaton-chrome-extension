@@ -113,8 +113,8 @@ const hue = (hex) => { const n = parseInt(hex.trim().slice(1), 16); const [r, g,
 ok('every window has a number in a circle', marks.length >= 3 && marks.every((m) => m.num && /^\d+$/.test(m.num)), JSON.stringify(marks));
 ok('  ...each in its own colour, none of them red', new Set(marks.map((m) => m.color.trim())).size === marks.length && marks.every((m) => { const h = hue(m.color); return !(h < 22 || h > 340); }), JSON.stringify(marks.map((m) => m.color)));
 ok('  ...one window drawn in focus (the others faded)', marks.filter((m) => m.focus).length === 1);
-const icon = await sw.evaluate(() => { const d = wmDraw(2, '#7e8f5f'); const px = d[32].data; const mid = (16 * 32 + 16) * 4; return { w: d[32].width, a: px[3], mid: [px[mid], px[mid + 1], px[mid + 2], px[mid + 3]] }; });
-ok('the toolbar icon is drawn: a round mark with the number', icon.w === 32 && icon.a === 0 && icon.mid[3] > 0, JSON.stringify(icon));
+const icon = await sw.evaluate(async () => { const d = await wmDraw(2, '#769047'); const px = d[32].data; const at = (x, y) => [...px.slice((y * 32 + x) * 4, (y * 32 + x) * 4 + 4)]; return { w: d[32].width, logo: at(16, 8), mark: at(19, 24) }; });
+ok('the toolbar icon is drawn: Tabaton\'s icon with a round mark with the number (1.5.7)', icon.w === 32 && icon.logo[3] > 0 && icon.mark[3] === 255 && icon.mark[0] === 0x76 && icon.mark[1] === 0x90, JSON.stringify(icon));
 // a click in another window opens it in the panel
 await panel.evaluate((id) => ui.expanded.delete('w:' + id), w2);
 // (a window that was just made had the focus, and the event for it was heard; a headless browser

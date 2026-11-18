@@ -7,27 +7,29 @@
   background: transparent; color: var(--muted); font-weight: 700; font-size: .85em; }
 .sndsolo.on { background: var(--sound, #ff7f50); border-color: var(--sound, #ff7f50); color: #fff; animation: notepulse 2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .sndsolo.on { animation: none; } }
-/* "Dim others to", its short slider, then Autopause and Ducker, on one line (wrapping when narrow) */
-.sndducker { margin: 0.65em 0; column-gap: 0.3em; }
+/* Ducker, then "Dim others to" with its short slider (only while Ducker is ticked), then Autopause
+   at the end of the line; all on one line */
+.sndducker { margin: 0.65em 0; column-gap: 0.4em; flex-wrap: nowrap; }
 .sndducker > * { flex-shrink: 0; }
 .sndducker > .snddim { flex-shrink: 1; }
-.snddimlabel { color: var(--muted); white-space: nowrap; }
-.sndducker input.snddim { flex: 0 1 4.5em; min-width: 1.5em; width: 4.5em; }
-.sndducker .spacer { min-width: 0.2em; }
+.snddimlabel { color: var(--muted); white-space: nowrap; margin-left: 0.3em; }
+.sndducker input.snddim { flex: 0 1 4.5em; min-width: 3em; width: 4.5em; }
+.sndctl .num.dimval { min-width: 1em; }
+.sndducker .sndautoend { margin-left: auto; padding-left: 0.6em; }
+/* the pause sign: the same size as before 1.5.6, its sides trimmed so it sits close to "Auto" */
+.sndpause svg, .sndauto svg { width: 0.65em; height: 0.95em; }
+.sndautobox .sndpause, .sndautoall .sndpause { margin-left: -0.1em; }
 /* the pause sign after an Autopause tab's name */
 .sndauto { flex: none; display: inline-flex; color: var(--sound, #ff7f50); }
-.sndauto svg { width: 0.7em; height: 0.95em; }
-/* Autopause for every tab on the view's row: a box, the globe, Auto, the pause sign */
-.sndautoall { display: inline-flex; align-items: center; justify-content: center; gap: 0.15em; flex: 1 0 auto; padding-left: 0.4em; padding-right: 0.4em; overflow: visible; }
-.sndautoall input { margin: 0; pointer-events: none; }
-.sndautoall .sndicon svg { width: 0.8em; height: 1em; }
 .sndautoall .sndicon, .sndautobox .sndicon, .sndauto { color: var(--fg); }
-.sndautobox .sndicon svg { width: 0.8em; height: 1em; }
-.sndautobox { gap: 0.25em; }
+/* Autopause for every tab on the view's row: a box, the globe, Auto, the pause sign; it keeps its
+   own width (the box is never cut off), Default and Bypass give way first */
+.sndautoall { display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; flex: 0 0 auto; padding-left: 0.55em; padding-right: 0.55em; }
+.sndautoall input { margin: 0; pointer-events: none; }
+.sndautoall .sndicon:not(.sndpause) svg { width: 1em; height: 1em; }
+.sndautoall .sndicon, .sndautoall > span { display: inline-flex; align-items: center; }
 body.audioview .sndtop.sndautoall[aria-pressed=true], .sndautoall[aria-pressed=true] { background: color-mix(in srgb, #fff 82%, var(--sound-soft)); }
 :root.dark .sndautoall[aria-pressed=true] { background: color-mix(in srgb, #fff 16%, var(--sound-soft)); }
-.sndducker { flex-wrap: nowrap; row-gap: 0.3em; }
-.sndctl .num.dimval { min-width: 1em; }
 /* a folded tab's rows that are always shown (Settings › Sound menu › Always show) */
 .sndquick { padding: 0.15em 0.5em 0.45em 1.7em; }
 .sndquick .sndopt, .sndquick .sndducker { margin: 0.35em 0; }

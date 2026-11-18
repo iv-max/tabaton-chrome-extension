@@ -3,6 +3,13 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.7
+- Windows: the round mark takes the number's place in "Win 2" (after the name of a named window); the colours are a little stronger.
+- Windows: the one in focus has its colour in full, a faint tint and a faint shadow, no outline; the others fade a little. Nothing folds by itself any more, and coming back to the panel's window moves nothing in the list.
+- The toolbar icon keeps Tabaton's own icon, with the window's number in a small round mark at its bottom right.
+- Sound view: Autopause for every tab keeps its own width (Default and Bypass are no longer cut short), its globe at full size; the pause sign back to its size, close to Auto; the box, Auto and the sign on one line.
+- Sound view: Dim others to and its slider show only while Ducker is ticked; Autopause sits at the end of the line; at the biggest text the slider keeps its length.
+
 ## 1.5.6
 - Sound view: the player buttons, the time and the speed stay on one line when the text size grows (they shrink to fit, with less space between them); the speed text is bigger.
 - Sound view: Ducker comes first, then Dim others to, then Autopause, all on one line; the pause sign is bigger and close to Auto.

@@ -94,9 +94,10 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
 .sndx { opacity: .7; }
 .sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
-/* a tab's settings stop growing with the text once their widest row (Ducker with "Dim others to"
-   and its slider, about 19.5 of their own em, with Playing Tabs Plus) would reach the panel's edge */
-.sndctl { font-size: min(1em, calc((100vw - 5.4em - 2px) / 19.5)); }
+/* a tab's settings stop growing with the text once their widest row (Ducker, "Dim others to"
+   with its slider and Autopause, about 22.8 of their own em, with Playing Tabs Plus) would reach
+   the panel's edge */
+.sndctl { font-size: min(1em, calc((100vw - 5.4em - 2px) / 22.8)); }
 .sndopt { margin: 0.65em 0; }
 .sndctl .sndbtns { margin-bottom: 0.7em; }
 .sndlabel { min-width: 4.6em; }
