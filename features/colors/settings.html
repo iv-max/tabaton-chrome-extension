@@ -13,7 +13,7 @@
   <main class="sheetbox">
     <div class="sheethead"><h2 id="setTitle" data-i18n="settings_settings"></h2><button id="setClose" data-i18n-aria="settings_close_settings">×</button></div>
 
-    <h3 data-i18n="settings_home_view"></h3>
+    <div class="homehead"><h3 data-i18n="settings_home_view"></h3></div>
     <div class="opt homerow" role="radiogroup" data-i18n-aria="settings_the_view_the_panel_opens_on">
       <label><input type="radio" name="homeView" value="tabs"> <span data-i18n="settings_tabs"></span></label>
       <!-- @feature playingTabs -->
@@ -39,10 +39,6 @@
     <div class="opt sample"><span data-i18n="settings_looks_like"></span> <span id="setSample" class="samplev"></span></div>
     <label class="opt"><input type="checkbox" id="setTabs"> <span data-i18n="settings_number_of_tabs"></span></label>
     <label class="opt"><input type="checkbox" id="setGroups"> <span data-i18n="settings_number_of_groups"></span></label>
-    <!-- @feature windowMark -->
-    <label class="opt"><input type="checkbox" id="setWinNumIcon"> <span data-i18n="winmark_show_number_on"></span>
-      <span class="wmiconsample" aria-hidden="true"><img src="../../icons/icon32.png" alt=""><b>2</b></span></label>
-    <!-- @end -->
     <!-- @feature memory -->
     <label class="opt"><input type="checkbox" id="setMem"> <span data-i18n="memory_memory"></span></label>
     <label class="opt"><input type="checkbox" id="setAlert"> <span data-i18n="memory_alert_about_high_memory"></span></label>
@@ -52,6 +48,10 @@
       <span data-i18n="memory_mb"></span>
       <span id="setAlertSample" class="samplev"></span>
     </div>
+    <!-- @end -->
+    <!-- @feature windowMark -->
+    <label class="opt"><input type="checkbox" id="setWinNumIcon"> <span data-i18n="winmark_show_number_on"></span>
+      <span class="wmiconsample" aria-hidden="true"><img src="../../icons/icon32.png" alt=""><b>2</b></span></label>
     <!-- @end -->
 
     <!-- @feature playingTabs -->

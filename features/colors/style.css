@@ -107,3 +107,8 @@ body.setpage { background: var(--menu); }
 .wmiconsample b { position: absolute; right: -0.45em; bottom: -0.3em; min-width: 0.95em; padding: 0 0.15em; box-sizing: border-box; border-radius: 0.5em;
   background: #2f77b1; color: #fff; font-size: 0.62em; line-height: 1.35; text-align: center; }
 /* @end */
+/* Home view: "Use last view" moves up beside the heading when it does not fit on the row (1.5.18) */
+.homehead { display: flex; align-items: baseline; gap: 0.7em; margin: 1.25em 0 0.3em; }
+.homehead h3 { margin: 0; }
+.homehead .remember { margin-left: auto; display: inline-flex; align-items: center; gap: 0.25em; white-space: nowrap; font-size: 0.95em; }
+.homehead .remember input { margin: 0; }
