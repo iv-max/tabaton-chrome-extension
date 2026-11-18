@@ -29,8 +29,8 @@ body.audioview .sndtools { display: flex; }
 
 /* a tab keeps the same place folded or open: the frame and its room are there all the time,
    only invisible while folded, so opening it moves nothing in its row */
-.sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
-.sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
+.sndbox { margin: 0.35em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
+.sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.45em; padding-bottom: 0.2em; }
 /* a tab under the pointer, anywhere on it (its name, its player's buttons, Volume, the rows under
    its name): the whole tab takes the faint pink, so it is clear which tab those rows belong to */
 .sndbox:hover { background: var(--sound-soft); }
@@ -43,11 +43,11 @@ body.audioview .sndtools { display: flex; }
 .sndbox:hover .sndtime { display: inline; }
 /* progress: a thin line along the bottom of the row, thicker under the pointer; click or drag to move */
 .sndrow { position: relative; }
-.progbar { display: block; position: relative; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
+.progbar { display: block; position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent);
   cursor: pointer; touch-action: none; }
 .progbar .progfill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--sound, #ff7f50); }
-.sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 4px; transition: height .12s; }
-.sndprog:hover, .sndprog.dragging { height: 8px; bottom: 0; }
+.sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
+.sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
 /* previous, back 10, the time played of the whole, forward 10, next; speed */
 .sndclock { flex: none; min-width: 5.6em; padding: 0 0.6em; text-align: center; font-size: .9em; color: var(--muted);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -113,9 +113,11 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
   border-radius: 50%; background: var(--bg); border: 2px solid var(--sound, #ff7f50); box-sizing: border-box; }
 .sndrange:disabled { cursor: default; }
 /* Volume: grey, a dark fill and a light rest (the other way round on the dark theme), a round dot */
-.sndvol { --vf: color-mix(in srgb, var(--fg) 58%, var(--bg)); --vr: color-mix(in srgb, var(--fg) 17%, var(--bg)); height: 1.3em; }
-.sndvol::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--vf) var(--p, 0%), var(--vr) var(--p, 0%)); }
-.sndvol::-webkit-slider-thumb { width: 1em; height: 1em; margin-top: calc(2px - 0.5em); background: var(--vf); border: 0; }
+.sndvol { --vf: color-mix(in srgb, var(--fg) 58%, var(--bg)); --vr: color-mix(in srgb, var(--fg) 17%, var(--bg)); height: 1.1em; }
+.sndvol::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; transition: height .12s; background: linear-gradient(to right, var(--vf) var(--p, 0%), var(--vr) var(--p, 0%)); }
+.sndvol::-webkit-slider-thumb { width: 0.55em; height: 0.55em; margin-top: calc(1px - 0.275em); background: var(--vf); border: 0; transition: transform .12s; }
+.sndvol:hover::-webkit-slider-runnable-track { height: 3px; }
+.sndvol:hover::-webkit-slider-thumb { transform: scale(1.35); }
 .sndvol:disabled::-webkit-slider-runnable-track { background: var(--vr); }
 .sndvol:disabled::-webkit-slider-thumb { background: var(--vr); }
 .sndvol:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
