@@ -3244,6 +3244,9 @@
   "zoom_zoom_in_this_tab": {
     "message": "Zoom in this tab"
   },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome does not let extensions zoom this page: on the page itself use ⌘/Ctrl with + − 0"
+  },
   "split_swap_the_two_halves": {
     "message": "Swap the two halves"
   },

@@ -3162,6 +3162,9 @@
   "zoom_zoom_in_this_tab": {
     "message": "Diesen Tab vergrößern"
   },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome lässt Erweiterungen diese Seite nicht zoomen: auf der Seite selbst ⌘/Strg mit + − 0"
+  },
   "split_swap_the_two_halves": {
     "message": "Die beiden Hälften tauschen"
   },
