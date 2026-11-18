@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.6
+- Sound view: the player buttons, the time and the speed stay on one line when the text size grows (they shrink to fit, with less space between them); the speed text is bigger.
+- Sound view: Ducker comes first, then Dim others to, then Autopause, all on one line; the pause sign is bigger and close to Auto.
+- Autopause for every tab (the button on the view's row): the tick box is no longer cut off at a big text size.
+
 ## 1.5.5
 - Sound view: the progress line is thin again (2 px, 6 px under the pointer), as before 1.5.4.
 - Sound view: Volume is a thin grey line with a small dot; under the pointer the line and the dot grow a little.

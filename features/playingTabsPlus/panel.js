@@ -19,7 +19,7 @@ const DUCK_SHAPES = '<path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5
 const ICON_DUCK = `<svg viewBox="0 0 16 16" aria-hidden="true">${DUCK_SHAPES}</svg>`;
 
 // the pause sign and a globe: Autopause for one tab, and for every tab
-const ICON_AUTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
+const ICON_AUTO = '<svg viewBox="4 3 7.5 10" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
 const ICON_GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.9" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
   '<ellipse cx="8" cy="8" rx="2.5" ry="5.9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.3 6h11.4M2.3 10h11.4" stroke="currentColor" stroke-width="1.1"/></svg>';
 
@@ -102,7 +102,7 @@ function duckerRow(t, st) {
   hinted(al, 'autopause');
   ac.onchange = () => tickStep(t, 'autopause', ac.checked, tx('soundplus_autopause'));
   hinted(dl, 'ducker');
-  dRow.append(dimLabel, dim, dimVal, el('span', 'spacer'), al, dl);
+  dRow.append(dl, dimLabel, dim, dimVal, al);
   return dRow;
 }
 soundHook('controls', duckerRow);

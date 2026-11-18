@@ -49,19 +49,19 @@ body.audioview .sndtools { display: flex; }
 .sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
 .sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
 /* previous, back 10, the time played of the whole, forward 10, next; speed */
-.sndclock { flex: none; min-width: 5.6em; padding: 0 0.6em; text-align: center; font-size: .9em; color: var(--muted);
+.sndclock { flex: 0 1 auto; min-width: 3.6em; white-space: nowrap; overflow: hidden; padding: 0 0.6em; text-align: center; font-size: .9em; color: var(--muted);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sndclock.live { color: var(--sound, #ff7f50); font-weight: 600; }
-.sndbtns { gap: 0.2em; flex-wrap: wrap; row-gap: 0.25em; }
+.sndbtns { gap: 0.1em; flex-wrap: nowrap; row-gap: 0.25em; }
 /* previous, back 10, the time, forward 10, next and the speed keep to one line at the panel's
    narrowest: past the width they need (about 20.6 of their own em) they stop growing */
 .sndctl .sndbtns { font-size: min(1em, calc((100vw - 5.4em - 2px) / 20.6)); }
-.sndctrl { flex: none; width: 2.1em; height: 2.1em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+.sndctrl { flex: 0 1 2.1em; min-width: 1.3em; width: 2.1em; height: 2.1em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--fg); border-radius: 6px; }
 .sndctrl svg { width: 1.4em; height: 1.4em; }
 .sndctrl:hover:not(:disabled) { background: var(--hover); filter: none; }
 .sndctrl:disabled { opacity: .3; cursor: default; }
-.sndspeed { flex: none; padding: 0.05em 0.1em; font-size: .85em; }
+.sndspeed { flex: none; padding: 0.05em 0.1em; font-size: 1.05em; }
 .sndlabel.small { min-width: 0; color: var(--muted); font-size: .9em; }
 #sndPlayAll svg { width: 1.05em; height: 1.05em; }
 /* @feature layouts */
