@@ -1,5 +1,6 @@
 /* ---------- Tabs at play: the tabs' icons running round the panel ---------- */
 .irlayer { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.irfloor { position: absolute; inset: 0; }
 .irs { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity .35s; transform-origin: center; }
 img.irs { width: 1.3em; height: 1.3em; border-radius: 3px; }
 /* a group: its name on its colour leads, its tabs follow, all on a pale band of its colour that
@@ -8,9 +9,14 @@ img.irs { width: 1.3em; height: 1.3em; border-radius: 3px; }
   font-size: .82em; font-weight: 600; white-space: nowrap; background: var(--gc, #5f6368); color: #fff;
   box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .irgn.dark { color: #202124; }
+/* a window's name, running too */
+.irwin { display: inline-flex; align-items: center; gap: 0.25em; height: 1.45em; padding: 0 0.5em; border-radius: 0.75em;
+  font-size: .85em; font-weight: 600; white-space: nowrap; background: var(--head-bg, var(--hover, #eef1f5)); color: var(--fg, #202124);
+  box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .irbands { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .irbands path { fill: none; stroke: color-mix(in srgb, var(--gc, #5f6368) 32%, var(--bg, #fff)); stroke-width: 1.95em;
   stroke-linecap: round; stroke-linejoin: round; opacity: .92; }
+.irbands path { stroke-width: 1.75em; }
 /* a button up top running with them (its place up top stays empty until it is back) */
 .irbutton { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0;
   border: 0; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.18); line-height: 1; }

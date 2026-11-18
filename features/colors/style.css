@@ -77,6 +77,8 @@ body.setpage { background: var(--menu); }
 .setpage .opt.sub { flex-wrap: wrap; row-gap: 0.3em; }
 .opt.crow { flex-wrap: wrap; row-gap: 0.3em; }
 .opt.pulserow .lbl { flex: none; color: var(--muted); }
+/* Fun › seconds left alone */
+.opt input.secs { width: 4.2em; padding: 0.2em 0.3em; }
 /* a setting and its number on one line (Show icons · How many); the number wraps under it when there is no room */
 .opt.pair { flex-wrap: wrap; column-gap: 1.4em; row-gap: 0.15em; }
 .opt.pair > label { display: inline-flex; align-items: center; gap: 0.5em; flex: none; }

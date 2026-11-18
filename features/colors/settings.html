@@ -291,8 +291,8 @@
     <div class="opt pair">
       <label><input type="checkbox" id="setIdleRun"> <span data-i18n="idlerun_run_when_idle"></span></label>
       <label><span data-i18n="idlerun_after"></span>
-        <select id="setIdleRunMin"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-        <span data-i18n="idlerun_min"></span></label>
+        <input type="number" id="setIdleRunSec" min="1" max="600" step="1" class="secs">
+        <span data-i18n="idlerun_sec"></span></label>
     </div>
     <!-- @end -->
 

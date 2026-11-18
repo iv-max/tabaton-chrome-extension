@@ -2554,8 +2554,8 @@
   "idlerun_after": {
     "message": "через"
   },
-  "idlerun_min": {
-    "message": "мин"
+  "idlerun_sec": {
+    "message": "сек"
   },
   "idlerun_let_the_tabs_run_round": {
     "message": "Пусть вкладки побегают по краю панели"

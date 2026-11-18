@@ -5,5 +5,5 @@
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["irStart", "irWake", "irFrame", "irBtn"]
+  "symbols": ["irStart", "irWake", "irFrame", "irBtn", "irStep", "IRP"]
 }

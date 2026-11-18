@@ -3,6 +3,16 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.31
+- Tabs at play, a little world of its own (features/idleRun/physics.js, no library: about 0.02–0.3 ms a step for 50–140 runners, at 30 steps a second): each runner is pulled along on a spring, some a little faster than others, so they catch up and push; they knock into one another and bounce off all four walls alike ("popcorn"), and a real knock sets them gently spinning; the medium, thicker than air, slows both down, and they turn upright again.
+- Everything really leaves its place: tab icons, groups' names and windows' names run too (window names last), and their places in the list stay empty until they are back, even if the list is drawn anew meanwhile.
+- Groups crawl as worms: the name leads, its tabs follow on a pale band of the group's colour drawn as a smooth curve; a slack rope keeps a group together, and a group crawls over a stranger in its way.
+- The magnet: each chases it its own way (springs from slack to stiff, top speeds from slow to quick, a wander of its own); let go, the heap tumbles apart and they run on.
+- Home: round the edge (no more straight across), queueing at their door, in to their places in about two seconds, turning upright on the way.
+- With the pointer high or low in the panel they race about 2.5 times as fast as before.
+- They run left of the panel's scroll bar.
+- Settings › Fun: Tabs run round when idle after N seconds (1–600, 180 by default), checked every second.
+
 ## 1.5.30
 - Tabs at play: each tab now leaves its row and runs out through its window's header, in a line, then round the edge; coming home, it runs back to its window's header and in to its place, in about two seconds.
 - Groups run too: a group's name leads, its tabs follow, all on a pale band of its colour that follows them as they run.
