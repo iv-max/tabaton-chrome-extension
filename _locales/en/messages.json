@@ -2541,6 +2541,9 @@
   "iconscroll_zoom_icons_on_hover": {
     "message": "Zoom icons on hover"
   },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "Speed follows the pointer"
+  },
   "settings_how_many": {
     "message": "How many"
   },

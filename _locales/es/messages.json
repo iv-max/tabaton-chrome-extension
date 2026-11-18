@@ -2459,6 +2459,9 @@
   "iconscroll_zoom_icons_on_hover": {
     "message": "Ampliar los iconos bajo el ratón"
   },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "La velocidad sigue al ratón"
+  },
   "settings_how_many": {
     "message": "Cuántos"
   },

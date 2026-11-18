@@ -50,7 +50,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   winNumIcon: true,
   // @end
   // @feature iconScroll
-  iconScroll: true, iconScrollSpeed: 2, iconZoom: true,
+  iconScroll: true, iconScrollSpeed: 2, iconZoom: true, iconPace: true,
   // @end
   // @feature playingTabsPlus
   soundShowPlayer: true, soundShowVolume: true, soundShowDucker: false, showTime: false, autoPause: false,
