@@ -303,7 +303,8 @@ const sp = await settingsPage();
 const langRow = await sp.evaluate(() => {
   const s = document.getElementById('setLang');
   const all = [...document.querySelectorAll('main > *')];
-  return { opts: [...s.options].map((o) => o.textContent), value: s.value, last: all.indexOf(s.closest('.opt')) >= all.length - 3 };
+  const fun = [...document.querySelectorAll('h2.part')].find((h) => h.textContent === 'Fun');
+  return { opts: [...s.options].map((o) => o.textContent), value: s.value, last: fun ? all.indexOf(fun) - all.indexOf(s.closest('.opt')) <= 2 : all.indexOf(s.closest('.opt')) >= all.length - 3 };
 });
 ok('Settings › Language, at the bottom: As in Chrome, then each language named in itself', JSON.stringify(langRow.opts) === '["As in Chrome","English","Русский","Español","Deutsch"]' &&
   langRow.value === '' && langRow.last, JSON.stringify(langRow));

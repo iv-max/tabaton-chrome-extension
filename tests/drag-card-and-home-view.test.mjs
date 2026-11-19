@@ -115,7 +115,7 @@ const pulse = () => panel.evaluate(() => {
   const n = r.querySelector('.tname');
   const letter = n.querySelector('.wl');
   return { text: letter ? getComputedStyle(letter).animationName : getComputedStyle(n).animationName, bg: getComputedStyle(r, '::before').animationName,
-    frame: getComputedStyle(r, '::after').animationName };
+    frame: getComputedStyle(r, '::after').maskImage !== 'none' ? 'mask' : 'none' };   // (1.5.11: a running light, drawn by a mask)
 });
 await sp.check('#setPulseText');
 await wait(400);
@@ -125,7 +125,7 @@ await sp.check('#setPulseBg');
 await wait(400);
 const p2 = await pulse();
 ok('Add pulsation: the text alone, then the frame (shown with each pulse while Frame is off) and the background too',
-  p1.text === 'letterwave' && p1.bg === 'none' && p1.frame === 'none' && p2.text === 'letterwave' && p2.bg === 'activepulse' && p2.frame === 'framein', JSON.stringify({ p1, p2 }));
+  p1.text === 'letterwave' && p1.bg === 'none' && p1.frame === 'none' && p2.text === 'letterwave' && p2.bg === 'activepulse' && p2.frame === 'mask', JSON.stringify({ p1, p2 }));
 const size = await panel.evaluate(() => { const n = document.querySelector('.tab.active .tname'); return [n.offsetWidth, n.offsetHeight, document.querySelector('.tab.active').offsetHeight]; });
 await wait(900);
 const size2 = await panel.evaluate(() => { const n = document.querySelector('.tab.active .tname'); return [n.offsetWidth, n.offsetHeight, document.querySelector('.tab.active').offsetHeight]; });

@@ -3630,5 +3630,26 @@
   },
   "closedview_show_hide_list": {
     "message": "Liste der geschlossenen ein- oder ausblenden"
+  },
+  "panel_whats_new_in_1_3": {
+    "message": "Neu in 1.3"
+  },
+  "idlerun_whats_new_fun_mode": {
+    "message": "Spaßmodus: Tippe unten auf den Zauberstab (oder lass das Panel eine Weile in Ruhe), und deine Tabs, Gruppen und Knöpfe laufen am Rand des Panels herum; zieh den Magneten, um sie zu sammeln, klick auf ein Fenster, um sie zurückzurufen. Settings › Fun."
+  },
+  "winmark_whats_new_window_marks": {
+    "message": "Jedes Fenster hat seine eigene Farbe und Nummer, auch auf dem Tabaton-Symbol in diesem Fenster; das Fenster, in dem du bist, ist hervorgehoben."
+  },
+  "iconscroll_whats_new_header_icons": {
+    "message": "Der Kopf eines eingeklappten Fensters zeigt seine Symbole; mit dem Mauszeiger darauf laufen sie vorbei und wachsen unter dem Zeiger."
+  },
+  "videobutton_whats_new_full_tab_button": {
+    "message": "Ein Knopf für den ganzen Tab auf Videos: ein Klick legt das Video oben über die ganze Breite des Tabs, die Seite darunter."
+  },
+  "zoom_whats_new_hold_to_reset": {
+    "message": "Zoom: Ein gezoomter Tab zeigt seinen Zoom weiter an; halte die Lupe gedrückt, um alle Tabs zurückzusetzen."
+  },
+  "panel_whats_new_search_closed": {
+    "message": "Die Suche findet auch kürzlich geschlossene Tabs, Gruppen und Fenster; × leert sie."
   }
 }
