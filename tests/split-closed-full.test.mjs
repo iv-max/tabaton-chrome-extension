@@ -31,6 +31,10 @@ await panel.mouse.move(tb.x + 40, tb.y + tb.height / 2);
 await panel.mouse.down();
 await panel.mouse.move(tb.x + 50, tb.y + tb.height / 2 - 8, { steps: 4 });
 await panel.mouse.move(fb.x + 60, fb.y + fb.height / 2, { steps: 12 });
+// a hand is never quite still: two tiny moves, so the test browser (which sends dragover only when
+// the mouse moves, unlike Chrome itself) is sure to tell the header it is held over
+await panel.mouse.move(fb.x + 61, fb.y + fb.height / 2);
+await panel.mouse.move(fb.x + 60, fb.y + fb.height / 2);
 await wait(300);
 const look = await panel.evaluate(() => { const s = document.querySelector('.springing > .springring'); return s ? getComputedStyle(s).animationTimingFunction + ' ' + getComputedStyle(s).animationDuration : null; });
 await wait(800);
