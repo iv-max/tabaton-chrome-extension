@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.33
+- Tabs at play: a group's rope now has a top length — no link stretches past 2.2 times its slack length, so a knock can no longer draw a group out into a long tail.
+- Popcorn that really pops: a springy one pressed in a crowd or against a wall gathers a charge and leaps off hard, the way it is pushed and with a twist, knocking the others aside as it goes (for a moment its spring lets go of it).
+
 ## 1.5.32
 - Tabs at play: a group is a real worm now — only its head (its name) has a place on the loop, and each of its tabs follows the one in front, close behind, round the edge and round the magnet alike; so a group no longer stretches across the panel. Two groups push each other in full (only a group and a lone tab push softly, so the worm crawls over it).
 - Real spinning: a knock sets icons and names turning round, and the medium slows it down smoothly; an icon rests at any angle, a name rights itself once it has nearly stopped.

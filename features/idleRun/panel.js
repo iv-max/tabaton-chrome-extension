@@ -225,6 +225,7 @@ function irStart(manual) {
   for (const sp of IR.sprites) {
     sp.up = sp.kind === 'tab' ? 0 : 4;
     sp.pop = Math.random() < 0.2 ? 1.4 + Math.random() * 0.8 : 0.5 + Math.random() * 0.5;
+    Object.assign(sp, { press: 0, cx: 0, cy: 0, charge: 0, fly: 0, jumpAt: 15 + Math.random() * 30 });
   }
   // they come out evenly spaced (closer, when there are more than the edge holds): each leaves its
   // place so as to reach the edge one gap after the one before

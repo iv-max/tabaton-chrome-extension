@@ -4,8 +4,11 @@
 // a little thicker than air, so moving and spinning both die away (a name, once it has nearly stopped
 // turning, slowly rights itself; an icon stays as it came to rest). A group's members are tied one to
 // the next on a slack rope, so a group keeps together; where a group meets a stranger (a tab of no
-// group) the push is soft, so the group crawls over it like a pebble; two groups push in full. Some
-// are springier than others (pop): in a crowd they now and then fly off hard and scatter the rest. Knocks are found through a grid of cells, each
+// group) the push is soft, so the group crawls over it like a pebble; two groups push in full. A
+// group's rope also has a top length (ropeMax times its slack length), so a knock can never draw a
+// group out into a long tail. Some are springier than others (pop): pressed in a crowd or against a
+// wall they gather a charge and then leap off hard, the way they are pushed, knocking the others
+// aside as they go (for a moment their spring lets go of them). Knocks are found through a grid of cells, each
 // body checked only against those in its own and the next cells. No page, no drawing: numbers only
 // (so it can be timed on its own).
 //
@@ -13,7 +16,8 @@
 // tx, ty, tvx, tvy (where its spring pulls and how fast that point moves); k (spring, 1/s²);
 // z (how quickly the spring settles, 0–1); fx, fy (any other push, px/s²); grp (its group, or '');
 // link (the next member of its group, or null); vmax (its top speed, px/s); up (how it rights itself,
-// 0 for none); pop (springiness, about 0.5–2.2).
+// 0 for none); pop (springiness, about 0.5–2.2); press, cx, cy, charge, jumpAt, fly (the leap: how
+// hard it is pressed and which way, what it has gathered, when it goes, how long it is flying).
 
 const IRP = {
   drag: 0.55,      // the medium: moving dies away (per second)
@@ -24,6 +28,8 @@ const IRP = {
   rub: 0.45,       // the share of a sliding knock that turns into spin
   wallRub: 0.6,
   rope: 18,        // a group's rope pulls this hard once slack is taken up
+  ropeMax: 2.2,    // and never stretches past this many times its slack length
+  leap: 70,        // a leap's speed: this many radii a second, times its pop
   soft: 0.3,       // a group and a stranger push each other only this hard
   spinMax: 14,     // rad/s
 };
@@ -32,6 +38,7 @@ function irStep(B, dt, W, H) {
   // springs and other pushes
   for (const b of B) {
     if (!b.dyn) continue;
+    if (b.fly > 0) { b.fly -= dt; continue; }   // leaping: its spring lets go of it
     const c = 2 * Math.sqrt(b.k) * b.z;
     b.vx += ((b.tx - b.x) * b.k - (b.vx - b.tvx) * c + b.fx) * dt;
     b.vy += ((b.ty - b.y) * b.k - (b.vy - b.tvy) * c + b.fy) * dt;
@@ -53,13 +60,53 @@ function irStep(B, dt, W, H) {
   for (const b of B) {
     if (!b.dyn) continue;
     b.vx *= lin; b.vy *= lin;
-    const v = Math.hypot(b.vx, b.vy);
-    if (v > b.vmax) { b.vx *= b.vmax / v; b.vy *= b.vmax / v; }
+    const v = Math.hypot(b.vx, b.vy), vmax = b.fly > 0 ? Math.max(b.vmax, 3000) : b.vmax;
+    if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
     b.av = Math.max(-IRP.spinMax, Math.min(IRP.spinMax, b.av * ang));
     b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.av * dt;
   }
   irKnocks(B);
+  irRopes(B);
   irWalls(B, W, H);
+  irLeaps(B);
+}
+
+// a group's rope at its full length: the two ends are drawn together, and stop drawing apart
+function irRopes(B) {
+  for (let pass = 0; pass < 2; pass++) {
+    for (const b of B) {
+      const o = b.link;
+      if (!o || !b.dyn || !o.dyn) continue;
+      const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy) || 1;
+      const max = (b.r + o.r + 3) * IRP.ropeMax;
+      if (d <= max) continue;
+      const nx = dx / d, ny = dy / d, c = (d - max) / 2;
+      b.x += nx * c; b.y += ny * c; o.x -= nx * c; o.y -= ny * c;
+      const vn = (o.vx - b.vx) * nx + (o.vy - b.vy) * ny;
+      if (vn > 0) { const h = vn / 2; b.vx += nx * h; b.vy += ny * h; o.vx -= nx * h; o.vy -= ny * h; }
+    }
+  }
+}
+
+// a springy one gathers a charge while it is pressed (it fades when it is not); once full it leaps
+// off the way it is pushed, with a twist, and the next charge it needs is a new one
+function irLeaps(B) {
+  for (const b of B) {
+    if (!b.dyn) continue;
+    if ((b.pop || 1) > 1 && !(b.fly > 0)) {
+      b.charge = (b.charge || 0) * 0.92 + (b.press || 0);
+      if (b.charge > (b.jumpAt || 30)) {
+        const dx = (b.cx || 0) + (Math.random() - 0.5) * b.r, dy = (b.cy || 0) + (Math.random() - 0.5) * b.r;
+        const d = Math.hypot(dx, dy) || 1, v = b.r * IRP.leap * b.pop;
+        b.vx = (dx / d) * v; b.vy = (dy / d) * v;
+        b.av += (Math.random() - 0.5) * 16;
+        b.fly = 0.35 + Math.random() * 0.3;
+        b.charge = 0;
+        b.jumpAt = 15 + Math.random() * 30;
+      }
+    }
+    b.press = 0; b.cx = 0; b.cy = 0;
+  }
 }
 
 // knocks: each body against those in its own cell and the cells next to it
@@ -91,6 +138,10 @@ function irKnock(b, o) {
   // a group and a stranger push softly (the group crawls over it); anything else, in full
   const soft = b.grp === o.grp || (b.grp && o.grp) ? 1 : IRP.soft;
   const pen = rs - d;
+  // how hard each is pressed, and which way (for a springy one's leap)
+  b.press = (b.press || 0) + pen; o.press = (o.press || 0) + pen;
+  b.cx = (b.cx || 0) - nx * pen; b.cy = (b.cy || 0) - ny * pen;
+  o.cx = (o.cx || 0) + nx * pen; o.cy = (o.cy || 0) + ny * pen;
   const push = pen * 0.5 * soft;
   b.x -= nx * push; b.y -= ny * push; o.x += nx * push; o.y += ny * push;
   // a springy one pressed in a crowd shoots off
@@ -118,6 +169,12 @@ function irWalls(B, W, H) {
   const hit = (vn, r) => Math.min(1, Math.max(0, (vn - 25) / 250)) * k / r;
   for (const b of B) {
     if (!b.dyn) continue;
+    // pressed against a wall counts for a leap too: it pushes back off the wall
+    const left = b.r - b.x, right = b.x - (W - b.r), top = b.r - b.y, bottom = b.y - (H - b.r);
+    if (left > 0) { b.press = (b.press || 0) + left; b.cx = (b.cx || 0) + left; }
+    if (right > 0) { b.press = (b.press || 0) + right; b.cx = (b.cx || 0) - right; }
+    if (top > 0) { b.press = (b.press || 0) + top; b.cy = (b.cy || 0) + top; }
+    if (bottom > 0) { b.press = (b.press || 0) + bottom; b.cy = (b.cy || 0) - bottom; }
     if (b.x < b.r) { b.x = b.r; if (b.vx < 0) { b.av += b.vy * hit(-b.vx, b.r); b.vx = -b.vx * IRP.wall; b.vy *= 0.85; } }
     if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) { b.av -= b.vy * hit(b.vx, b.r); b.vx = -b.vx * IRP.wall; b.vy *= 0.85; } }
     if (b.y < b.r) { b.y = b.r; if (b.vy < 0) { b.av -= b.vx * hit(-b.vy, b.r); b.vy = -b.vy * IRP.wall; b.vx *= 0.85; } }
