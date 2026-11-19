@@ -74,6 +74,8 @@ const setColour = (id, v) => sp.evaluate(([id, v]) => {
 }, [id, v]);
 
 // layouts
+await sp.click('[data-layout=classic]');   // (1.5.23: a fresh install starts in Compact)
+await wait(400);
 const padClassic = parseFloat(await css('main', 'paddingLeft'));
 await sp.click('[data-layout=compact]');
 await wait(400);

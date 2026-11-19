@@ -87,7 +87,7 @@ await panel.keyboard.press('Escape');
 await panel.click('#collapseBtn');
 await wait(600);
 const head = panel.locator('.winbox > .whead').first();
-await head.hover();
+await head.hover({ position: { x: (await head.boundingBox()).width * 0.9, y: 8 } });   // (1.5.21: the buttons live in the header's right part)
 await wait(200);
 const dot = await panel.evaluate(() => {
   const box = document.querySelector('.winbox');
@@ -140,7 +140,8 @@ const lay = await sp.evaluate(() => {
   const rows = [...document.querySelectorAll('.opt')].filter((r) => r.offsetParent);
   const tall = rows.filter((r) => r.getBoundingClientRect().height > 40).map((r) => r.textContent.trim().slice(0, 30));
   const sm = [...document.querySelectorAll('h2.part')].find((h) => h.textContent === 'Sound menu');
-  const inSound = (id) => !!(sm.compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const next = [...document.querySelectorAll('h2.part')].find((h) => sm.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const inSound = (id) => { const n = document.getElementById(id); return !!(sm.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING) && !(next && next.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING); };
   return { parts, font: after('setFontUp') && !inSound('setFontUp'), soundMenu: inSound('setSoundHints') && inSound('setShowTime') && inSound('setSoundColor') &&
       document.getElementById('setSoundHints').parentElement.textContent.trim() === 'Show hints on hover',
     frame: document.getElementById('setFrameLink').closest('.opt') === document.getElementById('setFrame').closest('.opt') && sameLine('setFrameLink', 'setFrame'),
@@ -148,7 +149,7 @@ const lay = await sp.evaluate(() => {
     linkText: document.getElementById('setBtnLink').parentElement.textContent.trim(),
     every: every.title, everyText: every.textContent.replace(/\s+/g, ' ').trim(), tall };
 });
-ok('Settings: Automatic backup, Styles, Sound menu, Bookmarks and Language at the bottom, each under a line', JSON.stringify(lay.parts) === '["Automatic backup","Styles","Sound menu","Bookmarks","Language"]', JSON.stringify(lay.parts));
+ok('Settings: Sound menu, Automatic backup, Bookmarks, Active tab, Styles, Language, Fun at the bottom, each under a line (1.5.13, 1.5.29)', JSON.stringify(lay.parts) === '["Sound menu","Automatic backup","Bookmarks","Active tab","Styles","Language","Fun"]', JSON.stringify(lay.parts));
 ok('  ...the text controls under Styles; hints, Show time always and the music button colour in Sound menu', lay.font && lay.soundMenu, JSON.stringify(lay));
 ok('  ..."Same as header" sits on the Frame colour and Buttons background rows', lay.frame && lay.btn && lay.linkText === 'Same as header', JSON.stringify(lay));
 ok('  ..."only if something changed" is a hint on the minutes', lay.every === 'A backup is saved only if something changed' && lay.everyText === 'Every minutes', lay.everyText);

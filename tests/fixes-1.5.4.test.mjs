@@ -113,8 +113,8 @@ const hue = (hex) => { const n = parseInt(hex.trim().slice(1), 16); const [r, g,
 ok('every window has a number in a circle', marks.length >= 3 && marks.every((m) => m.num && /^\d+$/.test(m.num)), JSON.stringify(marks));
 ok('  ...each in its own colour, none of them red', new Set(marks.map((m) => m.color.trim())).size === marks.length && marks.every((m) => { const h = hue(m.color); return !(h < 22 || h > 340); }), JSON.stringify(marks.map((m) => m.color)));
 ok('  ...one window drawn in focus (the others faded)', marks.filter((m) => m.focus).length === 1);
-const icon = await sw.evaluate(async () => { const d = await wmDraw(2, '#769047'); const px = d[32].data; const at = (x, y) => [...px.slice((y * 32 + x) * 4, (y * 32 + x) * 4 + 4)]; return { w: d[32].width, logo: at(16, 8), mark: at(19, 24) }; });
-ok('the toolbar icon is drawn: Tabaton\'s icon with a round mark with the number (1.5.7)', icon.w === 32 && icon.logo[3] > 0 && icon.mark[3] === 255 && icon.mark[0] === 0x76 && icon.mark[1] === 0x90, JSON.stringify(icon));
+const badges = await sw.evaluate(async () => { const tabs = await chrome.tabs.query({ active: true }); return Promise.all(tabs.map((t) => chrome.action.getBadgeText({ tabId: t.id }))); });
+ok('the toolbar icon shows the window\'s number (Chrome\'s badge, 1.5.10)', badges.length >= 3 && badges.every((b) => /^\d+$/.test(b)), JSON.stringify(badges));
 // a click in another window opens it in the panel
 await panel.evaluate((id) => ui.expanded.delete('w:' + id), w2);
 // (a window that was just made had the focus, and the event for it was heard; a headless browser
@@ -149,7 +149,7 @@ const R = () => page.evaluate(() => { const r = document.getElementById('player'
 await panel.evaluate((id) => fullTab(data.tabById[id], true), rid);
 await wait(1000);
 let r1 = await R();
-ok('Full tab: the video at the width of the tab, as tall as a 16:9 picture is, the page below', r1.top === 0 && r1.w === r1.W && Math.abs(r1.h - Math.round(r1.W * 9 / 16)) <= 2 && r1.bar, JSON.stringify(r1));
+ok('Full tab: the video at the width of the tab, 90 % of its height (1.5.11), the page below', r1.top === 0 && r1.w === r1.W && Math.abs(r1.h - Math.round(r1.H * 0.9)) <= 2 && r1.bar, JSON.stringify(r1));
 await page.keyboard.press('Escape');
 await wait(500);
 await page.setViewportSize({ width: 800, height: 400 });

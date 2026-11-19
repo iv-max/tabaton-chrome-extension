@@ -3712,5 +3712,26 @@
   },
   "closedview_show_hide_list": {
     "message": "Show or hide the closed list"
+  },
+  "panel_whats_new_in_1_3": {
+    "message": "What's new in 1.3"
+  },
+  "idlerun_whats_new_fun_mode": {
+    "message": "Fun mode: press the magic wand at the bottom (or leave the panel alone for a while) and your tabs, groups and buttons run round the panel's edge; drag the magnet to gather them, click a window to call them home. Settings › Fun."
+  },
+  "winmark_whats_new_window_marks": {
+    "message": "Every window has its own colour and number, also on Tabaton's icon in that window; the window you are in is shown in front."
+  },
+  "iconscroll_whats_new_header_icons": {
+    "message": "A folded window's header shows its icons; with the pointer on it they run past, and grow under the pointer."
+  },
+  "videobutton_whats_new_full_tab_button": {
+    "message": "A Full tab button on videos: one click puts the video across the top of its tab, the page below."
+  },
+  "zoom_whats_new_hold_to_reset": {
+    "message": "Zoom: a zoomed tab keeps showing its zoom; hold the magnifier to put every tab back to normal."
+  },
+  "panel_whats_new_search_closed": {
+    "message": "Search finds recently closed tabs, groups and windows too; × clears it."
   }
 }

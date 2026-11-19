@@ -159,8 +159,8 @@ await wait(2000);
 ok('  ...and the tab keeps its zoom when it goes to another page', await panel.evaluate((id) => chrome.tabs.getZoom(id), ids.a) === 1.05);
 await panel.click('#zoomBtn');
 await wait(400);
-const hidden = await panel.evaluate((id) => ({ rows: document.querySelectorAll('.zoomrow').length }), ids.a);
-ok('  ...the magnifier again hides the numbers, the zoom stays', hidden.rows === 0 && await panel.evaluate((id) => chrome.tabs.getZoom(id), ids.a) === 1.05, JSON.stringify(hidden));
+const hidden = await panel.evaluate((id) => ({ rows: document.querySelectorAll('.zoomrow').length, own: !!document.querySelector(`.tab[data-tid="${id}"] .zoomrow`), blue: document.getElementById('zoomBtn').classList.contains('zoomleft') }), ids.a);
+ok('  ...the magnifier again hides the numbers but the zoomed tab\'s, which shows its zoom and keeps it; the magnifier stays blue (1.5.22)', hidden.rows === 1 && hidden.own && hidden.blue && await panel.evaluate((id) => chrome.tabs.getZoom(id), ids.a) === 1.05, JSON.stringify(hidden));
 await shot(panel, 'zoom-and-active');
 
 await finish(run);

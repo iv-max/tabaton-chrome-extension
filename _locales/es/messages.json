@@ -3627,5 +3627,26 @@
   },
   "closedview_show_hide_list": {
     "message": "Mostrar u ocultar la lista de cerradas"
+  },
+  "panel_whats_new_in_1_3": {
+    "message": "Novedades en 1.3"
+  },
+  "idlerun_whats_new_fun_mode": {
+    "message": "Modo divertido: pulsa la varita mágica de abajo (o deja el panel un rato) y tus pestañas, grupos y botones correrán por el borde del panel; arrastra el imán para reunirlos y haz clic en una ventana para que vuelvan. Settings › Fun."
+  },
+  "winmark_whats_new_window_marks": {
+    "message": "Cada ventana tiene su color y su número, también en el icono de Tabaton de esa ventana; la ventana en la que estás se destaca."
+  },
+  "iconscroll_whats_new_header_icons": {
+    "message": "La cabecera de una ventana plegada muestra sus iconos; con el puntero encima pasan corriendo y crecen bajo el puntero."
+  },
+  "videobutton_whats_new_full_tab_button": {
+    "message": "Un botón de pestaña completa en los vídeos: un clic pone el vídeo arriba, a todo el ancho de la pestaña, y la página debajo."
+  },
+  "zoom_whats_new_hold_to_reset": {
+    "message": "Zoom: una pestaña con zoom sigue mostrándolo; mantén pulsada la lupa para volver todas a lo normal."
+  },
+  "panel_whats_new_search_closed": {
+    "message": "La búsqueda también encuentra pestañas, grupos y ventanas cerrados hace poco; × la borra."
   }
 }

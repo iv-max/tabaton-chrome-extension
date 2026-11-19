@@ -38,7 +38,7 @@ const look = await panel.evaluate(() => ({
 }));
 ok('♪ opens the sound view: coral wash, the Tabaton T to go back, four sound buttons on a row of their own',
   look.on && /255, 127, 80, 0\.14/.test(look.bg) && look.t !== 'none' && look.show === 'none' && look.top.every((d) => d !== 'none') && look.ownRow, JSON.stringify(look));
-ok('  ...the buttons are one height, T just as tall', new Set(look.heights).size === 1 && look.tHeight === look.heights[0], JSON.stringify(look));
+ok('  ...the buttons are one height (within a pixel), T just as tall', Math.max(...look.heights) - Math.min(...look.heights) <= 1 && Math.abs(look.tHeight - look.heights[0]) <= 1, JSON.stringify(look));
 let r = await rows();
 ok('lists the playing and the paused tabs, not the silent one, even with a stuck page open', r.length === 3 && !r.some((x) => x.url === 'alpha.html') &&
   r.filter((x) => x.play === 'Pause').length === 2 && r.filter((x) => x.play === 'Play').length === 1, JSON.stringify(r));

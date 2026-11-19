@@ -51,7 +51,7 @@ const playerBox = () => film.evaluate(() => {
 await row.locator('.sndfull').click();
 await wait(800);
 let pb = await playerBox();
-ok('Full tab: the player fills its tab, its own buttons along', pb.x === 0 && pb.y === 0 && pb.w === pb.vw && pb.h === pb.vh && pb.ctlBottom === pb.vh, JSON.stringify(pb));
+ok('Full tab: the player across the top 90 % of its tab (1.5.11), its own buttons along', pb.x === 0 && pb.y === 0 && pb.w === pb.vw && Math.abs(pb.h - pb.vh * 0.9) <= 3 && Math.abs(pb.ctlBottom - pb.h) <= 1, JSON.stringify(pb));
 await panel.mouse.move(5, 5);
 await wait(300);
 const onLook = await row.locator('.sndfull').evaluate((b) => ({ on: b.classList.contains('on'), vis: getComputedStyle(b).visibility, color: getComputedStyle(b).color }));

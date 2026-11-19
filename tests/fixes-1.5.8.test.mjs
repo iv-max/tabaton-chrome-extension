@@ -21,7 +21,7 @@ await panel.evaluate((tid) => fullTab(data.tabById[tid], true), id);
 await wait(1200);
 const a = await look();
 ok('Full tab on a page built as YouTube\'s: the player\'s own box is stretched, not the boxes around it', a.stretched && !a.column, JSON.stringify(a));
-ok('  ...video on top: the whole picture at the top of the tab, at its width', a.line && a.top === 0 && a.w === a.W && Math.abs(a.h - Math.round(a.W * 9 / 16)) <= 2, JSON.stringify(a));
+ok('  ...video on top: at the top of the tab, at its width, 90 % of its height (1.5.11)', a.line && a.top === 0 && a.w === a.W && Math.abs(a.h - Math.round(a.H * 0.9)) <= 2, JSON.stringify(a));
 ok('  ...the page below starts at the title, not at the empty place the player had', a.title >= a.h && a.title <= a.h + 40, JSON.stringify(a));
 await shot(yt, '158-yt-top');
 await yt.evaluate(() => postMessage({ tabaton: 'full-split' }, '*'));

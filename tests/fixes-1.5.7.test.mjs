@@ -18,8 +18,8 @@ ok('"Win 2": the round mark takes the place of the number', heads.length === 3 &
 const look = await panel.evaluate(() => [...document.querySelectorAll('.winbox.wm')].map((b) => ({ focus: b.classList.contains('focus'),
   border: getComputedStyle(b).borderTopColor, name: getComputedStyle(b.querySelector('.name')).borderTopColor, shadow: getComputedStyle(b).boxShadow })));
 const plain = await panel.evaluate(() => { const d = document.createElement('div'); d.className = 'wbox winbox open'; document.getElementById('list').append(d); const c = getComputedStyle(d).borderTopColor; d.remove(); return c; });
-ok('the window in focus: a shadow, no outline (its frame as any window\'s, no line around its name)',
-  look.filter((l) => l.focus).length === 1 && look.every((l) => l.border === plain && /rgba\(0, 0, 0, 0\)|transparent/.test(l.name)) && look.find((l) => l.focus).shadow !== 'none', JSON.stringify({ look, plain }));
+ok('the window in focus: a shadow (1.5.17: a frame in its header colour); the others none',
+  look.filter((l) => l.focus).length === 1 && look.find((l) => l.focus).shadow !== 'none' && look.filter((l) => !l.focus).every((l) => l.shadow === 'none'), JSON.stringify({ look, plain }));
 // a click in window 2 opens it; coming back to the panel's own window folds nothing and draws nothing again
 await panel.evaluate((id) => ui.expanded.delete('w:' + id), w2);
 await panel.evaluate((id) => { render(); wmWant = id; wmTryFocus(); }, w2);
@@ -32,10 +32,10 @@ const back = await panel.evaluate((id) => { const b = document.querySelector(`.w
 ok('a click in another window opens it; back in the panel\'s window it stays open, nothing drawn again', marker && back.open && back.same && !back.focus && back.ownFocus, JSON.stringify(back));
 await shot(panel, '157-windows');
 // the toolbar icon: Tabaton's icon, the mark at the bottom right
-const icon = await sw.evaluate(async () => { const d = await wmDraw(3, '#4a7ca5'); const at = (s, x, y) => [...d[s].data.slice((y * s + x) * 4, (y * s + x) * 4 + 4)];
-  return { logo: at(32, 16, 8), mark32: at(32, 19, 24), mark16: at(16, 9, 12), top: at(32, 26, 4) }; });
-ok('the toolbar icon: Tabaton\'s own icon with the window\'s mark in its corner',
-  icon.logo[3] > 0 && icon.mark32[3] === 255 && icon.mark32[2] === 0xa5 && icon.mark16[3] > 200 && icon.top[3] > 0, JSON.stringify(icon));
+// (1.5.10: the number is Chrome's own badge on Tabaton's plain icon, in the window's colour)
+await wait(800);
+const badges = await sw.evaluate(async () => { const tabs = await chrome.tabs.query({ active: true }); return Promise.all(tabs.map((t) => chrome.action.getBadgeText({ tabId: t.id }))); });
+ok('the toolbar icon: Tabaton\'s icon with the window\'s number as its badge', badges.length >= 3 && badges.every((b) => /^\d+$/.test(b)), JSON.stringify(badges));
 for (const w of await panel.evaluate(() => data.windows.filter((x) => x.id !== data.currentWindowId).map((x) => x.id))) await panel.evaluate((id) => chrome.windows.remove(id), w).catch(() => {});
 await wait(1500);
 await panel.bringToFront();
