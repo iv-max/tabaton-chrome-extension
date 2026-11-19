@@ -649,15 +649,26 @@ function irPaintBtn() {
 hook('style', irPaintBtn);
 
 // left alone: anything done in the panel, or a tab switched to, counts as not; and while the pointer
-// rests over the windows (reading them), three minutes more
+// rests over the windows (reading them), three minutes more. Where the pointer rests is kept as a
+// point and looked up when the time comes (so a list drawn anew, or the window in the background, does
+// not lose it); only the pointer really leaving the panel (at its edge) forgets it. Chrome may send a
+// "leave" to a window in the background while the pointer has not moved: that one is not believed.
 const IR_OVER = 180;
 for (const ev of ['pointerdown', 'keydown', 'wheel', 'pointermove']) {
   addEventListener(ev, () => { if (!IR.on) IR.active = Date.now(); }, { passive: true, capture: true });
 }
-// (kept when the window goes to the background with the pointer still on it: only the pointer
-// leaving the panel ends it)
-addEventListener('pointermove', (e) => { IR.over = !!(e.target.closest && e.target.closest('#list .winbox')); }, { passive: true, capture: true });
-document.documentElement.addEventListener('pointerleave', () => { IR.over = false; });
+for (const ev of ['pointermove', 'pointerover', 'pointerdown']) {
+  addEventListener(ev, (e) => { IR.ptr = [e.clientX, e.clientY]; }, { passive: true, capture: true });
+}
+document.documentElement.addEventListener('pointerleave', (e) => {
+  const x = e.clientX, y = e.clientY;
+  if (x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) IR.ptr = null;
+});
+function irOverWindows() {
+  if (!IR.ptr) return false;
+  const at = document.elementFromPoint(IR.ptr[0], IR.ptr[1]);
+  return !!(at && at.closest('#list .winbox'));
+}
 chrome.tabs.onActivated.addListener(() => { if (!IR.on) IR.active = Date.now(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (IR.on) cancelAnimationFrame(IR.raf); return; }
@@ -672,5 +683,9 @@ function irIdleSec() {
 }
 setInterval(() => {
   if (IR.on || settings.idleRun === false) return;
-  if (Date.now() - IR.active >= (irIdleSec() + (IR.over ? IR_OVER : 0)) * 1000) irStart(false);
+  const wait = irIdleSec() * 1000;
+  const idle = Date.now() - IR.active;
+  if (idle < wait) return;
+  if (idle < wait + IR_OVER * 1000 && irOverWindows()) return;
+  irStart(false);
 }, 1000);
