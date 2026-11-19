@@ -197,8 +197,12 @@ function irStart(manual) {
   if (!irCan()) return;
   IR.em = parseFloat(getComputedStyle(document.body).fontSize) || 13;
   IR.path = irPath();
+  // the buttons up top leave by the right end of their row, so the rightmost goes first (none passes
+  // through another)
   const buttons = [...document.querySelectorAll('header .toolbar button')]
-    .filter((b) => !b.hidden && b.getBoundingClientRect().width > 0).map((b) => ({ kind: 'btn', btn: b, grp: '' }));
+    .filter((b) => !b.hidden && b.getBoundingClientRect().width > 0)
+    .sort((a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().left)
+    .map((b) => ({ kind: 'btn', btn: b, grp: '' }));
   // three floors: strangers, then the groups' bands, then the groups crawling over them
   const layer = el('div', 'irlayer');
   layer.setAttribute('aria-hidden', 'true');
@@ -356,13 +360,14 @@ function irLive(sp, t) {
   sp.px = sp.x; sp.py = sp.y; sp.pa = sp.a;
   if (IR.mag) return irToMagnet(sp);
   sp.mode = 'run';
-  sp.k = 55; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3;
+  sp.k = 55; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3; sp.amax = 0;
   const d = irTan(sp.s, IR.path);
   sp.vx = d[0] * IR.vel; sp.vy = d[1] * IR.vel;
 }
 function irToMagnet(sp) {
   sp.mode = 'mag';
   sp.leapK = 1;
+  sp.amax = IR.em * 90;
   if (!sp.lead) sp.slot = IR.magSlot++;
   sp.k = 2 + Math.random() * 10;
   sp.z = 0.3 + Math.random() * 0.2;
@@ -485,6 +490,9 @@ function irWake() {
     sp.start = t + Math.min(0.45, i * 0.02) + (sp.link ? 0.35 : 0);
     sp.dur = 1.45;
   });
+  // the buttons come in by the right end of their row: the leftmost first, so none passes through another
+  going.filter((sp) => sp.btn).sort((a, b) => a.way.pts[0][0] - b.way.pts[0][0])
+    .forEach((sp, i) => { sp.start = t + 0.1 + i * 0.07; sp.dur = 1.45; });
   // a group's tabs: first to their head, then after it along its way, one close behind the other,
   // and at the door off to each one's own place
   for (const sp of going) {
@@ -588,7 +596,7 @@ function irMagnet() {
     for (const sp of IR.sprites) {
       if (sp.mode !== 'mag') continue;
       sp.mode = 'run';
-      sp.k = 14; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3;
+      sp.k = 14; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3; sp.amax = 0;
       sp.s = irNear(sp.x, sp.y, IR.path);
       // the heap falls apart
       sp.vx += (Math.random() - 0.5) * em * 14; sp.vy += (Math.random() - 0.5) * em * 14;

@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.36
+- Tabs at play: the buttons up top leave by the right end of their row rightmost first (⋯, then ♪, …) and come back leftmost first, so none passes through another.
+- Round the magnet, the way back after a leap is as gentle as the slowing down: the pull takes hold smoothly over a second and is capped, so they speed up softly instead of shooting back.
+
 ## 1.5.35
 - Tabs at play: while the pointer rests over the windows (reading them), they wait three minutes longer before running out; once the pointer leaves the panel, the usual wait counts.
 - Coming home, no more knocks: a group first gathers round its head and then runs as one, the head's way, its tabs close behind, and comes in through its own door (no more a band arriving from both sides); lone tabs and buttons run the shorter way to their door; a window's name comes last, waiting where it is until all of its window is home.

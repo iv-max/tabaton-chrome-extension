@@ -17,6 +17,7 @@
 //
 // A body: x, y, vx, vy (px, px/s); a, av (turn, rad and rad/s); r (px); dyn (moved by the physics);
 // tx, ty, tvx, tvy (where its spring pulls and how fast that point moves); k (spring, 1/s²);
+// amax (the most its spring may pull, px/s², or none);
 // z (how quickly the spring settles, 0–1); fx, fy (any other push, px/s²); grp (its group, or '');
 // link (the next member of its group, or null); vmax (its top speed, px/s); up (how it rights itself,
 // 0 for none); pop (springiness, about 0.5–2.2); press, cx, cy, charge, jumpAt, fly (the leap: how
@@ -34,7 +35,7 @@ const IRP = {
   ropeMax: 2.2,    // and never stretches past this many times its slack length
   leap: 40,        // a leap's speed: this many radii a second, times its pop (and its leapK)
   flyDrag: 2.2,    // the medium holds a leaping one back harder (per second)
-  relax: 0.7,      // seconds for the spring to take hold again after a leap
+  relax: 1.0,      // seconds for the spring to take hold again after a leap (smoothly)
   soft: 0.3,       // a group and a stranger push each other only this hard
   spinMax: 14,     // rad/s
 };
@@ -46,10 +47,14 @@ function irStep(B, dt, W, H) {
     // leaping: its spring lets go of it; landed, the spring takes hold again bit by bit
     if (b.fly > 0) { b.fly -= dt; if (b.fly <= 0) b.relax = IRP.relax; continue; }
     let hold = 1;
-    if (b.relax > 0) { b.relax -= dt; hold = Math.pow(1 - Math.max(0, b.relax) / IRP.relax, 2); }
+    if (b.relax > 0) { b.relax -= dt; const u = 1 - Math.max(0, b.relax) / IRP.relax; hold = u * u * (3 - 2 * u); }
     const c = 2 * Math.sqrt(b.k) * b.z * hold;
-    b.vx += ((b.tx - b.x) * b.k * hold - (b.vx - b.tvx) * c + b.fx) * dt;
-    b.vy += ((b.ty - b.y) * b.k * hold - (b.vy - b.tvy) * c + b.fy) * dt;
+    let ax = (b.tx - b.x) * b.k * hold - (b.vx - b.tvx) * c + b.fx;
+    let ay = (b.ty - b.y) * b.k * hold - (b.vy - b.tvy) * c + b.fy;
+    // a top pull (amax, px/s²): it speeds up towards its place as gently as it slowed down leaving
+    if (b.amax) { const a = Math.hypot(ax, ay); if (a > b.amax) { ax *= b.amax / a; ay *= b.amax / a; } }
+    b.vx += ax * dt;
+    b.vy += ay * dt;
     // a name rights itself, the short way round, once it has nearly stopped turning
     if (b.up && Math.abs(b.av) < 1.2) b.av -= Math.atan2(Math.sin(b.a), Math.cos(b.a)) * b.up * dt;
   }
