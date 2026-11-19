@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.39
+- Fixed: a window's name running round the panel showed its number without the coloured round mark behind it (the colour came back only once it was home).
+
 ## 1.5.38
 - Fixed: with the pointer resting over the windows of a panel in a Chrome window in the background, the tabs came home and then ran out again after the short wait, though the pointer had not moved. Where the pointer rests is now kept as a point and looked up when the time comes, the same in every window; a "leave" Chrome sends while the pointer has not left the panel is not believed, only one at the panel's edge.
 

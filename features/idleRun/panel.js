@@ -162,8 +162,12 @@ function irButton(b) {
 function irWinName(w) {
   const node = el('span', 'irwin');
   const o = $('list').querySelector(`.winbox[data-win="${w.id}"] > .whead .name`);
-  if (o) for (const n of o.childNodes) node.append(n.cloneNode(true));
-  else node.textContent = windowName(w);
+  if (o) {
+    for (const n of o.childNodes) node.append(n.cloneNode(true));
+    // the numbered mark's colour lives on the window's box (--wc): it goes along with the copy
+    const wc = getComputedStyle(o).getPropertyValue('--wc');
+    if (wc) node.style.setProperty('--wc', wc.trim());
+  } else node.textContent = windowName(w);
   return node;
 }
 
