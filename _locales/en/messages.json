@@ -3713,9 +3713,6 @@
   "closedview_show_hide_list": {
     "message": "Show or hide the closed list"
   },
-  "panel_whats_new_in_1_3": {
-    "message": "What's new in 1.3"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Fun mode: press the magic wand at the bottom (or leave the panel alone for a while) and your tabs, groups and buttons run round the panel's edge; drag the magnet to gather them, click a window to call them home. Settings › Fun."
   },
@@ -3733,5 +3730,14 @@
   },
   "panel_whats_new_search_closed": {
     "message": "Search finds recently closed tabs, groups and windows too; × clears it."
+  },
+  "panel_whats_new_in_1_4": {
+    "message": "What's new in 1.4"
+  },
+  "bm_whats_new_bookmarks_view": {
+    "message": "Bookmarks in the panel (B): your Chrome bookmarks with folders; drag to move, delete with Undo, pick several, ↶ ↷, and search in bookmarks only or in bookmarks and tabs."
+  },
+  "soundplus_whats_new_solo_ducker_autopause": {
+    "message": "♪ more: Solo plays one tab and mutes the rest; Ducker lowers the others while a tab plays; Autopause pauses the others while one plays and resumes them after (for all tabs or one); Always show keeps the player's buttons, Volume or Ducker under a tab."
   }
 }

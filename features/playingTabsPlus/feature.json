@@ -1,7 +1,7 @@
 {
   "id": "playingTabsPlus",
   "name": "Playing Tabs Plus: solo, the ducker, Autopause, Always show",
-  "store": "1.6.1",
+  "store": "1.4.0",
   "requires": [
     "playingTabs"
   ],

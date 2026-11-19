@@ -1,7 +1,7 @@
 {
   "id": "bookmarks",
   "name": "Chrome's bookmarks in the panel",
-  "store": "1.5.0",
+  "store": "1.4.0",
   "permissions": [
     "bookmarks"
   ],

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-125-'));
 const dir = path.join(tmp, 'b');
-// (store/release.json has moved on to 1.3.0: this build reads a release file of its own)
+// (store/release.json has moved on: this build reads a release file of its own)
 const relFile = path.join(tmp, 'release.json');
 fs.writeFileSync(relFile, JSON.stringify({ version: '1.2.5' }));
 let out = '', err = '';
@@ -56,8 +56,8 @@ const news = await panel.evaluate(async () => {
   openSheet('news', 'newsClose');
   await new Promise((r) => setTimeout(r, 300));
   const box = document.querySelector('#news .sheetbox');
-  // (what the core gained after 1.2.5 heads the list as "What's new in 1.3": left out here)
-  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && h.textContent !== "What's new in 1.3");
+  // (what the core gained after 1.2.5 heads the list as "What's new in 1.4": left out here)
+  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && h.textContent !== "What's new in 1.4");
   return {
     heads: shown.map((h) => h.textContent),
     empty: shown.filter((h) => { const ul = h.nextElementSibling; return !ul || !ul.querySelector('li'); }).map((h) => h.textContent),
