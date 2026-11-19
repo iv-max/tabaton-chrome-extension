@@ -1235,8 +1235,8 @@
   "zoom_zoom_of_each_tab": {
     "message": "Zoom de cada pestaña"
   },
-  "zoom_zoom_of_each_tab_change_one_2": {
-    "message": "Zoom de cada pestaña: cambia una pestaña, no todo el sitio"
+  "zoom_zoom_each_tab_hold_to_reset": {
+    "message": "Zoom de cada pestaña\nMantén pulsado para restablecer el zoom"
   },
   "bookmarks_bookmarks": {
     "message": "Marcadores"
@@ -1464,7 +1464,7 @@
     "message": "En los resultados, la parte coincidente de un nombre late. Una pestaña cuya página o dirección coincide recibe un marco que late."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "La lupa muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio, y la pestaña lo conserva al ir a otra página. Un clic en el número devuelve el zoom normal; la lupa de nuevo oculta los números, y los zooms se quedan."
+    "message": "La lupa muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio, y la pestaña lo conserva al ir a otra página. Un clic en el número devuelve el zoom normal. La lupa de nuevo oculta los números de las pestañas con el zoom normal; una pestaña con otro zoom conserva su número, y la lupa sigue azul. Mantén pulsada la lupa para devolver el zoom normal a todas las pestañas."
   },
   "panel_a_and_a_or_cmd_with": {
     "message": "A− y A+, o Cmd con + y −, cambian el tamaño del texto de este panel."
@@ -2447,8 +2447,44 @@
   "zoom_add_zoom_button": {
     "message": "Añadir botón de zoom"
   },
-  "settings_show_what_is_inside": {
-    "message": "Mostrar lo que hay dentro"
+  "settings_show_icons": {
+    "message": "Mostrar iconos"
+  },
+  "iconscroll_scroll_icons_on_hover": {
+    "message": "Desplazar los iconos al pasar el ratón"
+  },
+  "iconscroll_speed": {
+    "message": "Velocidad"
+  },
+  "iconscroll_zoom_icons_on_hover": {
+    "message": "Ampliar los iconos bajo el ratón"
+  },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "La velocidad sigue al ratón"
+  },
+  "idlerun_fun": {
+    "message": "Diversión"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Mostrar botones divertidos"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Las pestañas corren si no haces nada"
+  },
+  "idlerun_after": {
+    "message": "tras"
+  },
+  "idlerun_sec": {
+    "message": "s"
+  },
+  "idlerun_try_fun_mode": {
+    "message": "Prueba el modo divertido"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Devolver las pestañas a su sitio"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Imán: arrástralo y las pestañas se juntan; suéltalo y siguen corriendo"
   },
   "settings_how_many": {
     "message": "Cuántos"
@@ -3141,17 +3177,14 @@
       }
     }
   },
-  "zoom_hide_the_zoom_of_each_tab": {
-    "message": "Ocultar el zoom de cada pestaña (cada una conserva su zoom)"
-  },
-  "zoom_zoom_of_each_tab_change_one": {
-    "message": "Zoom de cada pestaña: cambia una pestaña, no todo el sitio"
-  },
   "zoom_zoom_out_this_tab": {
     "message": "Alejar esta pestaña"
   },
   "zoom_zoom_in_this_tab": {
     "message": "Acercar esta pestaña"
+  },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome no deja a las extensiones cambiar el zoom de esta página: en la propia página usa ⌘/Ctrl con + − 0"
   },
   "split_swap_the_two_halves": {
     "message": "Intercambiar las dos mitades"
@@ -3576,5 +3609,50 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton habla también ruso, español y alemán: como Chrome, o como se elija en Settings › Language."
+  },
+  "panel_clear_search": {
+    "message": "Borrar búsqueda"
+  },
+  "winmark_change_colour": {
+    "message": "Cambiar el color de la ventana"
+  },
+  "videobtn_title": {
+    "message": "Ocupar toda la pestaña con este vídeo"
+  },
+  "videobtn_setting": {
+    "message": "Botón «pestaña completa» en los vídeos"
+  },
+  "winmark_show_number_on": {
+    "message": "Mostrar el número de la ventana en"
+  },
+  "closedview_show_hide_list": {
+    "message": "Mostrar u ocultar la lista de cerradas"
+  },
+  "idlerun_whats_new_fun_mode": {
+    "message": "Modo divertido: pulsa la varita mágica de abajo (o deja el panel un rato) y tus pestañas, grupos y botones correrán por el borde del panel; arrastra el imán para reunirlos y haz clic en una ventana para que vuelvan. Settings › Fun."
+  },
+  "winmark_whats_new_window_marks": {
+    "message": "Cada ventana tiene su color y su número, también en el icono de Tabaton de esa ventana; la ventana en la que estás se destaca."
+  },
+  "iconscroll_whats_new_header_icons": {
+    "message": "La cabecera de una ventana plegada muestra sus iconos; con el puntero encima pasan corriendo y crecen bajo el puntero."
+  },
+  "videobutton_whats_new_full_tab_button": {
+    "message": "Un botón de pestaña completa en los vídeos: un clic pone el vídeo arriba, a todo el ancho de la pestaña, y la página debajo."
+  },
+  "zoom_whats_new_hold_to_reset": {
+    "message": "Zoom: una pestaña con zoom sigue mostrándolo; mantén pulsada la lupa para volver todas a lo normal."
+  },
+  "panel_whats_new_search_closed": {
+    "message": "La búsqueda también encuentra pestañas, grupos y ventanas cerrados hace poco; × la borra."
+  },
+  "panel_whats_new_in_1_4": {
+    "message": "Novedades de la 1.4"
+  },
+  "bm_whats_new_bookmarks_view": {
+    "message": "Marcadores en el panel (B): tus marcadores de Chrome con carpetas; arrastra para mover, borra con Deshacer, elige varios, ↶ ↷, y busca solo en marcadores o en marcadores y pestañas."
+  },
+  "soundplus_whats_new_solo_ducker_autopause": {
+    "message": "♪ más: Solo reproduce una pestaña y silencia el resto; Ducker baja las demás mientras suena una; Autopause pausa las demás mientras suena una y luego las reanuda (para todas o para una); Always show deja bajo la pestaña los botones del reproductor, Volume o Ducker."
   }
 }

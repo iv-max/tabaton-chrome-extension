@@ -1247,8 +1247,8 @@
   "zoom_zoom_of_each_tab": {
     "message": "Zoom of each tab"
   },
-  "zoom_zoom_of_each_tab_change_one_2": {
-    "message": "Zoom of each tab: change one tab, not the whole site"
+  "zoom_zoom_each_tab_hold_to_reset": {
+    "message": "Zoom each tab\nHold to reset zoom"
   },
   "bookmarks_bookmarks": {
     "message": "Bookmarks"
@@ -1476,7 +1476,7 @@
     "message": "In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back; the magnifier again hides the numbers, and the zooms stay."
+    "message": "The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back. The magnifier again hides the numbers of the tabs at normal zoom; a zoomed tab keeps its number, and the magnifier stays blue. Hold the magnifier down to put every tab back to normal zoom."
   },
   "panel_a_and_a_or_cmd_with": {
     "message": "A− and A+, or Cmd with + and −, change the text size of this panel."
@@ -2529,8 +2529,44 @@
   "zoom_add_zoom_button": {
     "message": "Add Zoom button"
   },
-  "settings_show_what_is_inside": {
-    "message": "Show what is inside"
+  "settings_show_icons": {
+    "message": "Show icons"
+  },
+  "iconscroll_scroll_icons_on_hover": {
+    "message": "Scroll icons on hover"
+  },
+  "iconscroll_speed": {
+    "message": "Speed"
+  },
+  "iconscroll_zoom_icons_on_hover": {
+    "message": "Zoom icons on hover"
+  },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "Speed follows the pointer"
+  },
+  "idlerun_fun": {
+    "message": "Fun"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Show fun buttons"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Tabs run round when idle"
+  },
+  "idlerun_after": {
+    "message": "after"
+  },
+  "idlerun_sec": {
+    "message": "sec"
+  },
+  "idlerun_try_fun_mode": {
+    "message": "Try Fun mode"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Call the tabs home"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Magnet: drag it and the tabs gather round; let go and they run on"
   },
   "settings_how_many": {
     "message": "How many"
@@ -3226,17 +3262,14 @@
       }
     }
   },
-  "zoom_hide_the_zoom_of_each_tab": {
-    "message": "Hide the zoom of each tab (each keeps its zoom)"
-  },
-  "zoom_zoom_of_each_tab_change_one": {
-    "message": "Zoom of each tab: change one tab, not the whole site"
-  },
   "zoom_zoom_out_this_tab": {
     "message": "Zoom out this tab"
   },
   "zoom_zoom_in_this_tab": {
     "message": "Zoom in this tab"
+  },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome does not let extensions zoom this page: on the page itself use ⌘/Ctrl with + − 0"
   },
   "split_swap_the_two_halves": {
     "message": "Swap the two halves"
@@ -3661,5 +3694,50 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton speaks Russian, Spanish and German too: as Chrome does, or as picked in Settings › Language."
+  },
+  "panel_clear_search": {
+    "message": "Clear search"
+  },
+  "winmark_change_colour": {
+    "message": "Change window colour"
+  },
+  "videobtn_title": {
+    "message": "Fill the tab with this video"
+  },
+  "videobtn_setting": {
+    "message": "Full tab button on videos"
+  },
+  "winmark_show_number_on": {
+    "message": "Show the window's number on"
+  },
+  "closedview_show_hide_list": {
+    "message": "Show or hide the closed list"
+  },
+  "idlerun_whats_new_fun_mode": {
+    "message": "Fun mode: press the magic wand at the bottom (or leave the panel alone for a while) and your tabs, groups and buttons run round the panel's edge; drag the magnet to gather them, click a window to call them home. Settings › Fun."
+  },
+  "winmark_whats_new_window_marks": {
+    "message": "Every window has its own colour and number, also on Tabaton's icon in that window; the window you are in is shown in front."
+  },
+  "iconscroll_whats_new_header_icons": {
+    "message": "A folded window's header shows its icons; with the pointer on it they run past, and grow under the pointer."
+  },
+  "videobutton_whats_new_full_tab_button": {
+    "message": "A Full tab button on videos: one click puts the video across the top of its tab, the page below."
+  },
+  "zoom_whats_new_hold_to_reset": {
+    "message": "Zoom: a zoomed tab keeps showing its zoom; hold the magnifier to put every tab back to normal."
+  },
+  "panel_whats_new_search_closed": {
+    "message": "Search finds recently closed tabs, groups and windows too; × clears it."
+  },
+  "panel_whats_new_in_1_4": {
+    "message": "What's new in 1.4"
+  },
+  "bm_whats_new_bookmarks_view": {
+    "message": "Bookmarks in the panel (B): your Chrome bookmarks with folders; drag to move, delete with Undo, pick several, ↶ ↷, and search in bookmarks only or in bookmarks and tabs."
+  },
+  "soundplus_whats_new_solo_ducker_autopause": {
+    "message": "♪ more: Solo plays one tab and mutes the rest; Ducker lowers the others while a tab plays; Autopause pauses the others while one plays and resumes them after (for all tabs or one); Always show keeps the player's buttons, Volume or Ducker under a tab."
   }
 }

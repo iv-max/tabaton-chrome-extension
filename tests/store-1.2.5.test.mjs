@@ -14,14 +14,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-125-'));
 const dir = path.join(tmp, 'b');
+// (store/release.json has moved on: this build reads a release file of its own)
+const relFile = path.join(tmp, 'release.json');
+fs.writeFileSync(relFile, JSON.stringify({ version: '1.2.5' }));
 let out = '', err = '';
-try { out = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), path.join(ROOT, 'store/release.json'), dir], { encoding: 'utf8' }); }
+try { out = execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), relFile, dir], { encoding: 'utf8' }); }
 catch (e) { err = String(e.stderr || e.message); }
 const withList = (out.match(/^Built [^:]+: (.*)$/m) || [])[1] || err;
 const has = (f) => new RegExp('\\b' + f + '\\b').test(withList);
 
-const rel = JSON.parse(fs.readFileSync(path.join(ROOT, 'store/release.json'), 'utf8'));
-ok('store/release.json is 1.2.5 and its build brings 1.2.1 plus zoom, Playing Tabs and Undo / Redo',
+const rel = JSON.parse(fs.readFileSync(relFile, 'utf8'));
+ok('the 1.2.5 build brings 1.2.1 plus zoom, Playing Tabs and Undo / Redo',
   rel.version === '1.2.5' && !err &&
   ['colors', 'layouts', 'styles', 'closedView', 'closedSelect', 'splitView', 'startFont', 'backup', 'reload', 'memory', 'undoRedo', 'zoom', 'playingTabs'].every(has),
   withList);
@@ -53,7 +56,8 @@ const news = await panel.evaluate(async () => {
   openSheet('news', 'newsClose');
   await new Promise((r) => setTimeout(r, 300));
   const box = document.querySelector('#news .sheetbox');
-  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null);
+  // (what the core gained after 1.2.5 heads the list as "What's new in 1.4": left out here)
+  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && h.textContent !== "What's new in 1.4");
   return {
     heads: shown.map((h) => h.textContent),
     empty: shown.filter((h) => { const ul = h.nextElementSibling; return !ul || !ul.querySelector('li'); }).map((h) => h.textContent),

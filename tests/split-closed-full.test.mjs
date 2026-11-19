@@ -31,6 +31,10 @@ await panel.mouse.move(tb.x + 40, tb.y + tb.height / 2);
 await panel.mouse.down();
 await panel.mouse.move(tb.x + 50, tb.y + tb.height / 2 - 8, { steps: 4 });
 await panel.mouse.move(fb.x + 60, fb.y + fb.height / 2, { steps: 12 });
+// a hand is never quite still: two tiny moves, so the test browser (which sends dragover only when
+// the mouse moves, unlike Chrome itself) is sure to tell the header it is held over
+await panel.mouse.move(fb.x + 61, fb.y + fb.height / 2);
+await panel.mouse.move(fb.x + 60, fb.y + fb.height / 2);
 await wait(300);
 const look = await panel.evaluate(() => { const s = document.querySelector('.springing > .springring'); return s ? getComputedStyle(s).animationTimingFunction + ' ' + getComputedStyle(s).animationDuration : null; });
 await wait(800);
@@ -364,10 +368,11 @@ for (const [w, size] of [[360, 14], [300, 16], [260, 18]]) {
   await sp.evaluate((px) => { document.documentElement.style.fontSize = px + 'px'; }, size);
   await wait(200);
   cut.push(await sp.evaluate(() => {
-    const row = document.querySelector('.homerow'), lab = row.querySelector('.remember');
-    const r = row.getBoundingClientRect(), l = lab.getBoundingClientRect();
-    return { text: lab.textContent.trim(), inside: l.right <= r.right + 1, fits: lab.scrollWidth <= lab.clientWidth + 1 && row.scrollWidth <= row.clientWidth + 1,
-      line: Math.round(l.top - row.querySelector('label').getBoundingClientRect().top) };
+    // (1.5.18: when it does not fit on the row, it goes up beside the Home view heading)
+    const row = document.querySelector('.homerow'), lab = document.querySelector('.remember');
+    const box = (lab.closest('.homehead') || row).getBoundingClientRect(), l = lab.getBoundingClientRect();
+    return { text: lab.textContent.trim(), inside: l.right <= box.right + 1, fits: lab.scrollWidth <= lab.clientWidth + 1 && row.scrollWidth <= row.clientWidth + 1,
+      line: row.contains(lab) ? Math.round(l.top - row.querySelector('label').getBoundingClientRect().top) : 0 };
   }));
 }
 ok('Settings › Home view: Use last view, whole at every width (on a line of its own when there is no room)',

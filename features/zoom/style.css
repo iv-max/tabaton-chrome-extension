@@ -3,6 +3,8 @@
 :root.dark { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; }
 @media (prefers-color-scheme: dark) { :root { --zoom: #8ab4f8; --zoom-bg: #1f3a5f; } }
 #zoomBtn[aria-pressed=true] { background: var(--zoom-bg); color: var(--zoom); }
+/* the magnifier off while some tab is still zoomed: a plain button with a blue icon */
+#zoomBtn.zoomleft { color: var(--zoom); }
 #zoomBtn svg { width: 1.1em; height: 1.1em; }
 /* a tab's zoom, light blue: − 100% +, at the right end of its row; the memory and, on hover, the
    buttons sit left of it, so it never moves */
@@ -10,6 +12,7 @@
   border-radius: 999px; background: var(--zoom-bg); color: var(--zoom); font-size: .85em; font-variant-numeric: tabular-nums; }
 .zoomrow button { background: transparent; color: inherit; padding: 0 0.35em; line-height: 1.5; font-weight: 600; }
 .zoomrow .zoomval { min-width: 3em; font-weight: 600; }
+.zoomrow.locked { padding: 0 0.55em; font-weight: 600; opacity: .7; cursor: help; }
 .zoomrow button:hover { background: color-mix(in srgb, var(--zoom) 15%, transparent); filter: none; }
 /* while the zooms are shown the auto-reload sign steps aside, so the row stays short */
 /* @feature reload */

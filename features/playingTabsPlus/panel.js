@@ -19,7 +19,7 @@ const DUCK_SHAPES = '<path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5
 const ICON_DUCK = `<svg viewBox="0 0 16 16" aria-hidden="true">${DUCK_SHAPES}</svg>`;
 
 // the pause sign and a globe: Autopause for one tab, and for every tab
-const ICON_AUTO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
+const ICON_AUTO = '<svg viewBox="2.5 0 11 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>';
 const ICON_GLOBE = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.9" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
   '<ellipse cx="8" cy="8" rx="2.5" ry="5.9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2.3 6h11.4M2.3 10h11.4" stroke="currentColor" stroke-width="1.1"/></svg>';
 
@@ -85,7 +85,9 @@ function tickStep(t, key, on, name) {
 function duckerRow(t, st) {
   const dRow = hinted(el('div', 'opt sndducker'), 'ducker');
   const { label: dl, box: dc } = soundCheck(tx('soundplus_ducker'), st.ducker, ICON_DUCK);
-  dc.onchange = () => tickStep(t, 'ducker', dc.checked, tx('soundplus_ducker'));
+  // "Dim others to" and its slider show only while Ducker is ticked
+  const dimShow = (on) => { for (const n of [dimLabel, dim, dimVal]) n.hidden = !on; dim.disabled = !on; };
+  dc.onchange = () => { dimShow(dc.checked); tickStep(t, 'ducker', dc.checked, tx('soundplus_ducker')); };
   const level = Math.max(1, Math.min(9, st.dim));
   const dim = range(1, 9, 1, level);
   const dimVal = el('span', 'num dimval', String(level));
@@ -98,11 +100,13 @@ function duckerRow(t, st) {
   const { label: al, box: ac } = soundCheck(tx('soundplus_auto'), !!st.autopause);
   al.classList.add('sndautobox');
   al.setAttribute('aria-label', tx('soundplus_autopause'));
-  const ai = el('span', 'sndicon'); ai.innerHTML = ICON_AUTO; al.append(ai);
+  const ai = el('span', 'sndicon sndpause'); ai.innerHTML = ICON_AUTO; al.append(ai);
   hinted(al, 'autopause');
   ac.onchange = () => tickStep(t, 'autopause', ac.checked, tx('soundplus_autopause'));
   hinted(dl, 'ducker');
-  dRow.append(dimLabel, dim, dimVal, el('span', 'spacer'), al, dl);
+  al.classList.add('sndautoend');
+  dRow.append(dl, dimLabel, dim, dimVal, al);
+  dimShow(!!st.ducker);
   return dRow;
 }
 soundHook('controls', duckerRow);
@@ -121,7 +125,7 @@ soundHook('folded', soundQuick);
 // ---- Autopause for every tab, on the view's own row: a box, the globe, "Auto" and the pause sign;
 // kept in Settings, so it stays on after Chrome restarts ----
 
-$('sndAutoAll').innerHTML = '<input type="checkbox" tabindex="-1" aria-hidden="true"><span class="sndicon">' + ICON_GLOBE + '</span><span></span><span class="sndicon">' + ICON_AUTO + '</span>';
+$('sndAutoAll').innerHTML = '<input type="checkbox" tabindex="-1" aria-hidden="true"><span class="sndicon">' + ICON_GLOBE + '</span><span></span><span class="sndicon sndpause">' + ICON_AUTO + '</span>';
 $('sndAutoAll').querySelector('span:nth-of-type(2)').textContent = tx('soundplus_auto');
 $('sndAutoAll').onclick = () => run(async () => {
   const on = !settings.autoPause;

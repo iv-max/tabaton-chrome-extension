@@ -1,0 +1,9 @@
+{
+  "id": "iconScroll",
+  "name": "Scroll icons on hover: a running strip of what is inside a folded window's header",
+  "store": "1.3.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["iscStart", "iscStop", "iscContent", "iscRoll", "ISC_SPEED", "iscDemo"]
+}

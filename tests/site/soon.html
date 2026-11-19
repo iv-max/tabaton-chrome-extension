@@ -1,0 +1,15 @@
+<!doctype html><title>Embedded lesson player</title>
+<style> body { margin: 0; background: #222; font: 14px sans-serif; } #stage { position: relative; width: 100%; height: 100vh; }
+  #big { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 0; background: #09f; } </style>
+<div id="stage"><button id="big" class="vp-big-play-button" aria-label="Play"></button></div>
+<script>
+// no video until the first press, as a lesson player does
+window.started = 0;
+document.getElementById('big').onclick = () => {
+  window.started++;
+  const v = document.createElement('video');
+  v.src = 'clip.webm'; v.muted = true; v.loop = true; v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+  document.getElementById('stage').append(v);
+  v.play().catch(() => {});
+};
+</script>

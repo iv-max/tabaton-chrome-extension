@@ -168,6 +168,12 @@ function fill() {
   // @feature playingTabs
   $('setSoundHints').checked = s.soundHints !== false;
   // @end
+  // @feature videoButton
+  $('setFullButton').checked = s.fullButton !== false;
+  // @feature windowMark
+  $('setWinNumIcon').checked = s.winNumIcon !== false;
+  // @end
+  // @end
   // @feature playingTabsPlus
   $('setShowTime').checked = !!s.showTime;
   $('setShowPlayer').checked = s.soundShowPlayer !== false;
@@ -197,6 +203,21 @@ function fill() {
   $('setPreviews').checked = s.previews;
   $('setPreviewCount').value = String(s.previewCount);
   $('setPreviewCount').disabled = !s.previews;
+  // @feature idleRun
+  $('setFunButtons').checked = s.funButtons !== false;
+  $('setIdleRun').checked = s.idleRun !== false;
+  $('setIdleRunSec').value = String(s.idleRunSec >= 1 ? s.idleRunSec : (s.idleRunMin || 3) * 60);
+  $('setIdleRunSec').disabled = s.idleRun === false;
+  // @end
+  // @feature iconScroll
+  $('setIconScroll').checked = s.iconScroll !== false;
+  $('setIconScrollSpeed').value = String(s.iconScrollSpeed || 2);
+  $('setIconScrollSpeed').disabled = s.iconScroll === false;
+  $('setIconZoom').checked = s.iconZoom !== false;
+  $('setIconZoom').disabled = s.iconScroll === false;
+  $('setIconPace').checked = s.iconPace !== false;
+  $('setIconPace').disabled = s.iconScroll === false;
+  // @end
   $('setGroups').checked = s.showGroups;
   $('setTabs').checked = s.showTabs;
   // @feature memory
@@ -383,6 +404,12 @@ $('setLhsReset').onclick = () => save({ letterHeight: 100 });
 // ---- the sound menu ----
 $('setSoundHints').onchange = (e) => save({ soundHints: e.target.checked });
 // @end
+// @feature videoButton
+$('setFullButton').onchange = (e) => save({ fullButton: e.target.checked });
+// @feature windowMark
+$('setWinNumIcon').onchange = (e) => save({ winNumIcon: e.target.checked });
+// @end
+// @end
 // @feature playingTabsPlus
 $('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
@@ -484,6 +511,21 @@ showBackupStatus();
 // @end
 $('setPreviews').onchange = (e) => save({ previews: e.target.checked });
 $('setPreviewCount').onchange = (e) => save({ previewCount: Number(e.target.value) });
+// @feature idleRun
+$('setFunButtons').onchange = (e) => save({ funButtons: e.target.checked });
+$('setIdleRun').onchange = (e) => save({ idleRun: e.target.checked });
+$('setIdleRunSec').onchange = (e) => {
+  const v = Math.round(Math.min(600, Math.max(1, Number(e.target.value) || 180)));
+  e.target.value = String(v);
+  save({ idleRunSec: v });
+};
+// @end
+// @feature iconScroll
+$('setIconScroll').onchange = (e) => save({ iconScroll: e.target.checked });
+$('setIconScrollSpeed').onchange = (e) => save({ iconScrollSpeed: Number(e.target.value) });
+$('setIconZoom').onchange = (e) => save({ iconZoom: e.target.checked });
+$('setIconPace').onchange = (e) => save({ iconPace: e.target.checked });
+// @end
 $('setGroups').onchange = (e) => save({ showGroups: e.target.checked });
 $('setTabs').onchange = (e) => save({ showTabs: e.target.checked });
 // @feature memory
@@ -663,3 +705,17 @@ chrome.storage.local.get(['settings', 'styleSlots', 'zoom']).then(({ settings: s
   // @end
   fill();
 });
+
+// Home view: "Use last view" goes up beside the heading when it would wrap onto a line of its own,
+// and back down when there is room again
+(() => {
+  const row = document.querySelector('.homerow'), head = document.querySelector('.homehead'), rem = document.querySelector('.remember');
+  if (!row || !head || !rem) return;
+  const fit = () => {
+    if (rem.parentElement !== row) row.append(rem);
+    const first = row.querySelector('label');
+    if (first && rem.offsetTop > first.offsetTop + 2) head.append(rem);
+  };
+  new ResizeObserver(fit).observe(head);
+  fit();
+})();

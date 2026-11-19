@@ -1,0 +1,15 @@
+/* the round mark with the window's number, in the window's colour: it takes the number's place in "Win 3" */
+.wmdot { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none; min-width: 1.45em; height: 1.45em;
+  padding: 0 0.3em; border-radius: 999px; background: var(--wc); color: #fff; font-weight: 700; font-size: 0.86em; line-height: 1;
+  vertical-align: 0.08em; transition: filter .2s, opacity .2s; }
+/* no outline around a window; the line around the name of the panel's own window stays */
+.winbox.wm { transition: box-shadow .2s; }
+/* the window in focus: its mark in full, its header a little bluer (Chrome's blue), a small dark shadow */
+.winbox.wm.focus { box-shadow: 0 1px 3px rgba(0, 0, 0, .24); }
+/* and a frame in its header's colour around its tabs (1.5.17) */
+.winbox.wm.focus.open { border-color: color-mix(in srgb, var(--accent) 12%, var(--head-bg, var(--hover))); }
+.winbox.wm.focus > .whead { background-image: linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 12%, transparent)); }
+:root.dark .winbox.wm.focus { box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+/* the others fade: their header paler, their mark toward grey */
+.winbox.wm:not(.focus) > .whead { filter: saturate(0.55); opacity: 0.85; }
+.winbox.wm:not(.focus) .wmdot { filter: saturate(0.6); opacity: 0.85; }

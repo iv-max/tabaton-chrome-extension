@@ -1235,8 +1235,8 @@
   "zoom_zoom_of_each_tab": {
     "message": "Zoom je Tab"
   },
-  "zoom_zoom_of_each_tab_change_one_2": {
-    "message": "Zoom je Tab: einen Tab ändern, nicht die ganze Website"
+  "zoom_zoom_each_tab_hold_to_reset": {
+    "message": "Zoom für jeden Tab\nGedrückt halten, um den Zoom zurückzusetzen"
   },
   "bookmarks_bookmarks": {
     "message": "Lesezeichen"
@@ -1464,7 +1464,7 @@
     "message": "In den Ergebnissen pulsiert der passende Teil eines Namens. Ein Tab, dessen Seite oder Adresse passt, erhält einen pulsierenden Rahmen."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +. Er ändert nur diesen Tab, auch wenn andere Tabs dieselbe Website zeigen, und der Tab behält ihn, wenn er zu einer anderen Seite wechselt. Ein Klick auf die Zahl stellt den normalen Zoom wieder her; die Lupe blendet die Zahlen wieder aus, die Zooms bleiben."
+    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +. Er ändert nur diesen Tab, auch wenn andere Tabs dieselbe Website zeigen, und der Tab behält ihn, wenn er zu einer anderen Seite wechselt. Ein Klick auf die Zahl stellt den normalen Zoom wieder her. Die Lupe blendet die Zahlen der Tabs mit normalem Zoom wieder aus; ein gezoomter Tab behält seine Zahl, und die Lupe bleibt blau. Die Lupe gedrückt halten, um alle Tabs auf den normalen Zoom zurückzusetzen."
   },
   "panel_a_and_a_or_cmd_with": {
     "message": "A− und A+ oder Cmd mit + und − ändern die Textgröße dieses Bereichs."
@@ -2447,8 +2447,44 @@
   "zoom_add_zoom_button": {
     "message": "Zoom-Schaltfläche hinzufügen"
   },
-  "settings_show_what_is_inside": {
-    "message": "Inhalt anzeigen"
+  "settings_show_icons": {
+    "message": "Symbole anzeigen"
+  },
+  "iconscroll_scroll_icons_on_hover": {
+    "message": "Symbole beim Darüberfahren durchlaufen lassen"
+  },
+  "iconscroll_speed": {
+    "message": "Geschwindigkeit"
+  },
+  "iconscroll_zoom_icons_on_hover": {
+    "message": "Symbole unter dem Mauszeiger vergrößern"
+  },
+  "iconscroll_speed_follows_the_pointer": {
+    "message": "Tempo folgt dem Mauszeiger"
+  },
+  "idlerun_fun": {
+    "message": "Spaß"
+  },
+  "idlerun_show_fun_buttons": {
+    "message": "Spaß-Knöpfe anzeigen"
+  },
+  "idlerun_run_when_idle": {
+    "message": "Tabs laufen herum, wenn nichts passiert"
+  },
+  "idlerun_after": {
+    "message": "nach"
+  },
+  "idlerun_sec": {
+    "message": "Sek."
+  },
+  "idlerun_try_fun_mode": {
+    "message": "Spaßmodus ausprobieren"
+  },
+  "idlerun_call_the_tabs_home": {
+    "message": "Tabs zurückrufen"
+  },
+  "idlerun_magnet_drag_it_and_the_tabs": {
+    "message": "Magnet: ziehen, und die Tabs sammeln sich; loslassen, und sie laufen weiter"
   },
   "settings_how_many": {
     "message": "Wie viele"
@@ -3144,17 +3180,14 @@
       }
     }
   },
-  "zoom_hide_the_zoom_of_each_tab": {
-    "message": "Zoom je Tab ausblenden (jeder behält seinen Zoom)"
-  },
-  "zoom_zoom_of_each_tab_change_one": {
-    "message": "Zoom je Tab: einen Tab ändern, nicht die ganze Website"
-  },
   "zoom_zoom_out_this_tab": {
     "message": "Diesen Tab verkleinern"
   },
   "zoom_zoom_in_this_tab": {
     "message": "Diesen Tab vergrößern"
+  },
+  "zoom_chrome_does_not_let_extensions_zoom": {
+    "message": "Chrome lässt Erweiterungen diese Seite nicht zoomen: auf der Seite selbst ⌘/Strg mit + − 0"
   },
   "split_swap_the_two_halves": {
     "message": "Die beiden Hälften tauschen"
@@ -3579,5 +3612,50 @@
   },
   "panel_whats_new_languages": {
     "message": "Tabaton spricht auch Russisch, Spanisch und Deutsch: wie Chrome oder wie in Settings › Language gewählt."
+  },
+  "panel_clear_search": {
+    "message": "Suche leeren"
+  },
+  "winmark_change_colour": {
+    "message": "Fensterfarbe wechseln"
+  },
+  "videobtn_title": {
+    "message": "Video auf den ganzen Tab bringen"
+  },
+  "videobtn_setting": {
+    "message": "Schaltfläche „Ganzer Tab“ auf Videos"
+  },
+  "winmark_show_number_on": {
+    "message": "Fensternummer zeigen auf"
+  },
+  "closedview_show_hide_list": {
+    "message": "Liste der geschlossenen ein- oder ausblenden"
+  },
+  "idlerun_whats_new_fun_mode": {
+    "message": "Spaßmodus: Tippe unten auf den Zauberstab (oder lass das Panel eine Weile in Ruhe), und deine Tabs, Gruppen und Knöpfe laufen am Rand des Panels herum; zieh den Magneten, um sie zu sammeln, klick auf ein Fenster, um sie zurückzurufen. Settings › Fun."
+  },
+  "winmark_whats_new_window_marks": {
+    "message": "Jedes Fenster hat seine eigene Farbe und Nummer, auch auf dem Tabaton-Symbol in diesem Fenster; das Fenster, in dem du bist, ist hervorgehoben."
+  },
+  "iconscroll_whats_new_header_icons": {
+    "message": "Der Kopf eines eingeklappten Fensters zeigt seine Symbole; mit dem Mauszeiger darauf laufen sie vorbei und wachsen unter dem Zeiger."
+  },
+  "videobutton_whats_new_full_tab_button": {
+    "message": "Ein Knopf für den ganzen Tab auf Videos: ein Klick legt das Video oben über die ganze Breite des Tabs, die Seite darunter."
+  },
+  "zoom_whats_new_hold_to_reset": {
+    "message": "Zoom: Ein gezoomter Tab zeigt seinen Zoom weiter an; halte die Lupe gedrückt, um alle Tabs zurückzusetzen."
+  },
+  "panel_whats_new_search_closed": {
+    "message": "Die Suche findet auch kürzlich geschlossene Tabs, Gruppen und Fenster; × leert sie."
+  },
+  "panel_whats_new_in_1_4": {
+    "message": "Neu in 1.4"
+  },
+  "bm_whats_new_bookmarks_view": {
+    "message": "Lesezeichen im Panel (B): deine Chrome-Lesezeichen mit Ordnern; ziehen zum Verschieben, löschen mit Rückgängig, mehrere auswählen, ↶ ↷, und Suche nur in Lesezeichen oder in Lesezeichen und Tabs."
+  },
+  "soundplus_whats_new_solo_ducker_autopause": {
+    "message": "♪ mehr: Solo spielt einen Tab und schaltet die anderen stumm; Ducker macht die anderen leiser, solange ein Tab spielt; Autopause pausiert die anderen, solange einer spielt, und setzt sie danach fort (für alle oder einen); Always show hält Player-Tasten, Volume oder Ducker unter einem Tab."
   }
 }

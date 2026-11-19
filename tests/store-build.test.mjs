@@ -53,9 +53,9 @@ const bad = build('1.0.1', [], { TABATON_WARNINGS: warn });
 ok('a build that would add install warnings is refused', !!bad.error && /new install warnings/.test(bad.error), (bad.error || '').split('\n')[0]);
 
 // ---- the release number picks the features ----
-const at141 = build('1.4.1', null);
-ok('a release.json with no list takes every feature whose store version has come (1.4.1: zoom, not bookmarks)',
-  !at141.error && /\bzoom\b/.test(builtWith(at141)) && /\breload\b/.test(builtWith(at141)) && !/bookmarks/.test(builtWith(at141)), builtWith(at141));
+const at130 = build('1.3.0', null);
+ok('a release.json with no list takes every feature whose store version has come (1.3.0: zoom, not bookmarks)',
+  !at130.error && /\bzoom\b/.test(builtWith(at130)) && /\breload\b/.test(builtWith(at130)) && !/bookmarks/.test(builtWith(at130)), builtWith(at130));
 const at161 = build('1.6.1', null);
 ok('  ...1.6.1 brings Playing Tabs and Plus, not audio routing', !at161.error && /\bplayingTabs\b/.test(builtWith(at161)) &&
   /\bplayingTabsPlus\b/.test(builtWith(at161)) && !/audioRouting/.test(builtWith(at161)), builtWith(at161));

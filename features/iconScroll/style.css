@@ -1,0 +1,33 @@
+/* Scroll icons on hover: with the pointer in the left part of a folded window's header the
+   counters, icons and buttons give way to a running strip of what is in the window */
+.row.whead.iscl .wtail > :not(.iscstrip) { display: none; }
+.iscstrip { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.isctrack { display: inline-flex; align-items: center; flex: none; will-change: transform; }
+.iscpart { display: inline-flex; align-items: center; gap: 0.35em; flex: none; white-space: nowrap; }
+.iscpart.loop { padding-right: 2em; }
+.iscpart img { width: 1.1em; height: 1.1em; border-radius: 2px; flex: none; }
+/* a group: its name and its tabs' icons on a pale wash of its colour, so the icons stay easy to see;
+   the wash is a layer of its own under them, which stretches as the icons under the pointer push
+   apart (--gl, --gr: how far its left and right ends move) */
+.iscg { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.3em; flex: none;
+  height: 1.45em; padding: 0 0.45em; border-radius: 0.75em; font-size: .85em; font-weight: 600; line-height: 1;
+  color: color-mix(in srgb, var(--gc, #5f6368) 62%, var(--fg, #202124)); }
+.iscg::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--gl, 0px);
+  right: calc(0px - var(--gr, 0px)); border-radius: inherit;
+  background: color-mix(in srgb, var(--gc, #5f6368) 24%, var(--bg, #fff));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gc, #5f6368) 45%, transparent); }
+.iscgn { display: inline-block; }
+/* Zoom icons on hover: the strip clips only at its sides, so a grown icon may rise a touch past
+   the header, drawn over the rows around it */
+.row.whead.iscl { z-index: 4; }
+.iscstrip { overflow-x: clip; overflow-y: visible; }
+/* running, its two ends fade out as a tab's name does at its end; the strip's box reaches well
+   above and below it (and lets the pointer through), so the fade never cuts a grown icon off */
+.iscstrip { padding: 1.3em 0; margin: -1.3em 0; pointer-events: none; }
+.iscstrip.run { -webkit-mask-image: linear-gradient(to right, transparent, #000 1em, #000 calc(100% - 1.8em), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 1em, #000 calc(100% - 1.8em), transparent); }
+.iscstrip.run .isctrack { padding-left: 1em; }
+.iscpart img { transform-origin: center; }
+.iscg img { width: 1.25em; height: 1.25em; }
+/* Settings: the strip shown in place of the words while the speed is being picked */
+.iscdemo { flex: none; display: inline-flex; font-size: 1em; }

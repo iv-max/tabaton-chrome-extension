@@ -1,0 +1,9 @@
+{
+  "id": "windowMark",
+  "name": "Window colour and number (Tabaton header and toolbar icon), window in focus",
+  "store": "1.3.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["wmDraw", "wmMarks"]
+}

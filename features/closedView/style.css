@@ -30,3 +30,8 @@
    colours); on a dark theme a lighter shade too */
 :root.dark .cttab.on, :root.dark .cttab.on:hover { background: var(--picked, color-mix(in srgb, var(--head-bg, var(--hover)) 75%, #fff)); }
 @media (prefers-color-scheme: dark) { .cttab.on, .cttab.on:hover { background: var(--picked, color-mix(in srgb, var(--head-bg, var(--hover)) 75%, #fff)); } }
+/* the arrow at the end of "Recently closed" that folds the list */
+.closedhead.withfold { display: flex; align-items: center; }
+.ctfold { margin-left: auto; min-width: 0; padding: 0.15em 0.3em; background: transparent; color: var(--muted); text-transform: none; }
+.ctfold:hover { background: var(--hover); color: var(--fg); }
+.ctfold .chev.open svg { transform: rotate(90deg); }

@@ -18,8 +18,8 @@ const fresh = await panel.evaluate(async () => ({
   saved: (await chrome.storage.local.get('settings')).settings || null,
   pulse: document.body.classList.contains('pulsetext'), tabbed: !!document.querySelector('.closedtabs')
 }));
-ok('fresh install: the open tab\'s text pulses, Recently closed shows as tabs (nothing saved, these are the defaults)',
-  fresh.saved === null && fresh.pulse && fresh.tabbed, JSON.stringify(fresh));
+ok('fresh install: the open tab\'s text pulses, Recently closed shows as tabs (nothing saved but Compact, these are the defaults)',
+  (fresh.saved === null || JSON.stringify(fresh.saved) === '{"layout":"compact"}') && fresh.pulse && fresh.tabbed, JSON.stringify(fresh));   // (1.5.23: only Compact is saved)
 
 const ids = await panel.evaluate(async (base) => {
   const tabs = await chrome.tabs.query({});

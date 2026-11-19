@@ -5,6 +5,9 @@
 <title>Settings · Tabaton</title>
 <link rel="stylesheet" href="../../core/panel.css">
 <link rel="stylesheet" href="style.css">
+<!-- @feature iconScroll -->
+<link rel="stylesheet" href="../iconScroll/style.css">
+<!-- @end -->
 <!-- @feature memory -->
 <link rel="stylesheet" href="../memory/style.css">
 <!-- @end -->
@@ -13,7 +16,7 @@
   <main class="sheetbox">
     <div class="sheethead"><h2 id="setTitle" data-i18n="settings_settings"></h2><button id="setClose" data-i18n-aria="settings_close_settings">×</button></div>
 
-    <h3 data-i18n="settings_home_view"></h3>
+    <div class="homehead"><h3 data-i18n="settings_home_view"></h3></div>
     <div class="opt homerow" role="radiogroup" data-i18n-aria="settings_the_view_the_panel_opens_on">
       <label><input type="radio" name="homeView" value="tabs"> <span data-i18n="settings_tabs"></span></label>
       <!-- @feature playingTabs -->
@@ -29,28 +32,21 @@
     <label class="opt"><input type="checkbox" id="setZoomButton"> <span data-i18n="zoom_add_zoom_button"></span></label>
     <!-- @end -->
 
-    <!-- @feature layouts -->
-    <h3 data-i18n="layouts_layout"></h3>
-    <div class="seg" role="radiogroup" data-i18n-aria="layouts_layout">
-      <button type="button" role="radio" data-layout="classic" data-i18n="layouts_classic"></button>
-      <button type="button" role="radio" data-layout="compact" data-i18n="layouts_compact"></button>
-      <button type="button" role="radio" data-layout="edge" data-i18n="layouts_edge_to_edge"></button>
-    </div>
-    <!-- @end -->
-
-    <!-- @feature closedView -->
-    <h3 data-i18n="closedview_closed_lists"></h3>
-    <div class="seg" role="radiogroup" data-i18n-aria="closedview_closed_lists">
-      <button type="button" role="radio" data-closed="separate" data-i18n="closedview_separate"></button>
-      <button type="button" role="radio" data-closed="tabs" data-i18n="closedview_tab_view"></button>
-    </div>
-    <!-- @end -->
-
     <h3 data-i18n="settings_window_headers"></h3>
-    <label class="opt"><input type="checkbox" id="setPreviews"> <span data-i18n="settings_show_what_is_inside"></span></label>
-    <label class="opt sub"><span data-i18n="settings_how_many"></span>
-      <select id="setPreviewCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-    </label>
+    <div class="opt pair">
+      <label><input type="checkbox" id="setPreviews"> <span data-i18n="settings_show_icons"></span></label>
+      <label><span data-i18n="settings_how_many"></span>
+        <select id="setPreviewCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    </div>
+    <!-- @feature iconScroll -->
+    <div class="opt pair">
+      <label><input type="checkbox" id="setIconScroll"> <span data-i18n="iconscroll_scroll_icons_on_hover"></span></label>
+      <label><span data-i18n="iconscroll_speed"></span>
+        <select id="setIconScrollSpeed"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    </div>
+    <label class="opt sub"><input type="checkbox" id="setIconZoom"> <span data-i18n="iconscroll_zoom_icons_on_hover"></span></label>
+    <label class="opt sub"><input type="checkbox" id="setIconPace"> <span data-i18n="iconscroll_speed_follows_the_pointer"></span></label>
+    <!-- @end -->
 
     <h3 data-i18n="settings_counters"></h3>
     <div class="opt sample"><span data-i18n="settings_looks_like"></span> <span id="setSample" class="samplev"></span></div>
@@ -64,6 +60,29 @@
       <input type="number" id="setAlertMb" min="50" max="16000" step="50" class="mb">
       <span data-i18n="memory_mb"></span>
       <span id="setAlertSample" class="samplev"></span>
+    </div>
+    <!-- @end -->
+    <!-- @feature windowMark -->
+    <label class="opt"><input type="checkbox" id="setWinNumIcon"> <span data-i18n="winmark_show_number_on"></span>
+      <span class="wmiconsample" aria-hidden="true"><img src="../../icons/icon32.png" alt=""><b>2</b></span></label>
+    <!-- @end -->
+
+    <!-- @feature playingTabs -->
+    <h2 class="part" data-i18n="sound_sound_menu"></h2>
+    <label class="opt"><input type="checkbox" id="setSoundHints"> <span data-i18n="sound_show_hints_on_hover"></span></label>
+    <!-- @end -->
+    <!-- @feature videoButton -->
+    <label class="opt"><input type="checkbox" id="setFullButton"> <span data-i18n="videobtn_setting"></span></label>
+    <!-- @end -->
+    <!-- @feature playingTabsPlus -->
+    <label class="opt"><input type="checkbox" id="setShowTime"> <span data-i18n="soundplus_show_time_always"></span></label>
+    <label class="opt"><input type="checkbox" id="setShowPlayer"> <span data-i18n="soundplus_always_show_the_players_buttons_and"></span></label>
+    <label class="opt"><input type="checkbox" id="setShowVolume"> <span data-i18n="soundplus_always_show_volume"></span></label>
+    <label class="opt"><input type="checkbox" id="setShowDucker"> <span data-i18n="soundplus_always_show_ducker"></span></label>
+    <div class="opt">
+      <label for="setSoundColor" class="grow" data-i18n="soundplus_music_page_button"></label>
+      <input type="color" id="setSoundColor" data-i18n-aria="soundplus_colour_of_the_sound_button_and">
+      <button type="button" id="setSoundReset" data-i18n="settings_reset_default"></button>
     </div>
     <!-- @end -->
 
@@ -99,6 +118,55 @@
     <div class="opt sub sample" id="setBackupStatus"></div>
     </div>
     <!-- @end -->
+
+    <!-- @feature bookmarks -->
+    <h2 class="part" data-i18n="bookmarks_bookmarks"></h2>
+    <label class="opt"><input type="checkbox" id="setBmButton"> <span data-i18n="bookmarks_add_bookmarks_button"></span></label>
+    <div class="opt crow">
+      <label for="setBmBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="bookmarks_bookmarks_background_opacity">
+      <span id="setBmAlphaVal" class="num">100%</span>
+      <input type="color" id="setBmBg" data-i18n-aria="bookmarks_background_of_bookmarks_in_the_bookmarks">
+      <button type="button" id="setBmReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <!-- @end -->
+
+    <!-- @feature layouts -->
+    <h3 class="sepline" data-i18n="layouts_layout"></h3>
+    <div class="seg" role="radiogroup" data-i18n-aria="layouts_layout">
+      <button type="button" role="radio" data-layout="classic" data-i18n="layouts_classic"></button>
+      <button type="button" role="radio" data-layout="compact" data-i18n="layouts_compact"></button>
+      <button type="button" role="radio" data-layout="edge" data-i18n="layouts_edge_to_edge"></button>
+    </div>
+    <!-- @end -->
+
+    <!-- @feature closedView -->
+    <h3 data-i18n="closedview_closed_lists"></h3>
+    <div class="seg" role="radiogroup" data-i18n-aria="closedview_closed_lists">
+      <button type="button" role="radio" data-closed="separate" data-i18n="closedview_separate"></button>
+      <button type="button" role="radio" data-closed="tabs" data-i18n="closedview_tab_view"></button>
+    </div>
+    <!-- @end -->
+
+    <h2 class="part" data-i18n="settings_active_tab"></h2>
+    <div class="opt crow">
+      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
+      <span id="setActiveAlphaVal" class="num">100%</span>
+      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
+      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt">
+      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
+      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
+      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
+      <span class="lbl" data-i18n="settings_add_pulsation"></span>
+      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
+      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
+      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
+    </div>
 
     <div class="parthead">
       <h2 class="part" data-i18n="settings_styles"></h2>
@@ -210,60 +278,23 @@
       <span id="setTintLevelVal" class="num">3</span>
     </div>
 
-    <h3 data-i18n="settings_active_tab"></h3>
-    <div class="opt crow">
-      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
-      <span id="setActiveAlphaVal" class="num">100%</span>
-      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
-      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <div class="opt">
-      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
-      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
-      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
-      <span class="lbl" data-i18n="settings_add_pulsation"></span>
-      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
-      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
-      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
-    </div>
-
-    <!-- @feature playingTabs -->
-    <h2 class="part" data-i18n="sound_sound_menu"></h2>
-    <label class="opt"><input type="checkbox" id="setSoundHints"> <span data-i18n="sound_show_hints_on_hover"></span></label>
-    <!-- @end -->
-    <!-- @feature playingTabsPlus -->
-    <label class="opt"><input type="checkbox" id="setShowTime"> <span data-i18n="soundplus_show_time_always"></span></label>
-    <label class="opt"><input type="checkbox" id="setShowPlayer"> <span data-i18n="soundplus_always_show_the_players_buttons_and"></span></label>
-    <label class="opt"><input type="checkbox" id="setShowVolume"> <span data-i18n="soundplus_always_show_volume"></span></label>
-    <label class="opt"><input type="checkbox" id="setShowDucker"> <span data-i18n="soundplus_always_show_ducker"></span></label>
-    <div class="opt">
-      <label for="setSoundColor" class="grow" data-i18n="soundplus_music_page_button"></label>
-      <input type="color" id="setSoundColor" data-i18n-aria="soundplus_colour_of_the_sound_button_and">
-      <button type="button" id="setSoundReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <!-- @end -->
-
-    <!-- @feature bookmarks -->
-    <h2 class="part" data-i18n="bookmarks_bookmarks"></h2>
-    <label class="opt"><input type="checkbox" id="setBmButton"> <span data-i18n="bookmarks_add_bookmarks_button"></span></label>
-    <div class="opt crow">
-      <label for="setBmBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setBmAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="bookmarks_bookmarks_background_opacity">
-      <span id="setBmAlphaVal" class="num">100%</span>
-      <input type="color" id="setBmBg" data-i18n-aria="bookmarks_background_of_bookmarks_in_the_bookmarks">
-      <button type="button" id="setBmReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <!-- @end -->
-
     <!-- the language of Tabaton's own words: Chrome's, or one picked here -->
     <h2 class="part" data-i18n="settings_language"></h2>
     <div class="opt">
       <label for="setLang" class="grow" data-i18n="settings_language_of_tabaton"></label>
       <select id="setLang"><option value="" data-i18n="settings_as_in_chrome"></option></select>
     </div>
+
+    <!-- @feature idleRun -->
+    <h2 class="part" data-i18n="idlerun_fun"></h2>
+    <label class="opt"><input type="checkbox" id="setFunButtons"> <span data-i18n="idlerun_show_fun_buttons"></span></label>
+    <div class="opt pair">
+      <label><input type="checkbox" id="setIdleRun"> <span data-i18n="idlerun_run_when_idle"></span></label>
+      <label><span data-i18n="idlerun_after"></span>
+        <input type="number" id="setIdleRunSec" min="1" max="600" step="1" class="secs">
+        <span data-i18n="idlerun_sec"></span></label>
+    </div>
+    <!-- @end -->
 
     <div id="setVersion" class="verline"></div>
   </main>
@@ -276,5 +307,9 @@
   <script src="../styles/styles.js"></script>
   <!-- @end -->
   <script src="settings-page.js"></script>
+  <!-- @feature iconScroll -->
+  <script src="../iconScroll/strip.js"></script>
+  <script src="../iconScroll/settings.js"></script>
+  <!-- @end -->
 </body>
 </html>

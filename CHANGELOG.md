@@ -1,0 +1,194 @@
+# Tabaton: what changed in each version
+
+The newest version is first. Each version is a short list; the store description is put together from
+these lists before a release. (Older history is in the project notes.)
+
+## 1.5.44
+- Fixed: opening the sound (♪) or bookmarks view while Fun mode ran left it running (with the view buttons run away, the view could not be changed back). Fun mode lives in the tabs' view: opening another view now ends it at once, the runners fade and everything is back in its place; it cannot start in another view.
+- While Fun mode is on the magic wand shimmers gold every two seconds, and stays visible in any view until it is switched off.
+
+## 1.5.43
+- Fixed: the magic wand (Try Fun mode) showed in the sound (♪) and bookmarks views too; it belongs to the tabs' view only.
+
+## 1.5.42 — store 1.3.0 ready
+- store/release.json → 1.3.0: the store build brings Fun mode (idleRun), window colours and numbers (windowMark), icons in the windows' headers (iconScroll) and the Full tab button on videos (videoButton) on top of 1.2.5; no new permission, the same five install warnings.
+- ⋯ › What's new: "What's new in 1.3" (Fun mode, window marks, header icons, the video button, zoom kept and hold to reset, search finds closed tabs), each line with its feature; ru / es / de.
+- Tests brought up to date with the changes since 1.5.4 (settings order, Full tab at 90 %, the badge number, the frame pulse, Compact on a fresh install, zoom rows that stay, the header's button zone); store-1.2.5 builds from a release file of its own; new store-1.3.0 test.
+
+## 1.5.41
+- The magic wand at the bottom (on by default): until it is first tried — on a new install, or for anyone who has not yet — it shimmers gold once a minute, gives a little wave, and waits again; its tip now reads "Try Fun mode". Tabs run round by themselves after 3 minutes left alone, as before.
+
+## 1.5.40
+- Tabs at play, the magnet: each is now drawn to the magnet itself, not to a seat of its own round it. Near a wall many of those seats lay beyond the wall, so the tabs pressed against it as if the wall were a magnet; now the walls only bounce them, and they heap up round the magnet, pushing one another.
+
+## 1.5.39
+- Fixed: a window's name running round the panel showed its number without the coloured round mark behind it (the colour came back only once it was home).
+
+## 1.5.38
+- Fixed: with the pointer resting over the windows of a panel in a Chrome window in the background, the tabs came home and then ran out again after the short wait, though the pointer had not moved. Where the pointer rests is now kept as a point and looked up when the time comes, the same in every window; a "leave" Chrome sends while the pointer has not left the panel is not believed, only one at the panel's edge.
+
+## 1.5.37
+- Tabs at play: a group's head waits for its group — slow while its tabs are still coming out, and the more the group is drawn out behind it, the slower it goes — so it no longer drags its tabs into a tail; groups also run a touch slower than lone tabs, which catch them up, bump into them and get past.
+- The pointer resting over the windows keeps counting (three minutes more) when the window goes to the background; only the pointer leaving the panel ends it.
+
+## 1.5.36
+- Tabs at play: the buttons up top leave by the right end of their row rightmost first (⋯, then ♪, …) and come back leftmost first, so none passes through another.
+- Round the magnet, the way back after a leap is as gentle as the slowing down: the pull takes hold smoothly over a second and is capped, so they speed up softly instead of shooting back.
+
+## 1.5.35
+- Tabs at play: while the pointer rests over the windows (reading them), they wait three minutes longer before running out; once the pointer leaves the panel, the usual wait counts.
+- Coming home, no more knocks: a group first gathers round its head and then runs as one, the head's way, its tabs close behind, and comes in through its own door (no more a band arriving from both sides); lone tabs and buttons run the shorter way to their door; a window's name comes last, waiting where it is until all of its window is home.
+- The buttons up top have a door of their own too: the right end of their row (out and back the same way).
+
+## 1.5.34
+- Tabs at play: leaps are gentler (about half as fast) and slow down smoothly in flight; landed, the spring takes hold again bit by bit, so they glide back instead of stopping dead and turning round.
+- On the run round the edge leaps are rare and soft (a third of the strength, three times the charge); round the magnet they keep their full strength.
+- One knocked off the edge no longer flies back to its old place: it is drawn, on a softer spring, to the nearest point of the edge and runs on from there.
+
+## 1.5.33
+- Tabs at play: a group's rope now has a top length — no link stretches past 2.2 times its slack length, so a knock can no longer draw a group out into a long tail.
+- Popcorn that really pops: a springy one pressed in a crowd or against a wall gathers a charge and leaps off hard, the way it is pushed and with a twist, knocking the others aside as it goes (for a moment its spring lets go of it).
+
+## 1.5.32
+- Tabs at play: a group is a real worm now — only its head (its name) has a place on the loop, and each of its tabs follows the one in front, close behind, round the edge and round the magnet alike; so a group no longer stretches across the panel. Two groups push each other in full (only a group and a lone tab push softly, so the worm crawls over it).
+- Real spinning: a knock sets icons and names turning round, and the medium slows it down smoothly; an icon rests at any angle, a name rights itself once it has nearly stopped.
+- Popcorn: about one in five is springier; squeezed in a crowd (round the magnet, in a corner) it shoots off hard and scatters the others.
+
+## 1.5.31
+- Tabs at play, a little world of its own (features/idleRun/physics.js, no library: about 0.02–0.3 ms a step for 50–140 runners, at 30 steps a second): each runner is pulled along on a spring, some a little faster than others, so they catch up and push; they knock into one another and bounce off all four walls alike ("popcorn"), and a real knock sets them gently spinning; the medium, thicker than air, slows both down, and they turn upright again.
+- Everything really leaves its place: tab icons, groups' names and windows' names run too (window names last), and their places in the list stay empty until they are back, even if the list is drawn anew meanwhile.
+- Groups crawl as worms: the name leads, its tabs follow on a pale band of the group's colour drawn as a smooth curve; a slack rope keeps a group together, and a group crawls over a stranger in its way.
+- The magnet: each chases it its own way (springs from slack to stiff, top speeds from slow to quick, a wander of its own); let go, the heap tumbles apart and they run on.
+- Home: round the edge (no more straight across), queueing at their door, in to their places in about two seconds, turning upright on the way.
+- With the pointer high or low in the panel they race about 2.5 times as fast as before.
+- They run left of the panel's scroll bar.
+- Settings › Fun: Tabs run round when idle after N seconds (1–600, 180 by default), checked every second.
+
+## 1.5.30
+- Tabs at play: each tab now leaves its row and runs out through its window's header, in a line, then round the edge; coming home, it runs back to its window's header and in to its place, in about two seconds.
+- Groups run too: a group's name leads, its tabs follow, all on a pale band of its colour that follows them as they run.
+- The buttons up top run out with them, after the tabs, and come back to their places.
+- Speed by the pointer's height: high in the panel they speed up one way, low the other (fast, as Speed 4), in the middle (or away) they run at an easy pace.
+- The magnet: they chase it, each on a spring of its own — lagging, overshooting, coming in on paths of their own — instead of holding round it in a cloud.
+- Calling them home: started from the button, only a click on a window or a group does it (a click elsewhere in the list does nothing); started by themselves, the pointer coming over the windows does.
+- The fun button is now a magic wand.
+
+## 1.5.29
+- New: Tabs at play. Left alone for a few minutes (Settings › Fun › Tabs run round when idle, after 1–4 min, 3 by default), or from the little fun button at the bottom, the tabs' icons run out of the list from the bottom window up — first each window's own tabs, then its groups whole — and run round the panel's edge against the clock, jiggling a little like molecules, while the list fades behind them. They grow under the pointer; moving the pointer up drives them one way, down the other. A magnet waits at the bottom: drag it and they gather round it; let go and they run on. Resting the pointer on a window, a click in the list or Esc calls them home in about two seconds.
+- Settings › Fun (at the very bottom, under Language): Show fun buttons; Tabs run round when idle, after N min.
+
+## 1.5.28
+- Speed follows the pointer: the strip creeps to 25 % of the header's width (was 10 %), speeds up to 45 %, and runs at the chosen speed from 45 % to 65 % (was 60 %); the window's buttons now show in the right 35 % of the header.
+
+## 1.5.27
+- Fixed: on a page Chrome keeps from extensions (the Chrome Web Store, Chrome's own pages, other extensions' pages) the zoom could look stuck: − / + and the reset did nothing, with "The extensions gallery cannot be scripted". Such a page now shows its zoom only as a number with a tip (zoom it with ⌘/Ctrl and + − 0 on the page); it does not keep the magnifier blue; a zoom refused by Chrome is no longer kept to be put back at every load.
+
+## 1.5.26
+- Zoom icons on hover works like a Mac's dock: the icons near the pointer grow and push the others apart, so no two grown icons lie over each other; a group's pale wash stretches to keep its name and icons inside.
+
+## 1.5.25
+- Scroll icons on hover: while the strip runs, its two ends fade out, as a tab's name does at its end; the first icon starts just past the fade.
+- New: Speed follows the pointer (on by default; needs Scroll icons on hover). With the pointer near the header's left edge (to 10 % of its width) the strip creeps; it speeds up smoothly from there and runs at the chosen speed from 45 % to 60 % (the buttons' part begins at 60 %).
+
+## 1.5.24
+- Scroll icons on hover: a group in the strip sits on a pale wash of its colour (its name in a deeper shade), so its tabs' icons are easy to see on any group colour.
+- New: Zoom icons on hover (on by default; needs Scroll icons on hover). In the strip the icons near the pointer grow, as in a Mac's dock, a touch past the header; it works on a window of two tabs or more, even when the strip does not need to run.
+
+## 1.5.23
+- Settings › Window headers: How many sits on the line of Show icons, and Speed on the line of Scroll icons on hover (each drops under when there is no room).
+- With the pointer on Speed (or while picking it), the words Scroll icons on hover give way to a strip of icons from the open tabs, running at the chosen speed.
+- Speeds are faster at the top: 4 is about half again as fast as before; 2 and 3 sit in between.
+- A fresh install starts in the Compact layout (an update keeps the layout chosen).
+
+## 1.5.22
+- Zoom: with the magnifier off, a tab whose zoom is not the normal one keeps its − 100% + on its row, and the magnifier's icon stays blue (on a plain button) while any tab is zoomed.
+- Zoom: hold the magnifier down — an outline draws itself round it, as round a header held over in a drag — and every tab goes back to normal zoom.
+- The magnifier's tip is now: Zoom each tab / Hold to reset zoom.
+
+## 1.5.21
+- Settings › Window headers: Show what is inside is now Show icons.
+- New: Scroll icons on hover, with Speed 1–4 (2 is normal). With the pointer in the left part of a folded window's header, a strip runs at once with everything in the window: up to two groups each show their full name on the group's colour with their tabs' icons, more groups show their names only; tabs outside groups show their icons. The window's buttons show in the right 40 % of the header. A window with one tab, or one whose icons all show already, is left as it was.
+
+## 1.5.20
+- Settings › Window headers › Show what is inside: How many now goes up to 6; what does not fit on the header is cut off on the right.
+
+## 1.5.19
+- Sleep on a window or a group no longer unloads the open tab of a window; only a window put away in the dock or taskbar (minimized) goes to sleep whole.
+
+## 1.5.18
+- Settings › Counters: Show the window's number on [icon] now comes after Memory and the high-memory alert.
+- Settings › Home view: Use last view moves up beside the heading when it would not fit on the row.
+
+## 1.5.17
+- The window in focus has a frame in its header's colour around its tabs again, and a smaller, slightly darker shadow (no coloured haze).
+
+## 1.5.16
+- Recently closed (Tab view): an arrow at the end of the heading folds the list. Folded, the counts of windows, groups, tabs and sessions stay and nothing is picked; unfolded (or a click on one of them), the last picked list shows again, Windows the first time. Remembered.
+
+## 1.5.15
+- The Full tab button on videos now reaches the tabs already open when Tabaton is installed, updated or reloaded (before, only pages loaded afterwards had it), and its script is checked each time the background starts.
+
+## 1.5.14
+- Settings: a line between Bookmarks and Layout.
+- Settings › Counters › Show the window's number on [Tabaton's icon]: on by default; off, the icon carries no number. With one window there is never a number.
+
+## 1.5.13
+- Settings: Layout and Closed lists sit under Bookmarks, above Active tab.
+
+## 1.5.12
+- Settings: Active tab now sits just above Styles; Language is at the very bottom.
+- The frame's pulse is a line of light: it comes up softly with a faint glow, runs around the tab at the same speed and fades slowly until the next round.
+
+## 1.5.11
+- Search: the × that empties it sits next to Content, above Everywhere.
+- The buttons up top: their signs a step bigger.
+- Settings › Styles: bigger words on Default, Follow Chrome (two lines when needed), Dark, Color.
+- Pulse of the open tab's frame: a line runs once around the tab, closes the ring and fades; the same two-second beat.
+- Settings in a new order: Home view, Zoom, Window headers, Counters, Layout, Closed lists, Sound menu, Automatic backup, Bookmarks, Language, then Styles.
+- Full tab, video on top: by default the page keeps a tenth of the tab below the video; a height pulled by hand is kept for that tab only (no longer for the whole site); the video can take up to nine tenths.
+
+## 1.5.10
+- The window's number on Tabaton's icon is Chrome's own badge now, as other extensions show a count: big, at the bottom right, in the window's colour; the icon stays whole.
+- Window colours stronger.
+- The line around the name of the panel's own window is back; no line around a whole window.
+- Window headers keep Chrome's colours: the one in focus a little bluer, the others paler.
+
+## 1.5.9
+- The window's number on the toolbar icon is about twice as big (the mark at the bottom right is larger).
+
+## 1.5.8
+- Full tab on YouTube: the player's own box fills the tab. Before, a box around it was taken, one that keeps the video's place with a space as tall as the video: the video was pushed half out of sight below a black strip.
+- Full tab: no scroll bar of the page behind while the video fills the tab.
+- Video on top: the page below starts right after the place the player had (on YouTube, at the title), not at that empty place.
+
+## 1.5.7
+- Windows: the round mark takes the number's place in "Win 2" (after the name of a named window); the colours are a little stronger.
+- Windows: the one in focus has its colour in full, a faint tint and a faint shadow, no outline; the others fade a little. Nothing folds by itself any more, and coming back to the panel's window moves nothing in the list.
+- The toolbar icon keeps Tabaton's own icon, with the window's number in a small round mark at its bottom right.
+- Sound view: Autopause for every tab keeps its own width (Default and Bypass are no longer cut short), its globe at full size; the pause sign back to its size, close to Auto; the box, Auto and the sign on one line.
+- Sound view: Dim others to and its slider show only while Ducker is ticked; Autopause sits at the end of the line; at the biggest text the slider keeps its length.
+
+## 1.5.6
+- Sound view: the player buttons, the time and the speed stay on one line when the text size grows (they shrink to fit, with less space between them); the speed text is bigger.
+- Sound view: Ducker comes first, then Dim others to, then Autopause, all on one line; the pause sign is bigger and close to Auto.
+- Autopause for every tab (the button on the view's row): the tick box is no longer cut off at a big text size.
+
+## 1.5.5
+- Sound view: the progress line is thin again (2 px, 6 px under the pointer), as before 1.5.4.
+- Sound view: Volume is a thin grey line with a small dot; under the pointer the line and the dot grow a little.
+- Sound view: more room between the tabs.
+
+## 1.5.4
+- Search finds closed tabs, groups and windows too: Everywhere shows the open ones, then Recently closed with what was found (closed windows and sessions open with just the tabs found); This window shows only open tabs of this window; Closed only shows only closed ones.
+- × next to Content (and Esc) empties the search.
+- ↶ ↷ in the tabs view also take back and redo closing and opening of tabs done in Chrome itself (a window or several tabs at once are one step).
+- Every window has a colour (calm, never red) and a number: a round mark in its header and on the Tabaton toolbar icon (with two windows or more). A click in another window opens it in the list and draws it in full colour with a faint shadow; the others fade. The colour is changed in the window's menu. (new module windowMark)
+- Sound view: bigger player buttons and time, a thicker progress line, a grey Volume bar with a round dot.
+- Sound view: a player of a known video or lesson service that makes its video only after the first press (Kaltura, Panopto, Canvas Studio, YouTube, Vimeo, Wistia, Brightcove, JW Player) is shown with its play button; play presses the player's big button.
+- Full tab: the video always takes the width of the tab and the height of its picture, with the page below it when there is room (the whole tab when the picture is as tall as the tab); the button on the video switches between the top part and the whole tab; a height pulled by hand is kept for the site.
+- Full tab fixed on YouTube: the buttons on the video were missing (the page refuses HTML put in as a string) and the video could sit lower than the top and sink with every switch (the page sets the video's place again after a resize; what Tabaton sets now stays set, and the page is given back at the same scroll).
+- A Full tab button right on a big video while the pointer is on it (Settings › Full tab button on videos, on by default). (new module videoButton)
+- The parts of the sound view that run inside a page moved to features/playingTabs/page.js, shared by the panel and the background.
+
+## 1.5.3
+- The sound view shows a video nobody has started yet; a speed picked here is not lost on a click on the video; the playing tab is lighter; Full tab with the video on top and the page below; Show video keeps closer to the tab's time.

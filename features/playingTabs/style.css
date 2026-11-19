@@ -29,8 +29,8 @@ body.audioview .sndtools { display: flex; }
 
 /* a tab keeps the same place folded or open: the frame and its room are there all the time,
    only invisible while folded, so opening it moves nothing in its row */
-.sndbox { margin: 0.15em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
-.sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.3em; padding-bottom: 0.2em; }
+.sndbox { margin: 0.35em 0.15em; padding: 0 0.45em; border-radius: 8px; border: 1px solid transparent; }
+.sndbox.open { border-color: var(--line); background: var(--bg); margin-bottom: 0.45em; padding-bottom: 0.2em; }
 /* a tab under the pointer, anywhere on it (its name, its player's buttons, Volume, the rows under
    its name): the whole tab takes the faint pink, so it is clear which tab those rows belong to */
 .sndbox:hover { background: var(--sound-soft); }
@@ -49,19 +49,19 @@ body.audioview .sndtools { display: flex; }
 .sndprog { position: absolute; left: 0.4em; right: 0.4em; bottom: 1px; height: 2px; transition: height .12s; }
 .sndprog:hover, .sndprog.dragging { height: 6px; bottom: 0; }
 /* previous, back 10, the time played of the whole, forward 10, next; speed */
-.sndclock { flex: none; min-width: 5.6em; padding: 0 0.6em; text-align: center; font-size: .82em; color: var(--muted);
+.sndclock { flex: 0 1 auto; min-width: 3.6em; white-space: nowrap; overflow: hidden; padding: 0 0.6em; text-align: center; font-size: .9em; color: var(--muted);
   font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sndclock.live { color: var(--sound, #ff7f50); font-weight: 600; }
-.sndbtns { gap: 0.2em; flex-wrap: wrap; row-gap: 0.25em; }
+.sndbtns { gap: 0.1em; flex-wrap: nowrap; row-gap: 0.25em; }
 /* previous, back 10, the time, forward 10, next and the speed keep to one line at the panel's
-   narrowest: past the width they need (about 18.4 of their own em) they stop growing */
-.sndctl .sndbtns { font-size: min(1em, calc((100vw - 5.4em - 2px) / 18.4)); }
-.sndctrl { flex: none; width: 1.8em; height: 1.8em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+   narrowest: past the width they need (about 20.6 of their own em) they stop growing */
+.sndctl .sndbtns { font-size: min(1em, calc((100vw - 5.4em - 2px) / 20.6)); }
+.sndctrl { flex: 0 1 2.1em; min-width: 1.3em; width: 2.1em; height: 2.1em; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: transparent; color: var(--fg); border-radius: 6px; }
-.sndctrl svg { width: 1.2em; height: 1.2em; }
+.sndctrl svg { width: 1.4em; height: 1.4em; }
 .sndctrl:hover:not(:disabled) { background: var(--hover); filter: none; }
 .sndctrl:disabled { opacity: .3; cursor: default; }
-.sndspeed { flex: none; padding: 0.05em 0.1em; font-size: .85em; }
+.sndspeed { flex: none; padding: 0.05em 0.1em; font-size: 1.05em; }
 .sndlabel.small { min-width: 0; color: var(--muted); font-size: .9em; }
 #sndPlayAll svg { width: 1.05em; height: 1.05em; }
 /* @feature layouts */
@@ -94,9 +94,10 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrow .act.ico svg { width: 1.1em; height: 1.1em; }
 .sndx { opacity: .7; }
 .sndctl { padding: 0.6em 0.5em 0.5em 1.7em; }
-/* a tab's settings stop growing with the text once their widest row (Ducker with "Dim others to"
-   and its slider, about 19.5 of their own em, with Playing Tabs Plus) would reach the panel's edge */
-.sndctl { font-size: min(1em, calc((100vw - 5.4em - 2px) / 19.5)); }
+/* a tab's settings stop growing with the text once their widest row (Ducker, "Dim others to"
+   with its slider and Autopause, about 22.8 of their own em, with Playing Tabs Plus) would reach
+   the panel's edge */
+.sndctl { font-size: min(1em, calc((100vw - 5.4em - 2px) / 22.8)); }
 .sndopt { margin: 0.65em 0; }
 .sndctl .sndbtns { margin-bottom: 0.7em; }
 .sndlabel { min-width: 4.6em; }
@@ -112,6 +113,15 @@ body.lay-edge .sndbox { margin-left: 0.3em; margin-right: 0.3em; }
 .sndrange::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 0.85em; height: 0.85em; margin-top: calc(1.5px - 0.425em);
   border-radius: 50%; background: var(--bg); border: 2px solid var(--sound, #ff7f50); box-sizing: border-box; }
 .sndrange:disabled { cursor: default; }
+/* Volume: grey, a dark fill and a light rest (the other way round on the dark theme), a round dot */
+.sndvol { --vf: color-mix(in srgb, var(--fg) 58%, var(--bg)); --vr: color-mix(in srgb, var(--fg) 17%, var(--bg)); height: 1.1em; }
+.sndvol::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; transition: height .12s; background: linear-gradient(to right, var(--vf) var(--p, 0%), var(--vr) var(--p, 0%)); }
+.sndvol::-webkit-slider-thumb { width: 0.55em; height: 0.55em; margin-top: calc(1px - 0.275em); background: var(--vf); border: 0; transition: transform .12s; }
+.sndvol:hover::-webkit-slider-runnable-track { height: 3px; }
+.sndvol:hover::-webkit-slider-thumb { transform: scale(1.35); }
+.sndvol:disabled::-webkit-slider-runnable-track { background: var(--vr); }
+.sndvol:disabled::-webkit-slider-thumb { background: var(--vr); }
+.sndvol:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent); }
 .sndrange:disabled::-webkit-slider-runnable-track { background: var(--line); }
 .sndrange:disabled::-webkit-slider-thumb { border-color: var(--muted); }
 .sndrange:focus-visible { outline: none; }

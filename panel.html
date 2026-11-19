@@ -17,6 +17,9 @@
 <link rel="stylesheet" href="features/zoom/style.css">
 <link rel="stylesheet" href="features/splitView/style.css">
 <link rel="stylesheet" href="features/undoRedo/style.css">
+<link rel="stylesheet" href="features/windowMark/style.css">
+<link rel="stylesheet" href="features/iconScroll/style.css">
+<link rel="stylesheet" href="features/idleRun/style.css">
 </head>
 <body>
   <header>
@@ -25,6 +28,7 @@
       <textarea id="search" rows="1" data-i18n-placeholder="panel_search" data-i18n-aria="panel_search" autocomplete="off" spellcheck="false"></textarea>
       <!-- what to search: page text too, and where (shown while searching, or while it is not Everywhere) -->
       <div class="sopts">
+        <button id="clearSearch" class="sclear" type="button" data-i18n-aria="panel_clear_search" data-i18n-title="panel_clear_search">×</button>
         <button id="contentBtn" class="content" type="button" aria-pressed="false" data-i18n-title="panel_also_search_the_text_inside_open"><span id="contentLabel" data-i18n="panel_content"></span></button>
         <button id="scopeBtn" class="scope" type="button" aria-haspopup="menu" data-i18n-title="panel_what_to_show_everywhere_this_window" data-i18n="panel_everywhere"></button>
         <select id="show" data-i18n-aria="panel_what_to_show" hidden>
@@ -58,7 +62,7 @@
       <button id="zoomIn" class="ico" data-i18n-aria="panel_larger" data-i18n-title="panel_larger">A+</button>
       </span>
       <!-- @feature zoom -->
-      <button id="zoomBtn" class="ico" aria-pressed="false" data-i18n-aria="zoom_zoom_of_each_tab" data-i18n-title="zoom_zoom_of_each_tab_change_one_2">
+      <button id="zoomBtn" class="ico" aria-pressed="false" data-i18n-aria="zoom_zoom_of_each_tab" data-i18n-title="zoom_zoom_each_tab_hold_to_reset">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.3 10.3 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
       </button>
       <!-- @end -->
@@ -258,6 +262,31 @@
     <div class="sheetbox">
       <div class="sheethead"><h2 id="newsTitle" data-i18n="panel_whats_new"></h2><button id="newsClose" data-i18n-aria="panel_close_whats_new">×</button></div>
       <!-- a heading whose list the build leaves empty is dropped with it (tools/build-store.mjs) -->
+      <h3 data-i18n="panel_whats_new_in_1_4"></h3>
+      <ul>
+        <!-- @feature bookmarks -->
+        <li data-i18n="bm_whats_new_bookmarks_view"></li>
+        <!-- @end -->
+        <!-- @feature playingTabsPlus -->
+        <li data-i18n="soundplus_whats_new_solo_ducker_autopause"></li>
+        <!-- @end -->
+        <!-- @feature idleRun -->
+        <li data-i18n="idlerun_whats_new_fun_mode"></li>
+        <!-- @end -->
+        <!-- @feature windowMark -->
+        <li data-i18n="winmark_whats_new_window_marks"></li>
+        <!-- @end -->
+        <!-- @feature iconScroll -->
+        <li data-i18n="iconscroll_whats_new_header_icons"></li>
+        <!-- @end -->
+        <!-- @feature videoButton -->
+        <li data-i18n="videobutton_whats_new_full_tab_button"></li>
+        <!-- @end -->
+        <!-- @feature zoom -->
+        <li data-i18n="zoom_whats_new_hold_to_reset"></li>
+        <!-- @end -->
+        <li data-i18n="panel_whats_new_search_closed"></li>
+      </ul>
       <h3 data-i18n="panel_whats_new_in_1_2_5"></h3>
       <ul>
         <!-- @feature playingTabs -->
@@ -359,6 +388,7 @@
   <script src="features/backup/panel.js"></script>
   <script src="features/reload/panel.js"></script>
   <script src="features/bookmarks/panel.js"></script>
+  <script src="features/playingTabs/page.js"></script>
   <script src="features/playingTabs/panel.js"></script>
   <script src="features/playingTabsPlus/panel.js"></script>
   <script src="features/audioRouting/panel.js"></script>
@@ -367,6 +397,12 @@
   <script src="features/zoom/panel.js"></script>
   <script src="features/splitView/panel.js"></script>
   <script src="features/startFont/panel.js"></script>
+  <script src="features/videoButton/panel.js"></script>
+  <script src="features/windowMark/panel.js"></script>
+  <script src="features/iconScroll/strip.js"></script>
+  <script src="features/iconScroll/panel.js"></script>
+  <script src="features/idleRun/physics.js"></script>
+  <script src="features/idleRun/panel.js"></script>
   <script src="features/undoRedo/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>
