@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.44
+- Fixed: opening the sound (♪) or bookmarks view while Fun mode ran left it running (with the view buttons run away, the view could not be changed back). Fun mode lives in the tabs' view: opening another view now ends it at once, the runners fade and everything is back in its place; it cannot start in another view.
+- While Fun mode is on the magic wand shimmers gold every two seconds, and stays visible in any view until it is switched off.
+
 ## 1.5.43
 - Fixed: the magic wand (Try Fun mode) showed in the sound (♪) and bookmarks views too; it belongs to the tabs' view only.
 

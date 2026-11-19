@@ -47,4 +47,10 @@ body.irun #list { opacity: .22; }
   100% { color: var(--muted); filter: none; transform: none; }
 }
 /* the wand belongs to the tabs' view: not in the sound (♪) or bookmarks view */
-body.audioview .foot .irbtn, body.bmview .foot .irbtn { display: none; }
+/* (while Fun mode is on, the wand stays wherever you are, so it can always be switched off) */
+body.audioview .foot .irbtn:not([aria-pressed=true]), body.bmview .foot .irbtn:not([aria-pressed=true]) { display: none; }
+/* Fun mode on: the wand shimmers gold every two seconds */
+.foot .irbtn[aria-pressed=true] { animation: irgold 2s ease-in-out infinite; }
+/* ended at once (another view opened): the runners fade */
+.irlayer { transition: opacity .25s; }
+.irlayer.irquit { opacity: 0; }

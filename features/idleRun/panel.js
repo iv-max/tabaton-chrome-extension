@@ -194,7 +194,7 @@ function irMake() {
 }
 
 function irCan() {
-  return data && !IR.on && !document.hidden && !drag && !ui.query && !ui.audio && !ui.bookmarks &&
+  return data && !IR.on && !document.hidden && !drag && !ui.query && !ui.audio && !ui.bookmarks && !irOtherView() &&
     data.windows.reduce((n, w) => n + w.tabCount, 0) > 1;
 }
 
@@ -291,6 +291,10 @@ function irStart(manual) {
   // the list may be drawn anew while they are out: their places stay empty
   IR.watch = new MutationObserver(() => { if (!IR.rehide) IR.rehide = requestAnimationFrame(irReHide); });
   IR.watch.observe($('list'), { childList: true, subtree: true });
+  // Fun mode lives in the tabs' view: the sound (♪) or bookmarks view opened meanwhile ends it at once,
+  // everything back in its place
+  IR.viewWatch = new MutationObserver(() => { if (irOtherView()) irQuit(); });
+  IR.viewWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   irPaintBtn();
   IR.raf = requestAnimationFrame(irFrame);
 }
@@ -542,7 +546,21 @@ function irWake() {
   IR.homeBy = end + 0.4;
 }
 
+const irOtherView = () => document.body.classList.contains('audioview') || document.body.classList.contains('bmview');
+// over at once (another view was opened): the runners fade where they are, their places come back
+function irQuit() {
+  if (!IR.on || IR.phase === 'quit') return;
+  IR.phase = 'quit';
+  IR.mag = null;
+  document.body.classList.remove('irun');
+  for (const b of document.querySelectorAll('.iraway')) b.classList.remove('iraway');
+  if (IR.layer) IR.layer.classList.add('irquit');
+  setTimeout(irEnd, 260);
+}
+
 function irEnd() {
+  if (IR.viewWatch) IR.viewWatch.disconnect();
+  IR.viewWatch = null;
   cancelAnimationFrame(IR.raf);
   cancelAnimationFrame(IR.rehide);
   IR.rehide = 0;
@@ -646,7 +664,7 @@ irBtn.type = 'button';
 irBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 13.4l7.6-7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.9 7.1l1.3-1.3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><path d="M12.2 1.4l.55 1.3 1.3.55-1.3.55-.55 1.3-.55-1.3-1.3-.55 1.3-.55z" fill="currentColor"/><circle cx="14" cy="7.2" r=".75" fill="currentColor"/><circle cx="8.6" cy="2.2" r=".6" fill="currentColor"/></svg>';
 irBtn.onclick = () => {
   irTried();
-  if (IR.on) irWake(); else irStart(true);
+  if (IR.on) { if (irOtherView()) irQuit(); else irWake(); } else irStart(true);
 };
 $('foot').append(irBtn);
 // until the wand is first tried (on a new install, or for anyone who has not yet), it shimmers gold
