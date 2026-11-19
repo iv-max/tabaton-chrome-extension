@@ -3631,9 +3631,6 @@
   "closedview_show_hide_list": {
     "message": "Liste der geschlossenen ein- oder ausblenden"
   },
-  "panel_whats_new_in_1_3": {
-    "message": "Neu in 1.3"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Spaßmodus: Tippe unten auf den Zauberstab (oder lass das Panel eine Weile in Ruhe), und deine Tabs, Gruppen und Knöpfe laufen am Rand des Panels herum; zieh den Magneten, um sie zu sammeln, klick auf ein Fenster, um sie zurückzurufen. Settings › Fun."
   },
@@ -3651,5 +3648,14 @@
   },
   "panel_whats_new_search_closed": {
     "message": "Die Suche findet auch kürzlich geschlossene Tabs, Gruppen und Fenster; × leert sie."
+  },
+  "panel_whats_new_in_1_4": {
+    "message": "Neu in 1.4"
+  },
+  "bm_whats_new_bookmarks_view": {
+    "message": "Lesezeichen im Panel (B): deine Chrome-Lesezeichen mit Ordnern; ziehen zum Verschieben, löschen mit Rückgängig, mehrere auswählen, ↶ ↷, und Suche nur in Lesezeichen oder in Lesezeichen und Tabs."
+  },
+  "soundplus_whats_new_solo_ducker_autopause": {
+    "message": "♪ mehr: Solo spielt einen Tab und schaltet die anderen stumm; Ducker macht die anderen leiser, solange ein Tab spielt; Autopause pausiert die anderen, solange einer spielt, und setzt sie danach fort (für alle oder einen); Always show hält Player-Tasten, Volume oder Ducker unter einem Tab."
   }
 }

@@ -3628,9 +3628,6 @@
   "closedview_show_hide_list": {
     "message": "Mostrar u ocultar la lista de cerradas"
   },
-  "panel_whats_new_in_1_3": {
-    "message": "Novedades en 1.3"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Modo divertido: pulsa la varita mágica de abajo (o deja el panel un rato) y tus pestañas, grupos y botones correrán por el borde del panel; arrastra el imán para reunirlos y haz clic en una ventana para que vuelvan. Settings › Fun."
   },
@@ -3648,5 +3645,14 @@
   },
   "panel_whats_new_search_closed": {
     "message": "La búsqueda también encuentra pestañas, grupos y ventanas cerrados hace poco; × la borra."
+  },
+  "panel_whats_new_in_1_4": {
+    "message": "Novedades de la 1.4"
+  },
+  "bm_whats_new_bookmarks_view": {
+    "message": "Marcadores en el panel (B): tus marcadores de Chrome con carpetas; arrastra para mover, borra con Deshacer, elige varios, ↶ ↷, y busca solo en marcadores o en marcadores y pestañas."
+  },
+  "soundplus_whats_new_solo_ducker_autopause": {
+    "message": "♪ más: Solo reproduce una pestaña y silencia el resto; Ducker baja las demás mientras suena una; Autopause pausa las demás mientras suena una y luego las reanuda (para todas o para una); Always show deja bajo la pestaña los botones del reproductor, Volume o Ducker."
   }
 }

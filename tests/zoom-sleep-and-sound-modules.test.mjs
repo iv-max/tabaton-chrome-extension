@@ -112,7 +112,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tabaton-sound-'));
 const errors = [];
 let lastRun = null;
-for (const v of ['1.6.0', '1.6.1']) {
+for (const v of ['1.3.0', '1.4.0']) {
   fs.writeFileSync(path.join(tmp, v + '.json'), JSON.stringify({ version: v }));
   execFileSync(process.execPath, [path.join(ROOT, 'tools/build-store.mjs'), path.join(tmp, v + '.json'), path.join(tmp, v)], { stdio: 'pipe' });
   const r = await launch({ pages: ['alpha', 'long'], ext: path.join(tmp, v) });
@@ -131,15 +131,15 @@ for (const v of ['1.6.0', '1.6.1']) {
       top: [...document.querySelector('.sndtools').children].map((b) => b.id), hint: document.getElementById('soundHint').textContent,
       foot: document.getElementById('stats').textContent };
   });
-  const want = v === '1.6.0' ? { solo: false, ducker: false, top: '["sndPlayAll"]' } : { solo: true, ducker: true, top: '["sndAutoAll","sndPlayAll","sndDuckOff","sndSoloOff"]' };
-  ok(`store ${v}: the sound view lists the tab with its player and Volume` + (v === '1.6.0' ? ', no solo, ducker or Bypass' : ', solo and Ducker, no Bypass'),
+  const want = v === '1.3.0' ? { solo: false, ducker: false, top: '["sndPlayAll"]' } : { solo: true, ducker: true, top: '["sndAutoAll","sndPlayAll","sndDuckOff","sndSoloOff"]' };
+  ok(`store ${v}: the sound view lists the tab with its player and Volume` + (v === '1.3.0' ? ', no solo, ducker or Bypass' : ', solo and Ducker, no Bypass'),
     look.tabs === 1 && look.player && look.volume && look.solo === want.solo && look.ducker === want.ducker && !look.bypass && JSON.stringify(look.top) === want.top, JSON.stringify(look));
   ok(`  ...its hints and bottom line speak of nothing it does not have`, /the player's own/.test(look.hint) && !/Bypass|panel/.test(look.hint) && /^Tabs with sound 1$/.test(look.foot), JSON.stringify(look));
   await r.panel.locator('.sndbox.open .sndplay').click();
   await r.panel.waitForTimeout(800);
   ok('  ...pause works', await r.panel.evaluate(() => Object.values(sound.found).some((f) => f.media && !f.playing)));
   errors.push(...r.errors.map((e) => v + ': ' + e));
-  if (v === '1.6.1') lastRun = r; else await r.close();
+  if (v === '1.4.0') lastRun = r; else await r.close();
 }
 lastRun.errors.length = 0;
 lastRun.errors.push(...errors);
