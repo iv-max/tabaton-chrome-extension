@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.40
+- Tabs at play, the magnet: each is now drawn to the magnet itself, not to a seat of its own round it. Near a wall many of those seats lay beyond the wall, so the tabs pressed against it as if the wall were a magnet; now the walls only bounce them, and they heap up round the magnet, pushing one another.
+
 ## 1.5.39
 - Fixed: a window's name running round the panel showed its number without the coloured round mark behind it (the colour came back only once it was home).
 
