@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.43
+- Fixed: the magic wand (Try Fun mode) showed in the sound (♪) and bookmarks views too; it belongs to the tabs' view only.
+
 ## 1.5.42 — store 1.3.0 ready
 - store/release.json → 1.3.0: the store build brings Fun mode (idleRun), window colours and numbers (windowMark), icons in the windows' headers (iconScroll) and the Full tab button on videos (videoButton) on top of 1.2.5; no new permission, the same five install warnings.
 - ⋯ › What's new: "What's new in 1.3" (Fun mode, window marks, header icons, the video button, zoom kept and hold to reset, search finds closed tabs), each line with its feature; ru / es / de.
