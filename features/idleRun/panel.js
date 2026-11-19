@@ -179,7 +179,8 @@ function irMake() {
       const g = data.items[e.uid];
       if (!g) continue;
       const color = COLORS[g.color] || COLORS.grey;
-      const pace = 1 + (Math.random() - 0.5) * 0.24;
+      // a group goes a touch slower than lone tabs, so they catch it up, bump into it and get past
+      const pace = 0.86 + Math.random() * 0.12;
       add({ kind: 'gname', uid: e.uid, winId: w.id, title: g.title || tx('panel_no_name_paren'), color, grp: e.uid, pace });
       for (const t of g.tabs || []) add({ kind: 'tab', tabId: t.id, winId: w.id, url: t.url, color, grp: e.uid, pace });
     }
@@ -341,7 +342,20 @@ function irAim(t) {
     const held = Math.hypot(sp.tx - sp.x, sp.ty - sp.y);
     if (held > em * 1.6) { sp.s = irNear(sp.x, sp.y, p); sp.k = 14; } else if (held < em * 0.6) sp.k = 55;
     const go = Math.max(0.15, Math.min(1, 1 - (held - em * 1.5) / (em * 2)));
-    const v = IR.vel * sp.pace * go;
+    // a group's head waits for its group: slow while its tabs are still coming out, and the more the
+    // group is drawn out behind it, the slower it goes (so it does not drag its tabs into a tail)
+    let wait = 1;
+    if (sp.link) {
+      let len = 0, slack = 0, out = true;
+      for (let a = sp; a.link; a = a.link) {
+        const o = a.link;
+        if (!o.dyn) { out = false; break; }
+        len += Math.hypot(o.x - a.x, o.y - a.y);
+        slack += a.r + o.r + 3;
+      }
+      wait = out ? Math.max(0.3, Math.min(1, 2 - (slack ? len / slack : 1))) : 0.35;
+    }
+    const v = IR.vel * sp.pace * go * wait;
     sp.s += v * IR_DT;
     const q = irAt(sp.s, p), d = irTan(sp.s, p), a = em * 0.38;
     sp.tx = q[0] + a * (0.65 * Math.sin(t * 2.1 * sp.fq + sp.ph[0]) + 0.35 * Math.sin(t * 5.3 * sp.fq + sp.ph[1]));
@@ -640,9 +654,10 @@ const IR_OVER = 180;
 for (const ev of ['pointerdown', 'keydown', 'wheel', 'pointermove']) {
   addEventListener(ev, () => { if (!IR.on) IR.active = Date.now(); }, { passive: true, capture: true });
 }
+// (kept when the window goes to the background with the pointer still on it: only the pointer
+// leaving the panel ends it)
 addEventListener('pointermove', (e) => { IR.over = !!(e.target.closest && e.target.closest('#list .winbox')); }, { passive: true, capture: true });
 document.documentElement.addEventListener('pointerleave', () => { IR.over = false; });
-addEventListener('blur', () => { IR.over = false; });
 chrome.tabs.onActivated.addListener(() => { if (!IR.on) IR.active = Date.now(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (IR.on) cancelAnimationFrame(IR.raf); return; }

@@ -3,6 +3,10 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.37
+- Tabs at play: a group's head waits for its group — slow while its tabs are still coming out, and the more the group is drawn out behind it, the slower it goes — so it no longer drags its tabs into a tail; groups also run a touch slower than lone tabs, which catch them up, bump into them and get past.
+- The pointer resting over the windows keeps counting (three minutes more) when the window goes to the background; only the pointer leaving the panel ends it.
+
 ## 1.5.36
 - Tabs at play: the buttons up top leave by the right end of their row rightmost first (⋯, then ♪, …) and come back leftmost first, so none passes through another.
 - Round the magnet, the way back after a leap is as gentle as the slowing down: the pull takes hold smoothly over a second and is capped, so they speed up softly instead of shooting back.
