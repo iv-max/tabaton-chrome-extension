@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.41
+- The magic wand at the bottom (on by default): until it is first tried — on a new install, or for anyone who has not yet — it shimmers gold once a minute, gives a little wave, and waits again; its tip now reads "Try Fun mode". Tabs run round by themselves after 3 minutes left alone, as before.
+
 ## 1.5.40
 - Tabs at play, the magnet: each is now drawn to the magnet itself, not to a seat of its own round it. Near a wall many of those seats lay beyond the wall, so the tabs pressed against it as if the wall were a magnet; now the walls only bounce them, and they heap up round the magnet, pushing one another.
 

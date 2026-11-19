@@ -2477,8 +2477,8 @@
   "idlerun_sec": {
     "message": "Sek."
   },
-  "idlerun_let_the_tabs_run_round": {
-    "message": "Tabs am Rand des Panels laufen lassen"
+  "idlerun_try_fun_mode": {
+    "message": "Spaßmodus ausprobieren"
   },
   "idlerun_call_the_tabs_home": {
     "message": "Tabs zurückrufen"
