@@ -5,9 +5,10 @@
 // the panel's edge, against the clock; its place in the list stays empty until it is back.
 // Out there they live in a little world of their own (physics.js): each pulled along on a spring,
 // a little faster or slower than the others, so they catch up and push; they knock into one another
-// and off the walls and corners, which sets them gently spinning, and the medium slows both down. A
-// group crawls along as a worm on a pale band of its colour, kept together by a slack rope, and
-// crawls over a stranger in its way. Under the pointer they grow; with the pointer high in the
+// and off the walls and corners, which sets them spinning, and the medium slows both down; some are
+// springier and, squeezed in a crowd, fly off hard. A group crawls along as a worm on a pale band of
+// its colour: only its head (its name) has a place on the loop, each of its tabs follows the one in
+// front, close behind; it crawls over a stranger in its way. Under the pointer they grow; with the pointer high in the
 // panel they race one way, low the other, and in the middle (or away) they run at an easy pace.
 // A magnet waits at the bottom: drag it and they chase it, each its own way; let go and they
 // tumble apart and run on. Home: started from the wand, a click on a window or a group; started by
@@ -217,7 +218,13 @@ function irStart(manual) {
   });
   for (let i = 0; i < IR.sprites.length - 1; i++) {
     const a = IR.sprites[i], b = IR.sprites[i + 1];
-    if (a.grp && a.grp === b.grp) a.link = b;
+    if (a.grp && a.grp === b.grp) { a.link = b; b.lead = a; }
+  }
+  // names right themselves once they stop turning (to be read); icons rest at any angle; one in five
+  // is springy
+  for (const sp of IR.sprites) {
+    sp.up = sp.kind === 'tab' ? 0 : 4;
+    sp.pop = Math.random() < 0.2 ? 1.4 + Math.random() * 0.8 : 0.5 + Math.random() * 0.5;
   }
   // they come out evenly spaced (closer, when there are more than the edge holds): each leaves its
   // place so as to reach the edge one gap after the one before
@@ -297,6 +304,17 @@ function irAim(t) {
   const p = IR.path, em = IR.em;
   for (const sp of IR.sprites) {
     if (!sp.dyn) continue;
+    // a tab of a group follows the one in front of it, close behind (a worm), wherever its head goes
+    const L = sp.lead;
+    if (L && L.dyn) {
+      const dx = sp.x - L.x, dy = sp.y - L.y, d = Math.hypot(dx, dy) || 1;
+      const gap = L.r + sp.r + em * 0.12;
+      sp.tx = Math.max(sp.r + 1, Math.min(irW() - sp.r - 1, L.x + (dx / d) * gap));
+      sp.ty = Math.max(sp.r + 1, Math.min(irH() - sp.r - 1, L.y + (dy / d) * gap));
+      sp.tvx = L.vx; sp.tvy = L.vy;
+      sp.fx = sp.fy = 0;
+      continue;
+    }
     if (sp.mode === 'mag' && IR.mag) {
       const r = em * 1.05 * Math.sqrt(sp.slot + 0.6), a = sp.slot * 2.39996;
       sp.tx = IR.mag.x + r * Math.cos(a); sp.ty = IR.mag.y + r * Math.sin(a);
@@ -333,7 +351,7 @@ function irLive(sp, t) {
 }
 function irToMagnet(sp) {
   sp.mode = 'mag';
-  sp.slot = IR.magSlot++;
+  if (!sp.lead) sp.slot = IR.magSlot++;
   sp.k = 2 + Math.random() * 10;
   sp.z = 0.3 + Math.random() * 0.2;
   sp.vmax = IR.em * (15 + Math.random() * 30);
@@ -440,7 +458,7 @@ function irWake() {
     const dir = ccw <= p.P / 2 ? 1 : -1;
     sp.arc = Math.min(ccw, p.P - ccw);
     sp.pts = [here, irAt(s0, p), ...irCorners(s0, way.exitS, dir, p), ...way.pts.slice().reverse()];
-    sp.dyn = false; sp.mode = 'home'; sp.a0 = sp.a;
+    sp.dyn = false; sp.mode = 'home'; sp.a0 = Math.atan2(Math.sin(sp.a), Math.cos(sp.a));
     going.push(sp);
   }
   // a queue at each door: the nearest go in first

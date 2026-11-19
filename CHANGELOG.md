@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.32
+- Tabs at play: a group is a real worm now — only its head (its name) has a place on the loop, and each of its tabs follows the one in front, close behind, round the edge and round the magnet alike; so a group no longer stretches across the panel. Two groups push each other in full (only a group and a lone tab push softly, so the worm crawls over it).
+- Real spinning: a knock sets icons and names turning round, and the medium slows it down smoothly; an icon rests at any angle, a name rights itself once it has nearly stopped.
+- Popcorn: about one in five is springier; squeezed in a crowd (round the magnet, in a corner) it shoots off hard and scatters the others.
+
 ## 1.5.31
 - Tabs at play, a little world of its own (features/idleRun/physics.js, no library: about 0.02–0.3 ms a step for 50–140 runners, at 30 steps a second): each runner is pulled along on a spring, some a little faster than others, so they catch up and push; they knock into one another and bounce off all four walls alike ("popcorn"), and a real knock sets them gently spinning; the medium, thicker than air, slows both down, and they turn upright again.
 - Everything really leaves its place: tab icons, groups' names and windows' names run too (window names last), and their places in the list stay empty until they are back, even if the list is drawn anew meanwhile.
