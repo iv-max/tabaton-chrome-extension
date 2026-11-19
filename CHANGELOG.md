@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.35
+- Tabs at play: while the pointer rests over the windows (reading them), they wait three minutes longer before running out; once the pointer leaves the panel, the usual wait counts.
+- Coming home, no more knocks: a group first gathers round its head and then runs as one, the head's way, its tabs close behind, and comes in through its own door (no more a band arriving from both sides); lone tabs and buttons run the shorter way to their door; a window's name comes last, waiting where it is until all of its window is home.
+- The buttons up top have a door of their own too: the right end of their row (out and back the same way).
+
 ## 1.5.34
 - Tabs at play: leaps are gentler (about half as fast) and slow down smoothly in flight; landed, the spring takes hold again bit by bit, so they glide back instead of stopping dead and turning round.
 - On the run round the edge leaps are rare and soft (a third of the strength, three times the charge); round the magnet they keep their full strength.
