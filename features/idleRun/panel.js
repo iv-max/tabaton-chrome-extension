@@ -332,9 +332,11 @@ function irAim(t) {
       sp.fx = sp.fy = 0;
       continue;
     }
+    // round the magnet: each is drawn to the magnet itself (not to a seat round it, which near a wall
+    // could lie beyond the wall and press it there); the others' bodies keep it off, so they heap up
+    // round the magnet, and the walls only bounce them
     if (sp.mode === 'mag' && IR.mag) {
-      const r = em * 1.05 * Math.sqrt(sp.slot + 0.6), a = sp.slot * 2.39996;
-      sp.tx = IR.mag.x + r * Math.cos(a); sp.ty = IR.mag.y + r * Math.sin(a);
+      sp.tx = IR.mag.x + sp.ph[1] - 3.15; sp.ty = IR.mag.y + sp.ph[2] - 3.15;
       sp.tvx = sp.tvy = 0;
       const wander = em * 30;
       sp.fx = wander * Math.sin(t * 1.3 * sp.fq + sp.ph[4]);
