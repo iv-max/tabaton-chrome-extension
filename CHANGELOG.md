@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.34
+- Tabs at play: leaps are gentler (about half as fast) and slow down smoothly in flight; landed, the spring takes hold again bit by bit, so they glide back instead of stopping dead and turning round.
+- On the run round the edge leaps are rare and soft (a third of the strength, three times the charge); round the magnet they keep their full strength.
+- One knocked off the edge no longer flies back to its old place: it is drawn, on a softer spring, to the nearest point of the edge and runs on from there.
+
 ## 1.5.33
 - Tabs at play: a group's rope now has a top length — no link stretches past 2.2 times its slack length, so a knock can no longer draw a group out into a long tail.
 - Popcorn that really pops: a springy one pressed in a crowd or against a wall gathers a charge and leaps off hard, the way it is pushed and with a twist, knocking the others aside as it goes (for a moment its spring lets go of it).

@@ -6,7 +6,8 @@
 // Out there they live in a little world of their own (physics.js): each pulled along on a spring,
 // a little faster or slower than the others, so they catch up and push; they knock into one another
 // and off the walls and corners, which sets them spinning, and the medium slows both down; some are
-// springier and, squeezed in a crowd, fly off hard. A group crawls along as a worm on a pale band of
+// springier and, squeezed in a crowd, leap off (gently on the run, more round the magnet). One knocked
+// off the edge does not fly back to its old place: it is drawn to the nearest edge and runs on there. A group crawls along as a worm on a pale band of
 // its colour: only its head (its name) has a place on the loop, each of its tabs follows the one in
 // front, close behind; it crawls over a stranger in its way. Under the pointer they grow; with the pointer high in the
 // panel they race one way, low the other, and in the middle (or away) they run at an easy pace.
@@ -325,7 +326,10 @@ function irAim(t) {
       sp.fy = wander * Math.cos(t * 1.1 * sp.fq + sp.ph[0]);
       continue;
     }
+    // knocked off the edge: its place becomes the nearest point of the edge, and a softer spring
+    // draws it there (no flying back to where it was); back on the edge, the spring firms up again
     const held = Math.hypot(sp.tx - sp.x, sp.ty - sp.y);
+    if (held > em * 1.6) { sp.s = irNear(sp.x, sp.y, p); sp.k = 14; } else if (held < em * 0.6) sp.k = 55;
     const go = Math.max(0.15, Math.min(1, 1 - (held - em * 1.5) / (em * 2)));
     const v = IR.vel * sp.pace * go;
     sp.s += v * IR_DT;
@@ -346,12 +350,13 @@ function irLive(sp, t) {
   sp.px = sp.x; sp.py = sp.y; sp.pa = sp.a;
   if (IR.mag) return irToMagnet(sp);
   sp.mode = 'run';
-  sp.k = 55; sp.z = 0.5; sp.vmax = 4000;
+  sp.k = 55; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3;
   const d = irTan(sp.s, IR.path);
   sp.vx = d[0] * IR.vel; sp.vy = d[1] * IR.vel;
 }
 function irToMagnet(sp) {
   sp.mode = 'mag';
+  sp.leapK = 1;
   if (!sp.lead) sp.slot = IR.magSlot++;
   sp.k = 2 + Math.random() * 10;
   sp.z = 0.3 + Math.random() * 0.2;
@@ -541,7 +546,7 @@ function irMagnet() {
     for (const sp of IR.sprites) {
       if (sp.mode !== 'mag') continue;
       sp.mode = 'run';
-      sp.k = 55; sp.z = 0.5; sp.vmax = 4000;
+      sp.k = 14; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3;
       sp.s = irNear(sp.x, sp.y, IR.path);
       // the heap falls apart
       sp.vx += (Math.random() - 0.5) * em * 14; sp.vy += (Math.random() - 0.5) * em * 14;

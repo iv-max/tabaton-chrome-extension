@@ -7,8 +7,11 @@
 // group) the push is soft, so the group crawls over it like a pebble; two groups push in full. A
 // group's rope also has a top length (ropeMax times its slack length), so a knock can never draw a
 // group out into a long tail. Some are springier than others (pop): pressed in a crowd or against a
-// wall they gather a charge and then leap off hard, the way they are pushed, knocking the others
-// aside as they go (for a moment their spring lets go of them). Knocks are found through a grid of cells, each
+// wall they gather a charge and then leap off, the way they are pushed, knocking the others aside as
+// they go: for a moment their spring lets go of them and the medium slows them down, then the spring
+// takes hold again bit by bit, so they glide back instead of stopping dead and turning round. How
+// strong a leap is and how much charge it needs is set per body (leapK: full round the magnet, much
+// less on the run round the edge). Knocks are found through a grid of cells, each
 // body checked only against those in its own and the next cells. No page, no drawing: numbers only
 // (so it can be timed on its own).
 //
@@ -29,7 +32,9 @@ const IRP = {
   wallRub: 0.6,
   rope: 18,        // a group's rope pulls this hard once slack is taken up
   ropeMax: 2.2,    // and never stretches past this many times its slack length
-  leap: 70,        // a leap's speed: this many radii a second, times its pop
+  leap: 40,        // a leap's speed: this many radii a second, times its pop (and its leapK)
+  flyDrag: 2.2,    // the medium holds a leaping one back harder (per second)
+  relax: 0.7,      // seconds for the spring to take hold again after a leap
   soft: 0.3,       // a group and a stranger push each other only this hard
   spinMax: 14,     // rad/s
 };
@@ -38,10 +43,13 @@ function irStep(B, dt, W, H) {
   // springs and other pushes
   for (const b of B) {
     if (!b.dyn) continue;
-    if (b.fly > 0) { b.fly -= dt; continue; }   // leaping: its spring lets go of it
-    const c = 2 * Math.sqrt(b.k) * b.z;
-    b.vx += ((b.tx - b.x) * b.k - (b.vx - b.tvx) * c + b.fx) * dt;
-    b.vy += ((b.ty - b.y) * b.k - (b.vy - b.tvy) * c + b.fy) * dt;
+    // leaping: its spring lets go of it; landed, the spring takes hold again bit by bit
+    if (b.fly > 0) { b.fly -= dt; if (b.fly <= 0) b.relax = IRP.relax; continue; }
+    let hold = 1;
+    if (b.relax > 0) { b.relax -= dt; hold = Math.pow(1 - Math.max(0, b.relax) / IRP.relax, 2); }
+    const c = 2 * Math.sqrt(b.k) * b.z * hold;
+    b.vx += ((b.tx - b.x) * b.k * hold - (b.vx - b.tvx) * c + b.fx) * dt;
+    b.vy += ((b.ty - b.y) * b.k * hold - (b.vy - b.tvy) * c + b.fy) * dt;
     // a name rights itself, the short way round, once it has nearly stopped turning
     if (b.up && Math.abs(b.av) < 1.2) b.av -= Math.atan2(Math.sin(b.a), Math.cos(b.a)) * b.up * dt;
   }
@@ -57,9 +65,11 @@ function irStep(B, dt, W, H) {
   }
   // move, in the medium
   const lin = Math.exp(-IRP.drag * dt), ang = Math.exp(-IRP.spinDrag * dt);
+  const flyLin = Math.exp(-IRP.flyDrag * dt);
   for (const b of B) {
     if (!b.dyn) continue;
     b.vx *= lin; b.vy *= lin;
+    if (b.fly > 0) { b.vx *= flyLin; b.vy *= flyLin; }
     const v = Math.hypot(b.vx, b.vy), vmax = b.fly > 0 ? Math.max(b.vmax, 3000) : b.vmax;
     if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
     b.av = Math.max(-IRP.spinMax, Math.min(IRP.spinMax, b.av * ang));
@@ -94,12 +104,13 @@ function irLeaps(B) {
   for (const b of B) {
     if (!b.dyn) continue;
     if ((b.pop || 1) > 1 && !(b.fly > 0)) {
+      const lk = b.leapK == null ? 1 : b.leapK;
       b.charge = (b.charge || 0) * 0.92 + (b.press || 0);
-      if (b.charge > (b.jumpAt || 30)) {
+      if (lk > 0 && b.charge > (b.jumpAt || 30) / lk) {
         const dx = (b.cx || 0) + (Math.random() - 0.5) * b.r, dy = (b.cy || 0) + (Math.random() - 0.5) * b.r;
-        const d = Math.hypot(dx, dy) || 1, v = b.r * IRP.leap * b.pop;
+        const d = Math.hypot(dx, dy) || 1, v = b.r * IRP.leap * b.pop * lk;
         b.vx = (dx / d) * v; b.vy = (dy / d) * v;
-        b.av += (Math.random() - 0.5) * 16;
+        b.av += (Math.random() - 0.5) * 12 * lk;
         b.fly = 0.35 + Math.random() * 0.3;
         b.charge = 0;
         b.jumpAt = 15 + Math.random() * 30;
