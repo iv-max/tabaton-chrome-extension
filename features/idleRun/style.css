@@ -36,3 +36,13 @@ body.irun #list { opacity: .22; }
 .foot .irbtn { flex: none; background: transparent; color: var(--muted); padding: 0.2em 0.3em; }
 .foot .irbtn[aria-pressed=true] { color: var(--accent); }
 .foot .irbtn svg { width: 1.1em; height: 1.1em; }
+/* the wand, until it is first tried: once a minute it shimmers gold, gives a little wave, and waits */
+.foot .irbtn.shine { animation: irgold 1.8s ease-in-out; }
+@keyframes irgold {
+  0% { color: var(--muted); filter: none; transform: none; }
+  18% { color: #d9a400; filter: drop-shadow(0 0 2px rgba(255, 196, 0, .9)); transform: rotate(-14deg) scale(1.18); }
+  36% { color: #ffd23f; filter: drop-shadow(0 0 5px rgba(255, 210, 60, 1)); transform: rotate(10deg) scale(1.22); }
+  54% { color: #e8b100; filter: drop-shadow(0 0 3px rgba(255, 196, 0, .8)); transform: rotate(-6deg) scale(1.12); }
+  72% { color: #ffcf33; filter: drop-shadow(0 0 4px rgba(255, 210, 60, .7)); transform: rotate(3deg) scale(1.06); }
+  100% { color: var(--muted); filter: none; transform: none; }
+}

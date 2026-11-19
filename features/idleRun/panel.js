@@ -644,11 +644,35 @@ const irBtn = el('button', 'ico irbtn');
 irBtn.id = 'irBtn';
 irBtn.type = 'button';
 irBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 13.4l7.6-7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.9 7.1l1.3-1.3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><path d="M12.2 1.4l.55 1.3 1.3.55-1.3.55-.55 1.3-.55-1.3-1.3-.55 1.3-.55z" fill="currentColor"/><circle cx="14" cy="7.2" r=".75" fill="currentColor"/><circle cx="8.6" cy="2.2" r=".6" fill="currentColor"/></svg>';
-irBtn.onclick = () => (IR.on ? irWake() : irStart(true));
+irBtn.onclick = () => {
+  irTried();
+  if (IR.on) irWake(); else irStart(true);
+};
 $('foot').append(irBtn);
+// until the wand is first tried (on a new install, or for anyone who has not yet), it shimmers gold
+// once a minute, and then sits and waits again
+IR.tried = true;
+chrome.storage.local.get('funTried').then(({ funTried }) => {
+  IR.tried = !!funTried;
+  if (!IR.tried) setTimeout(irShine, 4000);
+}).catch(() => {});
+function irTried() {
+  if (IR.tried) return;
+  IR.tried = true;
+  irBtn.classList.remove('shine');
+  chrome.storage.local.set({ funTried: true }).catch(() => {});
+}
+function irShine() {
+  if (IR.tried || IR.on || document.hidden || irBtn.hidden) return;
+  irBtn.classList.remove('shine');
+  void irBtn.offsetWidth;
+  irBtn.classList.add('shine');
+}
+setInterval(irShine, 60000);
+irBtn.addEventListener('animationend', () => irBtn.classList.remove('shine'));
 function irPaintBtn() {
   irBtn.hidden = settings.funButtons === false;
-  irBtn.title = IR.on ? tx('idlerun_call_the_tabs_home') : tx('idlerun_let_the_tabs_run_round');
+  irBtn.title = IR.on ? tx('idlerun_call_the_tabs_home') : tx('idlerun_try_fun_mode');
   irBtn.setAttribute('aria-label', irBtn.title);
   irBtn.setAttribute('aria-pressed', String(IR.on));
 }

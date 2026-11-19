@@ -2559,8 +2559,8 @@
   "idlerun_sec": {
     "message": "sec"
   },
-  "idlerun_let_the_tabs_run_round": {
-    "message": "Let the tabs run round the panel"
+  "idlerun_try_fun_mode": {
+    "message": "Try Fun mode"
   },
   "idlerun_call_the_tabs_home": {
     "message": "Call the tabs home"

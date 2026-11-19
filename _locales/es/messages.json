@@ -2477,8 +2477,8 @@
   "idlerun_sec": {
     "message": "s"
   },
-  "idlerun_let_the_tabs_run_round": {
-    "message": "Que las pestañas corran por el borde del panel"
+  "idlerun_try_fun_mode": {
+    "message": "Prueba el modo divertido"
   },
   "idlerun_call_the_tabs_home": {
     "message": "Devolver las pestañas a su sitio"
