@@ -46,3 +46,5 @@ body.irun #list { opacity: .22; }
   72% { color: #ffcf33; filter: drop-shadow(0 0 4px rgba(255, 210, 60, .7)); transform: rotate(3deg) scale(1.06); }
   100% { color: var(--muted); filter: none; transform: none; }
 }
+/* the wand belongs to the tabs' view: not in the sound (♪) or bookmarks view */
+body.audioview .foot .irbtn, body.bmview .foot .irbtn { display: none; }
