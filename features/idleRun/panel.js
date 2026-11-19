@@ -14,7 +14,9 @@
 // A magnet waits at the bottom: drag it and they chase it, each its own way; let go and they
 // tumble apart and run on. Home: started from the wand, a click on a window or a group; started by
 // themselves, the pointer coming over the windows; Esc or the wand always. They run home round the
-// edge, queue at their door and are back in their places in about two seconds.
+// edge, queue at their door and are back in their places in two or three seconds (see irWake).
+// Left alone means nothing done in the panel for the time set (Run when idle); while the pointer
+// rests over the windows, three minutes more.
 // Light: nothing runs until it starts; then the physics runs 30 times a second (knocks found
 // through a grid of cells) and the drawing only moves and turns things; it pauses while the panel
 // is out of sight.
@@ -118,7 +120,11 @@ function irWay(sp) {
   const o = irOrig(sp);
   const r = o && o.getBoundingClientRect();
   const home = irSeen(r) ? [r.left + r.width / 2, r.top + r.height / 2] : null;
-  if (sp.btn && home) return { pts: [home, [home[0], p.m]], exitS: irNear(home[0], p.m, p) };
+  // a button up top has a door of its own: the right end of its row, like the windows' doors
+  if (sp.btn && home) {
+    const y = Math.max(p.m, Math.min(p.m + p.h, home[1]));
+    return { pts: [home, [p.m + p.w, y]], exitS: 2 * p.w + p.h + (p.m + p.h - y) };
+  }
   const d = sp.btn ? null : irDoor(sp.winId);
   if (d) return { pts: [home || d.door, d.door, d.exit], exitS: d.exitS };
   const at = home || [irW() / 2, irH() / 2];
@@ -444,7 +450,10 @@ function irBands() {
   }
 }
 
-// home: round the edge to their door, queueing there, then in to their places; the list comes back
+// home: no more knocks. Every lone one (a tab, a button) runs round the edge the shorter way to its
+// door, queueing there, and in to its place. A group first gathers round its head and then runs as
+// one, the head's way, its tabs close behind it; it comes in through its own door. A window's name
+// comes last: it waits where it is until all of its window is home. About two to three seconds.
 function irWake() {
   if (!IR.on || IR.phase === 'home') return;
   IR.phase = 'home';
@@ -457,19 +466,52 @@ function irWake() {
   const going = [];
   for (const sp of IR.sprites) {
     if (sp.mode === 'wait' || sp.mode === 'gone') { sp.mode = 'gone'; sp.node.style.opacity = '0'; continue; }
-    const here = [sp.dx != null ? sp.dx : sp.x, sp.dy != null ? sp.dy : sp.y];
-    const way = irWay(sp);
-    const s0 = irNear(here[0], here[1], p);
-    const ccw = irMod(way.exitS - s0, p.P);
-    const dir = ccw <= p.P / 2 ? 1 : -1;
-    sp.arc = Math.min(ccw, p.P - ccw);
-    sp.pts = [here, irAt(s0, p), ...irCorners(s0, way.exitS, dir, p), ...way.pts.slice().reverse()];
+    sp.here = [sp.dx != null ? sp.dx : sp.x, sp.dy != null ? sp.dy : sp.y];
+    sp.way = irWay(sp);
     sp.dyn = false; sp.mode = 'home'; sp.a0 = Math.atan2(Math.sin(sp.a), Math.cos(sp.a));
     going.push(sp);
   }
-  // a queue at each door: the nearest go in first
-  going.sort((a, b) => a.arc - b.arc).forEach((sp, i) => { sp.start = t + Math.min(0.45, i * 0.02); sp.dur = 1.45; });
-  IR.homeBy = t + 2.3;
+  // the lone ones and the groups' heads: round the edge, the shorter way
+  const heads = going.filter((sp) => !sp.lead && sp.kind !== 'wname');
+  for (const sp of heads) {
+    const s0 = irNear(sp.here[0], sp.here[1], p);
+    const ccw = irMod(sp.way.exitS - s0, p.P);
+    const dir = ccw <= p.P / 2 ? 1 : -1;
+    sp.arc = Math.min(ccw, p.P - ccw);
+    sp.pts = [sp.here, irAt(s0, p), ...irCorners(s0, sp.way.exitS, dir, p), ...sp.way.pts.slice().reverse()];
+  }
+  // a queue at each door: the nearest go in first; a group's head goes after its tabs have gathered
+  heads.sort((a, b) => a.arc - b.arc).forEach((sp, i) => {
+    sp.start = t + Math.min(0.45, i * 0.02) + (sp.link ? 0.35 : 0);
+    sp.dur = 1.45;
+  });
+  // a group's tabs: first to their head, then after it along its way, one close behind the other,
+  // and at the door off to each one's own place
+  for (const sp of going) {
+    if (!sp.lead) continue;
+    let head = sp.lead, n = 1;
+    while (head.lead) { head = head.lead; n++; }
+    if (!head.pts) { sp.pts = [sp.here, ...sp.way.pts.slice().reverse()]; sp.start = t; sp.dur = 1.45; continue; }
+    sp.pts = [sp.here, head.here, ...head.pts.slice(1, -1), sp.way.pts[0]];
+    sp.start = head.start - 0.35 + 0.02 * n;
+    sp.dur = head.dur + 0.35 + 0.05 * n;
+  }
+  // a window's name: waits until the last of its window is home, then runs in
+  let end = t;
+  for (const sp of going) if (sp.kind !== 'wname') end = Math.max(end, sp.start + sp.dur);
+  for (const sp of going) {
+    if (sp.kind !== 'wname') continue;
+    let last = t;
+    for (const o of going) if (o.kind !== 'wname' && o.winId === sp.winId) last = Math.max(last, o.start + o.dur);
+    const s0 = irNear(sp.here[0], sp.here[1], p);
+    const ccw = irMod(sp.way.exitS - s0, p.P);
+    const dir = ccw <= p.P / 2 ? 1 : -1;
+    sp.pts = [sp.here, irAt(s0, p), ...irCorners(s0, sp.way.exitS, dir, p), ...sp.way.pts.slice().reverse()];
+    sp.start = last + 0.05;
+    sp.dur = 1.0;
+    end = Math.max(end, sp.start + sp.dur);
+  }
+  IR.homeBy = end + 0.4;
 }
 
 function irEnd() {
@@ -584,10 +626,15 @@ function irPaintBtn() {
 }
 hook('style', irPaintBtn);
 
-// left alone: anything done in the panel, or a tab switched to, counts as not
+// left alone: anything done in the panel, or a tab switched to, counts as not; and while the pointer
+// rests over the windows (reading them), three minutes more
+const IR_OVER = 180;
 for (const ev of ['pointerdown', 'keydown', 'wheel', 'pointermove']) {
   addEventListener(ev, () => { if (!IR.on) IR.active = Date.now(); }, { passive: true, capture: true });
 }
+addEventListener('pointermove', (e) => { IR.over = !!(e.target.closest && e.target.closest('#list .winbox')); }, { passive: true, capture: true });
+document.documentElement.addEventListener('pointerleave', () => { IR.over = false; });
+addEventListener('blur', () => { IR.over = false; });
 chrome.tabs.onActivated.addListener(() => { if (!IR.on) IR.active = Date.now(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (IR.on) cancelAnimationFrame(IR.raf); return; }
@@ -602,5 +649,5 @@ function irIdleSec() {
 }
 setInterval(() => {
   if (IR.on || settings.idleRun === false) return;
-  if (Date.now() - IR.active >= irIdleSec() * 1000) irStart(false);
+  if (Date.now() - IR.active >= (irIdleSec() + (IR.over ? IR_OVER : 0)) * 1000) irStart(false);
 }, 1000);
