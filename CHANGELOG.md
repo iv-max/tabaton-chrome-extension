@@ -3,6 +3,13 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.46 — test build
+- Fun mode, other ways to play (funActs, still for store 1.5.0): six now (1 running round, 2 proteins, 3 crystal, 4 seaweed, 5 flocks, 6 lava lamp).
+  - New, 6 lava lamp: a faint blue at the top of the panel and a faint red at the bottom. Down at the bottom each one warms and floats up; up at the top it cools and sinks, each at a pace of its own; near ones cling a little and move in blobs, slowly, in a thick medium. Warm ones glow faintly red, cool ones blue.
+  - 4 coral is now seaweed: stalks grow from a few points on the bottom; each draws in one tab at a time (a group comes whole, its tabs trailing its name) and the stalks float upright and sway in a slow current; grown, they sway a while, then come loose after a shove and grow anew. No more heaps or groups drawn into long strips.
+  - Smoother: in 2–6 the springy ones no longer leap and knocks are softer; the wandering is the mode's own: proteins, crystal, seaweed and the lava lamp drift slowly in a thicker medium (a push that turns gently) instead of a jiggle every step, and spin is stilled by the medium too (measured: the paths bend five times less in proteins, four times less in the crystal). Flocks stay as they were.
+  - Crystal: softer attraction, thicker as it cools, so it settles without twitching.
+
 ## 1.5.45 — test build
 - Fun mode, other ways to play (new feature funActs, for store 1.5.0: not in the store 1.4.0 build): a round button with a number beside the magnet (the magnet steps left, the two side by side) steps through them: 1 running round the edge; 2 proteins; 3 crystal; 4 coral; 5 flocks. The number is there for trying them out. Each of 2–5 starts with a shove from the walls (a flash round the edge): everything flies off the walls inwards through a thin medium that then thickens; the edge no longer draws them.
   - 2 proteins (the HP model of protein folding): tabs that meet slowly bond (a short stick between them, ball-and-stick), two bonds at most, so chains grow, and a long chain's two ends may close into a ring; tabs of one site bond most readily. Water-shy tabs (a faint warm ring, by site) draw together within a chain, so chains fold into balls. A group is a chain from the start. Every minute it warms (a faint warm tint): the bonds break, the chains come apart; it cools and they grow again, after a new shove.

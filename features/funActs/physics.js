@@ -2,9 +2,11 @@
 // moves them; this only says what pushes them). No page, no drawing: numbers only, so it can be
 // timed on its own. Every pass looks only at near pairs, found through a grid of cells.
 //
-// The medium: each act sets a temperature T (1 is room warm): the warmer, the more each one jiggles
-// (Brownian motion: a small random push each step) and the more easily bonds break; and a viscosity
-// (thicker than the usual medium), so a push dies away sooner.
+// The medium: each act sets a temperature T (1 is room warm): the warmer, the more each one wanders
+// and the more easily bonds break; and a viscosity (thicker than the usual medium), so a push dies
+// away sooner. How it wanders is the act's own: a jiggle every step (Brownian motion, for the
+// flocks), or a slow drift whose way turns gently (a random push that changes smoothly, over about
+// tau seconds), so that in a thick medium they glide rather than twitch.
 //
 //   Proteins (the HP model of protein folding, Ken Dill, 1985): two tabs that meet slowly may bond
 //   (a short stiff spring, drawn as a thin line), at most two bonds each, so chains grow; two ends of
@@ -15,11 +17,13 @@
 //   bond pulled too far breaks at once.
 //   Crystal: each pair attracts at a little distance and repels close up (the Morse potential, much
 //   like Lennard-Jones'): hot, a gas; cooled, they settle into a hexagonal lattice; warmed, it melts.
-//   Coral (diffusion-limited aggregation, Witten and Sander, 1981): a seed in the middle; the others
-//   wander at random (drifting a little towards it) and stick where they first touch the coral, so it
-//   grows in branches.
+//   Seaweed: a few stalks grow from the bottom. Each calls one free tab (or a whole group) at a time
+//   to its tip; it joins there on a soft spring, and the next is called. The stalks float upright and
+//   a slow current sways them; the rest drift about.
 //   Flocks (Reynolds' boids, 1987): each window's tabs swim as one school: keep near the others,
 //   swim the way they swim, not too close; the walls turn them; the pointer is a shark they flee.
+//   Lava lamp: each has a warmth; the bottom warms it and the top cools it, and near ones share it and
+//   cling a little, so they move in blobs: warm ones float up, cool ones sink, slowly (convection).
 
 const FA_DT = 1 / 30;
 const fa01 = () => (Math.random() - 0.5) * 3.46; // a random push of spread 1
@@ -46,13 +50,27 @@ function faPairs(B, R, fn) {
   }
 }
 
-// the medium: jiggle by the temperature, and the viscosity (per second) over the usual
-function faMedium(B, T, visc, em) {
-  const j = em * 38 * Math.sqrt(Math.max(0, T));
-  for (const b of B) {
-    b.fx += fa01() * j - b.vx * visc;
-    b.fy += fa01() * j - b.vy * visc;
+// the medium: wander by the temperature, and the viscosity (per second) over the usual, which stills
+// the spin too. tau 0: a jiggle every step; tau > 0: a smooth drift, its way kept about tau seconds
+function faMedium(B, T, visc, em, tau) {
+  const s = Math.sqrt(Math.max(0, T));
+  if (tau > 0) {
+    const a = Math.exp(-FA_DT / tau), q = Math.sqrt(1 - a * a), j = em * 12 * s;
+    for (const b of B) {
+      b.wx = (b.wx || 0) * a + fa01() * q;
+      b.wy = (b.wy || 0) * a + fa01() * q;
+      b.fx += b.wx * j - b.vx * visc;
+      b.fy += b.wy * j - b.vy * visc;
+    }
+  } else {
+    const j = em * 38 * s;
+    for (const b of B) {
+      b.fx += fa01() * j - b.vx * visc;
+      b.fy += fa01() * j - b.vy * visc;
+    }
   }
+  const still = Math.exp(-visc * 0.6 * FA_DT);
+  for (const b of B) b.av *= still;
 }
 
 // ---- the walls give a shove: everyone off the nearest wall, inwards, with a twist ----
@@ -108,7 +126,7 @@ const faLike = (b, o) => (b.host && b.host === o.host ? 1 : b.winId === o.winId 
 function faProteins(B, all, T, em) {
   faChains(all);
   // bonds: a short stiff spring; pulled too far it breaks; warm, it may break by itself
-  const kb = 90, cb = 7;
+  const kb = 70, cb = 12;
   const brk = 0.004 * Math.exp(3.2 * (T - 1)) * FA_DT;
   for (const b of all) {
     if (!b.bonds) continue;
@@ -125,7 +143,7 @@ function faProteins(B, all, T, em) {
   }
   // new bonds: two that meet slowly, both free; two ends of one chain close it into a ring
   const p = 3 * Math.max(0, 1.6 - T) * FA_DT;
-  const eps = em * 9, R = em * 3.4;
+  const eps = em * 7, R = em * 3.4;
   faPairs(B, R, (b, o, dx, dy, d) => {
     // the water-shy draw together: hard within a chain, a little between chains
     if (b.shy && o.shy && !(b.bonds && b.bonds.includes(o)) && b.lead !== o && b.link !== o) {
@@ -141,7 +159,7 @@ function faProteins(B, all, T, em) {
 
 // ---- crystal ----
 function faCrystal(B, T, em, W, H) {
-  const eps = em * 6, a = 4;
+  const eps = em * 5, a = 3;
   // no pair further apart than twice its resting distance feels anything: the cells no bigger
   let rmax = 1;
   for (const b of B) if (b.r > rmax) rmax = b.r;
@@ -160,28 +178,72 @@ function faCrystal(B, T, em, W, H) {
   for (const b of B) { b.fx += (cx - b.x) * kc; b.fy += (cy - b.y) * kc; }
 }
 
-// ---- coral ----
-// seed: [x, y] in the middle; free: those wandering; stuck: the coral so far (they keep still: dyn
-// false). A free one touching the coral (or the seed) sticks to it
-function faCoral(free, stuck, seed, em) {
-  const drift = em * 4;
-  for (const b of free) {
-    const dx = seed[0] - b.x, dy = seed[1] - b.y, d = Math.hypot(dx, dy) || 1;
-    b.fx += (dx / d) * drift; b.fy += (dy / d) * drift;
-    if (d < b.r + em * 0.4) faStick(b, null);
+// ---- seaweed ----
+// stalks: [{ x, y (its root, on the bottom wall), segs: [[from, to], …], tip, call, full }]: from is the
+// root (a fixed point) or the body before; to the body hung on it (a group's name, its tabs trailing
+// behind it: the group joins whole, and its last tab is the new tip). call: the one free body the
+// stalk is drawing to its tip (one at a time); touching the tip, it joins.
+const faRoot = (x, y) => ({ x, y, r: 0, vx: 0, vy: 0, fixed: true });
+// a group's last tab (or the body itself)
+const faTail = (b) => { let e = b; while (e.link && e.link.dyn) e = e.link; return e; };
+function faWeed(stalks, t, em, H) {
+  const k = 45, c = 8;
+  for (const st of stalks) {
+    st.segs.forEach(([a, b], i) => {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01;
+      const L = a.r + b.r + em * 0.35, nx = dx / d, ny = dy / d;
+      const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      const f = k * (d - L) + c * vn;
+      b.fx -= nx * f; b.fy -= ny * f;
+      if (!a.fixed) { a.fx += nx * f; a.fy += ny * f; }
+      // it floats, and a slow current sways it: a wave going up the stalk, stronger higher up
+      for (let e = b; e; e = e.link && e.link.dyn ? e.link : null) {
+        e.fy -= em * 7;
+        e.fx += em * (3 + Math.min(4, i * 0.6)) * Math.sin(t * 0.7 + st.ph - e.y / (em * 9));
+      }
+    });
+    if (st.tip && st.tip.y < H * 0.2) st.full = true;
+    // the one it calls: drawn to its tip; on touching, it joins
+    const o = st.call;
+    if (!o) continue;
+    const tip = st.tip || st.root;
+    const dx = tip.x - o.x, dy = tip.y - o.y, d = Math.hypot(dx, dy) || 0.01;
+    if (d < tip.r + o.r + em * 0.6) {
+      st.segs.push([tip, o]);
+      for (let e = o; e; e = e.link) e.weed = st;
+      o.called = null; st.call = null;
+      st.tip = faTail(o);
+      continue;
+    }
+    const f = em * 30 * Math.min(1, d / (em * 4));
+    o.fx += (dx / d) * f - o.vx * 2; o.fy += (dy / d) * f - o.vy * 2;
   }
-  faPairs(free.concat(stuck), em * 3, (b, o, dx, dy, d) => {
-    if (!!b.stuck === !!o.stuck || d > b.r + o.r + 1.5) return;
-    const free = b.stuck ? o : b;
-    if (Math.random() < 0.9) faStick(free, b.stuck ? b : o);
-  });
 }
-function faStick(b, to) {
-  b.stuck = true;
-  b.on = to;
-  b.dyn = false;
-  b.vx = b.vy = 0; b.av = 0;
-  b.px = b.x; b.py = b.y; b.pa = b.a;
+
+// ---- lava lamp ----
+// heat 0–1: the bottom fifth warms, the top fifth cools (a little more than a fifth each), and in between it keeps what it has (so
+// none hangs about in the middle: each is on its way up or down); near ones share a little of it
+// and cling a little; warm floats, cool sinks
+function faLava(B, em, H) {
+  const zone = H * 0.22, rate = 0.8 * FA_DT;
+  for (const b of B) {
+    if (b.heat == null) b.heat = b.y > H / 2 ? 0.85 : 0.15;
+    // each warms, cools and floats at a pace of its own, so they do not all go up and down together
+    if (b.lk == null) b.lk = 0.6 + Math.random() * 0.8;
+    if (b.y > H - zone) b.heat = Math.min(1, b.heat + rate * b.lk);
+    else if (b.y < zone) b.heat = Math.max(0, b.heat - rate * b.lk);
+  }
+  const R = em * 3;
+  faPairs(B, R, (b, o, dx, dy, d) => {
+    const s = (o.heat - b.heat) * 0.08 * FA_DT;
+    b.heat += s; o.heat -= s;
+    const rest = b.r + o.r + em * 0.15;
+    if (d <= rest) return;
+    const f = em * 3.5 * Math.min(1, (R - d) / (R - rest));
+    b.fx += (dx / d) * f; b.fy += (dy / d) * f; o.fx -= (dx / d) * f; o.fy -= (dy / d) * f;
+  });
+  // a little warmer or cooler than even is enough to go (none hangs about in the middle)
+  for (const b of B) b.fy -= em * 18 * (0.7 + 0.3 * b.lk) * Math.tanh((b.heat - 0.5) * 6);
 }
 
 // ---- flocks ----

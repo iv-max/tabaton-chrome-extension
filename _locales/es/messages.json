@@ -3678,10 +3678,13 @@
   "funacts_act_crystal": {
     "message": "cristal: se enfría en una red y luego se funde"
   },
-  "funacts_act_coral": {
-    "message": "coral: crece en ramas desde el centro"
+  "funacts_act_seaweed": {
+    "message": "algas: crecen desde el fondo, de pestaña en pestaña, y se mecen"
   },
   "funacts_act_flocks": {
     "message": "bancos: cada ventana es un banco; el puntero es un tiburón"
+  },
+  "funacts_act_lava": {
+    "message": "lámpara de lava: abajo se calientan y suben, arriba se enfrían y bajan"
   }
 }

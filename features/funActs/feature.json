@@ -1,10 +1,10 @@
 {
   "id": "funActs",
-  "name": "Other ways to play in Fun mode: proteins, crystal, coral, flocks (a numbered button by the magnet steps through them)",
+  "name": "Other ways to play in Fun mode: proteins, crystal, seaweed, flocks, lava lamp (a numbered button by the magnet steps through them)",
   "store": "1.5.0",
   "requires": ["idleRun"],
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["faGo", "faStep", "faPairs", "faProteins", "faCrystal", "faCoral", "faFlocks", "faShock", "FA_ACTS"]
+  "symbols": ["faGo", "faStep", "faPairs", "faProteins", "faCrystal", "faWeed", "faSeaweed", "faFlocks", "faLava", "faShock", "FA_ACTS"]
 }
