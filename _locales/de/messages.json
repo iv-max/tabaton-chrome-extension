@@ -3681,10 +3681,13 @@
   "funacts_act_crystal": {
     "message": "Kristall – kühlt zum Gitter ab und schmilzt wieder"
   },
-  "funacts_act_coral": {
-    "message": "Koralle – wächst in Ästen aus der Mitte"
+  "funacts_act_seaweed": {
+    "message": "Seetang – wächst vom Boden, Tab für Tab, und wiegt sich"
   },
   "funacts_act_flocks": {
     "message": "Schwärme – jedes Fenster ein Schwarm; der Zeiger ist ein Hai"
+  },
+  "funacts_act_lava": {
+    "message": "Lavalampe – unten erwärmt steigen sie, oben abgekühlt sinken sie"
   }
 }

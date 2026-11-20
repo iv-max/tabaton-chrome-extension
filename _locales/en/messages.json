@@ -3763,10 +3763,13 @@
   "funacts_act_crystal": {
     "message": "crystal — cools into a lattice, then melts"
   },
-  "funacts_act_coral": {
-    "message": "coral — grows in branches from the middle"
+  "funacts_act_seaweed": {
+    "message": "seaweed — grows from the bottom, one tab at a time, and sways"
   },
   "funacts_act_flocks": {
     "message": "flocks — each window a school; the pointer is a shark"
+  },
+  "funacts_act_lava": {
+    "message": "lava lamp — warmed at the bottom they rise, cooled at the top they sink"
   }
 }
