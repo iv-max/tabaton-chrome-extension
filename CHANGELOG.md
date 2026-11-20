@@ -3,6 +3,15 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.45 — test build
+- Fun mode, other ways to play (new feature funActs, for store 1.5.0: not in the store 1.4.0 build): a round button with a number beside the magnet (the magnet steps left, the two side by side) steps through them: 1 running round the edge; 2 proteins; 3 crystal; 4 coral; 5 flocks. The number is there for trying them out. Each of 2–5 starts with a shove from the walls (a flash round the edge): everything flies off the walls inwards through a thin medium that then thickens; the edge no longer draws them.
+  - 2 proteins (the HP model of protein folding): tabs that meet slowly bond (a short stick between them, ball-and-stick), two bonds at most, so chains grow, and a long chain's two ends may close into a ring; tabs of one site bond most readily. Water-shy tabs (a faint warm ring, by site) draw together within a chain, so chains fold into balls. A group is a chain from the start. Every minute it warms (a faint warm tint): the bonds break, the chains come apart; it cools and they grow again, after a new shove.
+  - 3 crystal: a hot gas all over the panel cools (a faint blue tint) into one hexagonal lattice in the middle (attraction at a little distance, repulsion close up: the Morse potential), stands, melts, and cools again.
+  - 4 coral (diffusion-limited aggregation): they wander at random and stick where they first touch the coral, which grows in branches from the middle (thin coral-coloured branches); grown, it stands a few seconds, dissolves and grows anew.
+  - 5 flocks (boids): each window's tabs swim as one school, the buttons up top as another; the walls turn them; the pointer is a shark they flee.
+  - The magnet works in every mode; a click on a window, Esc or the wand calls them home as before. Light: forces only between near pairs (a grid of cells), 30 times a second; on 160 bodies a step takes 0.1–0.9 ms (crystal the most).
+- Fun mode: the walls grip. Touching a wall, an icon now rolls a little along it, as a wheel, and slides a little slower; even a light knock on a turn gives a small turn (before, only a hard one did). Off the wall the spin dies away in the medium.
+
 ## 1.5.44
 - Fixed: opening the sound (♪) or bookmarks view while Fun mode ran left it running (with the view buttons run away, the view could not be changed back). Fun mode lives in the tabs' view: opening another view now ends it at once, the runners fade and everything is back in its place; it cannot start in another view.
 - While Fun mode is on the magic wand shimmers gold every two seconds, and stays visible in any view until it is switched off.

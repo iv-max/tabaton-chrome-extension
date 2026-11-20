@@ -4999,5 +4999,34 @@
   },
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ ещё: Solo — играет одна вкладка, остальные без звука; Ducker приглушает остальные, пока вкладка играет; Autopause ставит остальные на паузу, пока играет одна, и потом возобновляет (для всех или для одной вкладки); Always show держит под вкладкой кнопки плеера, Volume или Ducker."
+  },
+  "funacts_mode_of": {
+    "message": "Режим $NUM$ из $ALL$: $NAME$. Нажмите — следующий",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      },
+      "name": {
+        "content": "$3"
+      }
+    }
+  },
+  "funacts_act_run": {
+    "message": "бег по краю"
+  },
+  "funacts_act_proteins": {
+    "message": "белки — цепочки сворачиваются и рвутся при нагреве"
+  },
+  "funacts_act_crystal": {
+    "message": "кристалл — остывает в решётку, потом плавится"
+  },
+  "funacts_act_coral": {
+    "message": "коралл — растёт ветками из середины"
+  },
+  "funacts_act_flocks": {
+    "message": "стаи — каждое окно стая, мышь — акула"
   }
 }

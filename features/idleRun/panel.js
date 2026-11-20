@@ -17,6 +17,8 @@
 // edge, queue at their door and are back in their places in two or three seconds (see irWake).
 // Left alone means nothing done in the panel for the time set (Run when idle); while the pointer
 // rests over the windows, three minutes more.
+// Another way to play may take the little world over for a while (IR.act, see features/funActs):
+// then each one there is moved by its forces, not by its place on the loop or round the magnet.
 // Light: nothing runs until it starts; then the physics runs 30 times a second (knocks found
 // through a grid of cells) and the drawing only moves and turns things; it pauses while the panel
 // is out of sight.
@@ -29,7 +31,7 @@ const IR_EXIT = 12;     // em a second round the edge while they are still comin
 const IR_DT = 1 / 30;   // the physics' step
 const IR = { on: false, manual: false, phase: '', sprites: [], bands: [], raf: 0, t0: 0, last: 0, acc: 0, vel: 0,
   dir: 1, em: 13, px: -1, py: -1, mag: null, magSlot: 0, layer: null, low: null, high: null, svg: null,
-  magnet: null, wakeTimer: 0, active: Date.now(), path: null, watch: null, rehide: 0 };
+  magnet: null, wakeTimer: 0, active: Date.now(), path: null, watch: null, rehide: 0, act: null };
 
 const irEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 const irDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -283,6 +285,7 @@ function irStart(manual) {
   IR.t0 = IR.last = performance.now();
   document.body.classList.add('irun');
   irMagnet();
+  callHooks('irStart');
   addEventListener('pointermove', irPointer, { passive: true });
   document.documentElement.addEventListener('pointerleave', irAway);
   addEventListener('keydown', irKey, true);
@@ -347,6 +350,8 @@ function irAim(t) {
       sp.fy = wander * Math.cos(t * 1.1 * sp.fq + sp.ph[0]);
       continue;
     }
+    // another way to play has it: its forces move it (set in IR.act.step), no place to be drawn to
+    if (sp.mode === 'act') { sp.tx = sp.x; sp.ty = sp.y; sp.tvx = sp.tvy = 0; sp.fx = sp.fy = 0; continue; }
     // knocked off the edge: its place becomes the nearest point of the edge, and a softer spring
     // draws it there (no flying back to where it was); back on the edge, the spring firms up again
     const held = Math.hypot(sp.tx - sp.x, sp.ty - sp.y);
@@ -383,6 +388,7 @@ function irLive(sp, t) {
   sp.dyn = true;
   sp.px = sp.x; sp.py = sp.y; sp.pa = sp.a;
   if (IR.mag) return irToMagnet(sp);
+  if (IR.act) return IR.act.join(sp);
   sp.mode = 'run';
   sp.k = 55; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3; sp.amax = 0;
   const d = irTan(sp.s, IR.path);
@@ -442,6 +448,7 @@ function irFrame(now) {
   while (IR.acc >= IR_DT) {
     for (const sp of IR.sprites) if (sp.dyn) { sp.px = sp.x; sp.py = sp.y; sp.pa = sp.a; }
     irAim(t);
+    if (IR.act) IR.act.step(t, W, H);
     irStep(IR.sprites, IR_DT, W, H);
     IR.acc -= IR_DT;
   }
@@ -461,6 +468,7 @@ function irFrame(now) {
     sp.node.style.zIndex = s > 1.01 ? '2' : '';
   }
   irBands();
+  if (IR.act) IR.act.draw();
   if (IR.phase === 'home' && (!away || t > IR.homeBy)) { irEnd(); return; }
   IR.raf = requestAnimationFrame(irFrame);
 }
@@ -486,6 +494,7 @@ function irBands() {
 function irWake() {
   if (!IR.on || IR.phase === 'home') return;
   IR.phase = 'home';
+  if (IR.act) IR.act.end();
   IR.mag = null;
   irMagnetHome();
   if (IR.magnet) IR.magnet.classList.add('gone');
@@ -551,6 +560,7 @@ const irOtherView = () => document.body.classList.contains('audioview') || docum
 function irQuit() {
   if (!IR.on || IR.phase === 'quit') return;
   IR.phase = 'quit';
+  if (IR.act) IR.act.end();
   IR.mag = null;
   document.body.classList.remove('irun');
   for (const b of document.querySelectorAll('.iraway')) b.classList.remove('iraway');
@@ -567,6 +577,7 @@ function irEnd() {
   if (IR.watch) IR.watch.disconnect();
   IR.watch = null;
   for (const b of document.querySelectorAll('.iraway')) b.classList.remove('iraway');
+  if (IR.act) IR.act.end();
   IR.on = false; IR.phase = '';
   document.body.classList.remove('irun');
   if (IR.layer) IR.layer.remove();
@@ -633,9 +644,12 @@ function irMagnet() {
     const em = IR.em;
     for (const sp of IR.sprites) {
       if (sp.mode !== 'mag') continue;
-      sp.mode = 'run';
-      sp.k = 14; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3; sp.amax = 0;
-      sp.s = irNear(sp.x, sp.y, IR.path);
+      if (IR.act) IR.act.join(sp);
+      else {
+        sp.mode = 'run';
+        sp.k = 14; sp.z = 0.5; sp.vmax = 4000; sp.leapK = 0.3; sp.amax = 0;
+        sp.s = irNear(sp.x, sp.y, IR.path);
+      }
       // the heap falls apart
       sp.vx += (Math.random() - 0.5) * em * 14; sp.vy += (Math.random() - 0.5) * em * 14;
       sp.av += (Math.random() - 0.5) * 4;

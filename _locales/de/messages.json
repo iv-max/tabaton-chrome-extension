@@ -3657,5 +3657,34 @@
   },
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ mehr: Solo spielt einen Tab und schaltet die anderen stumm; Ducker macht die anderen leiser, solange ein Tab spielt; Autopause pausiert die anderen, solange einer spielt, und setzt sie danach fort (für alle oder einen); Always show hält Player-Tasten, Volume oder Ducker unter einem Tab."
+  },
+  "funacts_mode_of": {
+    "message": "Modus $NUM$ von $ALL$: $NAME$. Klicken für den nächsten",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      },
+      "name": {
+        "content": "$3"
+      }
+    }
+  },
+  "funacts_act_run": {
+    "message": "Rundlauf am Rand"
+  },
+  "funacts_act_proteins": {
+    "message": "Proteine – Ketten, die sich falten und beim Erwärmen zerfallen"
+  },
+  "funacts_act_crystal": {
+    "message": "Kristall – kühlt zum Gitter ab und schmilzt wieder"
+  },
+  "funacts_act_coral": {
+    "message": "Koralle – wächst in Ästen aus der Mitte"
+  },
+  "funacts_act_flocks": {
+    "message": "Schwärme – jedes Fenster ein Schwarm; der Zeiger ist ein Hai"
   }
 }

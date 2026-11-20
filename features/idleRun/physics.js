@@ -31,6 +31,7 @@ const IRP = {
   wall: 0.5,       // and off the walls
   rub: 0.45,       // the share of a sliding knock that turns into spin
   wallRub: 0.6,
+  wallGrip: 0.3,   // touching a wall, how far its spin is drawn into a roll each step
   rope: 18,        // a group's rope pulls this hard once slack is taken up
   ropeMax: 2.2,    // and never stretches past this many times its slack length
   leap: 40,        // a leap's speed: this many radii a second, times its pop (and its leapK)
@@ -177,12 +178,16 @@ function irKnock(b, o) {
   b.av += spin / b.r; o.av += spin / o.r;
 }
 
-// the four walls alike: a bounce, the rub along the wall turning into a roll
-// (only a real knock turns into spin, in proportion to how hard it was: sliding along a wall
-// does not keep it rolling for ever)
+// the four walls alike: a bounce, and the rub along the wall. A knock turns into spin in proportion
+// to how hard it was (even a light one, on a turn, gives a little); and while one touches a wall it
+// grips it: part of its sliding along the wall turns into rolling, as a wheel's, and the sliding
+// slows a little (no more than that: it does not stick there). Off the wall, the medium stills it.
 function irWalls(B, W, H) {
   const k = IRP.wallRub;
-  const hit = (vn, r) => Math.min(1, Math.max(0, (vn - 25) / 250)) * k / r;
+  const hit = (vn, r) => Math.min(1, Math.max(0, (vn - 6) / 180)) * k / r;
+  // how far into a roll it is drawn each step it touches, and how much of its sliding it keeps
+  const grip = IRP.wallGrip, keep = 1 - IRP.wallGrip * 0.12;
+  const roll = (b, w) => { b.av += (w - b.av) * grip; };
   for (const b of B) {
     if (!b.dyn) continue;
     // pressed against a wall counts for a leap too: it pushes back off the wall
@@ -195,5 +200,11 @@ function irWalls(B, W, H) {
     if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) { b.av -= b.vy * hit(b.vx, b.r); b.vx = -b.vx * IRP.wall; b.vy *= 0.85; } }
     if (b.y < b.r) { b.y = b.r; if (b.vy < 0) { b.av -= b.vx * hit(-b.vy, b.r); b.vy = -b.vy * IRP.wall; b.vx *= 0.85; } }
     if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) { b.av += b.vx * hit(b.vy, b.r); b.vy = -b.vy * IRP.wall; b.vx *= 0.85; } }
+    // touching (within half a pixel): it grips and rolls along
+    const touch = 0.5;
+    if (b.x <= b.r + touch) { roll(b, b.vy / b.r); b.vy *= keep; }
+    else if (b.x >= W - b.r - touch) { roll(b, -b.vy / b.r); b.vy *= keep; }
+    if (b.y <= b.r + touch) { roll(b, -b.vx / b.r); b.vx *= keep; }
+    else if (b.y >= H - b.r - touch) { roll(b, b.vx / b.r); b.vx *= keep; }
   }
 }
