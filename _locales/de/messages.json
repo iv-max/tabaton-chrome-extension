@@ -3651,5 +3651,34 @@
   },
   "panel_whats_new_search_closed": {
     "message": "Die Suche findet auch kürzlich geschlossene Tabs, Gruppen und Fenster; × leert sie."
+  },
+  "funacts_mode_of": {
+    "message": "Modus $NUM$ von $ALL$: $NAME$. Klicken für den nächsten",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      },
+      "name": {
+        "content": "$3"
+      }
+    }
+  },
+  "funacts_act_run": {
+    "message": "Rundlauf am Rand"
+  },
+  "funacts_act_proteins": {
+    "message": "Proteine – Ketten, die sich falten und beim Erwärmen zerfallen"
+  },
+  "funacts_act_crystal": {
+    "message": "Kristall – kühlt zum Gitter ab und schmilzt wieder"
+  },
+  "funacts_act_coral": {
+    "message": "Koralle – wächst in Ästen aus der Mitte"
+  },
+  "funacts_act_flocks": {
+    "message": "Schwärme – jedes Fenster ein Schwarm; der Zeiger ist ein Hai"
   }
 }

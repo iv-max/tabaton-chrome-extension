@@ -3733,5 +3733,34 @@
   },
   "panel_whats_new_search_closed": {
     "message": "Search finds recently closed tabs, groups and windows too; × clears it."
+  },
+  "funacts_mode_of": {
+    "message": "Mode $NUM$ of $ALL$: $NAME$. Click for the next",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      },
+      "name": {
+        "content": "$3"
+      }
+    }
+  },
+  "funacts_act_run": {
+    "message": "running round the edge"
+  },
+  "funacts_act_proteins": {
+    "message": "proteins — chains that fold, and come apart when warmed"
+  },
+  "funacts_act_crystal": {
+    "message": "crystal — cools into a lattice, then melts"
+  },
+  "funacts_act_coral": {
+    "message": "coral — grows in branches from the middle"
+  },
+  "funacts_act_flocks": {
+    "message": "flocks — each window a school; the pointer is a shark"
   }
 }

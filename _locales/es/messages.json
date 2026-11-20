@@ -3648,5 +3648,34 @@
   },
   "panel_whats_new_search_closed": {
     "message": "La búsqueda también encuentra pestañas, grupos y ventanas cerrados hace poco; × la borra."
+  },
+  "funacts_mode_of": {
+    "message": "Modo $NUM$ de $ALL$: $NAME$. Haz clic para el siguiente",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "all": {
+        "content": "$2"
+      },
+      "name": {
+        "content": "$3"
+      }
+    }
+  },
+  "funacts_act_run": {
+    "message": "carrera por el borde"
+  },
+  "funacts_act_proteins": {
+    "message": "proteínas: cadenas que se pliegan y se rompen al calentarse"
+  },
+  "funacts_act_crystal": {
+    "message": "cristal: se enfría en una red y luego se funde"
+  },
+  "funacts_act_coral": {
+    "message": "coral: crece en ramas desde el centro"
+  },
+  "funacts_act_flocks": {
+    "message": "bancos: cada ventana es un banco; el puntero es un tiburón"
   }
 }
