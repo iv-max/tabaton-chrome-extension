@@ -3,6 +3,21 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.47 — quick build
+- Fun mode, the ways to play (funActs, for store 1.5.0):
+  - The button by the magnet shows a small picture instead of a number: a runner, a molecule, sticky patches, seaweed, a hand, a lava lamp.
+  - Started by themselves (left alone), the way to play changes every few minutes: Settings › Fun › "Started by themselves, change the way to play every … min" (1–30, 3 by default).
+  - 3 crystal is now sticky patches: each tab has 2, 3 or 4 patches round its rim (dots that turn with it), and the kind changes each round: two make chains and rings, three (120° apart) honeycombs, four (90°) squares. Only patches stick, the other sides push off, and a tab turns a patch to its neighbour; melting and flying apart stay.
+  - 5 flocks is now a game, catch them: the pointer is a hand; a tab it touches runs home. The button grows and counts down: catch the next within 3 seconds, or the caught ones run out again; every 20 caught, half a second less, down to half a second. All caught: Fun mode is over.
+  - 6 lava lamp: smaller warm and cool zones, slower warming and cooling; warmed through at the bottom a tab rises all the way up, cooled through at the top it sinks all the way down (none hangs about in the middle).
+- Fun mode (idleRun):
+  - The walls are felt: the panel made narrower or lower, the walls coming in push what they meet; the browser window moved across the screen, everything lags behind it and knocks about.
+  - Fixed: with a long list scrolled, some came out to the left or from the middle of the panel, and groups tore into strips. A window whose header is out of sight now has its door on the edge of the list in sight, above or below; all go out to the right and come back the same way.
+  - Home quicker: the buttons up top first and fast; a window's name runs to its door at once and waits there.
+  - Started by themselves only with the pointer away from the panel, no menu or sheet open, nothing in the search and nothing being typed; the Chrome window coming to the front counts as something done. The pointer coming back into the panel calls them home, unless it comes in by the corridor at the bottom (the strip with the magnet, about a tenth of the panel): then you may play, as if started from the wand. The wand starts it always.
+  - Memory: home from Fun mode, the layer they played in was kept until the next time (about 270 page elements and their icons); now it goes.
+- Tips (⋯ › Show tips): only what the buttons do not tell by themselves (dragging, holding over a folded window, sleep, B and ♪, Content, holding the magnifier, auto-reload, the counters, the sound controls); 37 texts that went are gone from all languages.
+
 ## 1.5.46 — test build
 - Fun mode, other ways to play (funActs, still for store 1.5.0): six now (1 running round, 2 proteins, 3 crystal, 4 seaweed, 5 flocks, 6 lava lamp).
   - New, 6 lava lamp: a faint blue at the top of the panel and a faint red at the bottom. Down at the bottom each one warms and floats up; up at the top it cools and sinks, each at a pace of its own; near ones cling a little and move in blobs, slowly, in a thick medium. Warm ones glow faintly red, cool ones blue.

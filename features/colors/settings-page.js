@@ -209,6 +209,10 @@ function fill() {
   $('setIdleRunSec').value = String(s.idleRunSec >= 1 ? s.idleRunSec : (s.idleRunMin || 3) * 60);
   $('setIdleRunSec').disabled = s.idleRun === false;
   // @end
+  // @feature funActs
+  $('setFunActEvery').value = String(Math.min(30, Math.max(1, Number(s.funActEvery) || 3)));
+  $('setFunActEvery').disabled = s.idleRun === false;
+  // @end
   // @feature iconScroll
   $('setIconScroll').checked = s.iconScroll !== false;
   $('setIconScrollSpeed').value = String(s.iconScrollSpeed || 2);
@@ -518,6 +522,13 @@ $('setIdleRunSec').onchange = (e) => {
   const v = Math.round(Math.min(600, Math.max(1, Number(e.target.value) || 180)));
   e.target.value = String(v);
   save({ idleRunSec: v });
+};
+// @end
+// @feature funActs
+$('setFunActEvery').onchange = (e) => {
+  const v = Math.round(Math.min(30, Math.max(1, Number(e.target.value) || 3)));
+  e.target.value = String(v);
+  save({ funActEvery: v });
 };
 // @end
 // @feature iconScroll

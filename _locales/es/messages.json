@@ -1289,23 +1289,17 @@
   "panel_order_and_moving": {
     "message": "Orden y movimiento"
   },
-  "panel_windows_groups_and_tabs_follow_the": {
-    "message": "Las ventanas, los grupos y las pestañas siguen el mismo orden que en Chrome."
-  },
   "panel_drag_a_group_onto_the_top": {
     "message": "Arrastra un grupo a la parte superior o inferior de otro grupo para moverlo allí."
   },
   "panel_drag_a_group_into_an_open": {
-    "message": "Arrastra un grupo a un grupo abierto para anidarlo en cualquier lugar entre sus pestañas: la línea muestra dónde queda, y se queda ahí (también tras reiniciar, en los archivos exportados y en las copias de seguridad). En el centro del encabezado de un grupo va al principio de ese grupo. El borde superior o inferior de un grupo anidado lo coloca justo antes o después de él. Suéltalo en el hueco bajo un grupo, o en el encabezado de una ventana, para volver a sacarlo."
+    "message": "Arrastra un grupo dentro de un grupo abierto para anidarlo entre sus pestañas: la línea muestra dónde queda. Suéltalo en el hueco bajo un grupo, o en la cabecera de una ventana, para sacarlo de nuevo."
   },
   "panel_drag_tabs_onto_the_middle_of": {
     "message": "Arrastra pestañas al centro del encabezado de un grupo para meterlas en ese grupo, entre filas para colocarlas ahí, o al encabezado de una ventana para enviarlas al final de esa ventana."
   },
   "panel_drag_a_whole_window_by_its": {
     "message": "Arrastra una ventana entera por su encabezado: al encabezado de otra ventana o entre filas, y elige Unir (sus pestañas y grupos tal cual) o Mover como grupo nuevo (sus pestañas en un grupo con el nombre de la ventana y sus grupos anidados dentro). En el encabezado de un grupo, todo se une a ese grupo; soltada dentro de un grupo, sus propios grupos quedan anidados en él."
-  },
-  "panel_cmd_or_ctrl_and_click_selects": {
-    "message": "Cmd o Ctrl y clic selecciona varias pestañas; Mayús y clic, un rango."
   },
   "split_two_tabs_chrome_shows_side_by": {
     "message": "Dos pestañas que Chrome muestra una al lado de la otra (vista dividida) son una sola fila, partida por la mitad. Apunta a una mitad: la otra se reduce a su icono y esta muestra su nombre y sus botones. Arrastra la fila para mover el par; arrastra ✋, el primero de los botones de una mitad, para sacar esa pestaña a cualquier sitio, también justo encima o debajo del par. ⇄ en el centro intercambia las mitades."
@@ -1316,47 +1310,8 @@
   "panel_menus_and_buttons": {
     "message": "Menús y botones"
   },
-  "panel_right_click_any_window_group_or": {
-    "message": "Haz clic derecho en cualquier ventana, grupo o pestaña para ver su menú. El menú del grupo empieza por su nombre y su color. Mientras un menú está abierto, un clic en cualquier otro sitio solo lo cierra."
-  },
-  "panel_export_session_to_file_menu_saves": {
-    "message": "Exportar sesión a archivo (menú ⋯) guarda todas las ventanas y grupos abiertos, y todo lo que hay en Cerradas recientemente. El menú propio de una ventana o de un grupo exporta solo ese."
-  },
-  "panel_import_from_file_opens_what_the": {
-    "message": "Importar desde archivo abre lo que contiene el archivo: un grupo o una ventana se abre en una ventana nueva. Un archivo con varias ventanas pregunta primero: abrirlas como estaban, todas en una sola ventana (cada ventana se convierte en un grupo, con sus grupos anidados) o solo añadirlas a Cerradas recientemente. Lo que estaba cerrado vuelve a Cerradas recientemente."
-  },
-  "panel_hover_a_row_to_see_its": {
-    "message": "Pasa el puntero por una fila para ver sus botones: suspender, duplicar, recargar, cerrar."
-  },
   "panel_the_moon_puts_tabs_to_sleep": {
     "message": "La luna suspende las pestañas para que no usen memoria hasta que se abran."
-  },
-  "undo_tip_undo": {
-    "message": "↶ y ↷ deshacen lo último que se hizo y lo rehacen, hasta 20 pasos; cada vista tiene su propio historial. Pestañas: mover, cerrar, restaurar, quitar de Cerradas recientemente. ♪: volumen, velocidad, Solo, reproducir / pausa, desplegar y contraer una pestaña. Marcadores: mover, eliminar, una carpeta nueva. Una nota breve a la derecha de las flechas dice qué cambió."
-  },
-  "panel_recently_closed": {
-    "message": "Cerradas recientemente"
-  },
-  "panel_under_the_line_recently_closed_holds": {
-    "message": "Bajo la línea, Cerradas recientemente guarda las ventanas, grupos y pestañas que cerraste. Las ventanas que Chrome vuelve a abrir por sí mismo se reconocen y no aparecen dos veces."
-  },
-  "backup_sessions_the_windows_that_were_open": {
-    "message": "Sesiones: las ventanas que estaban abiertas la última vez que se cerró Chrome. Las ventanas de una sesión se despliegan como cualquier ventana, con sus grupos; ↺ en una pregunta cómo recuperarla (ventana nueva o grupo aquí) y × la quita de la sesión. Haz clic derecho en una sesión para restaurarla como una sola ventana con grupos."
-  },
-  "closedview_settings_closed_lists_separate_shows_fou": {
-    "message": "Configuración › Listas de cerradas: Separadas muestra cuatro bloques; Pestañas, un bloque con cuatro pestañas."
-  },
-  "panel_tabs_keeps_tabs_you_closed_one": {
-    "message": "Pestañas guarda las pestañas que cerraste una a una, las más nuevas primero. Un clic vuelve a abrir una. Las pestañas cerradas junto con su ventana están en Ventanas."
-  },
-  "closedselect_cmd_or_ctrl_and_click_picks": {
-    "message": "Cmd o Ctrl y clic elige varias pestañas cerradas; Mayús y clic, una serie. La barra de abajo las abre juntas en un grupo nuevo o las elimina de la lista (Deshacer las recupera). Las ventanas, grupos y sesiones cerrados se eligen igual, por sus encabezados: la barra los restaura o los elimina de la lista. Esc suelta la selección."
-  },
-  "panel_closed_groups_are_read_only_open": {
-    "message": "Los grupos cerrados son de solo lectura. Ábrelos o elimínalos en Chrome, desde la barra de marcadores o el menú de grupos de pestañas; ↺ abre una copia (aquí o en una ventana nueva). La × solo los quita de esta lista."
-  },
-  "panel_a_closed_window_can_be_restored": {
-    "message": "Una ventana cerrada se puede restaurar con todas sus pestañas y grupos: el icono de ventana la abre al instante como ventana nueva, ↺ pregunta antes (ventana nueva o grupo aquí). Un clic en una de sus pestañas abre solo esa pestaña."
   },
   "memory_memory_and_cpu": {
     "message": "Memoria y CPU"
@@ -1367,23 +1322,11 @@
   "memory_the_line_at_the_very_bottom": {
     "message": "La línea de abajo del todo cuenta ventanas, grupos y pestañas, luego la memoria del ordenador en uso sobre el total y la parte de las pestañas. El velocímetro al final añade la carga: CPU del ordenador y de las pestañas, leída cada 5 segundos."
   },
-  "memory_a_tabs_memory_counts_its_scripts": {
-    "message": "La memoria de una pestaña cuenta sus scripts, imágenes, vídeo y la propia página. Las pestañas que no has mirado en un rato se revisan cada pocos minutos, y las suspendidas nunca, así que 100 pestañas casi no le cuestan nada al ordenador."
-  },
-  "memory_with_the_memory_alert_on_a": {
-    "message": "Con la alerta de memoria activada, una pestaña que supera el límite late en rojo, y también su grupo y su ventana, para que la pestaña pesada sea fácil de encontrar."
-  },
   "panel_sound": {
     "message": "Sonido (♪)"
   },
   "sound_shows_only_tabs_that_play_sound": {
     "message": "♪ muestra solo las pestañas que reproducen sonido o tienen audio o vídeo en pausa, cada una con reproducir/pausa y ×. La T de Tabaton en su lugar te lleva de vuelta. La nota late mientras el sonido de alguna pestaña no sea el normal."
-  },
-  "sound_a_thin_line_under_a_tab": {
-    "message": "Una línea fina bajo una pestaña muestra por dónde va su reproductor; haz clic o arrastra sobre ella para moverte. Pasa el puntero por la pestaña para ver el tiempo reproducido y el que queda."
-  },
-  "sound_open_a_tab_its_arrow_for": {
-    "message": "Abre una pestaña (con su flecha) para ver su reproductor: anterior, atrás 10 segundos, el tiempo reproducido del total, adelante 10 segundos, siguiente y la velocidad. Lo que un reproductor no permite queda en gris. YouTube lo permite todo."
   },
   "sound_volume_sets_the_players_own_volume": {
     "message": "Volumen ajusta el volumen del propio reproductor, así que el control del sitio se mueve con él. Haz doble clic para volver al 100%."
@@ -1391,23 +1334,11 @@
   "sound_the_four_corners_left_of_play": {
     "message": "Las cuatro esquinas a la izquierda de reproducir (aparecen mientras el puntero está sobre la pestaña) estiran el vídeo por toda su pestaña, de borde a borde. Arriba a la derecha del vídeo, mientras se mueve el ratón: reproducir / pausa, la velocidad y el botón que lo devuelve. Pulsa de nuevo, o Esc en esa pestaña, para volver; recargar la página también lo devuelve."
   },
-  "sound_a_tab_whose_video_fills_it": {
-    "message": "Una pestaña cuyo vídeo la ocupa entera muestra también las cuatro esquinas al final de su fila en la lista de pestañas; púlsalas para devolver el vídeo."
-  },
-  "sound_the_play_pause_on_the_second": {
-    "message": "El botón reproducir/pausa de la segunda fila pausa todo lo que suena y, al pulsarlo de nuevo, vuelve a reproducir las mismas pestañas."
-  },
-  "soundplus_under_a_tabs_line_its_players": {
-    "message": "Bajo la fila de una pestaña, los botones de su reproductor y el Volumen están siempre ahí, sin abrirla; Configuración › Menú de sonido › Mostrar siempre elige cuáles (también Ducker). Mostrar siempre el tiempo mantiene el tiempo a la vista."
-  },
   "soundplus_ducker_while_that_tab_plays_the": {
     "message": "Ducker: mientras esa pestaña suena, las demás bajan de volumen, hasta \"Bajar las demás a\" (1 mucho más bajo, 9 apenas)."
   },
   "soundplus_s_next_to_play_is_solo": {
     "message": "La S junto a reproducir es Solo: todas las demás pestañas que suenan se pausan. Con S en varias pestañas, todas siguen sonando; cuando se quita la última S, las pestañas pausadas vuelven a sonar."
-  },
-  "soundplus_on_the_second_row_the_crossed": {
-    "message": "En la segunda fila, el pato tachado quita todos los Ducker y la S tachada quita todas las S."
   },
   "routing_bypass_on_by_default_sends_a": {
     "message": "Bypass, activado de forma predeterminada, envía el sonido de una pestaña directamente al sistema, sin retraso; Volumen funciona entonces a través del reproductor. Desmárcalo para ajustar Balance y Dispositivo: Chrome pide permiso la primera vez y puede pedir que la extensión se llame una vez en esa pestaña (Alt (Option)+Shift+S o clic derecho en la página)."
@@ -1415,38 +1346,8 @@
   "routing_on_the_second_row_default_puts": {
     "message": "En la segunda fila, Normal devuelve todas las pestañas a la normalidad y Bypass las envía todas directamente al sistema. Haz doble clic en Balance o Dispositivo para restablecerlo."
   },
-  "backup_backup": {
-    "message": "Copia de seguridad"
-  },
-  "backup_settings_automatic_backup_saves_the_same": {
-    "message": "Configuración › Copia de seguridad automática guarda cada pocos minutos el mismo archivo que \"Exportar sesión a archivo\" en una carpeta de Descargas, solo si algo cambió, y conserva menos archivos de los días anteriores."
-  },
-  "panel_look": {
-    "message": "Aspecto"
-  },
-  "settings_settings_open_in_a_window_glued": {
-    "message": "La configuración se abre en una ventana pegada a la izquierda del panel, para que veas cada cambio al momento. Conserva el ancho que le des y se cierra al hacer clic de nuevo en Chrome. Diseño elige Clásico, Compacto o De borde a borde."
-  },
-  "settings_styles_default_tabatons_own_colours_dark": {
-    "message": "Estilos: Predeterminado (los colores propios de Tabaton; oscuro cuando tu sistema es oscuro), Seguir a Chrome (el aspecto suave de Chrome, claro u oscuro según el sistema), Oscuro (siempre oscuro, para cuando solo Chrome está en modo oscuro) y Color (el aspecto de Chrome teñido con el color del cuadro). Las flechas junto al título avanzan y retroceden por tus últimos 20 cambios."
-  },
-  "settings_below_the_styles_five_slots_the": {
-    "message": "Debajo de los estilos, cinco ranuras: el disco guarda el estilo que tienes ahora (colores, tamaño del texto, interlineado, ancho y alto de las letras) y el pincel lo recupera. Una ranura que contiene un estilo es azul claro."
-  },
-  "settings_styles_active_tab_the_open_tab": {
-    "message": "Estilos › Pestaña activa: la pestaña abierta tiene su propio fondo; elige su color y opacidad, un marco alrededor y un latido (Texto envía una onda por su nombre, letra a letra, como una lupa)."
-  },
-  "styles_styles_text_font_size_line_height": {
-    "message": "Estilos › Texto: tamaño de fuente, interlineado (100% es el espaciado habitual para la altura de letra que tienes), ancho de letra (las letras más estrechas muestran más de un nombre largo) y alto de letra (letras más bajas o más altas; las líneas las siguen)."
-  },
   "bookmarks_b_next_to_the_text_size": {
     "message": "B, junto a los botones de tamaño del texto, muestra los marcadores de Chrome sobre su propio fondo cálido y tenue (Configuración › Marcadores). Un clic abre uno en esta ventana; la búsqueda también los recorre. La T de Tabaton en su lugar te lleva de vuelta."
-  },
-  "bookmarks_bookmarks_and_folders_can_be_dragged": {
-    "message": "Los marcadores y las carpetas se pueden arrastrar: entre filas para moverlos ahí, al centro de una carpeta para meterlos dentro. Mantén el puntero sobre una carpeta contraída y se abre. Cmd o Ctrl y clic elige varios marcadores; Mayús y clic, un rango; se mueven, se abren o se eliminan juntos. La papelera de una fila la elimina, con Deshacer durante unos segundos."
-  },
-  "panel_search_and_size": {
-    "message": "Búsqueda y tamaño"
   },
   "panel_the_content_button_also_searches_the": {
     "message": "El botón Contenido también busca en el texto de las páginas abiertas. Mientras buscas, la etiqueta azul de debajo elige dónde: En todas partes, Esta ventana o Solo cerradas (sigue a la vista mientras no sea En todas partes)."
@@ -1457,17 +1358,8 @@
   "panel_while_dragging_hold_over_a_folded": {
     "message": "Al arrastrar, mantén el puntero sobre una ventana o un grupo contraído: se dibuja un contorno a su alrededor y se abre, para que puedas soltar dentro. Suelta donde no cambie nada y la fila vuelve suavemente a su sitio."
   },
-  "panel_click_the_empty_search_field_for": {
-    "message": "Haz clic en el campo de búsqueda vacío para ver tus búsquedas recientes; Borrar historial de búsqueda, al final de esa lista, la vacía."
-  },
-  "panel_in_the_results_the_matching_part": {
-    "message": "En los resultados, la parte coincidente de un nombre late. Una pestaña cuya página o dirección coincide recibe un marco que late."
-  },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "La lupa muestra el zoom propio de cada pestaña con − y +. Cambia solo esa pestaña, aunque otras muestren el mismo sitio, y la pestaña lo conserva al ir a otra página. Un clic en el número devuelve el zoom normal. La lupa de nuevo oculta los números de las pestañas con el zoom normal; una pestaña con otro zoom conserva su número, y la lupa sigue azul. Mantén pulsada la lupa para devolver el zoom normal a todas las pestañas."
-  },
-  "panel_a_and_a_or_cmd_with": {
-    "message": "A− y A+, o Cmd con + y −, cambian el tamaño del texto de este panel."
+    "message": "La lupa muestra el zoom propio de cada pestaña con − y +: cambia solo esa pestaña, no todo el sitio. Mantén pulsada la lupa para devolver el zoom normal a todas las pestañas."
   },
   "panel_close_whats_new": {
     "message": "Cerrar novedades"
@@ -3480,9 +3372,6 @@
   "bookmarks_bookmarks_and_tabs": {
     "message": "Marcadores y pestañas"
   },
-  "bookmarks_tip_search": {
-    "message": "En los marcadores, la etiqueta bajo la búsqueda elige dónde buscar: Buscar en marcadores (títulos y direcciones) o Marcadores y pestañas (los títulos de marcadores, pestañas abiertas y cerradas; sin el texto de las páginas)."
-  },
   "settings_opacity": {
     "message": "Opacidad"
   },
@@ -3676,15 +3565,21 @@
     "message": "proteínas: cadenas que se pliegan y se rompen al calentarse"
   },
   "funacts_act_crystal": {
-    "message": "cristal: se enfría en una red y luego se funde"
+    "message": "parches pegajosos — solo se pegan por los parches (2: cadenas, 3: panales, 4: cuadrados); al enfriarse se juntan, al calentarse se funden"
   },
   "funacts_act_seaweed": {
     "message": "algas: crecen desde el fondo, de pestaña en pestaña, y se mecen"
   },
   "funacts_act_flocks": {
-    "message": "bancos: cada ventana es un banco; el puntero es un tiburón"
+    "message": "atrápalas — el puntero es una mano: la pestaña que toca corre a casa; atrapa la siguiente antes de que se acabe el tiempo de este botón, o las atrapadas vuelven a salir"
   },
   "funacts_act_lava": {
-    "message": "lámpara de lava: abajo se calientan y suben, arriba se enfrían y bajan"
+    "message": "lámpara de lava: abajo se calientan del todo y suben hasta arriba, arriba se enfrían del todo y bajan hasta el fondo"
+  },
+  "funacts_change_mode_every": {
+    "message": "Al empezar solas, cambiar de modo cada"
+  },
+  "funacts_min": {
+    "message": "min"
   }
 }

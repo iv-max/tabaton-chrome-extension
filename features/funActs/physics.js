@@ -15,15 +15,21 @@
 //   ones of a chain draw together, so a chain folds into a ball with them inside. A group is a chain
 //   from the start. Warm it up and the bonds break (the hotter, the sooner: as in Arrhenius' law); a
 //   bond pulled too far breaks at once.
-//   Crystal: each pair attracts at a little distance and repels close up (the Morse potential, much
-//   like Lennard-Jones'): hot, a gas; cooled, they settle into a hexagonal lattice; warmed, it melts.
+//   Sticky patches (patchy particles, as in the Kern–Frenkel model): each tab has n patches round its
+//   rim (2, 3 or 4, evenly spaced, turning with it). Two tabs stick only patch to patch (the Morse
+//   pull, much like Lennard-Jones', times how well both patches face each other); any other side
+//   pushes off; and each turns its nearest patch to a neighbour. Two patches make chains and rings,
+//   three (120° apart) honeycombs, four (90°) squares. Hot, a gas; cooled, they gather; warmed, they
+//   melt and fly apart.
 //   Seaweed: a few stalks grow from the bottom. Each calls one free tab (or a whole group) at a time
 //   to its tip; it joins there on a soft spring, and the next is called. The stalks float upright and
 //   a slow current sways them; the rest drift about.
 //   Flocks (Reynolds' boids, 1987): each window's tabs swim as one school: keep near the others,
 //   swim the way they swim, not too close; the walls turn them; the pointer is a shark they flee.
-//   Lava lamp: each has a warmth; the bottom warms it and the top cools it, and near ones share it and
-//   cling a little, so they move in blobs: warm ones float up, cool ones sink, slowly (convection).
+//   Lava lamp: each has a warmth; the bottom warms it and the top cools it, slowly. Warmed through, it
+//   rises all the way to the top; cooled through there, it sinks all the way down (it keeps its warmth
+//   on the way, so none hangs about in the middle); near ones going the same way cling a little, so
+//   they move in blobs (convection).
 
 const FA_DT = 1 / 30;
 const fa01 = () => (Math.random() - 0.5) * 3.46; // a random push of spread 1
@@ -157,24 +163,38 @@ function faProteins(B, all, T, em) {
   });
 }
 
-// ---- crystal ----
-function faCrystal(B, T, em, W, H) {
-  const eps = em * 5, a = 3;
-  // no pair further apart than twice its resting distance feels anything: the cells no bigger
+// ---- sticky patches ----
+const FA_PW = 0.6; // a patch's half width (rad): facing within this, it sticks
+// the turn from b's nearest patch to the way ang (its patches at b.a + k·2π/n)
+function faPatchOff(b, ang) {
+  const step = (2 * Math.PI) / b.np;
+  const d = ang - b.a;
+  return d - step * Math.round(d / step);
+}
+function faPatches(B, T, em, W, H) {
+  const eps = em * 6, a = 3;
   let rmax = 1;
   for (const b of B) if (b.r > rmax) rmax = b.r;
   faPairs(B, 2 * (2 * rmax + em * 0.15), (b, o, dx, dy, d) => {
-    const s0 = b.r + o.r + em * 0.15;
+    const s0 = b.r + o.r + em * 0.12;
     const x = Math.max(0.8, d / s0);
     if (x > 2) return;
+    const ang = Math.atan2(dy, dx);
+    const sb = b.np ? faPatchOff(b, ang) : 9, so = o.np ? faPatchOff(o, ang + Math.PI) : 9;
+    const g = Math.max(0, 1 - (sb / FA_PW) ** 2) * Math.max(0, 1 - (so / FA_PW) ** 2);
     // Morse: repels below its distance, attracts beyond it, fading out
-    const f = 2 * a * eps * (Math.exp(-2 * a * (x - 1)) - Math.exp(-a * (x - 1))) * (x > 1.7 ? (2 - x) / 0.3 : 1);
+    const morse = 2 * a * eps * (Math.exp(-2 * a * (x - 1)) - Math.exp(-a * (x - 1))) * (x > 1.7 ? (2 - x) / 0.3 : 1);
+    // close up, all repel; further, only patches facing each other pull; the other sides push off
+    const f = x < 1 ? morse : morse * g + eps * 0.6 * (1 - g) * Math.max(0, (1.5 - x) / 0.5);
     const nx = dx / d, ny = dy / d;
     b.fx -= nx * f; b.fy -= ny * f; o.fx += nx * f; o.fy += ny * f;
+    // each turns its nearest patch to the other (the nearer, the harder; smoothly, no overshoot)
+    const w = 0.12 * Math.min(1, 2 - x);
+    if (b.np) b.av += (sb * 6 - b.av) * w;
+    if (o.np) o.av += (so * 6 - o.av) * w;
   });
-  // a pull to the middle, so the bits find one another and grow into one crystal: light while it
-  // is hot (a gas all over), firmer as it cools
-  const cx = W / 2, cy = H / 2, kc = 0.15 + 0.6 * (1 - Math.min(1, T / 2.5));
+  // a light pull to the middle, so the bits find one another: lighter while it is hot
+  const cx = W / 2, cy = H / 2, kc = 0.08 + 0.35 * (1 - Math.min(1, T / 2.5));
   for (const b of B) { b.fx += (cx - b.x) * kc; b.fy += (cy - b.y) * kc; }
 }
 
@@ -221,29 +241,36 @@ function faWeed(stalks, t, em, H) {
 }
 
 // ---- lava lamp ----
-// heat 0–1: the bottom fifth warms, the top fifth cools (a little more than a fifth each), and in between it keeps what it has (so
-// none hangs about in the middle: each is on its way up or down); near ones share a little of it
-// and cling a little; warm floats, cool sinks
+// heat 0–1. The bottom eighth warms, the top eighth cools, slowly, each at a pace of its own (lk).
+// One on its way up (lv 1) goes on up until it is cooled through at the top (heat under 0.08), then
+// sinks (lv -1) until it is warmed through at the bottom (over 0.92): so each goes all the way, top to
+// bottom and back, and none hangs about in the middle. Held short of its end by a crowd, it warms or
+// cools there too, slowly. The lift eases in (about a second) when it turns. Near ones going the
+// same way cling a little: they move in blobs.
 function faLava(B, em, H) {
-  const zone = H * 0.22, rate = 0.8 * FA_DT;
+  const zone = H * 0.12, rate = 0.3 * FA_DT;
   for (const b of B) {
-    if (b.heat == null) b.heat = b.y > H / 2 ? 0.85 : 0.15;
-    // each warms, cools and floats at a pace of its own, so they do not all go up and down together
+    if (b.heat == null) b.heat = b.y > H / 2 ? 0.9 : 0.1;
     if (b.lk == null) b.lk = 0.6 + Math.random() * 0.8;
+    if (b.lv == null) b.lv = b.heat > 0.5 ? 1 : -1;
+    const slow = Math.abs(b.vy) < em * 0.6;
     if (b.y > H - zone) b.heat = Math.min(1, b.heat + rate * b.lk);
     else if (b.y < zone) b.heat = Math.max(0, b.heat - rate * b.lk);
+    else if (slow && b.lv < 0 && b.y > H * 0.66) b.heat = Math.min(1, b.heat + rate * b.lk * 0.35);
+    else if (slow && b.lv > 0 && b.y < H * 0.34) b.heat = Math.max(0, b.heat - rate * b.lk * 0.35);
+    if (b.lv < 0 && b.heat > 0.92) b.lv = 1;
+    else if (b.lv > 0 && b.heat < 0.08) b.lv = -1;
+    b.lf = (b.lf || 0) + (b.lv - (b.lf || 0)) * 0.04;
   }
-  const R = em * 3;
+  const R = em * 2.6;
   faPairs(B, R, (b, o, dx, dy, d) => {
-    const s = (o.heat - b.heat) * 0.08 * FA_DT;
-    b.heat += s; o.heat -= s;
+    if (b.lv !== o.lv) return;
     const rest = b.r + o.r + em * 0.15;
     if (d <= rest) return;
-    const f = em * 3.5 * Math.min(1, (R - d) / (R - rest));
+    const f = em * 2.5 * Math.min(1, (R - d) / (R - rest));
     b.fx += (dx / d) * f; b.fy += (dy / d) * f; o.fx -= (dx / d) * f; o.fy -= (dy / d) * f;
   });
-  // a little warmer or cooler than even is enough to go (none hangs about in the middle)
-  for (const b of B) b.fy -= em * 18 * (0.7 + 0.3 * b.lk) * Math.tanh((b.heat - 0.5) * 6);
+  for (const b of B) b.fy -= em * 14 * (0.7 + 0.3 * b.lk) * b.lf;
 }
 
 // ---- flocks ----

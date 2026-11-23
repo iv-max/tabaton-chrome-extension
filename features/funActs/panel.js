@@ -1,13 +1,18 @@
 // Other ways to play, in Fun mode (Tabs at play, features/idleRun). A round button beside the magnet
-// shows which one is on, by number (for now, while they are tried out), and steps to the next:
+// shows which one is on, by a small picture, and steps to the next:
 //   1 running round the edge (as ever);
 //   2 proteins: chains that grow, fold and come apart again when warmed;
-//   3 crystal: a gas that cools into a lattice and melts again;
+//   3 sticky patches: each tab has two, three or four patches (the kind changes each round: chains
+//     and rings, honeycombs, squares); only patches stick, the other sides push off; cooled they
+//     gather, warmed they melt and fly apart;
 //   4 seaweed: a few stalks grow from the bottom, each drawing in one tab (or a whole group) at a
 //     time, and sway in a slow current; grown, they stand a while, then come loose and grow anew;
-//   5 flocks: each window a school of fish, and the pointer a shark;
-//   6 lava lamp: warmed at the bottom (a faint red there), they rise in blobs; cooled at the top (a
-//     faint blue), they sink.
+//   5 catch them: each window a school of fish fleeing the pointer, a hand; one it touches runs home.
+//     Catch the next within the time on the button (3 s, half a second less for every 20 caught, down
+//     to half a second), or the caught ones run out again. All caught: Fun mode is over;
+//   6 lava lamp: warmed through at the bottom (a faint red there), they rise all the way up; cooled
+//     through at the top (a faint blue), they sink all the way down.
+// Started by themselves (left alone), the way to play changes every few minutes (Settings › Fun).
 // Each of 2–5 starts with a shove from the walls: everything flies off the walls, inwards; then the
 // edge no longer draws them, and the act's own forces move them (features/funActs/physics.js).
 // The magnet still works in every act; a click on a window (or the wand, or Esc) still calls them
@@ -17,15 +22,26 @@
 // leap and knocks are softer (they glide rather than twitch).
 
 // visc: the medium's thickness; tau: how long a wander keeps its way (0: a jiggle every step)
+// T: the temperature, when it does not change
 const FA_ACTS = [
   { name: () => tx('funacts_act_run') },
   { name: () => tx('funacts_act_proteins'), period: 62, temp: [[0, 1.5], [3, 1], [40, 1], [50, 3.2], [58, 1], [62, 1]], visc: 4.2, tau: 0.9 },
-  { name: () => tx('funacts_act_crystal'), period: 50, temp: [[0, 2.5], [8, 2.5], [28, 0.08], [40, 0.08], [45, 2.5], [50, 2.5]], tau: 0.5 },
+  { name: () => tx('funacts_act_crystal'), period: 50, temp: [[0, 2.5], [8, 2.5], [26, 0.08], [40, 0.08], [45, 2.5], [50, 2.5]], tau: 0.5 },
   { name: () => tx('funacts_act_seaweed'), visc: 3, tau: 1.2 },
-  { name: () => tx('funacts_act_flocks') },
-  { name: () => tx('funacts_act_lava'), visc: 4.5, tau: 1.5 }
+  { name: () => tx('funacts_act_flocks'), T: 0.25 },
+  { name: () => tx('funacts_act_lava'), visc: 4.5, tau: 1.5, T: 0.3 }
 ];
-const FA = { no: 1, btn: null, svg: null, path: null, tint: '' };
+// the button's pictures: a runner, a molecule, sticky patches, seaweed, a hand, a lava lamp
+const FA_ICON = [
+  '<path d="M14 7.6l-2.4 5.4M13.6 8.6l-4 1.1-2 2.6M13.6 8.6l3 2.6 3-.9M11.6 13l3.6 2.5-1 5M11.6 13l-2 4.2-4.5.9"/><circle cx="15.2" cy="4.4" r="2.1" fill="currentColor" stroke="none"/>',
+  '<circle cx="6" cy="16.5" r="2.6"/><circle cx="12" cy="6.5" r="2.6"/><circle cx="18" cy="15.5" r="2.6"/><path d="M7.4 14.2l3.2-5.4M13.4 8.8l3.3 4.5M8.6 16.3l6.8-.6"/>',
+  '<circle cx="12" cy="12.5" r="5"/><circle cx="12" cy="4.6" r="2" fill="currentColor" stroke="none"/><circle cx="18.8" cy="16.4" r="2" fill="currentColor" stroke="none"/><circle cx="5.2" cy="16.4" r="2" fill="currentColor" stroke="none"/>',
+  '<path d="M6 21c0-5-2.2-8 .2-13.5M12 21c0-6 2.2-9.5-.2-16.5M18 21c0-4.5 2-7.5-1-11.5M3.5 21h17"/>',
+  '<path d="M8 13.5V6.6a1.5 1.5 0 0 1 3 0V12M11 11.6V4.6a1.5 1.5 0 0 1 3 0V12M14 11.6V5.9a1.5 1.5 0 0 1 3 0V13M17 9.6a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.4a6 6 0 0 1-4.7-2.3l-3.3-3.4a1.6 1.6 0 0 1 2.3-2.2L8 14.6"/>',
+  '<path d="M9 3h6l2.6 13H6.4zM6.4 16h11.2l-1.6 5H8z"/><circle cx="11" cy="8.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="13.4" cy="12.3" r="1.7" fill="currentColor" stroke="none"/>'
+];
+const faSvg = (i, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FA_ICON[i]}</svg>`;
+const FA = { no: 1, btn: null, svg: null, path: null, tint: '', since: 0, shown: '' };
 
 // the temperature at u seconds into the act's round (straight between the marks)
 function faTemp(marks, u) {
@@ -42,6 +58,7 @@ const faShy = (host) => { let h = 7; for (const c of host) h = (h * 31 + c.charC
 
 hook('irStart', () => {
   FA.no = 1;
+  FA.since = Date.now();
   const b = el('button', 'iract');
   b.type = 'button';
   b.addEventListener('click', (e) => {
@@ -57,21 +74,41 @@ hook('irStart', () => {
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   svg.append(path);
   IR.layer.prepend(svg);
-  Object.assign(FA, { btn: b, svg, path, tint: '' });
+  Object.assign(FA, { btn: b, svg, path, tint: '', shown: '' });
   faPaint();
 });
+// home: nothing kept of the layer they played in
+hook('irEnd', () => {
+  document.body.classList.remove('fagame', 'fagrab');
+  Object.assign(FA, { btn: null, svg: null, path: null, tint: '', shown: '' });
+});
+// the button: the way to play now, as a picture; in the game, bigger, with the time left to catch the
+// next one and how many are caught
 function faPaint() {
   const b = FA.btn;
   if (!b) return;
-  b.replaceChildren(el('span', '', String(FA.no)));
+  const game = FA.no === 5;
+  b.classList.toggle('game', game);
+  b.innerHTML = faSvg(FA.no - 1, 'faico') + (game ? '<span class="fat"></span><span class="fan"></span>' : '');
+  FA.shown = '';
   b.title = tx('funacts_mode_of', FA.no, FA_ACTS.length, FA_ACTS[FA.no - 1].name());
   b.setAttribute('aria-label', b.title);
+  document.body.classList.toggle('fagame', game);
 }
+// started by themselves (and not let in by the corridor): the next way to play every few minutes
+setInterval(() => {
+  if (!IR.on || IR.phase !== 'run' || !IR.auto || IR.manual || IR.mag) return;
+  const every = Math.min(30, Math.max(1, Number(settings.funActEvery) || 3)) * 60000;
+  if (Date.now() - FA.since >= every) faGo(FA.no % FA_ACTS.length + 1);
+}, 1000);
 
 // to act no (1: back to running round the edge)
 function faGo(no) {
+  // leaving the game: the caught ones come out again to play on
+  if (IR.act && IR.act.game) for (const sp of IR.act.game.caught) if (sp.mode === 'gone' || sp.mode === 'home') irSendOut(sp);
   if (IR.act) IR.act.end();
   FA.no = no;
+  FA.since = Date.now();
   faPaint();
   const em = IR.em;
   IR.sprites.forEach((sp, i) => { sp.fi = i; });
@@ -86,7 +123,9 @@ function faGo(no) {
     return;
   }
   const act = { no, def: FA_ACTS[no - 1], t0: faNow(), round: 0, join: faJoin, step: faStep, draw: faDraw, end: faEnd };
+  if (no === 3) act.np = 2;
   if (no === 4) { act.stalks = faRoots(); act.done = 0; }
+  if (no === 5) act.game = { caught: [], streak: 0, limit: 3, until: 0 };
   if (no === 6) IR.layer.classList.add('falava');
   IR.act = act;
   for (const sp of IR.sprites) if (sp.dyn && (sp.mode === 'run' || sp.mode === 'act')) faJoin(sp);
@@ -119,12 +158,23 @@ function faJoin(sp) {
     sp.shy = faShy(sp.host);
     sp.node.classList.toggle('fah', sp.shy);
   }
+  if (no === 3) faPatchKind(sp, IR.act.np);
   if (no === 5) {
     sp.school = sp.kind === 'btn' ? 'btn' : sp.winId;
     sp.cruise = 5 + Math.random() * 2.5;
   }
   // the lava lamp: the lower half starts warm (on its way up), the upper half cool (on its way down)
-  if (no === 6 && sp.heat == null) sp.heat = sp.y > irH() / 2 ? 0.75 + Math.random() * 0.2 : 0.05 + Math.random() * 0.2;
+  if (no === 6 && sp.heat == null) {
+    const up = sp.y > irH() / 2;
+    sp.heat = up ? 0.85 + Math.random() * 0.15 : Math.random() * 0.15;
+    sp.lv = up ? 1 : -1;
+  }
+}
+// sticky patches: a tab gets n patches (drawn as dots round its rim, turning with it); the others none
+function faPatchKind(sp, n) {
+  if (sp.np && sp.node) sp.node.classList.remove('fap' + sp.np);
+  sp.np = sp.kind === 'tab' ? n : 0;
+  if (sp.np && sp.node) sp.node.classList.add('fap' + sp.np);
 }
 
 // seaweed: a root every seven letters or so along the bottom (two to five), a little off even
@@ -140,11 +190,15 @@ function faRoots() {
 function faStep(t, W, H) {
   const act = IR.act, def = act.def, em = IR.em;
   let u = t - act.t0;
-  // a new round: the walls shove again
-  if (def.period && u >= def.period) { act.t0 = t; act.round++; u = 0; faShake(); }
+  // a new round: the walls shove again (sticky patches: the next kind of patch)
+  if (def.period && u >= def.period) {
+    act.t0 = t; act.round++; u = 0;
+    if (act.no === 3) { act.np = act.np % 4 + 2; for (const sp of IR.sprites) if (sp.mode === 'act' || sp.mode === 'mag') faPatchKind(sp, act.np); }
+    faShake();
+  }
   const all = IR.sprites.filter((sp) => sp.dyn);
   const play = all.filter((sp) => sp.mode === 'act');
-  act.T = def.temp ? faTemp(def.temp, u) : act.no === 5 ? 0.25 : 1;
+  act.T = def.temp ? faTemp(def.temp, u) : def.T || 1;
   // just after the shove the medium is thin, and thickens over two and a half seconds
   const q = Math.min(1, Math.max(0, (t - (act.kick || 0)) / 2.5)), thick = q * q;
   if (act.no === 2) {
@@ -153,16 +207,47 @@ function faStep(t, W, H) {
   } else if (act.no === 3) {
     // colder, thicker: they settle into place
     faMedium(play, act.T, (0.8 + 3.6 * (1 - Math.min(1, act.T / 2.5))) * thick, em, def.tau);
-    faCrystal(play, act.T, em, W, H);
+    faPatches(play, act.T, em, W, H);
   } else if (act.no === 4) {
     faSeaweed(act, play, all, t, thick);
   } else if (act.no === 5) {
     faMedium(play, act.T, 0, em, 0);
     faFlocks(play, em, W, H, IR.px >= 0 ? [IR.px, IR.py] : null);
+    faGame(act, play, t);
   } else if (act.no === 6) {
     faMedium(play, act.T, def.visc * thick, em, def.tau);
     faLava(play, em, H);
   }
+}
+
+// catch them: the pointer touching one sends it home; the next must be caught within the time (3 s,
+// half a second less for every 20 caught in a row, down to half a second), or the caught ones run out
+// again and it starts over; every one caught, Fun mode is over
+function faGame(act, play, t) {
+  const g = act.game, em = IR.em;
+  if (IR.px >= 0 && !IR.mag) {
+    for (const sp of play) {
+      if (Math.hypot(sp.x - IR.px, sp.y - IR.py) > sp.r + em * 0.55) continue;
+      irSendHome(sp);
+      g.caught.push(sp);
+      g.streak++;
+      g.limit = Math.max(0.5, 3 - 0.5 * Math.floor(g.streak / 20));
+      g.until = t + g.limit;
+      faGrab();
+    }
+  }
+  if (g.until && t > g.until) {
+    for (const sp of g.caught) if (sp.mode === 'gone' || sp.mode === 'home') irSendOut(sp);
+    Object.assign(g, { caught: [], streak: 0, limit: 3, until: 0 });
+  } else if (g.caught.length && !IR.sprites.some((sp) => sp.dyn || sp.mode === 'out' || sp.mode === 'wait')) {
+    irWake();
+  }
+}
+// the hand closes for a moment
+function faGrab() {
+  document.body.classList.add('fagrab');
+  clearTimeout(FA.grab);
+  FA.grab = setTimeout(() => document.body.classList.remove('fagrab'), 180);
 }
 
 // seaweed: each stalk calls the nearest free tab (or group) to its tip, one at a time; grown (none
@@ -219,6 +304,18 @@ function faDraw() {
   }
   FA.path.setAttribute('d', d);
   FA.path.classList.toggle('weed', act.no === 4);
+  // the game: the time left to catch the next (or the whole time, until the first is caught)
+  if (act.game && FA.btn) {
+    const g = act.game, left = g.until ? Math.max(0, g.until - faNow()) : g.limit;
+    const show = left.toLocaleString(undefined, { minimumFractionDigits: g.until ? 1 : 0, maximumFractionDigits: 1 });
+    const n = g.caught.length + '/' + IR.sprites.length;
+    if (show + n !== FA.shown) {
+      FA.shown = show + n;
+      FA.btn.querySelector('.fat').textContent = show;
+      FA.btn.querySelector('.fan').textContent = n;
+      FA.btn.classList.toggle('hurry', !!g.until && left < 1);
+    }
+  }
   const T = act.T || 1;
   const tint = T > 1.05 ? `rgba(255, 110, 60, ${Math.min(0.07, (T - 1) * 0.035).toFixed(3)})`
     : T < 0.95 ? `rgba(70, 140, 255, ${Math.min(0.07, (1 - T) * 0.08).toFixed(3)})` : '';
@@ -232,7 +329,9 @@ function faEnd() {
     sp.bonds = null;
     sp.shy = false;
     sp.weed = null; sp.called = null;
-    sp.heat = null;
+    sp.heat = null; sp.lv = null; sp.lf = 0;
+    if (sp.np && sp.node) sp.node.classList.remove('fap' + sp.np);
+    sp.np = 0;
     if (sp.hc && sp.node) sp.node.classList.remove(sp.hc);
     sp.hc = '';
     if (sp.pop0 != null) sp.pop = sp.pop0;
