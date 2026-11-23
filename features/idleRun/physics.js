@@ -41,7 +41,9 @@ const IRP = {
   spinMax: 14,     // rad/s
 };
 
-function irStep(B, dt, W, H) {
+// mv: how fast the right and bottom walls move this moment (px/s; the panel or the window resized),
+// or none: a wall coming in pushes what it meets along with it
+function irStep(B, dt, W, H, mv) {
   // springs and other pushes
   for (const b of B) {
     if (!b.dyn) continue;
@@ -83,7 +85,7 @@ function irStep(B, dt, W, H) {
   }
   irKnocks(B);
   irRopes(B);
-  irWalls(B, W, H);
+  irWalls(B, W, H, mv);
   irLeaps(B);
 }
 
@@ -182,8 +184,10 @@ function irKnock(b, o) {
 // to how hard it was (even a light one, on a turn, gives a little); and while one touches a wall it
 // grips it: part of its sliding along the wall turns into rolling, as a wheel's, and the sliding
 // slows a little (no more than that: it does not stick there). Off the wall, the medium stills it.
-function irWalls(B, W, H) {
+function irWalls(B, W, H, mv) {
   const k = IRP.wallRub;
+  // a wall coming in (narrower or lower): what it meets goes along at its speed, and a little more
+  const pr = mv && mv.r < 0 ? -mv.r * 1.15 : 0, pb = mv && mv.b < 0 ? -mv.b * 1.15 : 0;
   const hit = (vn, r) => Math.min(1, Math.max(0, (vn - 6) / 180)) * k / r;
   // how far into a roll it is drawn each step it touches, and how much of its sliding it keeps
   const grip = IRP.wallGrip, keep = 1 - IRP.wallGrip * 0.12;
@@ -197,9 +201,9 @@ function irWalls(B, W, H) {
     if (top > 0) { b.press = (b.press || 0) + top; b.cy = (b.cy || 0) + top; }
     if (bottom > 0) { b.press = (b.press || 0) + bottom; b.cy = (b.cy || 0) - bottom; }
     if (b.x < b.r) { b.x = b.r; if (b.vx < 0) { b.av += b.vy * hit(-b.vx, b.r); b.vx = -b.vx * IRP.wall; b.vy *= 0.85; } }
-    if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) { b.av -= b.vy * hit(b.vx, b.r); b.vx = -b.vx * IRP.wall; b.vy *= 0.85; } }
+    if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) { b.av -= b.vy * hit(b.vx, b.r); b.vx = -b.vx * IRP.wall; b.vy *= 0.85; } if (pr && b.vx > -pr) b.vx = -pr; }
     if (b.y < b.r) { b.y = b.r; if (b.vy < 0) { b.av -= b.vx * hit(-b.vy, b.r); b.vy = -b.vy * IRP.wall; b.vx *= 0.85; } }
-    if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) { b.av += b.vx * hit(b.vy, b.r); b.vy = -b.vy * IRP.wall; b.vx *= 0.85; } }
+    if (b.y > H - b.r) { b.y = H - b.r; if (b.vy > 0) { b.av += b.vx * hit(b.vy, b.r); b.vy = -b.vy * IRP.wall; b.vx *= 0.85; } if (pb && b.vy > -pb) b.vy = -pb; }
     // touching (within half a pixel): it grips and rolls along
     const touch = 0.5;
     if (b.x <= b.r + touch) { roll(b, b.vy / b.r); b.vy *= keep; }

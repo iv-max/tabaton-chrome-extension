@@ -13,10 +13,15 @@
 // panel they race one way, low the other, and in the middle (or away) they run at an easy pace.
 // A magnet waits at the bottom: drag it and they chase it, each its own way; let go and they
 // tumble apart and run on. Home: started from the wand, a click on a window or a group; started by
-// themselves, the pointer coming over the windows; Esc or the wand always. They run home round the
-// edge, queue at their door and are back in their places in two or three seconds (see irWake).
-// Left alone means nothing done in the panel for the time set (Run when idle); while the pointer
-// rests over the windows, three minutes more.
+// themselves, the pointer coming into the panel anywhere but the corridor at the bottom (the strip
+// with the magnet: come in there and you may play, as if started from the wand); Esc or the wand
+// always. They run home round the edge, queue at their door and are back in their places in two or
+// three seconds (see irWake); a window's door is its header, or, with the header out of sight, the
+// edge of the list in sight above or below it (always out to the right).
+// Left alone means nothing done in the panel for the time set (Run when idle), with the pointer away
+// from the panel, no menu open, nothing typed in the search and nothing being typed in the panel.
+// The walls are felt: the panel resized, the walls coming in push what they meet; the window moved
+// across the screen, everything lags behind it and knocks about (inertia).
 // Another way to play may take the little world over for a while (IR.act, see features/funActs):
 // then each one there is moved by its forces, not by its place on the loop or round the magnet.
 // Light: nothing runs until it starts; then the physics runs 30 times a second (knocks found
@@ -31,7 +36,8 @@ const IR_EXIT = 12;     // em a second round the edge while they are still comin
 const IR_DT = 1 / 30;   // the physics' step
 const IR = { on: false, manual: false, phase: '', sprites: [], bands: [], raf: 0, t0: 0, last: 0, acc: 0, vel: 0,
   dir: 1, em: 13, px: -1, py: -1, mag: null, magSlot: 0, layer: null, low: null, high: null, svg: null,
-  magnet: null, wakeTimer: 0, active: Date.now(), path: null, watch: null, rehide: 0, act: null };
+  magnet: null, wakeTimer: 0, active: Date.now(), path: null, watch: null, rehide: 0, act: null,
+  auto: false, box: null, sv: [0, 0], ov: [0, 0], mv: null, winId: null, winFocused: true };
 
 const irEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 const irDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -106,15 +112,25 @@ function irOrig(sp) {
   if (sp.kind === 'gname') return list.querySelector(`.gbox[data-uid="${CSS.escape(sp.uid)}"] > .ghead .name`);
   return list.querySelector(`.winbox[data-win="${sp.winId}"] > .whead .name`);
 }
-// a window's door: its header, near its name; and where its things come out on the edge: the
-// right edge, level with the door
+// the part of the list in sight: under the header, above the line at the bottom
+function irView() {
+  const hd = document.querySelector('header');
+  const top = Math.max(0, hd ? hd.getBoundingClientRect().bottom : 0);
+  const ft = $('foot').getBoundingClientRect();
+  const bottom = ft.height ? Math.min(irH(), ft.top) : irH();
+  return [top, Math.max(top + IR.em * 2, bottom)];
+}
+// a window's door: its header, near its name; with the header out of sight, the edge of the list in
+// sight, above or below (never the middle, never the left); and where its things come out on the
+// edge: the right edge, level with the door
 function irDoor(winId) {
   const wh = $('list').querySelector(`.winbox[data-win="${winId}"] > .whead`);
   const r = wh && wh.getBoundingClientRect();
-  if (!irSeen(r)) return null;
-  const p = IR.path;
-  const y = Math.max(p.m, Math.min(p.m + p.h, r.top + r.height / 2));
-  return { door: [r.left + IR.em * 2.4, r.top + r.height / 2], exit: [p.m + p.w, y], exitS: 2 * p.w + p.h + (p.m + p.h - y) };
+  if (!r || !r.width) return null;
+  const p = IR.path, em = IR.em, [top, bottom] = irView();
+  const y = Math.max(top + em * 0.7, Math.min(bottom - em * 0.7, r.top + r.height / 2));
+  const ye = Math.max(p.m, Math.min(p.m + p.h, y));
+  return { door: [r.left + em * 2.4, y], exit: [p.m + p.w, ye], exitS: 2 * p.w + p.h + (p.m + p.h - ye) };
 }
 // the way out of the list: [its place, its door, the edge] (a button up top goes straight up)
 function irWay(sp) {
@@ -129,7 +145,8 @@ function irWay(sp) {
   }
   const d = sp.btn ? null : irDoor(sp.winId);
   if (d) return { pts: [home || d.door, d.door, d.exit], exitS: d.exitS };
-  const at = home || [irW() / 2, irH() / 2];
+  // (its window is not in the list at all: out by the right edge)
+  const at = home || [p.m + p.w, irH() / 2];
   const s = irNear(at[0], at[1], p);
   return { pts: [at, irAt(s, p)], exitS: s };
 }
@@ -195,13 +212,14 @@ function irMake() {
   return out;
 }
 
-function irCan() {
-  return data && !IR.on && !document.hidden && !drag && !ui.query && !ui.audio && !ui.bookmarks && !irOtherView() &&
+// the wand starts it whatever is going on in the list (not mid-drag, not in another view)
+function irCan(manual) {
+  return data && !IR.on && !document.hidden && !drag && (manual || !ui.query) && !ui.audio && !ui.bookmarks && !irOtherView() &&
     data.windows.reduce((n, w) => n + w.tabCount, 0) > 1;
 }
 
 function irStart(manual) {
-  if (!irCan()) return;
+  if (!irCan(manual)) return;
   IR.em = parseFloat(getComputedStyle(document.body).fontSize) || 13;
   IR.path = irPath();
   // the buttons up top leave by the right end of their row, so the rightmost goes first (none passes
@@ -280,7 +298,10 @@ function irStart(manual) {
     bands.get(sp.grp).members.push(sp);
   }
   IR.bands = [...bands.values()];
-  Object.assign(IR, { vel: ve, dir: 1, mag: null, magSlot: 0, manual: !!manual, on: true, phase: 'run', acc: 0 });
+  Object.assign(IR, { vel: ve, dir: 1, mag: null, magSlot: 0, manual: !!manual, auto: !manual, on: true, phase: 'run', acc: 0,
+    box: null, sv: [0, 0], ov: [0, 0], mv: null });
+  // started by themselves, the pointer is away (see irMayStart): where it comes in decides
+  if (!manual) IR.px = IR.py = -1;
   IR.outLeft = IR.sprites.length;
   IR.t0 = IR.last = performance.now();
   document.body.classList.add('irun');
@@ -431,10 +452,12 @@ function irFrame(now) {
       [sp.x, sp.y] = irAlong(sp.pts, u);
       if (u >= 1) { sp.s = sp.exitS; irLive(sp, t); }
     } else if (sp.mode === 'home') {
+      // a second leg (a window's name: from where it waited by its door, in)
+      if (sp.leg2 && t >= sp.leg2.start) { Object.assign(sp, sp.leg2, { a0: 0 }); sp.leg2 = null; }
       const u = (t - sp.start) / sp.dur;
       [sp.x, sp.y] = irAlong(sp.pts, irEase(u));
       sp.a = sp.a0 * (1 - irEase(u));
-      if (u >= 1) {
+      if (u >= 1 && !sp.leg2) {
         sp.mode = 'gone'; sp.node.style.opacity = '0';
         const o = irOrig(sp);
         if (o) o.classList.remove('iraway');
@@ -443,13 +466,14 @@ function irFrame(now) {
   }
   IR.vel += (irWant() - IR.vel) * (1 - Math.exp(-real * 3));
   if (Math.abs(IR.vel) > IR_SPEED * em * 0.5) IR.dir = Math.sign(IR.vel);
+  irFeel(real, W, H);
   // the world moves on in steps of its own
   IR.acc += real;
   while (IR.acc >= IR_DT) {
     for (const sp of IR.sprites) if (sp.dyn) { sp.px = sp.x; sp.py = sp.y; sp.pa = sp.a; }
     irAim(t);
     if (IR.act) IR.act.step(t, W, H);
-    irStep(IR.sprites, IR_DT, W, H);
+    irStep(IR.sprites, IR_DT, W, H, IR.mv);
     IR.acc -= IR_DT;
   }
   const k = IR.acc / IR_DT;
@@ -471,6 +495,67 @@ function irFrame(now) {
   if (IR.act) IR.act.draw();
   if (IR.phase === 'home' && (!away || t > IR.homeBy)) { irEnd(); return; }
   IR.raf = requestAnimationFrame(irFrame);
+}
+
+// where the panel's top left corner is on the screen. The page reads the browser window's place
+// (screenX / screenY) and size; the side panel sits at its right (or left) side, at its bottom. Read
+// once a frame while they play: nothing is read at any other time.
+function irOrigin() {
+  const ow = outerWidth || 0, oh = outerHeight || 0;
+  // outer sizes of the window itself (bigger than the panel): the panel's corner from them
+  const x = ow > innerWidth + 40 ? screenX + (IR.side === 'left' ? 0 : ow - innerWidth) : screenX;
+  const y = oh > innerHeight + 40 ? screenY + oh - innerHeight : screenY;
+  return [x, y];
+}
+// the walls are felt. The panel resized: the right and bottom walls coming in push what they meet
+// (IR.mv, for irStep). The window moving across the screen (or the panel's left edge, dragged): what
+// plays lags behind it, as if it had weight, knocks into the walls and the others, and comes back
+// (its speed in the panel changes by the window's change of speed; the speed is smoothed over a
+// tenth of a second, as the window's place does not come every frame).
+function irFeel(real, W, H) {
+  const o = irOrigin(), last = IR.box;
+  IR.box = { x: o[0], y: o[1], W, H };
+  IR.mv = null;
+  if (!last || real <= 0) return;
+  const em = IR.em;
+  let dx = o[0] - last.x, dy = o[1] - last.y;
+  // a jump (to another screen, or the panel moved to the other side): not felt
+  if (Math.abs(dx) > em * 40 || Math.abs(dy) > em * 40) { dx = dy = 0; IR.sv = [0, 0]; IR.ov = [0, 0]; }
+  const q = 1 - Math.exp(-real / 0.1);
+  IR.sv = [IR.sv[0] + (dx / real - IR.sv[0]) * q, IR.sv[1] + (dy / real - IR.sv[1]) * q];
+  let ax = IR.sv[0] - IR.ov[0], ay = IR.sv[1] - IR.ov[1];
+  IR.ov = IR.sv.slice();
+  const a = Math.hypot(ax, ay), cap = em * 120;
+  if (a > cap) { ax *= cap / a; ay *= cap / a; }
+  if (a > 1) for (const sp of IR.sprites) if (sp.dyn) { sp.vx -= ax; sp.vy -= ay; }
+  const dW = W - last.W, dH = H - last.H;
+  if (dW || dH) IR.mv = { r: dW / real, b: dH / real };
+}
+// which side of the window the panel is on (Chrome 140 and newer tell; else the usual right)
+IR.side = 'right';
+try { chrome.sidePanel.getLayout().then((l) => { if (l && l.side) IR.side = l.side; }).catch(() => {}); } catch {}
+
+// one caught (or let go) by itself, in a game (features/funActs): home round the edge the shorter
+// way, through its door, quickly; or out again from its place (or from where it is, on its way home)
+function irSendHome(sp) {
+  const t = (performance.now() - IR.t0) / 1000, p = IR.path;
+  const here = [sp.x, sp.y], way = irWay(sp);
+  const s0 = irNear(here[0], here[1], p);
+  const ccw = irMod(way.exitS - s0, p.P), dir = ccw <= p.P / 2 ? 1 : -1;
+  sp.pts = [here, irAt(s0, p), ...irCorners(s0, way.exitS, dir, p), ...way.pts.slice().reverse()];
+  Object.assign(sp, { dyn: false, mode: 'home', leg2: null, start: t, a0: Math.atan2(Math.sin(sp.a), Math.cos(sp.a)),
+    dur: Math.max(0.45, Math.min(1.3, irLen(sp.pts) / (IR.em * 80))) });
+}
+function irSendOut(sp) {
+  const t = (performance.now() - IR.t0) / 1000;
+  const way = irWay(sp);
+  const pts = sp.mode === 'home' ? [[sp.x, sp.y], ...way.pts.slice(1)] : way.pts;
+  Object.assign(sp, { pts, exitS: way.exitS, start: t, go: t, dur: Math.max(0.3, irLen(pts) / (IR_OUT * IR.em)),
+    mode: 'out', leg2: null, vx: 0, vy: 0, a: 0, av: 0 });
+  [sp.x, sp.y] = pts[0];
+  sp.node.style.opacity = '';
+  const o = irOrig(sp);
+  if (o) o.classList.add('iraway');
 }
 
 // each group's band: a smooth line through its name and its tabs, wherever they are
@@ -520,12 +605,13 @@ function irWake() {
   }
   // a queue at each door: the nearest go in first; a group's head goes after its tabs have gathered
   heads.sort((a, b) => a.arc - b.arc).forEach((sp, i) => {
-    sp.start = t + Math.min(0.45, i * 0.02) + (sp.link ? 0.35 : 0);
-    sp.dur = 1.45;
+    sp.start = t + 0.15 + Math.min(0.35, i * 0.015) + (sp.link ? 0.3 : 0);
+    sp.dur = 1.2;
   });
-  // the buttons come in by the right end of their row: the leftmost first, so none passes through another
+  // the buttons up top first, and quick; they come in by the right end of their row: the leftmost
+  // first, so none passes through another
   going.filter((sp) => sp.btn).sort((a, b) => a.way.pts[0][0] - b.way.pts[0][0])
-    .forEach((sp, i) => { sp.start = t + 0.1 + i * 0.07; sp.dur = 1.45; });
+    .forEach((sp, i) => { sp.start = t + i * 0.04; sp.dur = 0.75; });
   // a group's tabs: first to their head, then after it along its way, one close behind the other,
   // and at the door off to each one's own place
   for (const sp of going) {
@@ -537,7 +623,8 @@ function irWake() {
     sp.start = head.start - 0.35 + 0.02 * n;
     sp.dur = head.dur + 0.35 + 0.05 * n;
   }
-  // a window's name: waits until the last of its window is home, then runs in
+  // a window's name: runs at once round the edge to its door and waits there until the last of its
+  // window is home, then goes in
   let end = t;
   for (const sp of going) if (sp.kind !== 'wname') end = Math.max(end, sp.start + sp.dur);
   for (const sp of going) {
@@ -547,10 +634,13 @@ function irWake() {
     const s0 = irNear(sp.here[0], sp.here[1], p);
     const ccw = irMod(sp.way.exitS - s0, p.P);
     const dir = ccw <= p.P / 2 ? 1 : -1;
-    sp.pts = [sp.here, irAt(s0, p), ...irCorners(s0, sp.way.exitS, dir, p), ...sp.way.pts.slice().reverse()];
-    sp.start = last + 0.05;
-    sp.dur = 1.0;
-    end = Math.max(end, sp.start + sp.dur);
+    const back = sp.way.pts.slice().reverse();
+    sp.pts = [sp.here, irAt(s0, p), ...irCorners(s0, sp.way.exitS, dir, p), back[0]];
+    sp.start = t + 0.1;
+    sp.dur = 0.9;
+    const go = Math.max(last + 0.05, sp.start + sp.dur);
+    sp.leg2 = { pts: back, start: go, dur: 0.5 };
+    end = Math.max(end, go + 0.5);
   }
   IR.homeBy = end + 0.4;
 }
@@ -581,7 +671,9 @@ function irEnd() {
   IR.on = false; IR.phase = '';
   document.body.classList.remove('irun');
   if (IR.layer) IR.layer.remove();
-  Object.assign(IR, { layer: null, low: null, high: null, svg: null, magnet: null, sprites: [], bands: [] });
+  // nothing keeps the runners (or their layer) once they are home
+  callHooks('irEnd');
+  Object.assign(IR, { layer: null, low: null, high: null, svg: null, magnet: null, sprites: [], bands: [], mag: null, box: null, mv: null });
   removeEventListener('pointermove', irPointer);
   document.documentElement.removeEventListener('pointerleave', irAway);
   removeEventListener('keydown', irKey, true);
@@ -593,18 +685,31 @@ function irEnd() {
   irPaintBtn();
 }
 
-// the pointer: they grow under it, and its height sets their speed; run out by themselves, they
-// go home as soon as it comes over the windows
+// the pointer: they grow under it, and its height sets their speed. Run out by themselves, they go
+// home as soon as it comes into the panel, unless it comes in by the corridor at the bottom (the
+// strip with the magnet and the button beside it, about a tenth of the panel): then you may play,
+// as if started from the wand (home by a click on a window or a group, Esc or the wand)
 function irPointer(e) {
   IR.px = e.clientX; IR.py = e.clientY;
-  const onWin = !IR.manual && IR.phase === 'run' && !IR.mag && e.target.closest && e.target.closest('#list .winbox');
-  if (onWin && !IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; irWake(); }, 120);
-  if (!onWin && IR.wakeTimer) { clearTimeout(IR.wakeTimer); IR.wakeTimer = 0; }
+  if (IR.manual || IR.phase !== 'run' || IR.mag) return;
+  if (e.clientY >= irCorridor()) {
+    clearTimeout(IR.wakeTimer); IR.wakeTimer = 0;
+    IR.manual = true;
+    irPaintBtn();
+    return;
+  }
+  if (!IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; irWake(); }, 120);
+}
+// the corridor's top: a tenth of the panel up from the bottom, or the top of the magnet if higher
+function irCorridor() {
+  const H = irH();
+  const m = IR.magnet && IR.magnet.getBoundingClientRect();
+  return Math.min(H * 0.9, m && m.height ? m.top - IR.em * 0.6 : H);
 }
 function irAway() { IR.px = IR.py = -1; }
 function irKey(e) { if (e.key === 'Escape') { e.preventDefault(); irWake(); } }
 // a click in the list while they run does nothing else; it calls them home when it lands on a
-// window or a group (run out by themselves: anywhere)
+// window or a group (run out by themselves, and not let in by the corridor: anywhere)
 function irClick(e) {
   if (!IR.on) return;
   e.preventDefault();
@@ -710,12 +815,12 @@ function irPaintBtn() {
 }
 hook('style', irPaintBtn);
 
-// left alone: anything done in the panel, or a tab switched to, counts as not; and while the pointer
-// rests over the windows (reading them), three minutes more. Where the pointer rests is kept as a
-// point and looked up when the time comes (so a list drawn anew, or the window in the background, does
-// not lose it); only the pointer really leaving the panel (at its edge) forgets it. Chrome may send a
-// "leave" to a window in the background while the pointer has not moved: that one is not believed.
-const IR_OVER = 180;
+// left alone: anything done in the panel, or a tab switched to, counts as not, and so does this
+// Chrome window coming to the front (a click into it from another window must not set them off).
+// They start by themselves only with the pointer away from the panel, no menu or sheet open, nothing
+// in the search and nothing being typed in the panel. Where the pointer is is kept as a point; only
+// the pointer really leaving the panel forgets it (in a window at the back Chrome may send a "leave"
+// while the pointer has not moved, so there only a leave at the very edge is believed).
 for (const ev of ['pointerdown', 'keydown', 'wheel', 'pointermove']) {
   addEventListener(ev, () => { if (!IR.on) IR.active = Date.now(); }, { passive: true, capture: true });
 }
@@ -724,18 +829,28 @@ for (const ev of ['pointermove', 'pointerover', 'pointerdown']) {
 }
 document.documentElement.addEventListener('pointerleave', (e) => {
   const x = e.clientX, y = e.clientY;
-  if (x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) IR.ptr = null;
+  if (IR.winFocused || x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) IR.ptr = null;
 });
-function irOverWindows() {
-  if (!IR.ptr) return false;
-  const at = document.elementFromPoint(IR.ptr[0], IR.ptr[1]);
-  return !!(at && at.closest('#list .winbox'));
+chrome.windows.getCurrent().then((w) => { IR.winId = w.id; IR.winFocused = !!w.focused; }).catch(() => {});
+chrome.windows.onFocusChanged.addListener((id) => {
+  const f = id === IR.winId;
+  if (f && !IR.winFocused && !IR.on) IR.active = Date.now();
+  IR.winFocused = f;
+});
+function irMayStart() {
+  if (IR.ptr) return false;
+  if (document.querySelector('.menu:not([hidden]), .sheet:not([hidden]), [role=listbox]:not([hidden])')) return false;
+  const q = $('search');
+  if (q && q.value.trim()) return false;
+  const a = document.activeElement;
+  if (document.hasFocus() && a && a !== document.body && a.matches('input, textarea, select, [contenteditable]')) return false;
+  return true;
 }
 chrome.tabs.onActivated.addListener(() => { if (!IR.on) IR.active = Date.now(); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (IR.on) cancelAnimationFrame(IR.raf); return; }
   IR.active = Date.now();
-  if (IR.on) { IR.last = performance.now(); IR.raf = requestAnimationFrame(irFrame); }
+  if (IR.on) { IR.last = performance.now(); IR.box = null; IR.raf = requestAnimationFrame(irFrame); }
 });
 // how long it waits, in seconds (1–600; an older choice in minutes still counts)
 function irIdleSec() {
@@ -745,9 +860,6 @@ function irIdleSec() {
 }
 setInterval(() => {
   if (IR.on || settings.idleRun === false) return;
-  const wait = irIdleSec() * 1000;
-  const idle = Date.now() - IR.active;
-  if (idle < wait) return;
-  if (idle < wait + IR_OVER * 1000 && irOverWindows()) return;
-  irStart(false);
+  if (Date.now() - IR.active < irIdleSec() * 1000) return;
+  if (irMayStart()) irStart(false);
 }, 1000);
