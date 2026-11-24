@@ -3567,5 +3567,14 @@
   },
   "funacts_min": {
     "message": "min"
+  },
+  "panel_whats_new_in_1_4_1": {
+    "message": "Novedades de la 1.4.1"
+  },
+  "funacts_whats_new_ways_to_play": {
+    "message": "Fun mode, más formas de jugar: el botón junto al imán pasa por proteínas, parches pegajosos, algas, atrápalos y la lámpara de lava; si empieza solo, cambia cada pocos minutos (Settings › Fun)."
+  },
+  "videobutton_whats_new_full_screen_fix": {
+    "message": "Los botones de Full tab se apartan mientras un vídeo está a pantalla completa en el navegador y vuelven después."
   }
 }

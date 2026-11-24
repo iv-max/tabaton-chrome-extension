@@ -3652,5 +3652,14 @@
   },
   "funacts_min": {
     "message": "min"
+  },
+  "panel_whats_new_in_1_4_1": {
+    "message": "What's new in 1.4.1"
+  },
+  "funacts_whats_new_ways_to_play": {
+    "message": "Fun mode, more ways to play: the button by the magnet steps through proteins, sticky patches, seaweed, catch them and the lava lamp; started by themselves, they change every few minutes (Settings › Fun)."
+  },
+  "videobutton_whats_new_full_screen_fix": {
+    "message": "The Full tab buttons step aside while a video is in the browser's full screen, and come back after."
   }
 }

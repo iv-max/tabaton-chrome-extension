@@ -4912,5 +4912,14 @@
   },
   "funacts_min": {
     "message": "мин"
+  },
+  "panel_whats_new_in_1_4_1": {
+    "message": "Что нового в 1.4.1"
+  },
+  "funacts_whats_new_ways_to_play": {
+    "message": "Fun mode, новые игры: кнопка рядом с магнитом переключает протеины, липкие пятна, водоросли, «поймай их» и лавовую лампу; если Fun mode запустился сам, игра меняется раз в несколько минут (Settings › Fun)."
+  },
+  "videobutton_whats_new_full_screen_fix": {
+    "message": "Кнопки Full tab прячутся, пока видео во весь экран браузера, и возвращаются после."
   }
 }

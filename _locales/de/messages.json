@@ -3570,5 +3570,14 @@
   },
   "funacts_min": {
     "message": "Min."
+  },
+  "panel_whats_new_in_1_4_1": {
+    "message": "Neu in 1.4.1"
+  },
+  "funacts_whats_new_ways_to_play": {
+    "message": "Fun mode, mehr Spielarten: Der Knopf neben dem Magneten wechselt zwischen Proteinen, Klebeflecken, Seetang, Fang sie und der Lavalampe; von selbst gestartet, wechseln sie alle paar Minuten (Settings › Fun)."
+  },
+  "videobutton_whats_new_full_screen_fix": {
+    "message": "Die Full-tab-Knöpfe gehen beiseite, solange ein Video im Vollbild des Browsers läuft, und kommen danach zurück."
   }
 }
