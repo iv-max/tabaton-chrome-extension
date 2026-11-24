@@ -31,6 +31,8 @@
 const IR_MAX = 160;
 const IR_SPEED = 3.4;   // em a second round the edge, at an easy pace
 const IR_FAST = 60;     // em a second with the pointer high or low in the panel
+// how far from the pointer one starts to grow under it (em)
+const IR_REACH = 3.6;
 const IR_OUT = 40;      // em a second on the way out of the list
 const IR_EXIT = 12;     // em a second round the edge while they are still coming out, in a line
 const IR_DT = 1 / 30;   // the physics' step
@@ -350,7 +352,7 @@ function irAim(t) {
   for (const sp of IR.sprites) {
     if (!sp.dyn) continue;
     // a tab of a group follows the one in front of it, close behind (a worm), wherever its head goes
-    const L = sp.lead;
+    const L = irPrev(sp);
     if (L && L.dyn) {
       const dx = sp.x - L.x, dy = sp.y - L.y, d = Math.hypot(dx, dy) || 1;
       const gap = L.r + sp.r + em * 0.12;
@@ -478,7 +480,7 @@ function irFrame(now) {
   }
   const k = IR.acc / IR_DT;
   // drawn between the last two steps, so it moves smoothly
-  const reach = em * 3.6;
+  const reach = em * IR_REACH;
   for (const sp of IR.sprites) {
     if (sp.mode === 'wait' || sp.mode === 'gone') continue;
     const x = sp.dyn ? sp.px + (sp.x - sp.px) * k : sp.x;
@@ -543,7 +545,7 @@ function irSendHome(sp) {
   const s0 = irNear(here[0], here[1], p);
   const ccw = irMod(way.exitS - s0, p.P), dir = ccw <= p.P / 2 ? 1 : -1;
   sp.pts = [here, irAt(s0, p), ...irCorners(s0, way.exitS, dir, p), ...way.pts.slice().reverse()];
-  Object.assign(sp, { dyn: false, mode: 'home', leg2: null, start: t, a0: Math.atan2(Math.sin(sp.a), Math.cos(sp.a)),
+  Object.assign(sp, { dyn: false, away: true, mode: 'home', leg2: null, start: t, a0: Math.atan2(Math.sin(sp.a), Math.cos(sp.a)),
     dur: Math.max(0.45, Math.min(1.3, irLen(sp.pts) / (IR.em * 80))) });
 }
 function irSendOut(sp) {
@@ -551,7 +553,7 @@ function irSendOut(sp) {
   const way = irWay(sp);
   const pts = sp.mode === 'home' ? [[sp.x, sp.y], ...way.pts.slice(1)] : way.pts;
   Object.assign(sp, { pts, exitS: way.exitS, start: t, go: t, dur: Math.max(0.3, irLen(pts) / (IR_OUT * IR.em)),
-    mode: 'out', leg2: null, vx: 0, vy: 0, a: 0, av: 0 });
+    mode: 'out', leg2: null, away: false, vx: 0, vy: 0, a: 0, av: 0 });
   [sp.x, sp.y] = pts[0];
   sp.node.style.opacity = '';
   const o = irOrig(sp);
@@ -561,7 +563,7 @@ function irSendOut(sp) {
 // each group's band: a smooth line through its name and its tabs, wherever they are
 function irBands() {
   for (const b of IR.bands) {
-    const pts = b.members.filter((sp) => sp.mode !== 'wait' && sp.mode !== 'gone' && sp.dx != null).map((sp) => [sp.dx, sp.dy]);
+    const pts = b.members.filter((sp) => !sp.away && sp.mode !== 'wait' && sp.mode !== 'gone' && sp.dx != null).map((sp) => [sp.dx, sp.dy]);
     if (!pts.length) { b.path.setAttribute('d', ''); continue; }
     const f = (q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1);
     let d = 'M' + f(pts[0]);
@@ -588,6 +590,7 @@ function irWake() {
   const p = IR.path;
   const going = [];
   for (const sp of IR.sprites) {
+    sp.away = false;
     if (sp.mode === 'wait' || sp.mode === 'gone') { sp.mode = 'gone'; sp.node.style.opacity = '0'; continue; }
     sp.here = [sp.dx != null ? sp.dx : sp.x, sp.dy != null ? sp.dy : sp.y];
     sp.way = irWay(sp);

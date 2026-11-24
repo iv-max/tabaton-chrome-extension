@@ -3,6 +3,15 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.48 — quick build
+- Fun mode, the ways to play (funActs):
+  - Proteins: a group curls up into a ring of its own (its last tab bonds to its name; the name keeps one more bond, so rings and chains can join, never into a lump); window names and buttons bond too.
+  - Sticky patches: patches pull harder and from further off and turn to a neighbour faster, the pull to the middle is faint (no lump in the middle when cold), the cold part of each round is twice as long, so chains, honeycombs and squares have time to form; window names and buttons have patches too (dots round their edge); a group curls into a ring.
+  - The button by the magnet: its tooltip is the name alone (Proteins, Sticky patches, …), not "Mode N of 6".
+  - Catch them: one is caught as soon as it begins to grow under the hand; caught, it runs home alone, and its group closes up over the gap (no long strand drawn after it, no tearing apart).
+  - Fixed: the lava lamp lost its faint red bottom and blue top (all of it went blue); the bands now match the warm and cool zones. The game's background is no longer blue either.
+- Full tab button on videos and the Full tab row of buttons: they step aside while the video is in the browser's full screen (the player's ⛶ or F) and come back after.
+
 ## 1.5.47 — quick build
 - Fun mode, the ways to play (funActs, for store 1.5.0):
   - The button by the magnet shows a small picture instead of a number: a runner, a molecule, sticky patches, seaweed, a hand, a lava lamp.

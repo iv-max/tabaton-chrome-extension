@@ -1,8 +1,8 @@
 // A small button on a big video, there while the pointer is over it: it fills the tab with that
 // video (Full tab, the same as the one in the sound view). It runs in every frame, in the
 // extension's own world, and is put on the pages only while Settings › Full tab button on videos
-// is on (bg.js). It listens to one event, the pointer entering an element; nothing else watches
-// the page. What it sends goes to the background, which does the stretching.
+// is on (bg.js). It listens to the pointer entering an element and to the page going full screen
+// (the button steps aside then); nothing else watches the page. What it sends goes to the background, which does the stretching.
 (() => {
   if (window.__tgpHover) return;
   window.__tgpHover = true;
@@ -77,9 +77,15 @@
     if (!host.isConnected) document.documentElement.append(host);
     addEventListener('scroll', hide, { capture: true, passive: true, once: true });
   };
+  // the browser's own full screen (the player's ⛶, or F): the button goes at once, and comes back
+  // on the next hover after it is over
+  const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const fsChange = () => { if (fsOn()) hide(); };
+  document.addEventListener('fullscreenchange', fsChange);
+  document.addEventListener('webkitfullscreenchange', fsChange);
   document.addEventListener('mouseover', (e) => {
     // (the video grows under the pointer for a moment after the press: no new button then)
-    if (document.fullscreenElement || Date.now() < quiet) return;
+    if (fsOn() || Date.now() < quiet) { if (vid && fsOn()) hide(); return; }
     if (host && e.target === host) return;
     if (vid && vid.isConnected) {
       const r = vid.getBoundingClientRect();

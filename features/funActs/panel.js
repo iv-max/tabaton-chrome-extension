@@ -1,10 +1,11 @@
 // Other ways to play, in Fun mode (Tabs at play, features/idleRun). A round button beside the magnet
 // shows which one is on, by a small picture, and steps to the next:
 //   1 running round the edge (as ever);
-//   2 proteins: chains that grow, fold and come apart again when warmed;
-//   3 sticky patches: each tab has two, three or four patches (the kind changes each round: chains
-//     and rings, honeycombs, squares); only patches stick, the other sides push off; cooled they
-//     gather, warmed they melt and fly apart;
+//   2 proteins: chains that grow, fold and come apart again when warmed; a group curls up into a
+//     ring of its own; window names and buttons bond too;
+//   3 sticky patches: each one (tabs, names, buttons) has two, three or four patches (the kind
+//     changes each round: chains and rings, honeycombs, squares); only patches stick, the other sides
+//     push off; a group curls into a ring; cooled they gather, warmed they melt and fly apart;
 //   4 seaweed: a few stalks grow from the bottom, each drawing in one tab (or a whole group) at a
 //     time, and sway in a slow current; grown, they stand a while, then come loose and grow anew;
 //   5 catch them: each window a school of fish fleeing the pointer, a hand; one it touches runs home.
@@ -26,7 +27,7 @@
 const FA_ACTS = [
   { name: () => tx('funacts_act_run') },
   { name: () => tx('funacts_act_proteins'), period: 62, temp: [[0, 1.5], [3, 1], [40, 1], [50, 3.2], [58, 1], [62, 1]], visc: 4.2, tau: 0.9 },
-  { name: () => tx('funacts_act_crystal'), period: 50, temp: [[0, 2.5], [8, 2.5], [26, 0.08], [40, 0.08], [45, 2.5], [50, 2.5]], tau: 0.5 },
+  { name: () => tx('funacts_act_crystal'), period: 50, temp: [[0, 2.5], [5, 2.5], [14, 0.08], [42, 0.08], [46, 2.5], [50, 2.5]], tau: 0.5 },
   { name: () => tx('funacts_act_seaweed'), visc: 3, tau: 1.2 },
   { name: () => tx('funacts_act_flocks'), T: 0.25 },
   { name: () => tx('funacts_act_lava'), visc: 4.5, tau: 1.5, T: 0.3 }
@@ -91,7 +92,7 @@ function faPaint() {
   b.classList.toggle('game', game);
   b.innerHTML = faSvg(FA.no - 1, 'faico') + (game ? '<span class="fat"></span><span class="fan"></span>' : '');
   FA.shown = '';
-  b.title = tx('funacts_mode_of', FA.no, FA_ACTS.length, FA_ACTS[FA.no - 1].name());
+  b.title = FA_ACTS[FA.no - 1].name();
   b.setAttribute('aria-label', b.title);
   document.body.classList.toggle('fagame', game);
 }
@@ -170,11 +171,24 @@ function faJoin(sp) {
     sp.lv = up ? 1 : -1;
   }
 }
-// sticky patches: a tab gets n patches (drawn as dots round its rim, turning with it); the others none
+// sticky patches: every one gets n patches, drawn as dots round its rim, turning with it: on a tab's
+// icon by its shadow (fap2–4), on a name or a button by little dots of their own round its edge
 function faPatchKind(sp, n) {
-  if (sp.np && sp.node) sp.node.classList.remove('fap' + sp.np);
-  sp.np = sp.kind === 'tab' ? n : 0;
-  if (sp.np && sp.node) sp.node.classList.add('fap' + sp.np);
+  if (!sp.node) return;
+  if (sp.np) sp.node.classList.remove('fap' + sp.np);
+  if (sp.dots) { for (const d of sp.dots) d.remove(); sp.dots = null; }
+  sp.np = n;
+  if (!n) return;
+  if (sp.node.tagName === 'IMG') { sp.node.classList.add('fap' + n); return; }
+  sp.dots = [];
+  for (let k = 0; k < n; k++) {
+    const th = (2 * Math.PI * k) / n, dot = document.createElement('i');
+    dot.className = 'fapd';
+    dot.style.left = (sp.w / 2) * (1 + Math.cos(th)) + 'px';
+    dot.style.top = (sp.h / 2) * (1 + Math.sin(th)) + 'px';
+    sp.node.append(dot);
+    sp.dots.push(dot);
+  }
 }
 
 // seaweed: a root every seven letters or so along the bottom (two to five), a little off even
@@ -206,7 +220,7 @@ function faStep(t, W, H) {
     faProteins(play, all, act.T, em);
   } else if (act.no === 3) {
     // colder, thicker: they settle into place
-    faMedium(play, act.T, (0.8 + 3.6 * (1 - Math.min(1, act.T / 2.5))) * thick, em, def.tau);
+    faMedium(play, act.T, (0.8 + 2.4 * (1 - Math.min(1, act.T / 2.5))) * thick, em, def.tau);
     faPatches(play, act.T, em, W, H);
   } else if (act.no === 4) {
     faSeaweed(act, play, all, t, thick);
@@ -220,14 +234,17 @@ function faStep(t, W, H) {
   }
 }
 
-// catch them: the pointer touching one sends it home; the next must be caught within the time (3 s,
+// catch them: the pointer coming near one (it has begun to grow under the hand) sends it home, alone:
+// its group closes up over the gap and goes on as if it were there; the next must be caught within the time (3 s,
 // half a second less for every 20 caught in a row, down to half a second), or the caught ones run out
 // again and it starts over; every one caught, Fun mode is over
 function faGame(act, play, t) {
   const g = act.game, em = IR.em;
+  // caught: one that has begun to grow under the hand (a little inside where the growing starts)
   if (IR.px >= 0 && !IR.mag) {
+    const reach = em * IR_REACH * 0.8;
     for (const sp of play) {
-      if (Math.hypot(sp.x - IR.px, sp.y - IR.py) > sp.r + em * 0.55) continue;
+      if (Math.hypot(sp.x - IR.px, sp.y - IR.py) > reach) continue;
       irSendHome(sp);
       g.caught.push(sp);
       g.streak++;
@@ -316,7 +333,9 @@ function faDraw() {
       FA.btn.classList.toggle('hurry', !!g.until && left < 1);
     }
   }
-  const T = act.T || 1;
+  // (only where the warmth changes round by round; a steady one, like the lava lamp's calm or the
+  // game's, is no weather: the layer keeps its own look)
+  const T = FA_ACTS[act.no - 1].temp ? act.T || 1 : 1;
   const tint = T > 1.05 ? `rgba(255, 110, 60, ${Math.min(0.07, (T - 1) * 0.035).toFixed(3)})`
     : T < 0.95 ? `rgba(70, 140, 255, ${Math.min(0.07, (1 - T) * 0.08).toFixed(3)})` : '';
   if (tint !== FA.tint) { FA.tint = tint; IR.layer.style.background = tint; }
@@ -330,8 +349,7 @@ function faEnd() {
     sp.shy = false;
     sp.weed = null; sp.called = null;
     sp.heat = null; sp.lv = null; sp.lf = 0;
-    if (sp.np && sp.node) sp.node.classList.remove('fap' + sp.np);
-    sp.np = 0;
+    faPatchKind(sp, 0);
     if (sp.hc && sp.node) sp.node.classList.remove(sp.hc);
     sp.hc = '';
     if (sp.pop0 != null) sp.pop = sp.pop0;
