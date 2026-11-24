@@ -3629,37 +3629,23 @@
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ more: Solo plays one tab and mutes the rest; Ducker lowers the others while a tab plays; Autopause pauses the others while one plays and resumes them after (for all tabs or one); Always show keeps the player's buttons, Volume or Ducker under a tab."
   },
-  "funacts_mode_of": {
-    "message": "Mode $NUM$ of $ALL$: $NAME$. Click for the next",
-    "placeholders": {
-      "num": {
-        "content": "$1"
-      },
-      "all": {
-        "content": "$2"
-      },
-      "name": {
-        "content": "$3"
-      }
-    }
-  },
   "funacts_act_run": {
-    "message": "running round the edge"
+    "message": "Run round the edge"
   },
   "funacts_act_proteins": {
-    "message": "proteins — chains that fold, and come apart when warmed"
+    "message": "Proteins"
   },
   "funacts_act_crystal": {
-    "message": "sticky patches — only patches stick (2: chains, 3: honeycombs, 4: squares); cooled they gather, warmed they melt"
+    "message": "Sticky patches"
   },
   "funacts_act_seaweed": {
-    "message": "seaweed — grows from the bottom, one tab at a time, and sways"
+    "message": "Seaweed"
   },
   "funacts_act_flocks": {
-    "message": "catch them — the pointer is a hand: a tab it touches runs home; catch the next before the time on this button runs out, or the caught ones run out again"
+    "message": "Catch them"
   },
   "funacts_act_lava": {
-    "message": "lava lamp — warmed through at the bottom they rise all the way up, cooled through at the top they sink all the way down"
+    "message": "Lava lamp"
   },
   "funacts_change_mode_every": {
     "message": "Started by themselves, change the way to play every"

@@ -63,7 +63,7 @@ function irStep(B, dt, W, H, mv) {
   }
   // a group's slack rope, one member to the next
   for (const b of B) {
-    const o = b.link;
+    const o = irNext(b);
     if (!o || !b.dyn || !o.dyn) continue;
     const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy) || 1;
     const slack = b.r + o.r + 3;
@@ -89,11 +89,16 @@ function irStep(B, dt, W, H, mv) {
   irLeaps(B);
 }
 
+// the one in front of a group's member and the one behind it, passing over one that is away (caught
+// in a game and gone home: the group closes up over its gap, as if it were still there)
+function irPrev(b) { let o = b.lead; while (o && o.away) o = o.lead; return o; }
+function irNext(b) { let o = b.link; while (o && o.away) o = o.link; return o; }
+
 // a group's rope at its full length: the two ends are drawn together, and stop drawing apart
 function irRopes(B) {
   for (let pass = 0; pass < 2; pass++) {
     for (const b of B) {
-      const o = b.link;
+      const o = irNext(b);
       if (!o || !b.dyn || !o.dyn) continue;
       const dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy) || 1;
       const max = (b.r + o.r + 3) * IRP.ropeMax;

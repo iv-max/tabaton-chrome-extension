@@ -3544,37 +3544,23 @@
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ más: Solo reproduce una pestaña y silencia el resto; Ducker baja las demás mientras suena una; Autopause pausa las demás mientras suena una y luego las reanuda (para todas o para una); Always show deja bajo la pestaña los botones del reproductor, Volume o Ducker."
   },
-  "funacts_mode_of": {
-    "message": "Modo $NUM$ de $ALL$: $NAME$. Haz clic para el siguiente",
-    "placeholders": {
-      "num": {
-        "content": "$1"
-      },
-      "all": {
-        "content": "$2"
-      },
-      "name": {
-        "content": "$3"
-      }
-    }
-  },
   "funacts_act_run": {
-    "message": "carrera por el borde"
+    "message": "Carrera por el borde"
   },
   "funacts_act_proteins": {
-    "message": "proteínas: cadenas que se pliegan y se rompen al calentarse"
+    "message": "Proteínas"
   },
   "funacts_act_crystal": {
-    "message": "parches pegajosos — solo se pegan por los parches (2: cadenas, 3: panales, 4: cuadrados); al enfriarse se juntan, al calentarse se funden"
+    "message": "Parches pegajosos"
   },
   "funacts_act_seaweed": {
-    "message": "algas: crecen desde el fondo, de pestaña en pestaña, y se mecen"
+    "message": "Algas"
   },
   "funacts_act_flocks": {
-    "message": "atrápalas — el puntero es una mano: la pestaña que toca corre a casa; atrapa la siguiente antes de que se acabe el tiempo de este botón, o las atrapadas vuelven a salir"
+    "message": "Atrápalas"
   },
   "funacts_act_lava": {
-    "message": "lámpara de lava: abajo se calientan del todo y suben hasta arriba, arriba se enfrían del todo y bajan hasta el fondo"
+    "message": "Lámpara de lava"
   },
   "funacts_change_mode_every": {
     "message": "Al empezar solas, cambiar de modo cada"

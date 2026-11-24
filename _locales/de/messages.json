@@ -3547,37 +3547,23 @@
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ mehr: Solo spielt einen Tab und schaltet die anderen stumm; Ducker macht die anderen leiser, solange ein Tab spielt; Autopause pausiert die anderen, solange einer spielt, und setzt sie danach fort (für alle oder einen); Always show hält Player-Tasten, Volume oder Ducker unter einem Tab."
   },
-  "funacts_mode_of": {
-    "message": "Modus $NUM$ von $ALL$: $NAME$. Klicken für den nächsten",
-    "placeholders": {
-      "num": {
-        "content": "$1"
-      },
-      "all": {
-        "content": "$2"
-      },
-      "name": {
-        "content": "$3"
-      }
-    }
-  },
   "funacts_act_run": {
     "message": "Rundlauf am Rand"
   },
   "funacts_act_proteins": {
-    "message": "Proteine – Ketten, die sich falten und beim Erwärmen zerfallen"
+    "message": "Proteine"
   },
   "funacts_act_crystal": {
-    "message": "Klebeflecken – sie haften nur an den Flecken (2: Ketten, 3: Waben, 4: Quadrate); abgekühlt sammeln sie sich, erwärmt schmelzen sie"
+    "message": "Klebeflecken"
   },
   "funacts_act_seaweed": {
-    "message": "Seetang – wächst vom Boden, Tab für Tab, und wiegt sich"
+    "message": "Seetang"
   },
   "funacts_act_flocks": {
-    "message": "Fang sie – der Zeiger ist eine Hand: ein Tab, den sie berührt, läuft heim; fang den nächsten, bevor die Zeit auf dieser Taste abläuft, sonst laufen die gefangenen wieder hinaus"
+    "message": "Fang sie"
   },
   "funacts_act_lava": {
-    "message": "Lavalampe – unten ganz erwärmt steigen sie bis ganz oben, oben ganz abgekühlt sinken sie bis ganz unten"
+    "message": "Lavalampe"
   },
   "funacts_change_mode_every": {
     "message": "Von selbst gestartet, den Modus wechseln alle"

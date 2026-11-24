@@ -13,10 +13,12 @@
 //   one long chain meeting close it into a ring. Tabs of one site bond most readily, of one window
 //   less, any two least. Each tab is water-shy (H) or water-loving (P), by its site: the water-shy
 //   ones of a chain draw together, so a chain folds into a ball with them inside. A group is a chain
-//   from the start. Warm it up and the bonds break (the hotter, the sooner: as in Arrhenius' law); a
+//   from the start, and curls up: its last tab is drawn round to its name and bonds there, a ring
+//   (its name keeps a third bond for the world, so rings and chains join, but never into a lump).
+//   Window names and buttons bond like tabs. Warm it up and the bonds break (the hotter, the sooner: as in Arrhenius' law); a
 //   bond pulled too far breaks at once.
-//   Sticky patches (patchy particles, as in the Kern–Frenkel model): each tab has n patches round its
-//   rim (2, 3 or 4, evenly spaced, turning with it). Two tabs stick only patch to patch (the Morse
+//   Sticky patches (patchy particles, as in the Kern–Frenkel model): each one (tabs, names, buttons)
+//   has n patches round its rim (2, 3 or 4, evenly spaced, turning with it). Two stick only patch to patch (the Morse
 //   pull, much like Lennard-Jones', times how well both patches face each other); any other side
 //   pushes off; and each turns its nearest patch to a neighbour. Two patches make chains and rings,
 //   three (120° apart) honeycombs, four (90°) squares. Hot, a gas; cooled, they gather; warmed, they
@@ -115,8 +117,32 @@ function faChains(B) {
     for (const o of seen) o.clen = seen.length;
   }
 }
-// a tab may bond while it has fewer than two ties
-const faFree = (b) => b.kind === 'tab' && faTies(b).length < 2;
+// any one may bond while it has fewer than two ties (a tab, a window's name, a button); a group's
+// name, three: one to its first tab, one to its last (the ring), one to the world
+const faFree = (b) => faTies(b).length < (b.kind === 'gname' ? 3 : 2);
+// a group's head and its last one, when the group has two tabs or more: they close it into a ring
+const faRingEnds = (b, o) => {
+  if (!b.grp || b.grp !== o.grp) return false;
+  const h = b.kind === 'gname' ? b : o.kind === 'gname' ? o : null;
+  if (!h) return false;
+  const e = faTail(h);
+  return e !== h && e !== h.link && (e === b || e === o);
+};
+// a group curls up into a ring: its last tab is drawn to its name (groups of two tabs or more), more
+// gently the warmer it is (s: 0–1); once they touch, the pull rests (and in proteins they bond)
+function faRings(B, em, s) {
+  if (s <= 0) return;
+  for (const b of B) {
+    if (b.kind !== 'gname' || !b.link || b.lead) continue;
+    const e = faTail(b);
+    if (e === b || e === b.link || !e.dyn || (b.bonds && b.bonds.includes(e))) continue;
+    const dx = e.x - b.x, dy = e.y - b.y, d = Math.hypot(dx, dy) || 0.01;
+    const rest = b.r + e.r + em * 0.3;
+    if (d <= rest) continue;
+    const f = em * 12 * s * Math.min(1, (d - rest) / (em * 2));
+    b.fx += (dx / d) * f; b.fy += (dy / d) * f; e.fx -= (dx / d) * f; e.fy -= (dy / d) * f;
+  }
+}
 function faBond(b, o) {
   (b.bonds ||= []).push(o);
   (o.bonds ||= []).push(b);
@@ -125,8 +151,8 @@ function faUnbond(b, o) {
   if (b.bonds) b.bonds = b.bonds.filter((x) => x !== o);
   if (o.bonds) o.bonds = o.bonds.filter((x) => x !== b);
 }
-// how readily two tabs bond: of one site, of one window, or any two
-const faLike = (b, o) => (b.host && b.host === o.host ? 1 : b.winId === o.winId ? 0.35 : 0.12);
+// how readily two bond: tabs of one site, of one window, or any two (names and buttons: as of one window)
+const faLike = (b, o) => (b.host && b.host === o.host ? 1 : b.winId === o.winId || b.kind !== 'tab' || o.kind !== 'tab' ? 0.35 : 0.12);
 
 // B: the bodies that play; all: every body moving (a bond still holds one held by the magnet)
 function faProteins(B, all, T, em) {
@@ -147,10 +173,19 @@ function faProteins(B, all, T, em) {
       b.fx += nx * f; b.fy += ny * f; o.fx -= nx * f; o.fy -= ny * f;
     }
   }
+  // a group curls its last tab round to its name
+  faRings(B, em, Math.min(1, Math.max(0, (1.6 - T) * 2)));
   // new bonds: two that meet slowly, both free; two ends of one chain close it into a ring
   const p = 3 * Math.max(0, 1.6 - T) * FA_DT;
   const eps = em * 7, R = em * 3.4;
   faPairs(B, R, (b, o, dx, dy, d) => {
+    // a group's name and its last tab: they close the group's ring
+    if (faRingEnds(b, o)) {
+      if (p > 0 && d < b.r + o.r + em * 0.9 && !(b.bonds && b.bonds.includes(o)) && faFree(b) && faFree(o) && Math.random() < p * 3) {
+        faBond(b, o); faChains(all);
+      }
+      return;
+    }
     // the water-shy draw together: hard within a chain, a little between chains
     if (b.shy && o.shy && !(b.bonds && b.bonds.includes(o)) && b.lead !== o && b.link !== o) {
       const f = eps * (1 - d / R) * (b.cid === o.cid ? 1 : 0.3);
@@ -172,29 +207,31 @@ function faPatchOff(b, ang) {
   return d - step * Math.round(d / step);
 }
 function faPatches(B, T, em, W, H) {
-  const eps = em * 6, a = 3;
+  const eps = em * 9, a = 2;
   let rmax = 1;
   for (const b of B) if (b.r > rmax) rmax = b.r;
-  faPairs(B, 2 * (2 * rmax + em * 0.15), (b, o, dx, dy, d) => {
+  faPairs(B, 2.6 * (2 * rmax + em * 0.15), (b, o, dx, dy, d) => {
     const s0 = b.r + o.r + em * 0.12;
     const x = Math.max(0.8, d / s0);
-    if (x > 2) return;
+    if (x > 2.6) return;
     const ang = Math.atan2(dy, dx);
     const sb = b.np ? faPatchOff(b, ang) : 9, so = o.np ? faPatchOff(o, ang + Math.PI) : 9;
     const g = Math.max(0, 1 - (sb / FA_PW) ** 2) * Math.max(0, 1 - (so / FA_PW) ** 2);
-    // Morse: repels below its distance, attracts beyond it, fading out
-    const morse = 2 * a * eps * (Math.exp(-2 * a * (x - 1)) - Math.exp(-a * (x - 1))) * (x > 1.7 ? (2 - x) / 0.3 : 1);
+    // Morse (a wide well): repels below its distance, attracts beyond it, fading out to 2.6
+    const morse = 2 * a * eps * (Math.exp(-2 * a * (x - 1)) - Math.exp(-a * (x - 1))) * (x > 2.2 ? (2.6 - x) / 0.4 : 1);
     // close up, all repel; further, only patches facing each other pull; the other sides push off
     const f = x < 1 ? morse : morse * g + eps * 0.6 * (1 - g) * Math.max(0, (1.5 - x) / 0.5);
     const nx = dx / d, ny = dy / d;
     b.fx -= nx * f; b.fy -= ny * f; o.fx += nx * f; o.fy += ny * f;
-    // each turns its nearest patch to the other (the nearer, the harder; smoothly, no overshoot)
-    const w = 0.12 * Math.min(1, 2 - x);
-    if (b.np) b.av += (sb * 6 - b.av) * w;
-    if (o.np) o.av += (so * 6 - o.av) * w;
+    // each turns its nearest patch to the other (the nearer, the harder; quickly, no overshoot)
+    const w = 0.22 * Math.min(1, (2.6 - x) / 0.8);
+    if (b.np) b.av += (sb * 9 - b.av) * w;
+    if (o.np) o.av += (so * 9 - o.av) * w;
   });
-  // a light pull to the middle, so the bits find one another: lighter while it is hot
-  const cx = W / 2, cy = H / 2, kc = 0.08 + 0.35 * (1 - Math.min(1, T / 2.5));
+  // a group curls up into a ring (not while it is hot)
+  faRings(B, em, Math.min(1, Math.max(0, 1.4 - T / 1.5)));
+  // a faint pull to the middle, only so the bits do not sit apart in the corners
+  const cx = W / 2, cy = H / 2, kc = 0.02 + 0.1 * (1 - Math.min(1, T / 2.5));
   for (const b of B) { b.fx += (cx - b.x) * kc; b.fy += (cy - b.y) * kc; }
 }
 
@@ -292,7 +329,7 @@ function faFlocks(B, em, W, H, ptr) {
   const edge = em * 3;
   for (const b of B) {
     // a group's tab trails the one in front (a fish's tail): only the shark and the walls move it
-    const tail = b.lead && b.lead.dyn;
+    const L = irPrev(b), tail = L && L.dyn;
     if (b.n && !tail) {
       // towards the others, and the way they swim
       b.fx += (b.mx / b.n - b.x) * 1.1 + (b.mvx / b.n - b.vx) * 1.4;
