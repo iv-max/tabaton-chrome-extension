@@ -494,7 +494,15 @@ function pageFull(mode, speeds, words, split, force) {
   showRate();
   const evs = [['play', showPlay], ['pause', showPlay], ['ended', showPlay], ['ratechange', showRate]];
   for (const [ev, fn] of evs) v.addEventListener(ev, fn);
-  W.__tgpExitUnwatch = () => { for (const [ev, fn] of evs) v.removeEventListener(ev, fn); };
+  // the browser's own full screen (the player's ⛶, or F): our buttons step aside until it is over
+  const fs = () => host.style.setProperty('display', document.fullscreenElement || document.webkitFullscreenElement ? 'none' : 'block', 'important');
+  document.addEventListener('fullscreenchange', fs);
+  document.addEventListener('webkitfullscreenchange', fs);
+  W.__tgpExitUnwatch = () => {
+    for (const [ev, fn] of evs) v.removeEventListener(ev, fn);
+    document.removeEventListener('fullscreenchange', fs);
+    document.removeEventListener('webkitfullscreenchange', fs);
+  };
   let hideAt = 0;
   W.__tgpExitMove = () => {
     bar.classList.add('on');

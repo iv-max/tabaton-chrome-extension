@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="features/windowMark/style.css">
 <link rel="stylesheet" href="features/iconScroll/style.css">
 <link rel="stylesheet" href="features/idleRun/style.css">
+<link rel="stylesheet" href="features/funActs/style.css">
 </head>
 <body>
   <header>
@@ -143,14 +144,14 @@
   <div id="tips" class="sheet" role="dialog" aria-modal="true" aria-labelledby="tipsTitle" hidden>
     <div class="sheetbox">
       <div class="sheethead"><h2 id="tipsTitle" data-i18n="panel_tips"></h2><button id="tipsClose" data-i18n-aria="panel_close_tips">×</button></div>
+      <!-- only what the buttons do not tell by themselves -->
       <h3 data-i18n="panel_order_and_moving"></h3>
       <ul>
-        <li data-i18n="panel_windows_groups_and_tabs_follow_the"></li>
         <li data-i18n="panel_drag_a_group_onto_the_top"></li>
         <li data-i18n="panel_drag_a_group_into_an_open"></li>
         <li data-i18n="panel_drag_tabs_onto_the_middle_of"></li>
         <li data-i18n="panel_drag_a_whole_window_by_its"></li>
-        <li data-i18n="panel_cmd_or_ctrl_and_click_selects"></li>
+        <li data-i18n="panel_while_dragging_hold_over_a_folded"></li>
         <!-- @feature splitView -->
         <li data-i18n="split_two_tabs_chrome_shows_side_by"></li>
         <li data-i18n="split_from_chrome_155_drop_a_tab"></li>
@@ -158,56 +159,35 @@
       </ul>
       <h3 data-i18n="panel_menus_and_buttons"></h3>
       <ul>
-        <li data-i18n="panel_right_click_any_window_group_or"></li>
-        <li data-i18n="panel_export_session_to_file_menu_saves"></li>
-        <li data-i18n="panel_import_from_file_opens_what_the"></li>
-        <li data-i18n="panel_hover_a_row_to_see_its"></li>
         <li data-i18n="panel_the_moon_puts_tabs_to_sleep"></li>
-        <!-- @feature undoRedo -->
-        <li data-i18n="undo_tip_undo"></li>
+        <!-- @feature bookmarks -->
+        <li data-i18n="bookmarks_b_next_to_the_text_size"></li>
         <!-- @end -->
-      </ul>
-      <h3 data-i18n="panel_recently_closed"></h3>
-      <ul>
-        <li data-i18n="panel_under_the_line_recently_closed_holds"></li>
-        <!-- @feature backup -->
-        <li data-i18n="backup_sessions_the_windows_that_were_open"></li>
+        <li data-i18n="panel_the_content_button_also_searches_the"></li>
+        <!-- @feature zoom -->
+        <li data-i18n="zoom_the_magnifier_shows_each_tabs_own"></li>
         <!-- @end -->
-        <!-- @feature closedView -->
-        <li data-i18n="closedview_settings_closed_lists_separate_shows_fou"></li>
+        <!-- @feature reload -->
+        <li data-i18n="reload_auto_reload_a_tabs_menu_reloads"></li>
         <!-- @end -->
-        <li data-i18n="panel_tabs_keeps_tabs_you_closed_one"></li>
-        <!-- @feature closedSelect -->
-        <li data-i18n="closedselect_cmd_or_ctrl_and_click_picks"></li>
-        <!-- @end -->
-        <li data-i18n="panel_closed_groups_are_read_only_open"></li>
-        <li data-i18n="panel_a_closed_window_can_be_restored"></li>
       </ul>
       <!-- @feature memory -->
       <h3 data-i18n="memory_memory_and_cpu"></h3>
       <ul>
         <li data-i18n="memory_counters_read_tabs_groups_memory_16t"></li>
         <li data-i18n="memory_the_line_at_the_very_bottom"></li>
-        <li data-i18n="memory_a_tabs_memory_counts_its_scripts"></li>
-        <li data-i18n="memory_with_the_memory_alert_on_a"></li>
       </ul>
       <!-- @end -->
       <h3 data-i18n="panel_sound"></h3>
       <ul>
         <!-- @feature playingTabs -->
         <li data-i18n="sound_shows_only_tabs_that_play_sound"></li>
-        <li data-i18n="sound_a_thin_line_under_a_tab"></li>
-        <li data-i18n="sound_open_a_tab_its_arrow_for"></li>
         <li data-i18n="sound_volume_sets_the_players_own_volume"></li>
         <li data-i18n="sound_the_four_corners_left_of_play"></li>
-        <li data-i18n="sound_a_tab_whose_video_fills_it"></li>
-        <li data-i18n="sound_the_play_pause_on_the_second"></li>
         <!-- @end -->
         <!-- @feature playingTabsPlus -->
-        <li data-i18n="soundplus_under_a_tabs_line_its_players"></li>
-        <li data-i18n="soundplus_ducker_while_that_tab_plays_the"></li>
         <li data-i18n="soundplus_s_next_to_play_is_solo"></li>
-        <li data-i18n="soundplus_on_the_second_row_the_crossed"></li>
+        <li data-i18n="soundplus_ducker_while_that_tab_plays_the"></li>
         <li data-i18n="soundplus_tip_autopause"></li>
         <!-- @end -->
         <!-- @feature videoPeek -->
@@ -218,43 +198,6 @@
         <li data-i18n="routing_on_the_second_row_default_puts"></li>
         <!-- @end -->
       </ul>
-      <!-- @feature backup -->
-      <h3 data-i18n="backup_backup"></h3>
-      <ul>
-        <li data-i18n="backup_settings_automatic_backup_saves_the_same"></li>
-      </ul>
-      <!-- @end -->
-      <h3 data-i18n="panel_look"></h3>
-      <ul>
-        <!-- @feature colors -->
-        <li data-i18n="settings_settings_open_in_a_window_glued"></li>
-        <li data-i18n="settings_styles_default_tabatons_own_colours_dark"></li>
-        <li data-i18n="settings_below_the_styles_five_slots_the"></li>
-        <li data-i18n="settings_styles_active_tab_the_open_tab"></li>
-        <!-- @end -->
-        <!-- @feature styles -->
-        <li data-i18n="styles_styles_text_font_size_line_height"></li>
-        <!-- @end -->
-        <!-- @feature bookmarks -->
-        <li data-i18n="bookmarks_b_next_to_the_text_size"></li>
-        <li data-i18n="bookmarks_bookmarks_and_folders_can_be_dragged"></li>
-        <li data-i18n="bookmarks_tip_search"></li>
-        <!-- @end -->
-      </ul>
-      <h3 data-i18n="panel_search_and_size"></h3>
-      <ul>
-        <li data-i18n="panel_the_content_button_also_searches_the"></li>
-        <!-- @feature reload -->
-        <li data-i18n="reload_auto_reload_a_tabs_menu_reloads"></li>
-        <!-- @end -->
-        <li data-i18n="panel_while_dragging_hold_over_a_folded"></li>
-        <li data-i18n="panel_click_the_empty_search_field_for"></li>
-        <li data-i18n="panel_in_the_results_the_matching_part"></li>
-        <!-- @feature zoom -->
-        <li data-i18n="zoom_the_magnifier_shows_each_tabs_own"></li>
-        <!-- @end -->
-        <li data-i18n="panel_a_and_a_or_cmd_with"></li>
-      </ul>
     </div>
   </div>
   <!-- What's new (⋯ menu): the latest changes, newest first; a feature's lines come and go with it -->
@@ -262,6 +205,15 @@
     <div class="sheetbox">
       <div class="sheethead"><h2 id="newsTitle" data-i18n="panel_whats_new"></h2><button id="newsClose" data-i18n-aria="panel_close_whats_new">×</button></div>
       <!-- a heading whose list the build leaves empty is dropped with it (tools/build-store.mjs) -->
+      <h3 data-i18n="panel_whats_new_in_1_4_1"></h3>
+      <ul>
+        <!-- @feature funActs -->
+        <li data-i18n="funacts_whats_new_ways_to_play"></li>
+        <!-- @end -->
+        <!-- @feature videoButton -->
+        <li data-i18n="videobutton_whats_new_full_screen_fix"></li>
+        <!-- @end -->
+      </ul>
       <h3 data-i18n="panel_whats_new_in_1_4"></h3>
       <ul>
         <!-- @feature bookmarks -->
@@ -403,6 +355,8 @@
   <script src="features/iconScroll/panel.js"></script>
   <script src="features/idleRun/physics.js"></script>
   <script src="features/idleRun/panel.js"></script>
+  <script src="features/funActs/physics.js"></script>
+  <script src="features/funActs/panel.js"></script>
   <script src="features/undoRedo/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>

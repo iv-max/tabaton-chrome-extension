@@ -1301,23 +1301,17 @@
   "panel_order_and_moving": {
     "message": "Order and moving"
   },
-  "panel_windows_groups_and_tabs_follow_the": {
-    "message": "Windows, groups and tabs follow the same order as Chrome."
-  },
   "panel_drag_a_group_onto_the_top": {
     "message": "Drag a group onto the top or bottom of another group to move it there."
   },
   "panel_drag_a_group_into_an_open": {
-    "message": "Drag a group into an open group to nest it anywhere among that group's tabs: the line shows where it lands, and it stays there (also after a restart, in exported files and backups). On the middle of a group header it goes to the top of that group. The top or bottom edge of a nested group puts it right before or after that one. Drop it on the gap under a group, or on a window header, to take it out again."
+    "message": "Drag a group into an open group to nest it among that group's tabs: the line shows where it lands. Drop it on the gap under a group, or on a window header, to take it out again."
   },
   "panel_drag_tabs_onto_the_middle_of": {
     "message": "Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window."
   },
   "panel_drag_a_whole_window_by_its": {
     "message": "Drag a whole window by its header: onto another window's header or between rows, and choose Merge (its tabs and groups as they are) or Move as new group (its tabs in one group named after the window, its groups nested inside). Onto a group's header everything merges into that group; dropped inside a group, its own groups land nested in that group."
-  },
-  "panel_cmd_or_ctrl_and_click_selects": {
-    "message": "Cmd or Ctrl and click selects several tabs, Shift and click selects a range."
   },
   "split_two_tabs_chrome_shows_side_by": {
     "message": "Two tabs Chrome shows side by side (split view) are one row, split in half. Point at a half: the other one shrinks to its icon, and this one shows its name and buttons. Drag the row to move the pair; drag ✋, the first of a half's buttons, to pull that tab out, anywhere, also right above or below the pair. ⇄ in the middle swaps the halves."
@@ -1328,47 +1322,8 @@
   "panel_menus_and_buttons": {
     "message": "Menus and buttons"
   },
-  "panel_right_click_any_window_group_or": {
-    "message": "Right click any window, group or tab for its menu. The group menu starts with its name and colour. While a menu is open, a click anywhere else only closes it."
-  },
-  "panel_export_session_to_file_menu_saves": {
-    "message": "Export session to file (⋯ menu) saves all open windows and groups, and everything under Recently closed. A window's or a group's own menu exports just that one."
-  },
-  "panel_import_from_file_opens_what_the": {
-    "message": "Import from file opens what the file holds: a group or a window opens in a new window. A file with several windows asks first: open them as they were, all in one window (each window becomes a group, its groups nested in it), or only add them to Recently closed. What was closed goes back to Recently closed."
-  },
-  "panel_hover_a_row_to_see_its": {
-    "message": "Hover a row to see its buttons: sleep, duplicate, reload, close."
-  },
   "panel_the_moon_puts_tabs_to_sleep": {
     "message": "The moon puts tabs to sleep, so they stop using memory until opened."
-  },
-  "undo_tip_undo": {
-    "message": "↶ and ↷ take back the last thing done and do it again, up to 20 steps; each view keeps its own. Tabs: moving, closing, restoring, removing from Recently closed. ♪: volume, speed, Solo, play / pause, opening and folding a tab. Bookmarks: moving, deleting, a new folder. A short note right of the arrows says what changed."
-  },
-  "panel_recently_closed": {
-    "message": "Recently closed"
-  },
-  "panel_under_the_line_recently_closed_holds": {
-    "message": "Under the line, Recently closed holds the windows, groups and tabs you closed. Windows Chrome reopens by itself are recognised and do not show up a second time."
-  },
-  "backup_sessions_the_windows_that_were_open": {
-    "message": "Sessions: the windows that were open when Chrome last closed. A session's windows fold open like any window, with their groups; ↺ on one asks how to bring it back (a new window, or a group here), × takes it out of the session. Right-click a session to restore it as one window with groups."
-  },
-  "closedview_settings_closed_lists_separate_shows_fou": {
-    "message": "Settings › Closed lists: Separate shows four blocks, Tab view one block with four tabs."
-  },
-  "panel_tabs_keeps_tabs_you_closed_one": {
-    "message": "Tabs keeps tabs you closed one by one, newest first. A click opens one again. Tabs closed with their whole window are under Windows instead."
-  },
-  "closedselect_cmd_or_ctrl_and_click_picks": {
-    "message": "Cmd or Ctrl and click picks several closed tabs, Shift and click a run. The bar at the bottom opens them together in a new group, or deletes them from the list (Undo brings them back). Closed windows, groups and sessions are picked the same way, by their headers: the bar restores them or deletes them from the list. Esc lets go."
-  },
-  "panel_closed_groups_are_read_only_open": {
-    "message": "Closed groups are read only. Open or delete them in Chrome, from the bookmarks bar or the tab groups menu; ↺ opens a copy (here or in a new window). The × only removes them from this list."
-  },
-  "panel_a_closed_window_can_be_restored": {
-    "message": "A closed window can be restored with all its tabs and groups: the window icon opens it as a new window at once, ↺ asks first (a new window, or a group here). Clicking one of its tabs opens just that tab."
   },
   "memory_memory_and_cpu": {
     "message": "Memory and CPU"
@@ -1379,23 +1334,11 @@
   "memory_the_line_at_the_very_bottom": {
     "message": "The line at the very bottom counts windows, groups and tabs, then the computer's memory in use of all it has, and the tabs' share of it. The speedometer at its end adds the load: CPU of the computer and of the tabs, read every 5 seconds."
   },
-  "memory_a_tabs_memory_counts_its_scripts": {
-    "message": "A tab's memory counts its scripts, pictures, video and the page itself. Tabs you have not looked at for a while are checked every few minutes, sleeping tabs not at all, so 100 tabs cost the computer next to nothing."
-  },
-  "memory_with_the_memory_alert_on_a": {
-    "message": "With the memory alert on, a tab over the limit pulses red, and so do its group and window, so the heavy tab is easy to track down."
-  },
   "panel_sound": {
     "message": "Sound (♪)"
   },
   "sound_shows_only_tabs_that_play_sound": {
     "message": "♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal."
-  },
-  "sound_a_thin_line_under_a_tab": {
-    "message": "A thin line under a tab shows how far its player is; click or drag along it to move. Hover the tab for the time played and left."
-  },
-  "sound_open_a_tab_its_arrow_for": {
-    "message": "Open a tab (its arrow) for its player: previous, back 10 seconds, the time played of the whole, forward 10 seconds, next, and the speed. What a player does not allow stays greyed out. YouTube does all of it."
   },
   "sound_volume_sets_the_players_own_volume": {
     "message": "Volume sets the player's own volume, so the site's own slider moves with it. Double-click it to put it back to 100%."
@@ -1403,23 +1346,11 @@
   "sound_the_four_corners_left_of_play": {
     "message": "The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Top right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back. Press again, or Esc in that tab, to go back; a reload of the page also puts it back."
   },
-  "sound_a_tab_whose_video_fills_it": {
-    "message": "A tab whose video fills it shows the four corners at the end of its row in the tab list too; a press there puts the video back."
-  },
-  "sound_the_play_pause_on_the_second": {
-    "message": "The play/pause on the second row pauses everything that plays and, pressed again, plays the same tabs again."
-  },
-  "soundplus_under_a_tabs_line_its_players": {
-    "message": "Under a tab's line its player's buttons and Volume are always there, without opening it; Settings › Sound menu › Always show picks which (Ducker too). Show time always keeps the time in sight."
-  },
   "soundplus_ducker_while_that_tab_plays_the": {
     "message": "Ducker: while that tab plays, the others get quieter, down to \"Dim others to\" (1 much quieter, 9 barely)."
   },
   "soundplus_s_next_to_play_is_solo": {
     "message": "S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again."
-  },
-  "soundplus_on_the_second_row_the_crossed": {
-    "message": "On the second row the crossed duck removes all duckers, the crossed S takes every S off."
   },
   "routing_bypass_on_by_default_sends_a": {
     "message": "Bypass, on by default, sends a tab's sound straight to your system with no delay; Volume then works through the player. Untick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt (Option)+Shift+S, or right-click the page)."
@@ -1427,38 +1358,8 @@
   "routing_on_the_second_row_default_puts": {
     "message": "On the second row Default puts every tab back to normal, Bypass sends them all straight to the system. Double-click Balance or Device to reset it."
   },
-  "backup_backup": {
-    "message": "Backup"
-  },
-  "backup_settings_automatic_backup_saves_the_same": {
-    "message": "Settings › Automatic backup saves the same file as \"Export session to file\" into a folder in Downloads every few minutes, only when something changed, and keeps fewer files for older days."
-  },
-  "panel_look": {
-    "message": "Look"
-  },
-  "settings_settings_open_in_a_window_glued": {
-    "message": "Settings open in a window glued to the left of the panel, so you can see every change at once. It keeps the width you give it and closes when you click back in Chrome. Layout picks Classic, Compact or Edge to edge."
-  },
-  "settings_styles_default_tabatons_own_colours_dark": {
-    "message": "Styles: Default (Tabaton's own colours; dark when your system is dark), Follow Chrome (Chrome's soft look, light or dark with the system), Dark (always dark, for when only Chrome itself is set to Dark) and Color (Chrome's look tinted by the colour in the box). The arrows next to the heading step back and forward through your last 20 changes."
-  },
-  "settings_below_the_styles_five_slots_the": {
-    "message": "Below the styles, five slots: the disk saves the style you have now (colours, text size, line height, letter width and height), the brush puts it back. A slot that holds a style is light blue."
-  },
-  "settings_styles_active_tab_the_open_tab": {
-    "message": "Styles › Active tab: the open tab sits on its own background; choose its colour and opacity, a frame around it, and a pulse (Text sends a wave along its name, letter by letter, like a magnifier)."
-  },
-  "styles_styles_text_font_size_line_height": {
-    "message": "Styles › Text: font size, line height (100% is the usual spacing for the letter height you have), letter width (narrower letters fit more of a long name) and letter height (lower or taller letters; the lines follow them)."
-  },
   "bookmarks_b_next_to_the_text_size": {
     "message": "B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks). A click opens one in this window; search looks through them. The Tabaton T in its place takes you back."
-  },
-  "bookmarks_bookmarks_and_folders_can_be_dragged": {
-    "message": "Bookmarks and folders can be dragged: between rows to move them there, onto the middle of a folder to put them inside. Hold over a folded folder and it opens. Cmd or Ctrl and click picks several bookmarks, Shift and click a range; they move, open or go together. The trash can on a row deletes it, with Undo for a few seconds."
-  },
-  "panel_search_and_size": {
-    "message": "Search and size"
   },
   "panel_the_content_button_also_searches_the": {
     "message": "The Content button also searches the text inside open pages. While you search, the blue tag under it picks where: Everywhere, This window or Closed only (it stays in sight while it is not Everywhere)."
@@ -1469,17 +1370,8 @@
   "panel_while_dragging_hold_over_a_folded": {
     "message": "While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside. Let go where nothing changes, and the row glides back to its place."
   },
-  "panel_click_the_empty_search_field_for": {
-    "message": "Click the empty search field for your recent searches; Clear search history at the bottom of that list empties it."
-  },
-  "panel_in_the_results_the_matching_part": {
-    "message": "In the results, the matching part of a name pulses. A tab whose page or address matched gets a pulsing frame."
-  },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "The magnifier shows each tab's own zoom with − and +. It changes only that tab, even when other tabs show the same site, and the tab keeps it when it goes to another page. A click on the number puts the normal zoom back. The magnifier again hides the numbers of the tabs at normal zoom; a zoomed tab keeps its number, and the magnifier stays blue. Hold the magnifier down to put every tab back to normal zoom."
-  },
-  "panel_a_and_a_or_cmd_with": {
-    "message": "A− and A+, or Cmd with + and −, change the text size of this panel."
+    "message": "The magnifier shows each tab's own zoom with − and +: it changes only that tab, not the whole site. Hold the magnifier down to put every tab back to normal zoom."
   },
   "panel_close_whats_new": {
     "message": "Close what's new"
@@ -3565,9 +3457,6 @@
   "bookmarks_bookmarks_and_tabs": {
     "message": "Bookmarks and tabs"
   },
-  "bookmarks_tip_search": {
-    "message": "In the bookmarks, the tag under the search picks what to look through: Search bookmarks (titles and addresses) or Bookmarks and tabs (the titles of bookmarks, open tabs and closed tabs; no page text)."
-  },
   "settings_opacity": {
     "message": "Opacity"
   },
@@ -3739,5 +3628,38 @@
   },
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ more: Solo plays one tab and mutes the rest; Ducker lowers the others while a tab plays; Autopause pauses the others while one plays and resumes them after (for all tabs or one); Always show keeps the player's buttons, Volume or Ducker under a tab."
+  },
+  "funacts_act_run": {
+    "message": "Run round the edge"
+  },
+  "funacts_act_proteins": {
+    "message": "Proteins"
+  },
+  "funacts_act_crystal": {
+    "message": "Sticky patches"
+  },
+  "funacts_act_seaweed": {
+    "message": "Seaweed"
+  },
+  "funacts_act_flocks": {
+    "message": "Catch them"
+  },
+  "funacts_act_lava": {
+    "message": "Lava lamp"
+  },
+  "funacts_change_mode_every": {
+    "message": "Started by themselves, change the way to play every"
+  },
+  "funacts_min": {
+    "message": "min"
+  },
+  "panel_whats_new_in_1_4_1": {
+    "message": "What's new in 1.4.1"
+  },
+  "funacts_whats_new_ways_to_play": {
+    "message": "Fun mode, more ways to play: the button by the magnet steps through proteins, sticky patches, seaweed, catch them and the lava lamp; started by themselves, they change every few minutes (Settings › Fun)."
+  },
+  "videobutton_whats_new_full_screen_fix": {
+    "message": "The Full tab buttons step aside while a video is in the browser's full screen, and come back after."
   }
 }

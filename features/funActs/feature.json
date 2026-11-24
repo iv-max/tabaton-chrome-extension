@@ -1,0 +1,10 @@
+{
+  "id": "funActs",
+  "name": "Other ways to play in Fun mode: proteins, sticky patches, seaweed, catch them, lava lamp (a button by the magnet steps through them; started by themselves, they change every few minutes)",
+  "store": "1.4.1",
+  "requires": ["idleRun"],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["faGo", "faStep", "faPairs", "faProteins", "faPatches", "faWeed", "faSeaweed", "faFlocks", "faLava", "faShock", "FA_ACTS"]
+}

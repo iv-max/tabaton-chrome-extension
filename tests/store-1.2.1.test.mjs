@@ -75,8 +75,9 @@ const parts = await panel.evaluate(() => ({
   zoom: !!document.getElementById('zoomBtn'),
   sound: !!document.getElementById('soundBar')
 }));
-ok('the parts of the three modules are there: speedometer, auto-reload, sessions; tips for backup and memory',
-  parts.speedometer && parts.autoReload && parts.sessions && parts.tips.includes('Backup') && parts.tips.includes('Memory and CPU'), JSON.stringify(parts));
+// (since 1.5.47 the tips keep only what the buttons do not tell: backup has none)
+ok('the parts of the three modules are there: speedometer, auto-reload, sessions; tips for memory',
+  parts.speedometer && parts.autoReload && parts.sessions && parts.tips.includes('Memory and CPU'), JSON.stringify(parts));
 ok('  ...and no zoom or sound bar', !parts.zoom && !parts.sound, JSON.stringify(parts));
 
 await finish(run);

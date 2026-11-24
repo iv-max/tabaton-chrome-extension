@@ -1289,23 +1289,17 @@
   "panel_order_and_moving": {
     "message": "Reihenfolge und Verschieben"
   },
-  "panel_windows_groups_and_tabs_follow_the": {
-    "message": "Fenster, Gruppen und Tabs haben dieselbe Reihenfolge wie in Chrome."
-  },
   "panel_drag_a_group_onto_the_top": {
     "message": "Ziehen Sie eine Gruppe auf den oberen oder unteren Rand einer anderen Gruppe, um sie dorthin zu verschieben."
   },
   "panel_drag_a_group_into_an_open": {
-    "message": "Ziehen Sie eine Gruppe in eine offene Gruppe, um sie an beliebiger Stelle zwischen deren Tabs zu verschachteln: Die Linie zeigt, wo sie landet, und dort bleibt sie (auch nach einem Neustart, in exportierten Dateien und Sicherungen). Auf die Mitte einer Gruppenkopfzeile kommt sie an den Anfang dieser Gruppe. Der obere oder untere Rand einer verschachtelten Gruppe setzt sie direkt davor oder dahinter. Lassen Sie sie in der Lücke unter einer Gruppe oder auf einer Fensterkopfzeile los, um sie wieder herauszunehmen."
+    "message": "Ziehen Sie eine Gruppe in eine offene Gruppe, um sie zwischen deren Tabs zu verschachteln: Die Linie zeigt, wo sie landet. Lassen Sie sie in der Lücke unter einer Gruppe oder auf einem Fensterkopf los, um sie wieder herauszunehmen."
   },
   "panel_drag_tabs_onto_the_middle_of": {
     "message": "Ziehen Sie Tabs auf die Mitte einer Gruppenkopfzeile, um sie in diese Gruppe zu legen, zwischen Zeilen, um sie dort zu platzieren, oder auf eine Fensterkopfzeile, um sie ans Ende dieses Fensters zu schicken."
   },
   "panel_drag_a_whole_window_by_its": {
     "message": "Ziehen Sie ein ganzes Fenster an seiner Kopfzeile: auf die Kopfzeile eines anderen Fensters oder zwischen Zeilen, und wählen Sie „Zusammenführen“ (seine Tabs und Gruppen, wie sie sind) oder „Als neue Gruppe verschieben“ (seine Tabs in einer Gruppe mit dem Namen des Fensters, seine Gruppen darin verschachtelt). Auf der Kopfzeile einer Gruppe wird alles mit dieser Gruppe zusammengeführt; innerhalb einer Gruppe abgelegt, werden seine eigenen Gruppen darin verschachtelt."
-  },
-  "panel_cmd_or_ctrl_and_click_selects": {
-    "message": "Cmd oder Strg und Klick wählt mehrere Tabs aus, Umschalt und Klick einen Bereich."
   },
   "split_two_tabs_chrome_shows_side_by": {
     "message": "Zwei Tabs, die Chrome nebeneinander zeigt (geteilte Ansicht), sind eine Zeile, in der Mitte geteilt. Zeigen Sie auf eine Hälfte: Die andere schrumpft auf ihr Symbol, diese zeigt Namen und Schaltflächen. Ziehen Sie die Zeile, um das Paar zu verschieben; ziehen Sie ✋, die erste Schaltfläche einer Hälfte, um diesen Tab herauszuziehen, wohin Sie wollen, auch direkt über oder unter das Paar. ⇄ in der Mitte tauscht die Hälften."
@@ -1316,47 +1310,8 @@
   "panel_menus_and_buttons": {
     "message": "Menüs und Schaltflächen"
   },
-  "panel_right_click_any_window_group_or": {
-    "message": "Ein Rechtsklick auf ein Fenster, eine Gruppe oder einen Tab öffnet das zugehörige Menü. Das Gruppenmenü beginnt mit Name und Farbe der Gruppe. Solange ein Menü offen ist, schließt ein Klick an anderer Stelle nur das Menü."
-  },
-  "panel_export_session_to_file_menu_saves": {
-    "message": "„Sitzung in Datei exportieren“ (Menü ⋯) speichert alle offenen Fenster und Gruppen und alles unter „Zuletzt geschlossen“. Das eigene Menü eines Fensters oder einer Gruppe exportiert nur dieses."
-  },
-  "panel_import_from_file_opens_what_the": {
-    "message": "„Aus Datei importieren“ öffnet, was die Datei enthält: Eine Gruppe oder ein Fenster öffnet sich in einem neuen Fenster. Bei einer Datei mit mehreren Fenstern wird zuerst gefragt: so öffnen, wie sie waren, alle in einem Fenster (jedes Fenster wird zu einer Gruppe, seine Gruppen darin verschachtelt) oder nur zu „Zuletzt geschlossen“ hinzufügen. Geschlossenes kommt zurück unter „Zuletzt geschlossen“."
-  },
-  "panel_hover_a_row_to_see_its": {
-    "message": "Zeigen Sie auf eine Zeile, um ihre Schaltflächen zu sehen: schlafen legen, duplizieren, neu laden, schließen."
-  },
   "panel_the_moon_puts_tabs_to_sleep": {
     "message": "Der Mond legt Tabs schlafen, damit sie keinen Speicher belegen, bis sie geöffnet werden."
-  },
-  "undo_tip_undo": {
-    "message": "↶ und ↷ machen den letzten Schritt rückgängig und wiederholen ihn, bis zu 20 Schritte; jede Ansicht hat ihren eigenen Verlauf. Tabs: Verschieben, Schließen, Wiederherstellen, Entfernen aus „Zuletzt geschlossen“. ♪: Lautstärke, Geschwindigkeit, Solo, Wiedergabe / Pause, Tab auf- und einklappen. Lesezeichen: Verschieben, Löschen, neuer Ordner. Ein kurzer Hinweis rechts neben den Pfeilen sagt, was sich geändert hat."
-  },
-  "panel_recently_closed": {
-    "message": "Zuletzt geschlossen"
-  },
-  "panel_under_the_line_recently_closed_holds": {
-    "message": "Unter der Linie enthält „Zuletzt geschlossen“ die Fenster, Gruppen und Tabs, die Sie geschlossen haben. Fenster, die Chrome selbst wieder öffnet, werden erkannt und erscheinen nicht doppelt."
-  },
-  "backup_sessions_the_windows_that_were_open": {
-    "message": "Sitzungen: die Fenster, die beim letzten Schließen von Chrome offen waren. Die Fenster einer Sitzung klappen wie jedes Fenster auf, mit ihren Gruppen; ↺ an einem Fenster fragt, wie es zurückkommen soll (neues Fenster oder Gruppe hier), × nimmt es aus der Sitzung. Rechtsklick auf eine Sitzung stellt sie als ein Fenster mit Gruppen wieder her."
-  },
-  "closedview_settings_closed_lists_separate_shows_fou": {
-    "message": "Einstellungen › Geschlossene Listen: „Getrennt“ zeigt vier Blöcke, „Als Tabs“ einen Block mit vier Tabs."
-  },
-  "panel_tabs_keeps_tabs_you_closed_one": {
-    "message": "„Tabs“ enthält einzeln geschlossene Tabs, die neuesten zuerst. Ein Klick öffnet einen wieder. Tabs, die mit ihrem ganzen Fenster geschlossen wurden, stehen stattdessen unter „Fenster“."
-  },
-  "closedselect_cmd_or_ctrl_and_click_picks": {
-    "message": "Cmd oder Strg und Klick wählt mehrere geschlossene Tabs, Umschalt und Klick eine Reihe. Die Leiste unten öffnet sie zusammen in einer neuen Gruppe oder löscht sie aus der Liste („Rückgängig“ holt sie zurück). Geschlossene Fenster, Gruppen und Sitzungen werden genauso über ihre Kopfzeilen gewählt: Die Leiste stellt sie wieder her oder löscht sie aus der Liste. Esc hebt die Auswahl auf."
-  },
-  "panel_closed_groups_are_read_only_open": {
-    "message": "Geschlossene Gruppen sind schreibgeschützt. Öffnen oder löschen Sie sie in Chrome, über die Lesezeichenleiste oder das Menü der Tabgruppen; ↺ öffnet eine Kopie (hier oder in einem neuen Fenster). Das × entfernt sie nur aus dieser Liste."
-  },
-  "panel_a_closed_window_can_be_restored": {
-    "message": "Ein geschlossenes Fenster lässt sich mit allen Tabs und Gruppen wiederherstellen: Das Fenstersymbol öffnet es sofort als neues Fenster, ↺ fragt vorher (neues Fenster oder Gruppe hier). Ein Klick auf einen seiner Tabs öffnet nur diesen Tab."
   },
   "memory_memory_and_cpu": {
     "message": "Speicher und CPU"
@@ -1367,23 +1322,11 @@
   "memory_the_line_at_the_very_bottom": {
     "message": "Die Zeile ganz unten zählt Fenster, Gruppen und Tabs, dann den belegten Speicher des Computers vom gesamten und den Anteil der Tabs daran. Der Tacho am Ende ergänzt die Auslastung: CPU des Computers und der Tabs, alle 5 Sekunden gelesen."
   },
-  "memory_a_tabs_memory_counts_its_scripts": {
-    "message": "Der Speicher eines Tabs umfasst seine Skripte, Bilder, Videos und die Seite selbst. Tabs, die Sie eine Weile nicht angesehen haben, werden alle paar Minuten geprüft, schlafende gar nicht – so kosten 100 Tabs den Computer so gut wie nichts."
-  },
-  "memory_with_the_memory_alert_on_a": {
-    "message": "Mit eingeschalteter Speicherwarnung pulsiert ein Tab über dem Limit rot, ebenso seine Gruppe und sein Fenster, damit der schwere Tab leicht zu finden ist."
-  },
   "panel_sound": {
     "message": "Ton (♪)"
   },
   "sound_shows_only_tabs_that_play_sound": {
     "message": "♪ zeigt nur Tabs, die Ton abspielen oder pausiertes Audio oder Video enthalten, jeweils mit Wiedergabe/Pause und ×. Das Tabaton-T an seiner Stelle bringt Sie zurück. Die Note pulsiert, solange der Ton eines Tabs vom Normalzustand abweicht."
-  },
-  "sound_a_thin_line_under_a_tab": {
-    "message": "Eine dünne Linie unter einem Tab zeigt, wie weit sein Player ist; klicken oder ziehen Sie darauf, um zu springen. Zeigen Sie auf den Tab, um gespielte und verbleibende Zeit zu sehen."
-  },
-  "sound_open_a_tab_its_arrow_for": {
-    "message": "Öffnen Sie einen Tab (über seinen Pfeil) für seinen Player: zurück, 10 Sekunden zurück, gespielte Zeit von der Gesamtzeit, 10 Sekunden vor, weiter und die Geschwindigkeit. Was ein Player nicht erlaubt, bleibt grau. YouTube kann alles."
   },
   "sound_volume_sets_the_players_own_volume": {
     "message": "„Lautstärke“ stellt die Lautstärke des Players selbst ein, sodass der Regler der Website mitläuft. Doppelklick setzt sie auf 100 % zurück."
@@ -1391,23 +1334,11 @@
   "sound_the_four_corners_left_of_play": {
     "message": "Die vier Ecken links von Wiedergabe (sichtbar, solange der Zeiger auf dem Tab ist) dehnen das Video über seinen ganzen Tab, randlos. Oben rechts auf dem Video, solange sich die Maus bewegt: Wiedergabe / Pause, die Geschwindigkeit und die Schaltfläche zum Zurücksetzen. Erneut drücken oder Esc in diesem Tab stellt es zurück; ein Neuladen der Seite ebenfalls."
   },
-  "sound_a_tab_whose_video_fills_it": {
-    "message": "Ein Tab, dessen Video ihn ausfüllt, zeigt die vier Ecken auch am Ende seiner Zeile in der Tabliste; ein Druck darauf setzt das Video zurück."
-  },
-  "sound_the_play_pause_on_the_second": {
-    "message": "Wiedergabe/Pause in der zweiten Reihe pausiert alles, was abspielt, und spielt beim nächsten Druck dieselben Tabs wieder ab."
-  },
-  "soundplus_under_a_tabs_line_its_players": {
-    "message": "Unter der Zeile eines Tabs sind die Schaltflächen seines Players und „Lautstärke“ immer da, ohne ihn zu öffnen; Einstellungen › Tonmenü › Immer anzeigen wählt, welche (auch Ducker). „Zeit immer anzeigen“ hält die Zeit sichtbar."
-  },
   "soundplus_ducker_while_that_tab_plays_the": {
     "message": "Ducker: Solange dieser Tab spielt, werden die anderen leiser, bis „Andere absenken auf“ (1 viel leiser, 9 kaum)."
   },
   "soundplus_s_next_to_play_is_solo": {
     "message": "S neben Wiedergabe ist Solo: Alle anderen spielenden Tabs pausieren. S auf mehreren Tabs lässt sie alle spielen; wenn das letzte S aus ist, spielen die pausierten Tabs wieder."
-  },
-  "soundplus_on_the_second_row_the_crossed": {
-    "message": "In der zweiten Reihe entfernt die durchgestrichene Ente alle Ducker, das durchgestrichene S schaltet alle S aus."
   },
   "routing_bypass_on_by_default_sends_a": {
     "message": "Bypass, standardmäßig an, schickt den Ton eines Tabs ohne Verzögerung direkt an Ihr System; „Lautstärke“ wirkt dann über den Player. Nehmen Sie das Häkchen heraus, um Balance und Gerät einzustellen: Chrome fragt beim ersten Mal um Erlaubnis und möchte die Erweiterung eventuell einmal auf diesem Tab aufgerufen haben (Alt (Option)+Shift+S oder Rechtsklick auf die Seite)."
@@ -1415,38 +1346,8 @@
   "routing_on_the_second_row_default_puts": {
     "message": "In der zweiten Reihe setzt „Standard“ alle Tabs auf normal zurück, Bypass schickt alle direkt ans System. Doppelklick auf Balance oder Gerät setzt es zurück."
   },
-  "backup_backup": {
-    "message": "Sicherung"
-  },
-  "backup_settings_automatic_backup_saves_the_same": {
-    "message": "Einstellungen › Automatische Sicherung speichert alle paar Minuten dieselbe Datei wie „Sitzung in Datei exportieren“ in einen Ordner unter Downloads – nur wenn sich etwas geändert hat – und behält für ältere Tage weniger Dateien."
-  },
-  "panel_look": {
-    "message": "Aussehen"
-  },
-  "settings_settings_open_in_a_window_glued": {
-    "message": "Die Einstellungen öffnen sich in einem Fenster links am Bereich, damit Sie jede Änderung sofort sehen. Es behält die Breite, die Sie ihm geben, und schließt sich, wenn Sie zurück in Chrome klicken. „Layout“ wählt Klassisch, Kompakt oder Randlos."
-  },
-  "settings_styles_default_tabatons_own_colours_dark": {
-    "message": "Stile: Standard (Tabatons eigene Farben; dunkel, wenn Ihr System dunkel ist), Wie Chrome (der sanfte Look von Chrome, hell oder dunkel mit dem System), Dunkel (immer dunkel, wenn nur Chrome selbst auf Dunkel steht) und Farbe (Chromes Look, getönt mit der Farbe im Kästchen). Die Pfeile neben der Überschrift springen durch Ihre letzten 20 Änderungen zurück und vor."
-  },
-  "settings_below_the_styles_five_slots_the": {
-    "message": "Unter den Stilen fünf Plätze: Die Diskette speichert den aktuellen Stil (Farben, Textgröße, Zeilenhöhe, Buchstabenbreite und -höhe), der Pinsel stellt ihn wieder her. Ein Platz mit einem Stil ist hellblau."
-  },
-  "settings_styles_active_tab_the_open_tab": {
-    "message": "Stile › Aktiver Tab: Der offene Tab liegt auf einem eigenen Hintergrund; wählen Sie dessen Farbe und Deckkraft, einen Rahmen darum und ein Pulsieren („Text“ schickt eine Welle durch seinen Namen, Buchstabe für Buchstabe, wie eine Lupe)."
-  },
-  "styles_styles_text_font_size_line_height": {
-    "message": "Stile › Text: Schriftgröße, Zeilenhöhe (100 % ist der übliche Abstand für die aktuelle Buchstabenhöhe), Buchstabenbreite (schmalere Buchstaben zeigen mehr von einem langen Namen) und Buchstabenhöhe (niedrigere oder höhere Buchstaben; die Zeilen folgen ihnen)."
-  },
   "bookmarks_b_next_to_the_text_size": {
     "message": "B neben den Textgrößen-Schaltflächen zeigt die Lesezeichen von Chrome auf ihrem eigenen blassen, warmen Hintergrund (Einstellungen › Lesezeichen). Ein Klick öffnet eines in diesem Fenster; die Suche durchsucht sie mit. Das Tabaton-T an seiner Stelle bringt Sie zurück."
-  },
-  "bookmarks_bookmarks_and_folders_can_be_dragged": {
-    "message": "Lesezeichen und Ordner lassen sich ziehen: zwischen Zeilen, um sie dorthin zu verschieben, auf die Mitte eines Ordners, um sie hineinzulegen. Halten Sie über einem eingeklappten Ordner inne, und er klappt auf. Cmd oder Strg und Klick wählt mehrere Lesezeichen, Umschalt und Klick einen Bereich; sie werden gemeinsam verschoben, geöffnet oder gelöscht. Der Papierkorb in einer Zeile löscht sie, mit „Rückgängig“ für einige Sekunden."
-  },
-  "panel_search_and_size": {
-    "message": "Suche und Größe"
   },
   "panel_the_content_button_also_searches_the": {
     "message": "Die Schaltfläche „Inhalt“ durchsucht auch den Text offener Seiten. Während der Suche wählt das blaue Schild darunter, wo: „Überall“, „Dieses Fenster“ oder „Nur geschlossene“ (es bleibt sichtbar, solange nicht „Überall“ gewählt ist)."
@@ -1457,17 +1358,8 @@
   "panel_while_dragging_hold_over_a_folded": {
     "message": "Halten Sie beim Ziehen über einem eingeklappten Fenster oder einer Gruppe inne: Ein Umriss zeichnet sich darum, und es klappt auf, damit Sie darin ablegen können. Lassen Sie dort los, wo sich nichts ändert, und die Zeile gleitet an ihren Platz zurück."
   },
-  "panel_click_the_empty_search_field_for": {
-    "message": "Klicken Sie in das leere Suchfeld, um Ihre letzten Suchen zu sehen; „Suchverlauf löschen“ unten in dieser Liste leert sie."
-  },
-  "panel_in_the_results_the_matching_part": {
-    "message": "In den Ergebnissen pulsiert der passende Teil eines Namens. Ein Tab, dessen Seite oder Adresse passt, erhält einen pulsierenden Rahmen."
-  },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +. Er ändert nur diesen Tab, auch wenn andere Tabs dieselbe Website zeigen, und der Tab behält ihn, wenn er zu einer anderen Seite wechselt. Ein Klick auf die Zahl stellt den normalen Zoom wieder her. Die Lupe blendet die Zahlen der Tabs mit normalem Zoom wieder aus; ein gezoomter Tab behält seine Zahl, und die Lupe bleibt blau. Die Lupe gedrückt halten, um alle Tabs auf den normalen Zoom zurückzusetzen."
-  },
-  "panel_a_and_a_or_cmd_with": {
-    "message": "A− und A+ oder Cmd mit + und − ändern die Textgröße dieses Bereichs."
+    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +: Er ändert nur diesen Tab, nicht die ganze Website. Die Lupe gedrückt halten, um alle Tabs auf den normalen Zoom zurückzusetzen."
   },
   "panel_close_whats_new": {
     "message": "Neuigkeiten schließen"
@@ -3483,9 +3375,6 @@
   "bookmarks_bookmarks_and_tabs": {
     "message": "Lesezeichen und Tabs"
   },
-  "bookmarks_tip_search": {
-    "message": "In den Lesezeichen wählt das Schild unter der Suche, was durchsucht wird: „In Lesezeichen suchen“ (Titel und Adressen) oder „Lesezeichen und Tabs“ (die Titel von Lesezeichen, offenen und geschlossenen Tabs; ohne Seitentext)."
-  },
   "settings_opacity": {
     "message": "Deckkraft"
   },
@@ -3657,5 +3546,38 @@
   },
   "soundplus_whats_new_solo_ducker_autopause": {
     "message": "♪ mehr: Solo spielt einen Tab und schaltet die anderen stumm; Ducker macht die anderen leiser, solange ein Tab spielt; Autopause pausiert die anderen, solange einer spielt, und setzt sie danach fort (für alle oder einen); Always show hält Player-Tasten, Volume oder Ducker unter einem Tab."
+  },
+  "funacts_act_run": {
+    "message": "Rundlauf am Rand"
+  },
+  "funacts_act_proteins": {
+    "message": "Proteine"
+  },
+  "funacts_act_crystal": {
+    "message": "Klebeflecken"
+  },
+  "funacts_act_seaweed": {
+    "message": "Seetang"
+  },
+  "funacts_act_flocks": {
+    "message": "Fang sie"
+  },
+  "funacts_act_lava": {
+    "message": "Lavalampe"
+  },
+  "funacts_change_mode_every": {
+    "message": "Von selbst gestartet, den Modus wechseln alle"
+  },
+  "funacts_min": {
+    "message": "Min."
+  },
+  "panel_whats_new_in_1_4_1": {
+    "message": "Neu in 1.4.1"
+  },
+  "funacts_whats_new_ways_to_play": {
+    "message": "Fun mode, mehr Spielarten: Der Knopf neben dem Magneten wechselt zwischen Proteinen, Klebeflecken, Seetang, Fang sie und der Lavalampe; von selbst gestartet, wechseln sie alle paar Minuten (Settings › Fun)."
+  },
+  "videobutton_whats_new_full_screen_fix": {
+    "message": "Die Full-tab-Knöpfe gehen beiseite, solange ein Video im Vollbild des Browsers läuft, und kommen danach zurück."
   }
 }

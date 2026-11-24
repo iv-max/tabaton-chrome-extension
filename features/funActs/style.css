@@ -1,0 +1,48 @@
+/* ---------- Other ways to play (Fun mode): the button by the magnet, the bonds, the shove ---------- */
+/* the magnet steps left, and the button stands right of it, the same size, the same height */
+.irlayer.acts .irmagnet { left: calc(50% - 1.9em); }
+.iract { position: fixed; left: calc(50% + 1.9em); bottom: 3.4em; transform: translate(-50%, 0); pointer-events: auto;
+  width: 3em; height: 3em; padding: 0; border: 0; border-radius: 50%; background: var(--bg, #fff); color: var(--fg, #202124);
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,.22); cursor: pointer;
+  transition: opacity .3s, transform .15s; animation: irmagnetin .5s .4s backwards; }
+.iract .faico { width: 1.6em; height: 1.6em; }
+/* catch them: the button grows and counts down the time to catch the next; red in the last second */
+.iract.game { width: 4.4em; height: 4.4em; flex-direction: column; gap: 0.05em; transition: opacity .3s, transform .15s, width .2s, height .2s; }
+.iract.game .faico { width: 1.15em; height: 1.15em; opacity: .7; }
+.iract .fat { font-size: 1.45em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.iract .fan { font-size: .7em; line-height: 1; color: var(--muted, #80868b); font-variant-numeric: tabular-nums; }
+.iract.game.hurry .fat { color: #d93025; }
+.irlayer.acts:has(.iract.game) .irmagnet { left: calc(50% - 2.6em); }
+.irlayer.acts:has(.iract.game) .iract { left: calc(50% + 2.3em); }
+/* the pointer is a hand; it closes on a catch */
+body.fagame.irun, body.fagame.irun * { cursor: grab !important; }
+body.fagame.irun.fagrab, body.fagame.irun.fagrab * { cursor: grabbing !important; }
+.iract:hover { transform: translate(-50%, 0) scale(1.08); }
+.iract:active { transform: translate(-50%, 0) scale(.94); }
+body:not(.irun) .iract { opacity: 0; pointer-events: none; }
+/* the bonds (proteins) and the stalks (seaweed): thin lines under everything */
+.irbands.fabonds path { fill: none; stroke: var(--muted, #80868b); stroke-width: 0.2em; stroke-linecap: round; opacity: .85; }
+.irbands.fabonds path.weed { stroke: #4f9a62; stroke-width: 0.32em; opacity: .55; }
+/* the lava lamp: warm at the bottom (a faint red), cool at the top (a faint blue); the warm and the
+   cool ones glow faintly */
+/* the lava lamp: a faint blue where it cools (the top eighth) and a faint red where it warms (the bottom eighth) */
+.irlayer.falava { background: linear-gradient(to bottom, rgba(70, 140, 255, .16), rgba(70, 140, 255, .07) 12%, rgba(70, 140, 255, 0) 20%,
+  rgba(255, 80, 50, 0) 80%, rgba(255, 80, 50, .08) 88%, rgba(255, 80, 50, .18)) !important; }
+.irs.fahot { box-shadow: 0 0 0 2px rgba(255, 96, 60, .45), 0 0 8px rgba(255, 96, 60, .35); }
+.irs.facold { box-shadow: 0 0 0 2px rgba(70, 140, 255, .4), 0 0 8px rgba(70, 140, 255, .3); }
+/* sticky patches: dots round a tab's rim (they turn with it) */
+img.irs.fap2, img.irs.fap3, img.irs.fap4 { border-radius: 50%; }
+img.irs.fap2 { box-shadow: .74em 0 0 -.45em var(--fapc), -.74em 0 0 -.45em var(--fapc); }
+img.irs.fap3 { box-shadow: .74em 0 0 -.45em var(--fapc), -.37em .64em 0 -.45em var(--fapc), -.37em -.64em 0 -.45em var(--fapc); }
+img.irs.fap4 { box-shadow: .74em 0 0 -.45em var(--fapc), -.74em 0 0 -.45em var(--fapc), 0 .74em 0 -.45em var(--fapc), 0 -.74em 0 -.45em var(--fapc); }
+.irlayer { --fapc: #e8912c; }
+/* on a name or a button: little dots of their own round its edge */
+.irlayer .fapd { position: absolute; width: .42em; height: .42em; margin: -.21em 0 0 -.21em; border-radius: 50%;
+  background: var(--fapc); pointer-events: none; }
+/* a water-shy tab (proteins): a faint warm ring */
+img.irs.fah { box-shadow: 0 0 0 2px rgba(240, 160, 40, .55); border-radius: 50%; }
+/* the walls' shove: a flash round the edge */
+.irlayer.fashock::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--accent, #1a73e8), inset 0 0 26px 4px color-mix(in srgb, var(--accent, #1a73e8) 35%, transparent);
+  animation: fashock .7s ease-out forwards; }
+@keyframes fashock { from { opacity: 1; } to { opacity: 0; } }
