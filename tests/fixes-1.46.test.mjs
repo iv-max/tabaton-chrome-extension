@@ -251,7 +251,13 @@ await run.close();
 
 // ---- the first start of a fresh install: the text one pixel smaller than Chrome's tab titles ----
 const first = await launch({ pages: ['alpha'], firstRun: true });
+// the measure is done once the mark "measure" is gone (on a slow machine it can take longer than
+// a second and a half): wait for it, up to 8 s
 await first.panel.waitForTimeout(1500);
+for (let i = 0; i < 26; i++) {
+  if (!(await first.panel.evaluate(async () => (await chrome.storage.local.get('startFont')).startFont))) break;
+  await first.panel.waitForTimeout(250);
+}
 const sizes = await first.panel.evaluate(async () => {
   const read = (font) => {
     const probe = document.createElement('span');
