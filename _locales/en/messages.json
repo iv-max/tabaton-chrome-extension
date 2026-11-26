@@ -3691,5 +3691,23 @@
   },
   "backup_the_file_was_not_saved": {
     "message": "The backup file was not saved"
+  },
+  "panel_whats_new_in_1_4_2": {
+    "message": "What's new in 1.4.2"
+  },
+  "favorites_whats_new_star": {
+    "message": "Favourites: a star on a tab, a group or a window, open or closed, keeps it: closing its window or clearing Recently closed never takes it away. The ★ next to Everywhere shows only the starred ones."
+  },
+  "backup_whats_new_choose_folder": {
+    "message": "Automatic backup: choose any folder for the files (Settings › Automatic backup › Choose folder); they are saved in the background, without a Save window. Only files really saved are counted."
+  },
+  "panel_whats_new_shift_range": {
+    "message": "Shift + click picks every tab between the last one clicked and this one; Cmd / Ctrl + click picks one at a time. Messages at the bottom stay while the pointer is on them, and have a ×."
+  },
+  "idlerun_whats_new_steadier": {
+    "message": "Fun mode: starts by itself only after the pointer has left the panel, pauses while the panel is out of sight, runs under menus; one setting, \"Fun mode and button\". The lava lamp is now Thermals."
+  },
+  "videobutton_whats_new_narrow_window": {
+    "message": "Full tab in a narrow window: the video takes just its own height, with no black bands, and the page shows right under it."
   }
 }

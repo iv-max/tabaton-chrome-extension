@@ -3606,5 +3606,23 @@
   },
   "backup_the_file_was_not_saved": {
     "message": "El archivo de copia no se guardó"
+  },
+  "panel_whats_new_in_1_4_2": {
+    "message": "Novedades de la 1.4.2"
+  },
+  "favorites_whats_new_star": {
+    "message": "Favoritos: una estrella en una pestaña, un grupo o una ventana, abiertos o cerrados, los conserva: cerrar su ventana o vaciar Cerradas recientemente nunca los quita. La ★ junto a Everywhere muestra solo los marcados."
+  },
+  "backup_whats_new_choose_folder": {
+    "message": "Copia automática: elige cualquier carpeta para los archivos (Settings › Automatic backup › Choose folder); se guardan en segundo plano, sin ventana de Guardar. Solo cuentan los archivos guardados de verdad."
+  },
+  "panel_whats_new_shift_range": {
+    "message": "Mayús + clic marca todas las pestañas entre la última pulsada y esta; Cmd / Ctrl + clic, de una en una. Los mensajes de abajo se quedan mientras el puntero está encima y tienen una ×."
+  },
+  "idlerun_whats_new_steadier": {
+    "message": "Fun mode: arranca solo cuando el puntero ha salido del panel, se pausa mientras el panel no se ve y corre por debajo de los menús; un solo ajuste, «Fun mode and button». La lámpara de lava ahora es Thermals."
+  },
+  "videobutton_whats_new_narrow_window": {
+    "message": "Full tab en una ventana estrecha: el vídeo ocupa solo su propia altura, sin bandas negras, y la página se ve justo debajo."
   }
 }
