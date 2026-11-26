@@ -270,7 +270,8 @@ await panel.evaluate(async (base) => {
 await wait(800);
 await panel.evaluate(() => { const t = [...document.querySelectorAll('.cttab')].find((b) => b.textContent.startsWith('Windows')); if (t) t.click(); });
 await wait(300);
-const cw = await panel.evaluate(() => [...document.querySelectorAll('.closedwin:not(.sessbox):not(.sesswbox) > .whead .actions button')].map((b) => b.title));
+// (1.5.49: the star of favourites, where it is part of the build, comes first; it is left out here)
+const cw = await panel.evaluate(() => [...document.querySelectorAll('.closedwin:not(.sessbox):not(.sesswbox) > .whead .actions button:not(.favbtn)')].map((b) => b.title));
 ok('Closed windows: one ↺ that asks, and × (1.5.2)', JSON.stringify(cw.slice(0, 2)) === '["Restore this window","Remove from this list"]', JSON.stringify(cw));
 
 // closed groups: ↺ opens a copy, here or in a new window; no "How do I open this group?"
@@ -283,7 +284,7 @@ await panel.evaluate(() => { const t = [...document.querySelectorAll('.cttab')].
 await wait(300);
 const gh = panel.locator('.gbox.closedbox > .ghead', { hasText: 'Saved trip' });
 await gh.hover();
-const gbtn = await gh.evaluate((h) => [...h.querySelectorAll('.actions button')].map((b) => b.title));
+const gbtn = await gh.evaluate((h) => [...h.querySelectorAll('.actions button:not(.favbtn)')].map((b) => b.title));
 await gh.click({ button: 'right' });
 await wait(200);
 const gmenu = await panel.evaluate(() => [...document.querySelectorAll('#menu button')].map((b) => b.textContent));

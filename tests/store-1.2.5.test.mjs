@@ -56,8 +56,9 @@ const news = await panel.evaluate(async () => {
   openSheet('news', 'newsClose');
   await new Promise((r) => setTimeout(r, 300));
   const box = document.querySelector('#news .sheetbox');
-  // (what the core gained after 1.2.5 heads the list as "What's new in 1.4": left out here)
-  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && h.textContent !== "What's new in 1.4");
+  // (what the core and 1.2.5's modules gained later heads the list as "What's new in 1.4" and
+  // "What's new in 1.4.2" (backup, Shift range): left out here)
+  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && !/^What's new in 1\.4(\.2)?$/.test(h.textContent));
   return {
     heads: shown.map((h) => h.textContent),
     empty: shown.filter((h) => { const ul = h.nextElementSibling; return !ul || !ul.querySelector('li'); }).map((h) => h.textContent),
