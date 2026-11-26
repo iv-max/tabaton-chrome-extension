@@ -493,6 +493,7 @@ function tabRowBase(t, ctx) {
   row.dataset.tip = (tabTitle(t) || '') + '\n' + (t.url || '');
   row.title = row.dataset.tip;
   if (ctx.live) row.dataset.tid = String(t.id);
+  else if (t.tuid) row.dataset.tuid = t.tuid;
   if (t.url) row.dataset.url = t.url;
   if (t.pinned) {
     const pin = el('span', 'pin', '📌');
@@ -531,15 +532,15 @@ const copyLink = (t) => [tx('panel_copy_link'), () => navigator.clipboard.writeT
 
 // a tab of a closed group: look, but open it from Chrome (or a copy of the group with ↺); how,
 // is told under the pointer and by a click
-// the star (favourites, a feature) for a tab ('t', its address), a group ('g', uid) or a window ('w',
-// wuid): first of the row's buttons, left of the moon; null without the feature
+// the star (favourites, a feature) for a tab ('t': the open tab, or a closed tab's record), a group
+// ('g', uid) or a window ('w', wuid): first of the row's buttons, left of the moon; null without it
 const favBtn = (kind, key) => (key ? callHooks('favBtn', kind, key).find(Boolean) || null : null);
 // a feature keeps this one when a whole list is cleared (favourites)
 const favKeep = (kind, key) => callHooks('favKeep', kind, key).some(Boolean);
 // a feature holds this closed one in its list (favourites: its star is on): its × and "Remove from
 // this list" do nothing but say why (quiet: only ask)
 const favHeld = (kind, key, quiet) => callHooks('favHeld', kind, key, !!quiet).some(Boolean);
-// the × of a closed tab ('t', address), group ('g', uid) or window ('w', wuid): greyed while held
+// the × of a closed tab ('t', its record), group ('g', uid) or window ('w', wuid): greyed while held
 function closedX(kind, key, title, fn) {
   const b = iconBtn('close', title, fn);
   const go = b.onclick;
@@ -567,7 +568,7 @@ function tabButtons(t) {
     sleepBtn.title = t.discarded ? tx('panel_already_asleep') : tx('panel_chrome_keeps_the_tab_you_are');
   }
   acts.append(
-    favBtn('t', t.url) || '',
+    favBtn('t', t) || '',
     sleepBtn,
     iconBtn('duplicate', tx('panel_duplicate_tab'), () => chrome.tabs.duplicate(t.id)),
     iconBtn('reload', tx('panel_reload_tab'), () => chrome.tabs.reload(t.id)),

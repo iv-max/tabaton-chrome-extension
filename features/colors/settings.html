@@ -91,8 +91,9 @@
     <div class="roomy">
     <label class="opt"><input type="checkbox" id="setBackup"> <span data-i18n="backup_save_session_backup_automatically"></span></label>
     <div class="opt sub">
-      <label for="setBackupFolder" data-i18n="backup_folder_in_downloads"></label>
-      <input type="text" id="setBackupFolder" class="grow txt" spellcheck="false">
+      <span data-i18n="backup_save_to"></span>
+      <button type="button" id="setBackupPick" data-i18n="backup_choose_folder"></button>
+      <span id="setBackupWhere" class="grow"></span>
     </div>
     <div class="opt sub" data-i18n-title="backup_a_backup_is_saved_only_if">
       <label for="setBackupEvery" data-i18n="backup_every"></label>

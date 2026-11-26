@@ -71,7 +71,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   bmBg: '', bmAlpha: 100, bmButton: true,
   // @end
   // @feature backup
-  backupOn: false, backupFolder: 'Tabaton', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1,
+  backupOn: false, backupFolder: 'Tabaton', backupDirName: '', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1,
   // @end
 };
 let settings = { ...DEFAULT_SETTINGS };
@@ -99,7 +99,7 @@ let settings = { ...DEFAULT_SETTINGS };
 //   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before
 //   they move (a drop) · tabsDropped(ids) → after they landed
 //   tabHold(t) → true when one tab held over t can become one with it · tabsInto(ids, t) → that drop
-//   favBtn(kind, key) → the star button for a tab ('t', address), group ('g', uid) or window ('w', wuid)
+//   favBtn(kind, key) → the star button for a tab ('t': the open tab or a closed tab's record), group ('g', uid) or window ('w', wuid)
 //   favKeep(kind, key) → true: clearing a whole closed list leaves this one (starred)
 //   favHeld(kind, key, quiet) → true: this closed one may not be taken off its list by hand (its star
 //   is on); unless quiet, the feature says why

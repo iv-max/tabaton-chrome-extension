@@ -2040,9 +2040,6 @@
   "settings_without_permission_to_save_files_the": {
     "message": "Without permission to save files the backup stays off."
   },
-  "settings_enter_a_folder_name_inside_downloads": {
-    "message": "Enter a folder name inside Downloads, for example: Tabaton"
-  },
   "settings_enter_a_number_from_to": {
     "message": "$WHAT$: enter a number from $LO$ to $HI$.",
     "placeholders": {
@@ -2198,9 +2195,6 @@
   },
   "backup_automatic_backup": {
     "message": "Automatic backup"
-  },
-  "backup_folder_in_downloads": {
-    "message": "Folder in Downloads"
   },
   "backup_a_backup_is_saved_only_if": {
     "message": "A backup is saved only if something changed"
@@ -3676,5 +3670,26 @@
   },
   "panel_close_group_not_saved": {
     "message": "Chrome keeps among its saved groups only a group closed in Chrome itself (the group's menu there: Close group). Closed here, the group stays in Tabaton, under Recently closed."
+  },
+  "backup_save_to": {
+    "message": "Save to"
+  },
+  "backup_choose_folder": {
+    "message": "Choose folder"
+  },
+  "backup_allow_access": {
+    "message": "Allow access"
+  },
+  "backup_allow_access_to_the_folder_first": {
+    "message": "Allow access to the backup folder: press Allow access"
+  },
+  "backup_could_not_save_in_the_folder": {
+    "message": "Could not save in the chosen folder"
+  },
+  "backup_chrome_asks_where_to_save": {
+    "message": "Chrome asks where to save each file: choose a folder for backups, or turn off \"Ask where to save each file\" in Chrome's download settings"
+  },
+  "backup_the_file_was_not_saved": {
+    "message": "The backup file was not saved"
   }
 }
