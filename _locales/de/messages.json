@@ -3586,6 +3586,9 @@
   "favorites_unstar": {
     "message": "Stern entfernen"
   },
+  "favorites_unstar_first": {
+    "message": "Zuerst den Stern entfernen: Markiertes bleibt in der Liste"
+  },
   "favorites_only_starred": {
     "message": "Nur die mit Stern (★)"
   },

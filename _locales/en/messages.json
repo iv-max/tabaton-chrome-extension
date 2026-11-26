@@ -3668,6 +3668,9 @@
   "favorites_unstar": {
     "message": "Take the star off"
   },
+  "favorites_unstar_first": {
+    "message": "Take the star off first: a starred one stays in the list"
+  },
   "favorites_only_starred": {
     "message": "Only the starred ones (★)"
   },

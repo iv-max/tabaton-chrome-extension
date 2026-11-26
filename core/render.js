@@ -316,7 +316,7 @@ function groupActions(it, open) {
     actions.append(textBtn('act', '+', tx('panel_new_tab_in_this_group'), () => run(() => newTabInGroup(it))));
   }
   actions.append(textBtn('more', '⋯', tx('panel_group_menu'), (e) => openMenu(e, groupMenu(it), it.live ? menuEditor(it) : null)));
-  if (!it.live) actions.append(iconBtn('close', tx('panel_remove_from_this_list'), () => forgetClosedGroup(it)));
+  if (!it.live) actions.append(closedX('g', it.uid, tx('panel_remove_from_this_list'), () => forgetClosedGroup(it)));
   // a closed group: ↺ opens a copy, here or in a new window (Chrome keeps the original saved)
   if (!it.live) actions.prepend(iconBtn('restore', tx('panel_open_a_copy_of_this_group_2'), () => askOpenGroupCopy(it)));
   if (!it.live && star) actions.prepend(star);
@@ -536,6 +536,17 @@ const copyLink = (t) => [tx('panel_copy_link'), () => navigator.clipboard.writeT
 const favBtn = (kind, key) => (key ? callHooks('favBtn', kind, key).find(Boolean) || null : null);
 // a feature keeps this one when a whole list is cleared (favourites)
 const favKeep = (kind, key) => callHooks('favKeep', kind, key).some(Boolean);
+// a feature holds this closed one in its list (favourites: its star is on): its × and "Remove from
+// this list" do nothing but say why (quiet: only ask)
+const favHeld = (kind, key, quiet) => callHooks('favHeld', kind, key, !!quiet).some(Boolean);
+// the × of a closed tab ('t', address), group ('g', uid) or window ('w', wuid): greyed while held
+function closedX(kind, key, title, fn) {
+  const b = iconBtn('close', title, fn);
+  const go = b.onclick;
+  b.onclick = (e) => { if (favHeld(kind, key)) { e.stopPropagation(); return; } go(e); };
+  if (favHeld(kind, key, true)) { b.classList.add('favheld'); b.setAttribute('aria-disabled', 'true'); }
+  return b;
+}
 
 // a tab of a closed group: a click opens just that tab here, as in a closed window or a session
 // (what Chrome does with the group itself is told on the group's own header)

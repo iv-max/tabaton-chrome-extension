@@ -101,6 +101,8 @@ let settings = { ...DEFAULT_SETTINGS };
 //   tabHold(t) → true when one tab held over t can become one with it · tabsInto(ids, t) → that drop
 //   favBtn(kind, key) → the star button for a tab ('t', address), group ('g', uid) or window ('w', wuid)
 //   favKeep(kind, key) → true: clearing a whole closed list leaves this one (starred)
+//   favHeld(kind, key, quiet) → true: this closed one may not be taken off its list by hand (its star
+//   is on); unless quiet, the feature says why
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }
 function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }

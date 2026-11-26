@@ -4928,6 +4928,9 @@
   "favorites_unstar": {
     "message": "Снять звёздочку"
   },
+  "favorites_unstar_first": {
+    "message": "Сначала снимите звёздочку: отмеченное остаётся в списке"
+  },
   "favorites_only_starred": {
     "message": "Только отмеченные звёздочкой (★)"
   },

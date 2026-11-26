@@ -160,7 +160,7 @@ function renderClosedWindow(rec, shown) {
     favBtn('w', rec.wuid) || '',
     iconBtn('restore', tx('closed_restore_this_window'), () => askRestoreWindow(() => send({ type: 'restoreWindow', wuid: rec.wuid }),
       () => openClosedWindowAsGroup(rec))),
-    iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
+    closedX('w', rec.wuid, tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
   );
 
   headLayout(head, open, name, [count, el('span', 'spacer'), open ? '' : previewBox(rec.tabs), actions]);
@@ -172,7 +172,7 @@ function renderClosedWindow(rec, shown) {
     [tx('closed_open_as_new_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid }), null, 'restore'],
     [tx('closed_open_as_a_group'), () => openClosedWindowAsGroup(rec)],
     null,
-    [tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => favHeld('w', rec.wuid) || send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
   ]);
   // a feature may pick closed windows (Cmd / Ctrl + click) instead of folding them
   callHooks('closedHead', head, 'windows', rec.wuid);
@@ -284,7 +284,7 @@ function renderClosedTab(rec) {
   acts.append(
     favBtn('t', rec.url) || '',
     iconBtn('restore', tx('closed_open_again'), () => reopenClosedTab(rec)),
-    iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
+    closedX('t', rec.url, tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
   );
   row.append(acts);
   row.dataset.cid = rec.cid;
@@ -299,7 +299,7 @@ function renderClosedTab(rec) {
     [tx('closed_open_again'), () => reopenClosedTab(rec), null, 'restore'],
     [tx('closed_copy_link'), () => navigator.clipboard.writeText(rec.url)],
     null,
-    [tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => favHeld('t', rec.url) || send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
   ]);
   return row;
 }
