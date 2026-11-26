@@ -3,6 +3,14 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.51 — quick build
+- Favourites: a tab is starred as itself, not by its address. Two tabs with one address have stars of their own; a starred tab keeps its star when it closes (as a closed tab, or in its closed window or group) and when it is opened again from there, and clearing a list keeps only that copy. When Chrome starts again, a starred tab is found by its address. Stars set by address before are moved over once, each to the first tab with that address.
+- Automatic backup:
+  - Settings: "Choose folder" instead of the "Folder in Downloads" field, with the chosen folder's name next to it. Until one is chosen, backups go to Downloads/Tabaton as before. Files in a chosen folder are written in the background, with no "Save as" window ever; if Chrome wants access to the folder allowed again (after it starts again), nothing is saved and the button says "Allow access".
+  - A backup that was not really saved (cancelled, or Chrome asked where to save it) no longer counts: it is not in "files kept", and the next backup tries again. With Chrome's own "Ask where to save each file" on, the file is called off after a few seconds and Settings says so; automatic saving into Downloads then waits until a folder is chosen or "Back up now" works, so the question does not pop up every few minutes.
+  - "Files kept" counts the files still there (downloads deleted by hand or from Chrome's list drop out).
+  - Files are named tabaton-bk-<date>.json (were tab-groups-…); old files are thinned out as before.
+
 ## 1.5.50 — quick build
 - Favourites, where the star sits:
   - A starred group's header looks as before 1.5.49 again (the star no longer drops to a second line under the name and no longer pushes the counter away); its star sits after the counter.

@@ -11,7 +11,7 @@ const closedPick = { kind: null, keys: new Set(), last: null };
 const PICK_KINDS = {
   tabs: {
     picked: (n) => txp('closedselect_picked_tabs', n), removed: (n) => txp('closedselect_removed_from_list_tabs', n), openLabel: tx('closedselect_open_in_new_group'),
-    recs: () => data.closedTabs, key: (r) => r.cid, held: (r) => ['t', r.url],
+    recs: () => data.closedTabs, key: (r) => r.cid, held: (r) => ['t', r],
     open: openPickedClosed,
     del: async (recs) => {
       await send({ type: 'deleteClosedTabs', cids: recs.map((r) => r.cid) });

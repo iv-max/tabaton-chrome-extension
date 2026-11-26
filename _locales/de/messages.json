@@ -1958,9 +1958,6 @@
   "settings_without_permission_to_save_files_the": {
     "message": "Ohne Erlaubnis zum Speichern von Dateien bleibt die Sicherung aus."
   },
-  "settings_enter_a_folder_name_inside_downloads": {
-    "message": "Geben Sie einen Ordnernamen unter Downloads ein, zum Beispiel: Tabaton"
-  },
   "settings_enter_a_number_from_to": {
     "message": "$WHAT$: Geben Sie eine Zahl von $LO$ bis $HI$ ein.",
     "placeholders": {
@@ -2116,9 +2113,6 @@
   },
   "backup_automatic_backup": {
     "message": "Automatische Sicherung"
-  },
-  "backup_folder_in_downloads": {
-    "message": "Ordner unter Downloads"
   },
   "backup_a_backup_is_saved_only_if": {
     "message": "Eine Sicherung wird nur gespeichert, wenn sich etwas geändert hat"
@@ -3594,5 +3588,26 @@
   },
   "panel_close_group_not_saved": {
     "message": "Unter seinen gespeicherten Gruppen behält Chrome nur eine Gruppe, die in Chrome selbst geschlossen wurde (das Menü der Gruppe dort: Gruppe schließen). Hier geschlossen, bleibt die Gruppe in Tabaton, unter Zuletzt geschlossen."
+  },
+  "backup_save_to": {
+    "message": "Speichern in"
+  },
+  "backup_choose_folder": {
+    "message": "Ordner wählen"
+  },
+  "backup_allow_access": {
+    "message": "Zugriff erlauben"
+  },
+  "backup_allow_access_to_the_folder_first": {
+    "message": "Zugriff auf den Sicherungsordner erlauben: auf Zugriff erlauben drücken"
+  },
+  "backup_could_not_save_in_the_folder": {
+    "message": "Speichern im gewählten Ordner fehlgeschlagen"
+  },
+  "backup_chrome_asks_where_to_save": {
+    "message": "Chrome fragt bei jeder Datei nach dem Speicherort: einen Ordner für Sicherungen wählen oder in den Download-Einstellungen von Chrome „Vor dem Download von Dateien nach dem Speicherort fragen“ ausschalten"
+  },
+  "backup_the_file_was_not_saved": {
+    "message": "Die Sicherungsdatei wurde nicht gespeichert"
   }
 }

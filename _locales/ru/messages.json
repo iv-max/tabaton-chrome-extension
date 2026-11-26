@@ -2038,9 +2038,6 @@
   "settings_without_permission_to_save_files_the": {
     "message": "Без разрешения на сохранение файлов резервное копирование остаётся выключенным."
   },
-  "settings_enter_a_folder_name_inside_downloads": {
-    "message": "Введите имя папки внутри «Загрузок», например: Tabaton"
-  },
   "settings_enter_a_number_from_to": {
     "message": "$WHAT$: введите число от $LO$ до $HI$.",
     "placeholders": {
@@ -2196,9 +2193,6 @@
   },
   "backup_automatic_backup": {
     "message": "Автоматическая резервная копия"
-  },
-  "backup_folder_in_downloads": {
-    "message": "Папка в «Загрузках»"
   },
   "backup_a_backup_is_saved_only_if": {
     "message": "Копия сохраняется, только если что-то изменилось"
@@ -4936,5 +4930,26 @@
   },
   "panel_close_group_not_saved": {
     "message": "В сохранённых группах Chrome оставляет только группу, закрытую в самом Chrome (меню группы там: «Закрыть группу»). Закрытая здесь, группа остаётся в Tabaton, в «Недавно закрытых»."
+  },
+  "backup_save_to": {
+    "message": "Сохранять в"
+  },
+  "backup_choose_folder": {
+    "message": "Выбрать папку"
+  },
+  "backup_allow_access": {
+    "message": "Разрешить доступ"
+  },
+  "backup_allow_access_to_the_folder_first": {
+    "message": "Разрешите доступ к папке бэкапа: кнопка «Разрешить доступ»"
+  },
+  "backup_could_not_save_in_the_folder": {
+    "message": "Не удалось сохранить в выбранную папку"
+  },
+  "backup_chrome_asks_where_to_save": {
+    "message": "Chrome спрашивает, куда сохранять каждый файл: выберите папку для бэкапов или выключите «Всегда указывать место для скачивания» в настройках скачиваний Chrome"
+  },
+  "backup_the_file_was_not_saved": {
+    "message": "Файл бэкапа не сохранён"
   }
 }

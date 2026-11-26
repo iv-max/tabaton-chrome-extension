@@ -194,7 +194,6 @@ function fill() {
   // @end
   // @feature backup
   $('setBackup').checked = !!s.backupOn;
-  if (document.activeElement !== $('setBackupFolder')) $('setBackupFolder').value = s.backupFolder;
   $('setBackupEvery').value = String(s.backupEvery);
   $('setBackupToday').value = String(s.backupToday);
   $('setBackupDays').value = String(s.backupDays);
@@ -466,20 +465,67 @@ async function allowFiles() {
   try { return await chrome.permissions.request(backupPerms).catch(() => false); }
   finally { setTimeout(() => { glue.asking = false; }, 500); }
 }
+// the folder chosen for backups (its handle in IndexedDB, 'tabaton' › 'kv' › 'backupDir', where
+// the background reads it); none chosen: Downloads/Tabaton
+function backupDb() {
+  return new Promise((done, fail) => {
+    const req = indexedDB.open('tabaton', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('kv');
+    req.onsuccess = () => done(req.result);
+    req.onerror = () => fail(req.error);
+  });
+}
+async function backupDirKv(value) {
+  const db = await backupDb();
+  try {
+    return await new Promise((done, fail) => {
+      const t = db.transaction('kv', value === undefined ? 'readonly' : 'readwrite');
+      const r = value === undefined ? t.objectStore('kv').get('backupDir') : t.objectStore('kv').put(value, 'backupDir');
+      r.onsuccess = () => done(value === undefined ? r.result || null : value);
+      r.onerror = () => fail(r.error);
+    });
+  } finally { db.close(); }
+}
+const backupDirGet = () => backupDirKv().catch(() => null);
+let backupDirNow = null;
+async function showBackupDir() {
+  backupDirNow = await backupDirGet();
+  const allowed = !backupDirNow || (await backupDirNow.queryPermission({ mode: 'readwrite' }).catch(() => 'denied')) === 'granted';
+  $('setBackupWhere').textContent = backupDirNow ? backupDirNow.name : 'Downloads/' + (settings.backupFolder || 'Tabaton');
+  $('setBackupPick').textContent = allowed ? tx('backup_choose_folder') : tx('backup_allow_access');
+  $('setBackupPick').dataset.access = allowed ? '' : '1';
+}
+$('setBackupPick').onclick = async () => {
+  // the folder chosen before only needs its access allowed again
+  if (backupDirNow && $('setBackupPick').dataset.access) {
+    const ok = (await backupDirNow.requestPermission({ mode: 'readwrite' }).catch(() => 'denied')) === 'granted';
+    await showBackupDir();
+    if (ok) { await send({ type: 'backupNow' }).catch(() => {}); showBackupStatus(); }
+    return;
+  }
+  if (typeof showDirectoryPicker !== 'function') { note(tx('backup_could_not_save_in_the_folder')); return; }
+  let dir;
+  glue.asking = true;
+  try { dir = await showDirectoryPicker({ id: 'tabaton-backup', mode: 'readwrite' }); }
+  catch (e) { return; }   // the picker was closed
+  finally { setTimeout(() => { glue.asking = false; }, 500); }
+  await backupDirKv(dir);
+  // (the background schedules itself again on a settings change)
+  save({ backupDirName: dir.name });
+  await showBackupDir();
+  if (settings.backupOn) await send({ type: 'backupNow' }).catch(() => {});
+  showBackupStatus();
+};
+showBackupDir();
 $('setBackup').onchange = async (e) => {
   const on = e.target.checked;
-  if (on && !(await allowFiles())) {
+  if (on && !backupDirNow && !(await allowFiles())) {
     e.target.checked = false;
     note(tx('settings_without_permission_to_save_files_the'));
     return;
   }
   save({ backupOn: on });
   setTimeout(showBackupStatus, 300);
-};
-$('setBackupFolder').onchange = (e) => {
-  const v = e.target.value.trim();
-  if (!v || /(^|[\\/])\.\.([\\/]|$)/.test(v)) { note(tx('settings_enter_a_folder_name_inside_downloads')); e.target.value = settings.backupFolder; return; }
-  save({ backupFolder: v });
 };
 const numberSetting = (id, key, lo, hi, what) => {
   $(id).onchange = (e) => {
@@ -497,7 +543,7 @@ numberSetting('setBackupToday', 'backupToday', 1, 100, tx('settings_files_kept_t
 numberSetting('setBackupDays', 'backupDays', 1, 1000, tx('settings_days_of_backups'));
 numberSetting('setBackupPerDay', 'backupPerDay', 1, 100, tx('settings_files_per_earlier_day'));
 $('setBackupNow').onclick = async () => {
-  if (!(await allowFiles())) { note(tx('settings_without_permission_to_save_files_no')); return; }
+  if (!backupDirNow && !(await allowFiles())) { note(tx('settings_without_permission_to_save_files_no')); return; }
   try {
     await send({ type: 'backupNow' });
     note(tx('settings_backup_saved'));
@@ -508,9 +554,10 @@ $('setBackupShow').onclick = () => send({ type: 'backupShow' }).catch((e) => not
 async function showBackupStatus() {
   let st;
   try { st = await send({ type: 'backupStatus' }); } catch (e) { return; }
-  const where = 'Downloads/' + st.folder;
+  const where = st.dir || 'Downloads/' + st.folder;
   const last = st.last ? tx('settings_last_saved', new Date(st.last).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })) : tx('settings_nothing_saved_yet');
-  $('setBackupStatus').textContent = txp('settings_backup_status', st.kept, st.on ? tx('settings_on') : tx('settings_off'), where, last);
+  $('setBackupStatus').textContent = txp('settings_backup_status', st.kept, st.on ? tx('settings_on') : tx('settings_off'), where, last) +
+    (st.problem ? ' · ' + (st.problem === 'access' ? tx('backup_allow_access_to_the_folder_first') : st.problem === 'asked' ? tx('backup_chrome_asks_where_to_save') : tx('backup_the_file_was_not_saved')) : '');
   $('setBackupShow').disabled = !st.lastId;
 }
 showBackupStatus();

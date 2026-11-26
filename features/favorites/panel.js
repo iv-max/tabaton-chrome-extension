@@ -7,23 +7,35 @@
 // way to the star button among the others, lit, so there is only ever one. The ★ next to
 // Everywhere, under the search, shows only what is starred (a window or a group that holds a
 // starred one stays, with only its starred ones; a starred window or group shows whole).
-// Tabs are starred by their address, groups and windows by the record the panel keeps of them, so
-// a star lives on when its tab, group or window is closed and opened again from Recently closed.
+// A tab is starred as itself, not by its address (two tabs with one address have stars of their
+// own): the background gives it its own id, kept in the records of its group, its window and its
+// closed record (features/favorites/bg.js). Groups and windows are starred by the record the panel
+// keeps of them, so a star lives on when its tab, group or window is closed and opened again.
 // Light: one small record in storage; the marks and the filter are one pass over the rows drawn.
 
-const FAV = { t: {}, g: {}, w: {}, only: false };
-const favRead = (f) => { f = f || {}; FAV.t = f.t || {}; FAV.g = f.g || {}; FAV.w = f.w || {}; };
+const FAV = { t: {}, g: {}, w: {}, open: {}, only: false };
+const favRead = (f) => {
+  f = f || {};
+  // (stars by address from before 1.5.51 wait for the background to move them over)
+  FAV.t = f.v === 2 ? f.t || {} : {}; FAV.g = f.g || {}; FAV.w = f.w || {}; FAV.open = f.open || {};
+};
 chrome.storage.local.get('favs').then(({ favs }) => { favRead(favs); if (typeof data !== 'undefined' && data) render(); }).catch(() => {});
 // (a change of favs reloads the list anyway: the core redraws after anything it does not know)
 chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.favs) favRead(ch.favs.newValue); });
-const favIs = (kind, key) => !!(key && FAV[kind] && FAV[kind][key]);
+// a tab's own id: a record's (a closed tab, a tab of a closed group or window), or an open tab's
+const favTuid = (x) => (x ? x.tuid || (x.id != null ? FAV.open[x.id] : null) : null);
+const favTab = (x) => { const T = favTuid(x); return !!(T && FAV.t[T]); };
+// kind 't': key is the tab (open) or the closed tab's record; 'g' / 'w': the uid / wuid
+const favIs = (kind, key) => (kind === 't' ? favTab(key) : !!(key && FAV[kind] && FAV[kind][key]));
 
+// the background keeps the stars (it gives a tab its own id); the change comes back by storage
 async function favToggle(kind, key) {
-  const next = { t: { ...FAV.t }, g: { ...FAV.g }, w: { ...FAV.w } };
-  if (next[kind][key]) delete next[kind][key]; else next[kind][key] = 1;
-  favRead(next);
-  render();
-  await chrome.storage.local.set({ favs: next });
+  const msg = { type: 'favToggle', kind };
+  if (kind !== 't') msg.key = key;
+  else if (key.cid) msg.cid = key.cid;
+  else if (key.id != null) msg.tabId = key.id;
+  else return;
+  await send(msg);
 }
 
 const FAV_STAR = '<svg viewBox="0 0 16 16"><path d="M8 1.9l1.85 3.8 4.2.6-3.05 2.95.72 4.17L8 11.45l-3.72 1.97.72-4.17L1.95 6.3l4.2-.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
@@ -68,14 +80,14 @@ favOnlyBtn.onclick = (e) => {
 }
 
 // does a window, a group or a closed window hold something starred (folded ones too: by the data)
-const favUrlIn = (tabs) => (tabs || []).some((t) => t && FAV.t[t.url]);
+const favUrlIn = (tabs) => (tabs || []).some(favTab);
 function favInGroup(uid) {
   const it = data.items[uid];
   return !!it && (FAV.g[uid] || favUrlIn(it.tabs));
 }
 function favInWindow(id) {
   const w = data.windows.find((x) => String(x.id) === id);
-  return !!w && w.seq.some((e) => (e.type === 'tab' ? FAV.t[e.tab.url] : favInGroup(e.uid)));
+  return !!w && w.seq.some((e) => (e.type === 'tab' ? favTab(e.tab) : favInGroup(e.uid)));
 }
 function favInClosedWindow(wuid) {
   const rec = data.closedWindows.find((r) => r.wuid === wuid);
@@ -101,8 +113,9 @@ hook('rendered', () => {
   if (!list || !data) return;
   document.body.classList.toggle('favonly', FAV.only);
   favOnlyBtn.classList.toggle('on', FAV.only);
-  for (const row of list.querySelectorAll('.tab[data-url]')) {
-    if (!FAV.t[row.dataset.url]) continue;
+  for (const row of list.querySelectorAll('.tab[data-tid], .tab[data-tuid]')) {
+    const T = row.dataset.tuid || FAV.open[row.dataset.tid];
+    if (!T || !FAV.t[T]) continue;
     const name = row.querySelector(':scope > .tname');
     favMark(row, row, name && name.nextSibling);
   }

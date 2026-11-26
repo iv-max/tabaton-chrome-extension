@@ -251,6 +251,7 @@ function renderSavedTab(t, noChip) {
   const row = el('div', 'tab');
   row.title = (t.title || t.url) + '\n' + (t.url || '');
   if (t.url) row.dataset.url = t.url;
+  if (t.tuid) row.dataset.tuid = t.tuid;
   const img = el('img');
   img.src = favicon(t.url);
   img.alt = '';
@@ -273,6 +274,7 @@ function renderSavedTab(t, noChip) {
 function renderClosedTab(rec) {
   const row = el('div', 'tab closedtab');
   row.dataset.url = rec.url;
+  if (rec.tuid) row.dataset.tuid = rec.tuid;
   row.title = (rec.title || rec.url) + '\n' + rec.url + '\n' + tx('closed_closed_at', new Date(rec.closedAt).toLocaleString());
   const img = el('img');
   img.src = favicon(rec.url);
@@ -282,9 +284,9 @@ function renderClosedTab(rec) {
   if (rec.group) row.append(groupChip(rec.group.title, rec.group.color, tx('closed_was_in_group', rec.group.title || tx('panel_no_name_paren'))));
   const acts = el('span', 'tabacts');
   acts.append(
-    favBtn('t', rec.url) || '',
+    favBtn('t', rec) || '',
     iconBtn('restore', tx('closed_open_again'), () => reopenClosedTab(rec)),
-    closedX('t', rec.url, tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
+    closedX('t', rec, tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
   );
   row.append(acts);
   row.dataset.cid = rec.cid;
@@ -299,7 +301,7 @@ function renderClosedTab(rec) {
     [tx('closed_open_again'), () => reopenClosedTab(rec), null, 'restore'],
     [tx('closed_copy_link'), () => navigator.clipboard.writeText(rec.url)],
     null,
-    [tx('closed_remove_from_this_list'), () => favHeld('t', rec.url) || send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => favHeld('t', rec) || send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
   ]);
   return row;
 }
