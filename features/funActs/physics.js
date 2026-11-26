@@ -28,7 +28,7 @@
 //   a slow current sways them; the rest drift about.
 //   Flocks (Reynolds' boids, 1987): each window's tabs swim as one school: keep near the others,
 //   swim the way they swim, not too close; the walls turn them; the pointer is a shark they flee.
-//   Lava lamp: each has a warmth; the bottom warms it and the top cools it, slowly. Warmed through, it
+//   Thermals: each has a warmth; the bottom warms it and the top cools it, slowly. Warmed through, it
 //   rises all the way to the top; cooled through there, it sinks all the way down (it keeps its warmth
 //   on the way, so none hangs about in the middle); near ones going the same way cling a little, so
 //   they move in blobs (convection).
@@ -277,14 +277,14 @@ function faWeed(stalks, t, em, H) {
   }
 }
 
-// ---- lava lamp ----
+// ---- thermals ----
 // heat 0–1. The bottom eighth warms, the top eighth cools, slowly, each at a pace of its own (lk).
 // One on its way up (lv 1) goes on up until it is cooled through at the top (heat under 0.08), then
 // sinks (lv -1) until it is warmed through at the bottom (over 0.92): so each goes all the way, top to
 // bottom and back, and none hangs about in the middle. Held short of its end by a crowd, it warms or
 // cools there too, slowly. The lift eases in (about a second) when it turns. Near ones going the
 // same way cling a little: they move in blobs.
-function faLava(B, em, H) {
+function faThermals(B, em, H) {
   const zone = H * 0.12, rate = 0.3 * FA_DT;
   for (const b of B) {
     if (b.heat == null) b.heat = b.y > H / 2 ? 0.9 : 0.1;

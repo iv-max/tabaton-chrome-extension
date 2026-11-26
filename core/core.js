@@ -99,12 +99,17 @@ let settings = { ...DEFAULT_SETTINGS };
 //   dragIds(ids) → the tabs that travel with these when dragged · tabsDropping(ids) → just before
 //   they move (a drop) · tabsDropped(ids) → after they landed
 //   tabHold(t) → true when one tab held over t can become one with it · tabsInto(ids, t) → that drop
+//   favBtn(kind, key) → the star button for a tab ('t', address), group ('g', uid) or window ('w', wuid)
+//   favKeep(kind, key) → true: clearing a whole closed list leaves this one (starred)
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }
 function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }
 const sel = new Set();
 let lastTabClick = null;
 let rendered = [];
+// the window of each tab drawn, and the active tab of each window (a Shift range stays in one window)
+const renderedWin = new Map();
+const renderedActive = new Map();
 let data = null;
 
 function el(tag, cls, text) {
@@ -115,12 +120,24 @@ function el(tag, cls, text) {
 }
 
 let toastTimer = null;
-function note(msg) {
+// a message at the bottom: it goes by itself after a while, but not while the pointer is on it
+// (it stays to be read, and goes two seconds after the pointer leaves); × closes it at once
+function toastShow(parts, ms) {
   const t = $('toast');
-  t.textContent = msg;
+  const x = el('button', 'toastx', '×');
+  x.type = 'button';
+  x.title = tx('panel_close');
+  x.setAttribute('aria-label', x.title);
+  x.onclick = () => { clearTimeout(toastTimer); t.hidden = true; };
+  t.replaceChildren(...parts, x);
   t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (t.hidden = true), 5000);
+  const later = (wait) => { clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), wait); };
+  t.onpointerenter = () => clearTimeout(toastTimer);
+  t.onpointerleave = () => later(2000);
+  if (t.matches(':hover')) clearTimeout(toastTimer); else later(ms);
+}
+function note(msg) {
+  toastShow([el('span', 'toastmsg', msg)], 5000);
 }
 
 // a message with a way back: Undo next to it, for a few seconds longer than a plain message
@@ -128,11 +145,8 @@ function noteUndo(msg, undo) {
   const t = $('toast');
   const b = el('button', 'toastbtn', tx('panel_undo'));
   b.type = 'button';
-  b.onclick = () => { t.hidden = true; run(undo); };
-  t.replaceChildren(el('span', null, msg), b);
-  t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (t.hidden = true), 8000);
+  b.onclick = () => { clearTimeout(toastTimer); t.hidden = true; run(undo); };
+  toastShow([el('span', 'toastmsg', msg), b], 8000);
 }
 
 async function send(msg) {

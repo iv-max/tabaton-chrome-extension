@@ -22,9 +22,15 @@ function startFontPx() {
   return px >= 9 && px <= 24 && px !== 16 ? Math.min(18, Math.max(11, Math.round(px) - 1)) : ZOOM_DEFAULT;
 }
 
-hook('start', async () => {
+async function startFontApply() {
   const { startFont, zoom } = await chrome.storage.local.get(['startFont', 'zoom']);
   if (startFont !== 'measure') return;
   await chrome.storage.local.remove('startFont');
   if (!zoom) await setZoom(startFontPx());
+}
+hook('start', startFontApply);
+// the panel may open before the install's note is written (it opens at once on a fresh install):
+// then the note, when it comes, is taken up right away
+chrome.storage.onChanged.addListener((ch, area) => {
+  if (area === 'local' && ch.startFont && ch.startFont.newValue === 'measure') startFontApply().catch(() => {});
 });

@@ -1,0 +1,9 @@
+{
+  "id": "favorites",
+  "name": "Favourites: a star on a tab, a group or a window (open or closed) keeps it when the closed lists are cleared or trimmed; the star by Everywhere shows only the starred ones",
+  "store": "1.5.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["favToggle", "favOnlyBtn", "FAV_STAR", "favInWindow"]
+}

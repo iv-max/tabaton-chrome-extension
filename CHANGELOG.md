@@ -3,6 +3,23 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.49 — quick build
+- Favourites (new feature favorites, for store 1.5.0): a star left of the moon on a tab, a group or a window, open or closed (on a closed tab or window, first of its buttons). What has its star on is kept: its window closing, clearing the closed lists or the lists growing long never takes it away (only its own × does). A small gold star stays after its name. The ★ next to Everywhere, under the search, shows only the starred ones (a window or a group holding one stays, with only its starred ones; a starred window or group shows whole). Tabs are starred by their address, groups and windows by the panel's record of them.
+- Close group (a group's menu): the question now says that Chrome keeps among its saved groups only a group closed in Chrome itself; closed here, the group stays in Tabaton under Recently closed (an extension has no way to close a group as Chrome does).
+- Recently closed: a click on a tab of a closed group opens just that tab, as in a closed window or a session (no message; what Chrome does with the group itself is told on the group's header).
+- Shift and click picks every tab from the last one clicked (or, with none in that window, from the window's open tab) to this one, in that window; Cmd / Ctrl and click picks or lets go one, and with Shift adds a run.
+- Messages at the bottom stay while the pointer is on them and go two seconds after it leaves; a × closes one at once.
+- Fun mode:
+  - Settings › Fun: one checkbox, "Fun mode and button": off, there is no Fun mode at all (no wand, nothing starts by itself), and the other Fun settings grey out.
+  - Started by themselves only after the pointer has really left the panel (a "leave" Chrome sends when its window goes to the back no longer counts, and not while the browser still shows the pointer over the panel). Started by themselves, the pointer coming into the panel calls them home, unless it comes in from outside straight into the corridor at the bottom (a pointer already inside no longer counts as coming in by the corridor).
+  - Out of sight (another desktop, the window covered or folded away): the time left alone does not count, and a run pauses (nothing moves, nothing is counted) and goes on where it was once back in sight; one started in a window Chrome is not drawing goes back at once.
+  - The runners stay under menus, sheets, messages and tips (they used to run over an open menu).
+  - Way to play 6 is now Thermals (was the lava lamp; that name is a trademark), with a thermometer on its button.
+- Full tab, the video on top: the video's part of the tab is as tall as the video at the tab's width (no black bands above and below it in a narrow, tall window; a player's subtitles keep the video's size), and the page shows right under it; a height pulled by hand is kept for the tab. A wide window is as it was. A new video's shape (a player that changes its video) sets that height again.
+- Full tab, the row of buttons on the video: it shows what the video really does (playing or paused, its speed), also when it starts by itself, the site sets its speed or the player puts a new video in.
+- Start text size (fresh install): taken up also when the install's note comes after the panel has opened (it was missed when the panel opened first; the test failed on slow GitHub runs).
+- Tests: the Full tab checks expect the video's own height instead of 90 % of the tab; the line is pulled down, not up.
+
 ## 1.5.48 — quick build
 - Fun mode, the ways to play (funActs):
   - Proteins: a group curls up into a ring of its own (its last tab bonds to its name; the name keeps one more bond, so rings and chains can join, never into a lump); window names and buttons bond too.

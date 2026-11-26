@@ -44,7 +44,7 @@ async function load() {
       seq.push({ type: 'group', uid: uidOfGroupId[t.groupId] });
     }
     return {
-      id: w.id, num: i + 1, label: winNames[w.id] || '', current: w.id === cur.id,
+      id: w.id, num: i + 1, label: winNames[w.id] || '', current: w.id === cur.id, wuid: (session.idToWuid || {})[w.id] || '',
       seq, groupCount: seen.size, tabCount: own.length, audible: own.some((t) => t.audible)
     };
   });
