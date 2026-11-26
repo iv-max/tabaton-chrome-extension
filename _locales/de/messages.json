@@ -3609,5 +3609,23 @@
   },
   "backup_the_file_was_not_saved": {
     "message": "Die Sicherungsdatei wurde nicht gespeichert"
+  },
+  "panel_whats_new_in_1_4_2": {
+    "message": "Neu in 1.4.2"
+  },
+  "favorites_whats_new_star": {
+    "message": "Favoriten: Ein Stern an einem Tab, einer Gruppe oder einem Fenster, offen oder geschlossen, behält sie: Weder das Schließen des Fensters noch das Leeren von „Zuletzt geschlossen“ nimmt sie weg. Der ★ neben Everywhere zeigt nur die markierten."
+  },
+  "backup_whats_new_choose_folder": {
+    "message": "Automatische Sicherung: einen beliebigen Ordner für die Dateien wählen (Settings › Automatic backup › Choose folder); sie werden im Hintergrund gespeichert, ohne Speichern-Fenster. Gezählt werden nur wirklich gespeicherte Dateien."
+  },
+  "panel_whats_new_shift_range": {
+    "message": "Umschalt + Klick markiert alle Tabs zwischen dem zuletzt angeklickten und diesem; Cmd / Strg + Klick einzeln. Meldungen unten bleiben, solange der Zeiger darauf ist, und haben ein ×."
+  },
+  "idlerun_whats_new_steadier": {
+    "message": "Fun mode: startet von selbst erst, wenn der Zeiger das Panel verlassen hat, pausiert, solange das Panel nicht zu sehen ist, läuft unter Menüs; eine Einstellung, „Fun mode and button“. Die Lavalampe heißt jetzt Thermals."
+  },
+  "videobutton_whats_new_narrow_window": {
+    "message": "Full tab in einem schmalen Fenster: Das Video nimmt nur seine eigene Höhe ein, ohne schwarze Balken, und die Seite ist direkt darunter zu sehen."
   }
 }
