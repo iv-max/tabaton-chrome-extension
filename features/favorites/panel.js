@@ -1,7 +1,10 @@
 // Favourites (★). A star left of the moon on a tab, a group or a window, open or closed (and on a
 // closed tab or window, first of its buttons). What has its star on is kept: its window closing,
-// clearing the closed lists or the lists growing long never takes it away (only its own × does, on
-// purpose). A star stays in sight after the name while the pointer is elsewhere. The ★ next to
+// clearing the closed lists or the lists growing long never takes it away, and in Recently closed
+// its × (and "Remove from this list", one by one or for the picked ones) waits for the star to come
+// off first. What is starred shows one star at its right end, close to the memory or 💤 of a tab
+// and after the counters and the preview of a group or a window; under the pointer that star gives
+// way to the star button among the others, lit, so there is only ever one. The ★ next to
 // Everywhere, under the search, shows only what is starred (a window or a group that holds a
 // starred one stays, with only its starred ones; a starred window or group shows whole).
 // Tabs are starred by their address, groups and windows by the record the panel keeps of them, so
@@ -39,6 +42,12 @@ hook('favBtn', (kind, key) => {
 });
 // what clearing a whole list leaves in it (the core asks; the background asks favorites/bg.js)
 hook('favKeep', (kind, key) => favIs(kind, key));
+// a starred closed one stays in its list until its star is off: its × and "Remove" only say so
+hook('favHeld', (kind, key, quiet) => {
+  if (!favIs(kind, key)) return false;
+  if (!quiet) note(tx('favorites_unstar_first'));
+  return true;
+});
 
 // the ★ by Everywhere: only the starred ones
 const favOnlyBtn = el('button', 'favonly');
@@ -73,23 +82,34 @@ function favInClosedWindow(wuid) {
   return !!rec && favUrlIn(rec.tabs);
 }
 
-// after every redraw: a star after the name of what is starred, and the filter
-function favMark(box, name) {
+// after every redraw: a star at the right end of what is starred, and the filter. A tab: right after
+// its name, so just left of its memory / 💤 (where the star button comes on hover); a group: after
+// its counter; a window: after its counters and preview (in both, where the buttons come on hover)
+function favMark(box, parent, before) {
   box.classList.add('isfav');
-  if (name && !(name.nextElementSibling && name.nextElementSibling.classList.contains('favmark'))) {
-    const m = el('span', 'favmark', '★');
-    m.setAttribute('aria-hidden', 'true');
-    name.after(m);
-  }
+  if (!parent || parent.querySelector(':scope > .favmark')) return;
+  const m = el('span', 'favmark', '★');
+  m.setAttribute('aria-hidden', 'true');
+  parent.insertBefore(m, before || null);
 }
+const favHead = (box, head) => {
+  const h = box.querySelector(head);
+  return h ? [h, h.querySelector(':scope > .actions')] : [null, null];
+};
 hook('rendered', () => {
   const list = document.getElementById('list');
   if (!list || !data) return;
   document.body.classList.toggle('favonly', FAV.only);
   favOnlyBtn.classList.toggle('on', FAV.only);
-  for (const row of list.querySelectorAll('.tab[data-url]')) if (FAV.t[row.dataset.url]) favMark(row, row.querySelector('.tname'));
-  for (const box of list.querySelectorAll('.wbox[data-wuid]')) if (FAV.w[box.dataset.wuid]) favMark(box, box.querySelector(':scope > .whead .name'));
-  for (const box of list.querySelectorAll('.gbox[data-uid]')) if (FAV.g[box.dataset.uid]) favMark(box, box.querySelector(':scope > .ghead .name'));
+  for (const row of list.querySelectorAll('.tab[data-url]')) {
+    if (!FAV.t[row.dataset.url]) continue;
+    const name = row.querySelector(':scope > .tname');
+    favMark(row, row, name && name.nextSibling);
+  }
+  for (const box of list.querySelectorAll('.wbox[data-wuid]')) if (FAV.w[box.dataset.wuid]) favMark(box, ...favHead(box, ':scope > .whead .wtail'));
+  for (const box of list.querySelectorAll('.gbox[data-uid]')) if (FAV.g[box.dataset.uid]) favMark(box, ...favHead(box, ':scope > .ghead'));
+  // the × a star holds back says why
+  for (const b of list.querySelectorAll('.favheld')) b.title = b.ariaLabel = tx('favorites_unstar_first');
   if (!FAV.only) return;
   // what holds a starred one stays (by the data, so a folded window or group counts too)
   for (const box of list.querySelectorAll('.winbox[data-win]')) if (favInWindow(box.dataset.win)) box.classList.add('hasfav');

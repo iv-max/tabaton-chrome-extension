@@ -415,7 +415,7 @@ function groupMenu(it) {
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id });
     }, null, 'trash']);
   } else {
-    items.push([tx('panel_remove_from_this_list'), () => forgetClosedGroup(it), null, 'trash']);
+    items.push([tx('panel_remove_from_this_list'), () => favHeld('g', it.uid) || forgetClosedGroup(it), null, 'trash']);
   }
   return items;
 }

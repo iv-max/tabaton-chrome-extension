@@ -96,11 +96,12 @@ function faPaint() {
   b.setAttribute('aria-label', b.title);
   document.body.classList.toggle('fagame', game);
 }
-// started by themselves (and not let in by the corridor): the next way to play every few minutes
+// started by themselves: the next way to play every few minutes (not while the pointer plays in the
+// corridor at the bottom, or drags the magnet)
 setInterval(() => {
-  if (!IR.on || IR.phase !== 'run' || !IR.auto || IR.manual || IR.mag) return;
-  // out of sight, the minutes do not count
-  if (document.hidden) { FA.since += 1000; return; }
+  if (!IR.on || IR.phase !== 'run' || !IR.auto) return;
+  // out of sight, or played with, the minutes do not count
+  if (document.hidden || IR.inCorr || IR.mag) { FA.since += 1000; return; }
   const every = Math.min(30, Math.max(1, Number(settings.funActEvery) || 3)) * 60000;
   if (Date.now() - FA.since >= every) faGo(FA.no % FA_ACTS.length + 1);
 }, 1000);

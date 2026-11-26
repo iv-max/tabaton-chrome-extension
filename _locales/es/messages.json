@@ -3583,6 +3583,9 @@
   "favorites_unstar": {
     "message": "Quitar la estrella"
   },
+  "favorites_unstar_first": {
+    "message": "Quita primero la estrella: lo marcado se queda en la lista"
+  },
   "favorites_only_starred": {
     "message": "Solo las marcadas con estrella (★)"
   },

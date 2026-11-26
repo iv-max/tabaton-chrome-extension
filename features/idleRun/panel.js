@@ -13,9 +13,10 @@
 // panel they race one way, low the other, and in the middle (or away) they run at an easy pace.
 // A magnet waits at the bottom: drag it and they chase it, each its own way; let go and they
 // tumble apart and run on. Home: started from the wand, a click on a window or a group; started by
-// themselves, the pointer coming into the panel anywhere but the corridor at the bottom (the strip
-// with the magnet: come in there and you may play, as if started from the wand); Esc or the wand
-// always. They run home round the edge, queue at their door and are back in their places in two or
+// themselves, the pointer anywhere in the panel but the corridor at the bottom (the strip with the
+// magnet and the button beside it: while the pointer is there you may play — drag the magnet, change
+// the way to play — and the next way to play waits; out of it, they go home), a click anywhere out
+// of the corridor or a key pressed; Esc or the wand always. They run home round the edge, queue at their door and are back in their places in two or
 // three seconds (see irWake); a window's door is its header, or, with the header out of sight, the
 // edge of the list in sight above or below it (always out to the right).
 // Left alone means nothing done in the panel for the time set (Run when idle), with the pointer away
@@ -312,6 +313,8 @@ function irStart(manual) {
   addEventListener('pointermove', irPointer, { passive: true });
   document.documentElement.addEventListener('pointerleave', irAway);
   addEventListener('keydown', irKey, true);
+  addEventListener('pointerdown', irDown, true);
+  IR.inCorr = false;
   $('list').addEventListener('click', irClick, true);
   $('list').addEventListener('contextmenu', irClick, true);
   // the list may be drawn anew while they are out: their places stay empty
@@ -685,6 +688,8 @@ function irEnd() {
   removeEventListener('pointermove', irPointer);
   document.documentElement.removeEventListener('pointerleave', irAway);
   removeEventListener('keydown', irKey, true);
+  removeEventListener('pointerdown', irDown, true);
+  IR.inCorr = false;
   $('list').removeEventListener('click', irClick, true);
   $('list').removeEventListener('contextmenu', irClick, true);
   clearTimeout(IR.wakeTimer);
@@ -694,36 +699,46 @@ function irEnd() {
 }
 
 // the pointer: they grow under it, and its height sets their speed. Run out by themselves, they go
-// home as soon as it comes into the panel, unless it comes in by the corridor at the bottom (the
-// strip with the magnet and the button beside it, about a tenth of the panel): then you may play,
-// as if started from the wand (home by a click on a window or a group, Esc or the wand)
+// home as soon as it is in the panel anywhere but the corridor at the bottom (the strip with the
+// magnet and the button beside it, about a tenth of the panel): while it is there you may play;
+// once it is out of the corridor (anywhere in the panel), home. Where it is, is known afresh at
+// every move (IR.inCorr), so playing in the corridor never turns into "started from the wand".
 function irPointer(e) {
-  const first = IR.px < 0;
   IR.px = e.clientX; IR.py = e.clientY;
-  if (IR.manual || IR.phase !== 'run' || IR.mag) return;
-  if (first && !IR.wakeTimer && e.clientY >= irCorridor()) {
-    clearTimeout(IR.wakeTimer); IR.wakeTimer = 0;
-    IR.manual = true;
-    irPaintBtn();
-    return;
-  }
-  if (!IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; irWake(); }, 120);
+  if (!IR.auto || IR.phase !== 'run') return;
+  // the magnet being dragged: letting it go decides (see irMagnet)
+  if (IR.mag) return;
+  IR.inCorr = e.clientY >= irCorridor();
+  if (IR.inCorr) { clearTimeout(IR.wakeTimer); IR.wakeTimer = 0; return; }
+  if (!IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; if (!IR.inCorr && !IR.mag) irWake(); }, 120);
 }
 // the corridor's top: a tenth of the panel up from the bottom, or the top of the magnet if higher
 function irCorridor() {
   const H = irH();
-  const m = IR.magnet && IR.magnet.getBoundingClientRect();
+  const m = IR.magnet && !IR.mag && IR.magnet.getBoundingClientRect();
   return Math.min(H * 0.9, m && m.height ? m.top - IR.em * 0.6 : H);
 }
-function irAway() { IR.px = IR.py = -1; }
-function irKey(e) { if (e.key === 'Escape') { e.preventDefault(); irWake(); } }
+function irAway() { IR.px = IR.py = -1; IR.inCorr = false; }
+// Esc always calls them home; run out by themselves, so does any key (typing in the search, say)
+function irKey(e) {
+  if (e.key === 'Escape') { e.preventDefault(); irWake(); return; }
+  if (IR.auto && !['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Fn'].includes(e.key)) irWake();
+}
+// run out by themselves: a press anywhere out of the corridor calls them home (the search, the
+// buttons up top, the empty room); the magnet and the button of the ways to play never do
+function irDown(e) {
+  if (!IR.auto || IR.phase !== 'run' || IR.mag) return;
+  if (e.target && e.target.closest && e.target.closest('.irmagnet, .iract')) return;
+  if (e.clientY >= irCorridor()) return;
+  irWake();
+}
 // a click in the list while they run does nothing else; it calls them home when it lands on a
-// window or a group (run out by themselves, and not let in by the corridor: anywhere)
+// window or a group (run out by themselves: anywhere)
 function irClick(e) {
   if (!IR.on) return;
   e.preventDefault();
   e.stopPropagation();
-  if (!IR.manual || (e.target.closest && e.target.closest('.winbox, .gbox'))) irWake();
+  if (IR.auto || (e.target.closest && e.target.closest('.winbox, .gbox'))) irWake();
 }
 
 // ---- the magnet: waits at the bottom; dragged, they chase it; let go, they tumble apart ----
@@ -767,6 +782,11 @@ function irMagnet() {
       // the heap falls apart
       sp.vx += (Math.random() - 0.5) * em * 14; sp.vy += (Math.random() - 0.5) * em * 14;
       sp.av += (Math.random() - 0.5) * 4;
+    }
+    // run out by themselves: let go above the corridor, they go home
+    if (IR.auto && IR.py >= 0) {
+      IR.inCorr = IR.py >= irCorridor();
+      if (!IR.inCorr) irWake();
     }
   };
   b.addEventListener('pointerup', drop);

@@ -3,6 +3,13 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.50 — quick build
+- Favourites, where the star sits:
+  - A starred group's header looks as before 1.5.49 again (the star no longer drops to a second line under the name and no longer pushes the counter away); its star sits after the counter.
+  - One star at a time: at rest a small gold star at the row's right end (a tab: right before its memory or 💤; a group: after its counter; a window, open or closed: after its counters and preview, at the right edge); under the pointer that star gives way to the lit star button among the other buttons.
+- Recently closed: a starred closed tab, group or window can't be taken off the list while its star is on: its × is greyed and only says to take the star off first, and so does "Remove from this list" in its menu. "Remove from this list" for the picked ones (Cmd / Ctrl) leaves the starred ones and removes the rest. Open starred tabs, groups and windows close as before.
+- Fun mode, started by themselves: the corridor at the bottom (the magnet and the button of the ways to play) no longer turns the run into one "started from the wand" for good. While the pointer is in the corridor you may play (drag the magnet, change the way to play) and the next way to play waits; once the pointer is out of the corridor anywhere in the panel, or the magnet is let go above it, they go home. A press anywhere out of the corridor (the search, the buttons, empty room) or a key pressed calls them home too; the magnet and the mode button never do. Started from the wand: as before.
+
 ## 1.5.49 — quick build
 - Favourites (new feature favorites, for store 1.5.0): a star left of the moon on a tab, a group or a window, open or closed (on a closed tab or window, first of its buttons). What has its star on is kept: its window closing, clearing the closed lists or the lists growing long never takes it away (only its own × does). A small gold star stays after its name. The ★ next to Everywhere, under the search, shows only the starred ones (a window or a group holding one stays, with only its starred ones; a starred window or group shows whole). Tabs are starred by their address, groups and windows by the panel's record of them.
 - Close group (a group's menu): the question now says that Chrome keeps among its saved groups only a group closed in Chrome itself; closed here, the group stays in Tabaton under Recently closed (an extension has no way to close a group as Chrome does).
