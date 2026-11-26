@@ -139,7 +139,8 @@ await sp.evaluate(() => { const b = document.getElementById('setBg'); b.value = 
 await sp.evaluate(() => { const a = document.getElementById('setBgAlpha'); a.value = '20'; a.dispatchEvent(new Event('input', { bubbles: true })); });
 await sp.check('#setTint');
 await shot(sp, 'settings-basic');
-await sp.click('#setClose');
+// (the window closes during the click itself: that is not an error)
+await sp.click('#setClose').catch(() => {});
 await panel.waitForTimeout(800);
 const st = await panel.evaluate(async () => {
   const box = document.querySelector('.winbox');
