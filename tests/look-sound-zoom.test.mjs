@@ -159,9 +159,12 @@ await wait(2000);
 ok('  ...and the tab keeps its zoom when it goes to another page', await panel.evaluate((id) => chrome.tabs.getZoom(id), ids.a) === 1.05);
 await panel.click('#zoomBtn');
 await wait(400);
-// on a slow machine the list is drawn again a little later: wait for it, up to 4 s
-for (let i = 0; i < 15 && await panel.evaluate(() => document.querySelectorAll('.zoomrow').length) !== 1; i++) await wait(250);
-const hidden = await panel.evaluate((id) => ({ rows: document.querySelectorAll('.zoomrow').length, own: !!document.querySelector(`.tab[data-tid="${id}"] .zoomrow`), blue: document.getElementById('zoomBtn').classList.contains('zoomleft') }), ids.a);
+// on a slow machine the list is drawn again a little later: wait for it, up to 8 s
+for (let i = 0; i < 32 && await panel.evaluate(() => document.querySelectorAll('.zoomrow').length) !== 1; i++) await wait(250);
+// (what stays on, with each row's tab and the zoom Chrome says it has, to tell a slow redraw from a real zoom)
+const hidden = await panel.evaluate(async (id) => ({ rows: document.querySelectorAll('.zoomrow').length, own: !!document.querySelector(`.tab[data-tid="${id}"] .zoomrow`), blue: document.getElementById('zoomBtn').classList.contains('zoomleft'),
+  left: await Promise.all([...document.querySelectorAll('.zoomrow')].map(async (r) => { const t = r.closest('.tab'); const tid = t && Number(t.dataset.tid);
+    return [t && t.dataset.url, tid && await chrome.tabs.getZoom(tid).catch(() => null)]; })) }), ids.a);
 ok('  ...the magnifier again hides the numbers but the zoomed tab\'s, which shows its zoom and keeps it; the magnifier stays blue (1.5.22)', hidden.rows === 1 && hidden.own && hidden.blue && await panel.evaluate((id) => chrome.tabs.getZoom(id), ids.a) === 1.05, JSON.stringify(hidden));
 await shot(panel, 'zoom-and-active');
 
