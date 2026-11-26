@@ -2437,8 +2437,8 @@
   "idlerun_fun": {
     "message": "Развлечения"
   },
-  "idlerun_show_fun_buttons": {
-    "message": "Показывать кнопки для развлечений"
+  "idlerun_fun_mode_and_button": {
+    "message": "Весёлый режим и кнопка"
   },
   "idlerun_run_when_idle": {
     "message": "Вкладки бегают, если ничего не делать"
@@ -4904,8 +4904,8 @@
   "funacts_act_flocks": {
     "message": "Поймай"
   },
-  "funacts_act_lava": {
-    "message": "Лава-лампа"
+  "funacts_act_thermals": {
+    "message": "Потоки"
   },
   "funacts_change_mode_every": {
     "message": "При автозапуске менять режим каждые"
@@ -4917,9 +4917,21 @@
     "message": "Что нового в 1.4.1"
   },
   "funacts_whats_new_ways_to_play": {
-    "message": "Fun mode, новые игры: кнопка рядом с магнитом переключает протеины, липкие пятна, водоросли, «поймай их» и лавовую лампу; если Fun mode запустился сам, игра меняется раз в несколько минут (Settings › Fun)."
+    "message": "Fun mode, новые игры: кнопка рядом с магнитом переключает протеины, липкие пятна, водоросли, «поймай их» и потоки; если Fun mode запустился сам, игра меняется раз в несколько минут (Settings › Fun)."
   },
   "videobutton_whats_new_full_screen_fix": {
     "message": "Кнопки Full tab прячутся, пока видео во весь экран браузера, и возвращаются после."
+  },
+  "favorites_star": {
+    "message": "Отметить звёздочкой: останется, даже если закрыть окно или очистить «Недавно закрытые»"
+  },
+  "favorites_unstar": {
+    "message": "Снять звёздочку"
+  },
+  "favorites_only_starred": {
+    "message": "Только отмеченные звёздочкой (★)"
+  },
+  "panel_close_group_not_saved": {
+    "message": "В сохранённых группах Chrome оставляет только группу, закрытую в самом Chrome (меню группы там: «Закрыть группу»). Закрытая здесь, группа остаётся в Tabaton, в «Недавно закрытых»."
   }
 }

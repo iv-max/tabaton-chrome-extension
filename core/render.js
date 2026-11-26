@@ -41,6 +41,8 @@ function render() {
   if (!data) return;
   if (hold.on) { hold.waiting = true; return; }
   rendered = [];
+  renderedWin.clear();
+  renderedActive.clear();
   const list = $('list');
   const nodes = [];
 
@@ -107,6 +109,7 @@ function renderWindow(w) {
   const open = ui.expanded.has(key);
   const box = el('div', 'wbox winbox' + (open ? ' open' : ''));
   box.dataset.win = String(w.id);
+  if (w.wuid) box.dataset.wuid = w.wuid;
   box.dataset.fold = key;
   const head = el('div', 'row whead' + (w.current ? ' current' : ''));
   head.tabIndex = 0;
@@ -143,6 +146,7 @@ function windowActions(w, open) {
     );
   }
   actions.append(
+    favBtn('w', w.wuid) || '',
     iconBtn('sleep', tx('panel_sleep_this_window_unload_its_tabs'), () => sleepWindow(w)),
     textBtn('act', '+', tx('panel_new_tab_in_this_window'), () => run(() => chrome.tabs.create({ windowId: w.id }))),
     textBtn('more', '⋯', tx('panel_window_menu'), (e) => openMenu(e, windowMenu(w))),
@@ -304,7 +308,9 @@ function groupCounter(it, flat, winId) {
 
 function groupActions(it, open) {
   const actions = el('span', 'actions');
+  const star = isTmp(it.uid) ? null : favBtn('g', it.uid);
   if (it.live) {
+    if (star) actions.append(star);
     actions.append(iconBtn('sleep', tx('panel_sleep_this_group_unload_its_tabs'), () => sleepTabs(it.tabs.map((x) => x.id))));
     actions.append(textBtn('act dotbtn', '●', tx('panel_go_to_this_group_in_chrome'), () => run(() => focusGroup(it))));
     actions.append(textBtn('act', '+', tx('panel_new_tab_in_this_group'), () => run(() => newTabInGroup(it))));
@@ -313,6 +319,7 @@ function groupActions(it, open) {
   if (!it.live) actions.append(iconBtn('close', tx('panel_remove_from_this_list'), () => forgetClosedGroup(it)));
   // a closed group: ↺ opens a copy, here or in a new window (Chrome keeps the original saved)
   if (!it.live) actions.prepend(iconBtn('restore', tx('panel_open_a_copy_of_this_group_2'), () => askOpenGroupCopy(it)));
+  if (!it.live && star) actions.prepend(star);
   return actions;
 }
 
@@ -455,6 +462,8 @@ function renderTab(t, ctx) {
   }
   if (sel.has(t.id)) row.classList.add('selected');
   rendered.push(t.id);
+  renderedWin.set(t.id, t.windowId);
+  if (t.active) renderedActive.set(t.windowId, t.id);
 
   // the buttons and the memory share one slot before the status marks:
   // on hover the number hides and the buttons take its place, so 💤 / ✎ never move
@@ -484,6 +493,7 @@ function tabRowBase(t, ctx) {
   row.dataset.tip = (tabTitle(t) || '') + '\n' + (t.url || '');
   row.title = row.dataset.tip;
   if (ctx.live) row.dataset.tid = String(t.id);
+  if (t.url) row.dataset.url = t.url;
   if (t.pinned) {
     const pin = el('span', 'pin', '📌');
     pin.title = tx('panel_pinned_tab');
@@ -521,10 +531,17 @@ const copyLink = (t) => [tx('panel_copy_link'), () => navigator.clipboard.writeT
 
 // a tab of a closed group: look, but open it from Chrome (or a copy of the group with ↺); how,
 // is told under the pointer and by a click
+// the star (favourites, a feature) for a tab ('t', its address), a group ('g', uid) or a window ('w',
+// wuid): first of the row's buttons, left of the moon; null without the feature
+const favBtn = (kind, key) => (key ? callHooks('favBtn', kind, key).find(Boolean) || null : null);
+// a feature keeps this one when a whole list is cleared (favourites)
+const favKeep = (kind, key) => callHooks('favKeep', kind, key).some(Boolean);
+
+// a tab of a closed group: a click opens just that tab here, as in a closed window or a session
+// (what Chrome does with the group itself is told on the group's own header)
 function lockTab(row, t) {
   row.classList.add('locked');
-  row.title = (row.title ? row.title + '\n\n' : '') + CHROME_HINT;
-  row.addEventListener('click', (e) => { e.stopPropagation(); note(CHROME_HINT); });
+  row.addEventListener('click', (e) => { e.stopPropagation(); if (t.url) run(() => chrome.tabs.create({ url: t.url })); });
   row.oncontextmenu = (e) => openMenu(e, [copyLink(t)]);
   return row;
 }
@@ -539,6 +556,7 @@ function tabButtons(t) {
     sleepBtn.title = t.discarded ? tx('panel_already_asleep') : tx('panel_chrome_keeps_the_tab_you_are');
   }
   acts.append(
+    favBtn('t', t.url) || '',
     sleepBtn,
     iconBtn('duplicate', tx('panel_duplicate_tab'), () => chrome.tabs.duplicate(t.id)),
     iconBtn('reload', tx('panel_reload_tab'), () => chrome.tabs.reload(t.id)),
@@ -611,24 +629,31 @@ function groupStaysBeside(t) {
   return (data.parents[drag.uid] || null) === (p ? p.uid : null);
 }
 
-// a click opens the tab; Cmd or Ctrl picks it, Shift picks a range
+// a click opens the tab; Cmd or Ctrl picks it (or lets it go), Shift picks the run from the last
+// tab clicked (or, with none in that window, from the window's open tab) to this one, in the order
+// on screen and in this window only; Cmd or Ctrl with Shift adds the run to what is picked already
 function tabClick(e, t, go) {
   if (e.ctrlKey || e.metaKey || e.shiftKey) callHooks('tabsPicked');
-  if (e.ctrlKey || e.metaKey) {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey) {
     sel.has(t.id) ? sel.delete(t.id) : sel.add(t.id);
     lastTabClick = t.id;
     render();
     return;
   }
   if (e.shiftKey) {
-    const a = rendered.indexOf(lastTabClick);
+    const from = renderedWin.get(lastTabClick) === t.windowId ? lastTabClick : renderedActive.get(t.windowId);
+    const a = rendered.indexOf(from);
     const b = rendered.indexOf(t.id);
-    if (a >= 0 && b >= 0) for (let i = Math.min(a, b); i <= Math.max(a, b); i++) sel.add(rendered[i]);
-    else sel.add(t.id);
+    if (!(e.ctrlKey || e.metaKey)) sel.clear();
+    if (a >= 0 && b >= 0) {
+      for (let i = Math.min(a, b); i <= Math.max(a, b); i++) if (renderedWin.get(rendered[i]) === t.windowId) sel.add(rendered[i]);
+    } else sel.add(t.id);
+    if (lastTabClick == null || renderedWin.get(lastTabClick) !== t.windowId) lastTabClick = from != null ? from : t.id;
     render();
     return;
   }
   sel.clear();
+  lastTabClick = t.id;
   run(go);
 }
 

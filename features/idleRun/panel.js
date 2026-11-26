@@ -216,7 +216,7 @@ function irMake() {
 
 // the wand starts it whatever is going on in the list (not mid-drag, not in another view)
 function irCan(manual) {
-  return data && !IR.on && !document.hidden && !drag && (manual || !ui.query) && !ui.audio && !ui.bookmarks && !irOtherView() &&
+  return data && !IR.on && !document.hidden && settings.funButtons !== false && !drag && (manual || !ui.query) && !ui.audio && !ui.bookmarks && !irOtherView() &&
     data.windows.reduce((n, w) => n + w.tabCount, 0) > 1;
 }
 
@@ -322,7 +322,11 @@ function irStart(manual) {
   IR.viewWatch = new MutationObserver(() => { if (irOtherView()) irQuit(); });
   IR.viewWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   irPaintBtn();
+  IR.framed = false;
   IR.raf = requestAnimationFrame(irFrame);
+  // started by themselves in a window Chrome is not drawing (out of sight, not yet "hidden"): no
+  // frame comes, and they would hang half way out; then all goes back at once, nothing is spent
+  if (!manual) setTimeout(() => { if (IR.on && !IR.framed && !document.hidden) irEnd(); }, 2000);
 }
 function irReHide() {
   IR.rehide = 0;
@@ -429,6 +433,7 @@ function irToMagnet(sp) {
 
 function irFrame(now) {
   if (!IR.on) return;
+  IR.framed = true;
   const real = Math.min(0.1, (now - IR.last) / 1000);
   IR.last = now;
   const t = (now - IR.t0) / 1000;
@@ -693,9 +698,10 @@ function irEnd() {
 // strip with the magnet and the button beside it, about a tenth of the panel): then you may play,
 // as if started from the wand (home by a click on a window or a group, Esc or the wand)
 function irPointer(e) {
+  const first = IR.px < 0;
   IR.px = e.clientX; IR.py = e.clientY;
   if (IR.manual || IR.phase !== 'run' || IR.mag) return;
-  if (e.clientY >= irCorridor()) {
+  if (first && !IR.wakeTimer && e.clientY >= irCorridor()) {
     clearTimeout(IR.wakeTimer); IR.wakeTimer = 0;
     IR.manual = true;
     irPaintBtn();
@@ -812,6 +818,7 @@ setInterval(irShine, 60000);
 irBtn.addEventListener('animationend', () => irBtn.classList.remove('shine'));
 function irPaintBtn() {
   irBtn.hidden = settings.funButtons === false;
+  if (irBtn.hidden && IR.on && IR.phase !== 'quit') irQuit();
   irBtn.title = IR.on ? tx('idlerun_call_the_tabs_home') : tx('idlerun_try_fun_mode');
   irBtn.setAttribute('aria-label', irBtn.title);
   irBtn.setAttribute('aria-pressed', String(IR.on));
@@ -832,7 +839,12 @@ for (const ev of ['pointermove', 'pointerover', 'pointerdown']) {
 }
 document.documentElement.addEventListener('pointerleave', (e) => {
   const x = e.clientX, y = e.clientY;
-  if (IR.winFocused || x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) IR.ptr = null;
+  if (x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) { IR.ptr = null; return; }
+  // a leave from inside the panel: Chrome sends one when its window goes to the back with the pointer
+  // still here, so it is believed only if this window still has the focus a moment later and the
+  // pointer has not moved here since
+  const was = IR.ptr;
+  if (IR.winFocused) setTimeout(() => { if (IR.winFocused && IR.ptr === was) IR.ptr = null; }, 400);
 });
 chrome.windows.getCurrent().then((w) => { IR.winId = w.id; IR.winFocused = !!w.focused; }).catch(() => {});
 chrome.windows.onFocusChanged.addListener((id) => {
@@ -841,7 +853,7 @@ chrome.windows.onFocusChanged.addListener((id) => {
   IR.winFocused = f;
 });
 function irMayStart() {
-  if (IR.ptr) return false;
+  if (IR.ptr || document.documentElement.matches(':hover')) return false;
   if (document.querySelector('.menu:not([hidden]), .sheet:not([hidden]), [role=listbox]:not([hidden])')) return false;
   const q = $('search');
   if (q && q.value.trim()) return false;
@@ -851,9 +863,17 @@ function irMayStart() {
 }
 chrome.tabs.onActivated.addListener(() => { if (!IR.on) IR.active = Date.now(); });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (IR.on) cancelAnimationFrame(IR.raf); return; }
+  if (document.hidden) {
+    if (IR.on) { cancelAnimationFrame(IR.raf); IR.hidAt = performance.now(); }
+    return;
+  }
   IR.active = Date.now();
-  if (IR.on) { IR.last = performance.now(); IR.box = null; IR.raf = requestAnimationFrame(irFrame); }
+  if (IR.on) {
+    // the time out of sight does not count: the ways to play go on where they were
+    if (IR.hidAt) IR.t0 += performance.now() - IR.hidAt;
+    IR.hidAt = 0;
+    IR.last = performance.now(); IR.box = null; IR.raf = requestAnimationFrame(irFrame);
+  }
 });
 // how long it waits, in seconds (1–600; an older choice in minutes still counts)
 function irIdleSec() {
@@ -862,7 +882,9 @@ function irIdleSec() {
   return (Number(settings.idleRunMin) || 3) * 60;
 }
 setInterval(() => {
-  if (IR.on || settings.idleRun === false) return;
+  if (IR.on || settings.idleRun === false || settings.funButtons === false) return;
+  // out of sight (another desktop, the window covered or folded away): the time left alone does not count
+  if (document.hidden) { IR.active = Date.now(); return; }
   if (Date.now() - IR.active < irIdleSec() * 1000) return;
   if (irMayStart()) irStart(false);
 }, 1000);

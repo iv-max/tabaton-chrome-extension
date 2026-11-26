@@ -2357,8 +2357,8 @@
   "idlerun_fun": {
     "message": "Diversión"
   },
-  "idlerun_show_fun_buttons": {
-    "message": "Mostrar botones divertidos"
+  "idlerun_fun_mode_and_button": {
+    "message": "Modo divertido y botón"
   },
   "idlerun_run_when_idle": {
     "message": "Las pestañas corren si no haces nada"
@@ -3559,8 +3559,8 @@
   "funacts_act_flocks": {
     "message": "Atrápalas"
   },
-  "funacts_act_lava": {
-    "message": "Lámpara de lava"
+  "funacts_act_thermals": {
+    "message": "Corrientes térmicas"
   },
   "funacts_change_mode_every": {
     "message": "Al empezar solas, cambiar de modo cada"
@@ -3572,9 +3572,21 @@
     "message": "Novedades de la 1.4.1"
   },
   "funacts_whats_new_ways_to_play": {
-    "message": "Fun mode, más formas de jugar: el botón junto al imán pasa por proteínas, parches pegajosos, algas, atrápalos y la lámpara de lava; si empieza solo, cambia cada pocos minutos (Settings › Fun)."
+    "message": "Fun mode, más formas de jugar: el botón junto al imán pasa por proteínas, parches pegajosos, algas, atrápalos y corrientes térmicas; si empieza solo, cambia cada pocos minutos (Settings › Fun)."
   },
   "videobutton_whats_new_full_screen_fix": {
     "message": "Los botones de Full tab se apartan mientras un vídeo está a pantalla completa en el navegador y vuelven después."
+  },
+  "favorites_star": {
+    "message": "Marcar con estrella: se queda, también al cerrar su ventana o al vaciar Cerradas recientemente"
+  },
+  "favorites_unstar": {
+    "message": "Quitar la estrella"
+  },
+  "favorites_only_starred": {
+    "message": "Solo las marcadas con estrella (★)"
+  },
+  "panel_close_group_not_saved": {
+    "message": "Chrome guarda entre sus grupos guardados solo un grupo cerrado en el propio Chrome (el menú del grupo allí: Cerrar grupo). Cerrado aquí, el grupo se queda en Tabaton, en Cerradas recientemente."
   }
 }

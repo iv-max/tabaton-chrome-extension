@@ -12,7 +12,7 @@ const id = await panel.evaluate(async () => (await chrome.tabs.query({ url: '*:/
 const look = () => yt.evaluate(() => {
   const v = document.getElementById('v').getBoundingClientRect(), t = document.getElementById('title').getBoundingClientRect();
   const root = document.documentElement;
-  return { top: Math.round(v.top), h: Math.round(v.height), w: Math.round(v.width), W: innerWidth, H: innerHeight, line: !!document.querySelector('tabaton-split'),
+  return { top: Math.round(v.top), h: Math.round(v.height), w: Math.round(v.width), W: innerWidth, H: innerHeight, r: window.__tgpRatio || 9 / 16, line: !!document.querySelector('tabaton-split'),
     title: Math.round(t.top), scrollBar: root.scrollHeight > innerHeight && getComputedStyle(root).overflowY !== 'hidden',
     stretched: document.getElementById('movie_player').matches(':popover-open'), column: document.getElementById('player').hasAttribute('popover') };
 });
@@ -21,7 +21,8 @@ await panel.evaluate((tid) => fullTab(data.tabById[tid], true), id);
 await wait(1200);
 const a = await look();
 ok('Full tab on a page built as YouTube\'s: the player\'s own box is stretched, not the boxes around it', a.stretched && !a.column, JSON.stringify(a));
-ok('  ...video on top: at the top of the tab, at its width, 90 % of its height (1.5.11)', a.line && a.top === 0 && a.w === a.W && Math.abs(a.h - Math.round(a.H * 0.9)) <= 2, JSON.stringify(a));
+const splitH = (o) => Math.round(o.H * Math.max(15, Math.min(90, Math.ceil(o.W * o.r / o.H * 100))) / 100);
+ok('  ...video on top: at the top of the tab, at its width, as tall as the video there (1.5.49)', a.line && a.top === 0 && a.w === a.W && Math.abs(a.h - splitH(a)) <= 2, JSON.stringify(a));
 ok('  ...the page below starts at the title, not at the empty place the player had', a.title >= a.h && a.title <= a.h + 40, JSON.stringify(a));
 await shot(yt, '158-yt-top');
 await yt.evaluate(() => postMessage({ tabaton: 'full-split' }, '*'));

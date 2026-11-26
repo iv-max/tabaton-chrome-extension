@@ -11,7 +11,7 @@
 //   5 catch them: each window a school of fish fleeing the pointer, a hand; one it touches runs home.
 //     Catch the next within the time on the button (3 s, half a second less for every 20 caught, down
 //     to half a second), or the caught ones run out again. All caught: Fun mode is over;
-//   6 lava lamp: warmed through at the bottom (a faint red there), they rise all the way up; cooled
+//   6 thermals: warmed through at the bottom (a faint red there), they rise all the way up; cooled
 //     through at the top (a faint blue), they sink all the way down.
 // Started by themselves (left alone), the way to play changes every few minutes (Settings › Fun).
 // Each of 2–5 starts with a shove from the walls: everything flies off the walls, inwards; then the
@@ -30,16 +30,16 @@ const FA_ACTS = [
   { name: () => tx('funacts_act_crystal'), period: 50, temp: [[0, 2.5], [5, 2.5], [14, 0.08], [42, 0.08], [46, 2.5], [50, 2.5]], tau: 0.5 },
   { name: () => tx('funacts_act_seaweed'), visc: 3, tau: 1.2 },
   { name: () => tx('funacts_act_flocks'), T: 0.25 },
-  { name: () => tx('funacts_act_lava'), visc: 4.5, tau: 1.5, T: 0.3 }
+  { name: () => tx('funacts_act_thermals'), visc: 4.5, tau: 1.5, T: 0.3 }
 ];
-// the button's pictures: a runner, a molecule, sticky patches, seaweed, a hand, a lava lamp
+// the button's pictures: a runner, a molecule, sticky patches, seaweed, a hand, a thermometer (thermals)
 const FA_ICON = [
   '<path d="M14 7.6l-2.4 5.4M13.6 8.6l-4 1.1-2 2.6M13.6 8.6l3 2.6 3-.9M11.6 13l3.6 2.5-1 5M11.6 13l-2 4.2-4.5.9"/><circle cx="15.2" cy="4.4" r="2.1" fill="currentColor" stroke="none"/>',
   '<circle cx="6" cy="16.5" r="2.6"/><circle cx="12" cy="6.5" r="2.6"/><circle cx="18" cy="15.5" r="2.6"/><path d="M7.4 14.2l3.2-5.4M13.4 8.8l3.3 4.5M8.6 16.3l6.8-.6"/>',
   '<circle cx="12" cy="12.5" r="5"/><circle cx="12" cy="4.6" r="2" fill="currentColor" stroke="none"/><circle cx="18.8" cy="16.4" r="2" fill="currentColor" stroke="none"/><circle cx="5.2" cy="16.4" r="2" fill="currentColor" stroke="none"/>',
   '<path d="M6 21c0-5-2.2-8 .2-13.5M12 21c0-6 2.2-9.5-.2-16.5M18 21c0-4.5 2-7.5-1-11.5M3.5 21h17"/>',
   '<path d="M8 13.5V6.6a1.5 1.5 0 0 1 3 0V12M11 11.6V4.6a1.5 1.5 0 0 1 3 0V12M14 11.6V5.9a1.5 1.5 0 0 1 3 0V13M17 9.6a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.4a6 6 0 0 1-4.7-2.3l-3.3-3.4a1.6 1.6 0 0 1 2.3-2.2L8 14.6"/>',
-  '<path d="M9 3h6l2.6 13H6.4zM6.4 16h11.2l-1.6 5H8z"/><circle cx="11" cy="8.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="13.4" cy="12.3" r="1.7" fill="currentColor" stroke="none"/>'
+  '<path d="M8.5 13.6V4.2a2.5 2.5 0 0 1 5 0v9.4a4.5 4.5 0 1 1-5 0z"/><path d="M11 8.5v8.6"/><circle cx="11" cy="17.3" r="2.1" fill="currentColor" stroke="none"/><path d="M16.5 5.5h3M16.5 8.5h3M16.5 11.5h2"/>'
 ];
 const faSvg = (i, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FA_ICON[i]}</svg>`;
 const FA = { no: 1, btn: null, svg: null, path: null, tint: '', since: 0, shown: '' };
@@ -99,6 +99,8 @@ function faPaint() {
 // started by themselves (and not let in by the corridor): the next way to play every few minutes
 setInterval(() => {
   if (!IR.on || IR.phase !== 'run' || !IR.auto || IR.manual || IR.mag) return;
+  // out of sight, the minutes do not count
+  if (document.hidden) { FA.since += 1000; return; }
   const every = Math.min(30, Math.max(1, Number(settings.funActEvery) || 3)) * 60000;
   if (Date.now() - FA.since >= every) faGo(FA.no % FA_ACTS.length + 1);
 }, 1000);
@@ -127,7 +129,7 @@ function faGo(no) {
   if (no === 3) act.np = 2;
   if (no === 4) { act.stalks = faRoots(); act.done = 0; }
   if (no === 5) act.game = { caught: [], streak: 0, limit: 3, until: 0 };
-  if (no === 6) IR.layer.classList.add('falava');
+  if (no === 6) IR.layer.classList.add('fatherm');
   IR.act = act;
   for (const sp of IR.sprites) if (sp.dyn && (sp.mode === 'run' || sp.mode === 'act')) faJoin(sp);
   faShake();
@@ -164,7 +166,7 @@ function faJoin(sp) {
     sp.school = sp.kind === 'btn' ? 'btn' : sp.winId;
     sp.cruise = 5 + Math.random() * 2.5;
   }
-  // the lava lamp: the lower half starts warm (on its way up), the upper half cool (on its way down)
+  // the thermals: the lower half starts warm (on its way up), the upper half cool (on its way down)
   if (no === 6 && sp.heat == null) {
     const up = sp.y > irH() / 2;
     sp.heat = up ? 0.85 + Math.random() * 0.15 : Math.random() * 0.15;
@@ -230,7 +232,7 @@ function faStep(t, W, H) {
     faGame(act, play, t);
   } else if (act.no === 6) {
     faMedium(play, act.T, def.visc * thick, em, def.tau);
-    faLava(play, em, H);
+    faThermals(play, em, H);
   }
 }
 
@@ -298,7 +300,7 @@ function faSeaweed(act, play, all, t, thick) {
   faMedium(play.filter((sp) => sp.weed), act.T * 0.3, def.visc, em, def.tau);
   faWeed(S, t, em, H);
 }
-// the lines: bonds (proteins) or stalks (seaweed); in the lava lamp the warm and the cool glow
+// the lines: bonds (proteins) or stalks (seaweed); in the thermals the warm and the cool glow
 // faintly; and the warmth of the medium, as a faint tint
 function faDraw() {
   const act = IR.act;
@@ -333,7 +335,7 @@ function faDraw() {
       FA.btn.classList.toggle('hurry', !!g.until && left < 1);
     }
   }
-  // (only where the warmth changes round by round; a steady one, like the lava lamp's calm or the
+  // (only where the warmth changes round by round; a steady one, like the calm of thermals or the
   // game's, is no weather: the layer keeps its own look)
   const T = FA_ACTS[act.no - 1].temp ? act.T || 1 : 1;
   const tint = T > 1.05 ? `rgba(255, 110, 60, ${Math.min(0.07, (T - 1) * 0.035).toFixed(3)})`
@@ -355,7 +357,7 @@ function faEnd() {
     if (sp.pop0 != null) sp.pop = sp.pop0;
     if (sp.node) sp.node.classList.remove('fah');
   }
-  if (IR.layer) IR.layer.classList.remove('falava');
+  if (IR.layer) IR.layer.classList.remove('fatherm');
   if (FA.path) FA.path.setAttribute('d', '');
   if (IR.layer) IR.layer.style.background = '';
   FA.tint = '';

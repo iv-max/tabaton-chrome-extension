@@ -1,5 +1,5 @@
 /* ---------- Tabs at play: the tabs' icons running round the panel ---------- */
-.irlayer { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.irlayer { position: fixed; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }
 .irfloor { position: absolute; inset: 0; }
 .irs { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity .35s; transform-origin: center; }
 img.irs { width: 1.3em; height: 1.3em; border-radius: 3px; }

@@ -11,7 +11,16 @@ function serial(fn) {
 importScripts('core/i18n.js', 'core/bg/sessions.js');
 
 // what the features add: message handlers (HANDLERS, below) and these hooks
-const BG = { wake: [], tabRemoved: [] };
+const BG = { wake: [], tabRemoved: [], keep: [] };
+// keep: what a feature keeps when a closed list is cleared or trimmed (favourites); each gives,
+// once read, a test (kind 't': a closed tab, 'w': a closed window's record) → true to keep it
+async function keeper() {
+  if (!BG.keep.length) return () => false;
+  const tests = await Promise.all(BG.keep.map((f) => f().catch(() => () => false)));
+  return (kind, r) => tests.some((f) => f(kind, r));
+}
+// the first max of a list, and whatever further on is kept
+const capKeep = (list, max, keep) => list.filter((r, i) => i < max || keep(r));
 
 // ---- snapshot of open groups --------------------------------------------
 
@@ -101,7 +110,8 @@ async function tabClosed(rec) {
   const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   closedTabs.unshift({ cid: crypto.randomUUID(), title: rec.title, url: rec.url, group: rec.group,
     groupId: rec.groupId, closedAt: Date.now() });
-  await chrome.storage.local.set({ closedTabs: closedTabs.slice(0, MAX_CLOSED_TABS) });
+  const keep = closedTabs.length > MAX_CLOSED_TABS ? await keeper() : () => false;
+  await chrome.storage.local.set({ closedTabs: capKeep(closedTabs, MAX_CLOSED_TABS, (r) => keep('t', r)) });
 }
 
 // a whole group just closed: its tabs belong to Closed groups, not to Closed tabs
@@ -142,7 +152,8 @@ async function restoreClosedTab({ cid, windowId }) {
 async function deleteClosedTabs({ cids, all }) {
   const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   const drop = new Set(cids || []);
-  await chrome.storage.local.set({ closedTabs: all ? [] : closedTabs.filter((r) => !drop.has(r.cid)) });
+  const keep = all ? await keeper() : null;
+  await chrome.storage.local.set({ closedTabs: all ? closedTabs.filter((r) => keep('t', r)) : closedTabs.filter((r) => !drop.has(r.cid)) });
 }
 
 const MAX_CLOSED_WINDOWS = 40;
@@ -192,7 +203,9 @@ async function snapshotWindows(tabs, liveGroups) {
   }
 
   const keep = {};
-  for (const rec of Object.values(store).sort((a, b) => b.lastSeen - a.lastSeen).slice(0, MAX_CLOSED_WINDOWS)) {
+  // (read only when the list is over its length: snapshots are frequent)
+  const kept = Object.keys(store).length > MAX_CLOSED_WINDOWS ? await keeper() : () => false;
+  for (const rec of capKeep(Object.values(store).sort((a, b) => b.lastSeen - a.lastSeen), MAX_CLOSED_WINDOWS, (r) => kept('w', r))) {
     keep[rec.wuid] = rec;
   }
   if (lastRun) await endSession(lastRun, store, taken);
@@ -272,7 +285,8 @@ async function deleteWindowRec({ wuid, all }) {
   if (all) {
     const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
     const open = new Set(Object.values(idToWuid));
-    for (const key of Object.keys(windows)) if (!open.has(key)) delete windows[key];
+    const keep = await keeper();
+    for (const key of Object.keys(windows)) if (!open.has(key) && !keep('w', windows[key])) delete windows[key];
   } else {
     delete windows[wuid];
   }
@@ -391,7 +405,8 @@ async function importClosedTabs({ tabs: incoming }) {
     added++;
   }
   closedTabs.sort((a, b) => b.closedAt - a.closedAt);
-  await chrome.storage.local.set({ closedTabs: closedTabs.slice(0, MAX_CLOSED_TABS) });
+  const keep = await keeper();
+  await chrome.storage.local.set({ closedTabs: capKeep(closedTabs, MAX_CLOSED_TABS, (r) => keep('t', r)) });
   return added;
 }
 
@@ -501,4 +516,4 @@ chrome.tabGroups.onRemoved.addListener((group) => {
 
 // ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
 // (one line: a store build takes out the files of the features it leaves out)
-importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/layouts/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js');
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/layouts/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js', 'features/favorites/bg.js');

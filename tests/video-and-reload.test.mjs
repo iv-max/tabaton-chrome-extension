@@ -46,12 +46,13 @@ ok('four corners left of play: only while the pointer is on the row', hidden ===
 
 const playerBox = () => film.evaluate(() => {
   const r = document.querySelector('.player').getBoundingClientRect(), c = document.getElementById('ctl').getBoundingClientRect();
-  return { x: r.x, y: r.y, w: r.width, h: r.height, vw: innerWidth, vh: innerHeight, ctlBottom: Math.round(c.bottom) };
+  return { x: r.x, y: r.y, w: r.width, h: r.height, vw: innerWidth, vh: innerHeight, W: innerWidth, H: innerHeight, r: window.__tgpRatio || 9 / 16, ctlBottom: Math.round(c.bottom) };
 });
 await row.locator('.sndfull').click();
 await wait(800);
 let pb = await playerBox();
-ok('Full tab: the player across the top 90 % of its tab (1.5.11), its own buttons along', pb.x === 0 && pb.y === 0 && pb.w === pb.vw && Math.abs(pb.h - pb.vh * 0.9) <= 3 && Math.abs(pb.ctlBottom - pb.h) <= 1, JSON.stringify(pb));
+const splitH = (o) => Math.round(o.H * Math.max(15, Math.min(90, Math.ceil(o.W * o.r / o.H * 100))) / 100);
+ok('Full tab: the player across the top of its tab, as tall as the video there (1.5.49), its own buttons along', pb.x === 0 && pb.y === 0 && pb.w === pb.vw && Math.abs(pb.h - splitH(pb)) <= 3 && Math.abs(pb.ctlBottom - pb.h) <= 1, JSON.stringify(pb));
 await panel.mouse.move(5, 5);
 await wait(300);
 const onLook = await row.locator('.sndfull').evaluate((b) => ({ on: b.classList.contains('on'), vis: getComputedStyle(b).visibility, color: getComputedStyle(b).color }));

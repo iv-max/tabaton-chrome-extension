@@ -232,7 +232,10 @@ function pageFull(mode, speeds, words, split, force) {
     scrollTo(0, y);
   };
   // vh: the part of the tab for the video, in percent; below 0, as tall as the video is at the width
-  // of the tab (whole tab when that is nearly all of it, unless `force`: the button on the video)
+  // of the tab (whole tab when that is nearly all of it, unless `force`: the button on the video).
+  // 1.5.49: in a narrow, tall window the video's box is just as tall as the video at that width, so
+  // there are no black bands above and below it (a player's subtitles keep the video's size too)
+  // and the page shows right under it; a height pulled by hand is kept for this tab
   const splitSet = (vh, force) => {
     const before = !!W.__tgpSplitEls;
     splitOff();
@@ -240,12 +243,11 @@ function pageFull(mode, speeds, words, split, force) {
     if (!vh || W !== W.top || !W.__tgpFull || !box || !box.isConnected || !body) { dispatchEvent(new Event('resize')); return 0; }
     // the page as it was before the first time, to give it back exactly
     if (!before && W.__tgpScroll0 == null) W.__tgpScroll0 = scrollY;
-    // by default (1.5.11) the page keeps only a tenth of the tab below the video; a height pulled by
-    // hand is kept for this tab (not for the site), until the page is loaded again
+    // a height pulled by hand is kept for this tab (not for the site), until the page is loaded again
     if (vh < 0) {
       const fit = innerWidth * (W.__tgpRatio || 9 / 16) / innerHeight * 100;
       if (fit >= 90 && !force) { dispatchEvent(new Event('resize')); return 0; }
-      vh = W.__tgpSplitUser || 90;
+      vh = W.__tgpSplitUser || Math.ceil(fit);
     }
     vh = Math.max(15, Math.min(90, vh));
     const ks = (W.__tgpSplitEls = []);
@@ -462,9 +464,17 @@ function pageFull(mode, speeds, words, split, force) {
   half.title = (words || {}).split || '';
   half.setAttribute('aria-label', half.title);
   half.onclick = (e) => { e.preventDefault(); e.stopPropagation(); try { W.top.postMessage({ tabaton: 'full-split' }, '*'); } catch (err) {} };
+  // the video the buttons act on: the one playing in the stretched box (a player may put a new video
+  // in after a moment, an advert first, say), else the one picked, while it is still on the page
+  const vidsIn = () => { const l = [...box.querySelectorAll('video')]; if (box.tagName === 'VIDEO') l.push(box); return l; };
+  const cur = () => {
+    const l = vidsIn();
+    return l.find((x) => !x.paused && !x.ended) || (v.isConnected ? v : l[0] || v);
+  };
   // play / pause: the stretched video itself
   const showPlay = () => {
-    const on = !v.paused && !v.ended;
+    const c = cur();
+    const on = !c.paused && !c.ended;
     pp.replaceChildren(svg(on ? PAUSE : PLAY));
     pp.title = on ? (words || {}).pause || '' : (words || {}).play || '';
     pp.setAttribute('aria-label', pp.title);
@@ -472,12 +482,13 @@ function pageFull(mode, speeds, words, split, force) {
   pp.onclick = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (v.paused || v.ended) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    const c = cur();
+    if (c.paused || c.ended) { const p = c.play(); if (p && p.catch) p.catch(() => {}); } else c.pause();
   };
   // the speed: through the same command as the panel's speed, so a player that puts its own speed
   // back keeps this one too (the press on our button is not taken for the player's own menu)
   const showRate = () => {
-    const now = Math.round(v.playbackRate * 100) / 100;
+    const now = Math.round(cur().playbackRate * 100) / 100;
     const list = [...new Set([...(speeds && speeds.length ? speeds : [1]), now])].sort((a, b) => a - b);
     sp.replaceChildren(...list.map((r) => { const o = document.createElement('option'); o.value = String(r); o.textContent = r + '×'; return o; }));
     sp.value = String(now);
@@ -486,25 +497,45 @@ function pageFull(mode, speeds, words, split, force) {
     e.stopPropagation();
     const r = Number(sp.value);
     if (W.__tgpRate) W.__tgpRate.touched = 0;
-    if (typeof W.__tgpMediaAct === 'function') W.__tgpMediaAct('rate', r); else v.playbackRate = r;
+    if (typeof W.__tgpMediaAct === 'function') W.__tgpMediaAct('rate', r); else cur().playbackRate = r;
     if (W.__tgpRate) W.__tgpRate.touched = 0;
   };
   for (const ev of ['click', 'pointerdown', 'keydown']) sp.addEventListener(ev, (e) => e.stopPropagation());
   showPlay();
   showRate();
-  const evs = [['play', showPlay], ['pause', showPlay], ['ended', showPlay], ['ratechange', showRate]];
-  for (const [ev, fn] of evs) v.addEventListener(ev, fn);
+  // what the video does by itself (it starts on its own, the site sets its speed, a new video comes
+  // in) is heard on the page as a whole, so the buttons show it; a new video's shape, in the top
+  // part of the tab, sets the height of the video's part again (unless pulled by hand)
+  const seen = (e) => {
+    const x = e.target;
+    if (!x || x.tagName !== 'VIDEO' || !(x === v || box.contains(x))) return;
+    if (e.type === 'loadedmetadata' && x.videoWidth > 0 && x.videoHeight > 0 && x === cur()) {
+      const ratio = x.videoHeight / x.videoWidth;
+      if (Math.abs(ratio - (W.__tgpRatio || 0)) > 0.01) {
+        W.__tgpRatio = ratio;
+        askParent();
+        if (W === W.top && W.__tgpSplit && !W.__tgpSplitUser) splitSet(-1, true);
+      }
+    }
+    showPlay();
+    showRate();
+  };
+  const evs = ['play', 'playing', 'pause', 'ended', 'ratechange', 'loadedmetadata', 'emptied'];
+  for (const ev of evs) document.addEventListener(ev, seen, true);
+  // and once more a moment after it is set up (a player that starts by itself a little later)
+  for (const ms of [400, 1500]) setTimeout(() => { if (W.__tgpExit === host) { showPlay(); showRate(); } }, ms);
   // the browser's own full screen (the player's ⛶, or F): our buttons step aside until it is over
   const fs = () => host.style.setProperty('display', document.fullscreenElement || document.webkitFullscreenElement ? 'none' : 'block', 'important');
   document.addEventListener('fullscreenchange', fs);
   document.addEventListener('webkitfullscreenchange', fs);
   W.__tgpExitUnwatch = () => {
-    for (const [ev, fn] of evs) v.removeEventListener(ev, fn);
+    for (const ev of evs) document.removeEventListener(ev, seen, true);
     document.removeEventListener('fullscreenchange', fs);
     document.removeEventListener('webkitfullscreenchange', fs);
   };
   let hideAt = 0;
   W.__tgpExitMove = () => {
+    if (!bar.classList.contains('on')) { showPlay(); showRate(); }
     bar.classList.add('on');
     const at = (hideAt = Date.now() + 2500);
     setTimeout(() => { if (hideAt === at) bar.classList.remove('on'); }, 2600);

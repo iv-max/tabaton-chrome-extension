@@ -204,14 +204,16 @@ function fill() {
   $('setPreviewCount').value = String(s.previewCount);
   $('setPreviewCount').disabled = !s.previews;
   // @feature idleRun
+  // Fun mode and button: off, there is no Fun mode at all (no wand, nothing starts by itself)
   $('setFunButtons').checked = s.funButtons !== false;
   $('setIdleRun').checked = s.idleRun !== false;
+  $('setIdleRun').disabled = s.funButtons === false;
   $('setIdleRunSec').value = String(s.idleRunSec >= 1 ? s.idleRunSec : (s.idleRunMin || 3) * 60);
-  $('setIdleRunSec').disabled = s.idleRun === false;
+  $('setIdleRunSec').disabled = s.idleRun === false || s.funButtons === false;
   // @end
   // @feature funActs
   $('setFunActEvery').value = String(Math.min(30, Math.max(1, Number(s.funActEvery) || 3)));
-  $('setFunActEvery').disabled = s.idleRun === false;
+  $('setFunActEvery').disabled = s.idleRun === false || s.funButtons === false;
   // @end
   // @feature iconScroll
   $('setIconScroll').checked = s.iconScroll !== false;

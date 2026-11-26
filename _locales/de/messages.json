@@ -2357,8 +2357,8 @@
   "idlerun_fun": {
     "message": "Spaß"
   },
-  "idlerun_show_fun_buttons": {
-    "message": "Spaß-Knöpfe anzeigen"
+  "idlerun_fun_mode_and_button": {
+    "message": "Spaßmodus und Knopf"
   },
   "idlerun_run_when_idle": {
     "message": "Tabs laufen herum, wenn nichts passiert"
@@ -3562,8 +3562,8 @@
   "funacts_act_flocks": {
     "message": "Fang sie"
   },
-  "funacts_act_lava": {
-    "message": "Lavalampe"
+  "funacts_act_thermals": {
+    "message": "Thermik"
   },
   "funacts_change_mode_every": {
     "message": "Von selbst gestartet, den Modus wechseln alle"
@@ -3575,9 +3575,21 @@
     "message": "Neu in 1.4.1"
   },
   "funacts_whats_new_ways_to_play": {
-    "message": "Fun mode, mehr Spielarten: Der Knopf neben dem Magneten wechselt zwischen Proteinen, Klebeflecken, Seetang, Fang sie und der Lavalampe; von selbst gestartet, wechseln sie alle paar Minuten (Settings › Fun)."
+    "message": "Fun mode, mehr Spielarten: Der Knopf neben dem Magneten wechselt zwischen Proteinen, Klebeflecken, Seetang, Fang sie und Thermik; von selbst gestartet, wechseln sie alle paar Minuten (Settings › Fun)."
   },
   "videobutton_whats_new_full_screen_fix": {
     "message": "Die Full-tab-Knöpfe gehen beiseite, solange ein Video im Vollbild des Browsers läuft, und kommen danach zurück."
+  },
+  "favorites_star": {
+    "message": "Mit Stern markieren: bleibt, auch wenn sein Fenster geschlossen oder Zuletzt geschlossen geleert wird"
+  },
+  "favorites_unstar": {
+    "message": "Stern entfernen"
+  },
+  "favorites_only_starred": {
+    "message": "Nur die mit Stern (★)"
+  },
+  "panel_close_group_not_saved": {
+    "message": "Unter seinen gespeicherten Gruppen behält Chrome nur eine Gruppe, die in Chrome selbst geschlossen wurde (das Menü der Gruppe dort: Gruppe schließen). Hier geschlossen, bleibt die Gruppe in Tabaton, unter Zuletzt geschlossen."
   }
 }
