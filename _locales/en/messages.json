@@ -2040,9 +2040,6 @@
   "settings_without_permission_to_save_files_the": {
     "message": "Without permission to save files the backup stays off."
   },
-  "settings_enter_a_folder_name_inside_downloads": {
-    "message": "Enter a folder name inside Downloads, for example: Tabaton"
-  },
   "settings_enter_a_number_from_to": {
     "message": "$WHAT$: enter a number from $LO$ to $HI$.",
     "placeholders": {
@@ -2198,9 +2195,6 @@
   },
   "backup_automatic_backup": {
     "message": "Automatic backup"
-  },
-  "backup_folder_in_downloads": {
-    "message": "Folder in Downloads"
   },
   "backup_a_backup_is_saved_only_if": {
     "message": "A backup is saved only if something changed"
@@ -2439,8 +2433,8 @@
   "idlerun_fun": {
     "message": "Fun"
   },
-  "idlerun_show_fun_buttons": {
-    "message": "Show fun buttons"
+  "idlerun_fun_mode_and_button": {
+    "message": "Fun mode and button"
   },
   "idlerun_run_when_idle": {
     "message": "Tabs run round when idle"
@@ -3644,8 +3638,8 @@
   "funacts_act_flocks": {
     "message": "Catch them"
   },
-  "funacts_act_lava": {
-    "message": "Lava lamp"
+  "funacts_act_thermals": {
+    "message": "Thermals"
   },
   "funacts_change_mode_every": {
     "message": "Started by themselves, change the way to play every"
@@ -3657,9 +3651,63 @@
     "message": "What's new in 1.4.1"
   },
   "funacts_whats_new_ways_to_play": {
-    "message": "Fun mode, more ways to play: the button by the magnet steps through proteins, sticky patches, seaweed, catch them and the lava lamp; started by themselves, they change every few minutes (Settings › Fun)."
+    "message": "Fun mode, more ways to play: the button by the magnet steps through proteins, sticky patches, seaweed, catch them and thermals; started by themselves, they change every few minutes (Settings › Fun)."
   },
   "videobutton_whats_new_full_screen_fix": {
     "message": "The Full tab buttons step aside while a video is in the browser's full screen, and come back after."
+  },
+  "favorites_star": {
+    "message": "Star it: it stays, also when its window closes or Recently closed is cleared"
+  },
+  "favorites_unstar": {
+    "message": "Take the star off"
+  },
+  "favorites_unstar_first": {
+    "message": "Take the star off first: a starred one stays in the list"
+  },
+  "favorites_only_starred": {
+    "message": "Only the starred ones (★)"
+  },
+  "panel_close_group_not_saved": {
+    "message": "Chrome keeps among its saved groups only a group closed in Chrome itself (the group's menu there: Close group). Closed here, the group stays in Tabaton, under Recently closed."
+  },
+  "backup_save_to": {
+    "message": "Save to"
+  },
+  "backup_choose_folder": {
+    "message": "Choose folder"
+  },
+  "backup_allow_access": {
+    "message": "Allow access"
+  },
+  "backup_allow_access_to_the_folder_first": {
+    "message": "Allow access to the backup folder: press Allow access"
+  },
+  "backup_could_not_save_in_the_folder": {
+    "message": "Could not save in the chosen folder"
+  },
+  "backup_chrome_asks_where_to_save": {
+    "message": "Chrome asks where to save each file: choose a folder for backups, or turn off \"Ask where to save each file\" in Chrome's download settings"
+  },
+  "backup_the_file_was_not_saved": {
+    "message": "The backup file was not saved"
+  },
+  "panel_whats_new_in_1_4_2": {
+    "message": "What's new in 1.4.2"
+  },
+  "favorites_whats_new_star": {
+    "message": "Favourites: a star on a tab, a group or a window, open or closed, keeps it: closing its window or clearing Recently closed never takes it away. The ★ next to Everywhere shows only the starred ones."
+  },
+  "backup_whats_new_choose_folder": {
+    "message": "Automatic backup: choose any folder for the files (Settings › Automatic backup › Choose folder); they are saved in the background, without a Save window. Only files really saved are counted."
+  },
+  "panel_whats_new_shift_range": {
+    "message": "Shift + click picks every tab between the last one clicked and this one; Cmd / Ctrl + click picks one at a time. Messages at the bottom stay while the pointer is on them, and have a ×."
+  },
+  "idlerun_whats_new_steadier": {
+    "message": "Fun mode: starts by itself only after the pointer has left the panel, pauses while the panel is out of sight, runs under menus; one setting, \"Fun mode and button\". The lava lamp is now Thermals."
+  },
+  "videobutton_whats_new_narrow_window": {
+    "message": "Full tab in a narrow window: the video takes just its own height, with no black bands, and the page shows right under it."
   }
 }

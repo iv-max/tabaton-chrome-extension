@@ -57,8 +57,8 @@ const news = await panel.evaluate(async () => {
   openSheet('news', 'newsClose');
   await new Promise((r) => setTimeout(r, 300));
   const box = document.querySelector('#news .sheetbox');
-  // (the 1.4.1 heading, with the full-screen fix of the video button, is left out here)
-  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && h.textContent !== "What's new in 1.4.1");
+  // (the 1.4.1 and 1.4.2 headings, with fixes in modules 1.4.0 has, are left out here)
+  const shown = [...box.querySelectorAll('h3')].filter((h) => h.offsetParent !== null && !/^What's new in 1\.4\.[12]$/.test(h.textContent));
   return {
     heads: shown.map((h) => h.textContent),
     empty: shown.filter((h) => { const ul = h.nextElementSibling; return !ul || !ul.querySelector('li'); }).map((h) => h.textContent),

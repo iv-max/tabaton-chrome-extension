@@ -76,26 +76,27 @@ const s1 = await page.evaluate(() => {
   const r = next.getBoundingClientRect();
   const hit = document.elementFromPoint(r.left + 5, r.top + r.height / 2);
   const b = document.body;
-  return { boxTop: Math.round(box.top), boxH: Math.round(box.height), boxW: Math.round(box.width), H: innerHeight, W: innerWidth,
+  return { boxTop: Math.round(box.top), boxH: Math.round(box.height), boxW: Math.round(box.width), H: innerHeight, W: innerWidth, r: window.__tgpRatio || 9 / 16,
     nextShown: hit === next && r.top > box.bottom, bodyScrolls: b.scrollHeight > b.clientHeight && getComputedStyle(b).overflowY === 'auto',
     htmlScrolls: document.documentElement.scrollHeight > innerHeight + 1, bar: !!document.querySelector('tabaton-split') };
 });
-ok('video on top: the player across the top 90 % of the tab (1.5.11), the page below it', s1.boxTop === 0 && s1.boxW === s1.W && Math.abs(s1.boxH - s1.H * 0.9) <= 3, JSON.stringify(s1));
+const splitH = (o) => Math.round(o.H * Math.max(15, Math.min(90, Math.ceil(o.W * o.r / o.H * 100))) / 100);
+ok('video on top: the player across the top of the tab, as tall as the video there (1.5.49), the page below it', s1.boxTop === 0 && s1.boxW === s1.W && Math.abs(s1.boxH - splitH(s1)) <= 3, JSON.stringify(s1));
 ok('  ..."Next" under it can be reached and pressed', s1.nextShown);
 ok('  ...only the page part scrolls, with a line to drag between them', s1.bodyScrolls && !s1.htmlScrolls && s1.bar, JSON.stringify(s1));
 await shot(page, '153-split');
 const line = await page.evaluate(() => { const r = document.querySelector('tabaton-split').getBoundingClientRect(); return { x: r.left + 200, y: r.top + r.height / 2 }; });
 await page.mouse.move(line.x, line.y);
 await page.mouse.down();
-await page.mouse.move(line.x, line.y - 120, { steps: 8 });
+await page.mouse.move(line.x, line.y + 200, { steps: 8 });   // (1.5.49: the video starts as tall as it is at the tab's width, so it is pulled down)
 await page.mouse.up();
 await wait(200);
 const h2 = await page.evaluate(() => Math.round(document.getElementById('player').getBoundingClientRect().height));
-ok('  ...dragging the line up makes the video shorter', h2 < s1.boxH - 90, `${s1.boxH} → ${h2}`);
+ok('  ...dragging the line down makes the video taller', h2 > s1.boxH + 90, `${s1.boxH} → ${h2}`);
 await panel.bringToFront();
 await panel.evaluate(() => checkFullTabs());
 const kept = await panel.evaluate((id) => ({ tab: splitTabs.get(id), site: fullSplit.h.localhost || fullSplit.h['127.0.0.1'] }), rid);
-ok('  ...the panel knows, and keeps that height for this tab (1.5.11: a new Full tab starts at 90 %)', kept.tab > 0 && kept.tab < 90, JSON.stringify(kept));
+ok('  ...the panel knows, and keeps that height for this tab (1.5.49: a new Full tab starts as tall as the video)', kept.tab > 0 && kept.tab < 90, JSON.stringify(kept));
 await panel.locator('.sndbox', { has: panel.locator('.sndrow[title*="ready.html"]') }).hover();
 await panel.locator('.sndbox', { has: panel.locator('.sndrow[title*="ready.html"]') }).locator('.sndsplit').click();
 await wait(500);
@@ -116,8 +117,8 @@ const coid = await idOf('course');
 // (the way last used was the whole tab: on top is picked again)
 await panel.evaluate(async (id) => { await refresh(); fullSplit.on = true; return fullTab(data.tabById[id], true); }, coid);
 await wait(1200);
-const c1 = await course.evaluate(() => { const r = document.getElementById('lti').getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height), H: innerHeight, bodyFixed: getComputedStyle(document.body).position === 'fixed' }; });
-ok('a course\'s lesson in frames: its frame on top, the course page below', c1.top === 0 && Math.abs(c1.h - c1.H * 0.9) <= 3 && c1.bodyFixed, JSON.stringify(c1));
+const c1 = await course.evaluate(() => { const r = document.getElementById('lti').getBoundingClientRect(); return { top: Math.round(r.top), h: Math.round(r.height), H: innerHeight, W: innerWidth, r: window.__tgpRatio || 9 / 16, bodyFixed: getComputedStyle(document.body).position === 'fixed' }; });
+ok('a course\'s lesson in frames: its frame on top, the course page below', c1.top === 0 && Math.abs(c1.h - splitH(c1)) <= 3 && c1.bodyFixed, JSON.stringify(c1));
 await course.bringToFront();
 await course.keyboard.press('Escape');
 await wait(400);

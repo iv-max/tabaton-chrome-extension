@@ -13,9 +13,10 @@
 // panel they race one way, low the other, and in the middle (or away) they run at an easy pace.
 // A magnet waits at the bottom: drag it and they chase it, each its own way; let go and they
 // tumble apart and run on. Home: started from the wand, a click on a window or a group; started by
-// themselves, the pointer coming into the panel anywhere but the corridor at the bottom (the strip
-// with the magnet: come in there and you may play, as if started from the wand); Esc or the wand
-// always. They run home round the edge, queue at their door and are back in their places in two or
+// themselves, the pointer anywhere in the panel but the corridor at the bottom (the strip with the
+// magnet and the button beside it: while the pointer is there you may play — drag the magnet, change
+// the way to play — and the next way to play waits; out of it, they go home), a click anywhere out
+// of the corridor or a key pressed; Esc or the wand always. They run home round the edge, queue at their door and are back in their places in two or
 // three seconds (see irWake); a window's door is its header, or, with the header out of sight, the
 // edge of the list in sight above or below it (always out to the right).
 // Left alone means nothing done in the panel for the time set (Run when idle), with the pointer away
@@ -216,7 +217,7 @@ function irMake() {
 
 // the wand starts it whatever is going on in the list (not mid-drag, not in another view)
 function irCan(manual) {
-  return data && !IR.on && !document.hidden && !drag && (manual || !ui.query) && !ui.audio && !ui.bookmarks && !irOtherView() &&
+  return data && !IR.on && !document.hidden && settings.funButtons !== false && !drag && (manual || !ui.query) && !ui.audio && !ui.bookmarks && !irOtherView() &&
     data.windows.reduce((n, w) => n + w.tabCount, 0) > 1;
 }
 
@@ -312,6 +313,8 @@ function irStart(manual) {
   addEventListener('pointermove', irPointer, { passive: true });
   document.documentElement.addEventListener('pointerleave', irAway);
   addEventListener('keydown', irKey, true);
+  addEventListener('pointerdown', irDown, true);
+  IR.inCorr = false;
   $('list').addEventListener('click', irClick, true);
   $('list').addEventListener('contextmenu', irClick, true);
   // the list may be drawn anew while they are out: their places stay empty
@@ -322,7 +325,11 @@ function irStart(manual) {
   IR.viewWatch = new MutationObserver(() => { if (irOtherView()) irQuit(); });
   IR.viewWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   irPaintBtn();
+  IR.framed = false;
   IR.raf = requestAnimationFrame(irFrame);
+  // started by themselves in a window Chrome is not drawing (out of sight, not yet "hidden"): no
+  // frame comes, and they would hang half way out; then all goes back at once, nothing is spent
+  if (!manual) setTimeout(() => { if (IR.on && !IR.framed && !document.hidden) irEnd(); }, 2000);
 }
 function irReHide() {
   IR.rehide = 0;
@@ -429,6 +436,7 @@ function irToMagnet(sp) {
 
 function irFrame(now) {
   if (!IR.on) return;
+  IR.framed = true;
   const real = Math.min(0.1, (now - IR.last) / 1000);
   IR.last = now;
   const t = (now - IR.t0) / 1000;
@@ -680,6 +688,8 @@ function irEnd() {
   removeEventListener('pointermove', irPointer);
   document.documentElement.removeEventListener('pointerleave', irAway);
   removeEventListener('keydown', irKey, true);
+  removeEventListener('pointerdown', irDown, true);
+  IR.inCorr = false;
   $('list').removeEventListener('click', irClick, true);
   $('list').removeEventListener('contextmenu', irClick, true);
   clearTimeout(IR.wakeTimer);
@@ -689,35 +699,46 @@ function irEnd() {
 }
 
 // the pointer: they grow under it, and its height sets their speed. Run out by themselves, they go
-// home as soon as it comes into the panel, unless it comes in by the corridor at the bottom (the
-// strip with the magnet and the button beside it, about a tenth of the panel): then you may play,
-// as if started from the wand (home by a click on a window or a group, Esc or the wand)
+// home as soon as it is in the panel anywhere but the corridor at the bottom (the strip with the
+// magnet and the button beside it, about a tenth of the panel): while it is there you may play;
+// once it is out of the corridor (anywhere in the panel), home. Where it is, is known afresh at
+// every move (IR.inCorr), so playing in the corridor never turns into "started from the wand".
 function irPointer(e) {
   IR.px = e.clientX; IR.py = e.clientY;
-  if (IR.manual || IR.phase !== 'run' || IR.mag) return;
-  if (e.clientY >= irCorridor()) {
-    clearTimeout(IR.wakeTimer); IR.wakeTimer = 0;
-    IR.manual = true;
-    irPaintBtn();
-    return;
-  }
-  if (!IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; irWake(); }, 120);
+  if (!IR.auto || IR.phase !== 'run') return;
+  // the magnet being dragged: letting it go decides (see irMagnet)
+  if (IR.mag) return;
+  IR.inCorr = e.clientY >= irCorridor();
+  if (IR.inCorr) { clearTimeout(IR.wakeTimer); IR.wakeTimer = 0; return; }
+  if (!IR.wakeTimer) IR.wakeTimer = setTimeout(() => { IR.wakeTimer = 0; if (!IR.inCorr && !IR.mag) irWake(); }, 120);
 }
 // the corridor's top: a tenth of the panel up from the bottom, or the top of the magnet if higher
 function irCorridor() {
   const H = irH();
-  const m = IR.magnet && IR.magnet.getBoundingClientRect();
+  const m = IR.magnet && !IR.mag && IR.magnet.getBoundingClientRect();
   return Math.min(H * 0.9, m && m.height ? m.top - IR.em * 0.6 : H);
 }
-function irAway() { IR.px = IR.py = -1; }
-function irKey(e) { if (e.key === 'Escape') { e.preventDefault(); irWake(); } }
+function irAway() { IR.px = IR.py = -1; IR.inCorr = false; }
+// Esc always calls them home; run out by themselves, so does any key (typing in the search, say)
+function irKey(e) {
+  if (e.key === 'Escape') { e.preventDefault(); irWake(); return; }
+  if (IR.auto && !['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Fn'].includes(e.key)) irWake();
+}
+// run out by themselves: a press anywhere out of the corridor calls them home (the search, the
+// buttons up top, the empty room); the magnet and the button of the ways to play never do
+function irDown(e) {
+  if (!IR.auto || IR.phase !== 'run' || IR.mag) return;
+  if (e.target && e.target.closest && e.target.closest('.irmagnet, .iract')) return;
+  if (e.clientY >= irCorridor()) return;
+  irWake();
+}
 // a click in the list while they run does nothing else; it calls them home when it lands on a
-// window or a group (run out by themselves, and not let in by the corridor: anywhere)
+// window or a group (run out by themselves: anywhere)
 function irClick(e) {
   if (!IR.on) return;
   e.preventDefault();
   e.stopPropagation();
-  if (!IR.manual || (e.target.closest && e.target.closest('.winbox, .gbox'))) irWake();
+  if (IR.auto || (e.target.closest && e.target.closest('.winbox, .gbox'))) irWake();
 }
 
 // ---- the magnet: waits at the bottom; dragged, they chase it; let go, they tumble apart ----
@@ -761,6 +782,11 @@ function irMagnet() {
       // the heap falls apart
       sp.vx += (Math.random() - 0.5) * em * 14; sp.vy += (Math.random() - 0.5) * em * 14;
       sp.av += (Math.random() - 0.5) * 4;
+    }
+    // run out by themselves: let go above the corridor, they go home
+    if (IR.auto && IR.py >= 0) {
+      IR.inCorr = IR.py >= irCorridor();
+      if (!IR.inCorr) irWake();
     }
   };
   b.addEventListener('pointerup', drop);
@@ -812,6 +838,7 @@ setInterval(irShine, 60000);
 irBtn.addEventListener('animationend', () => irBtn.classList.remove('shine'));
 function irPaintBtn() {
   irBtn.hidden = settings.funButtons === false;
+  if (irBtn.hidden && IR.on && IR.phase !== 'quit') irQuit();
   irBtn.title = IR.on ? tx('idlerun_call_the_tabs_home') : tx('idlerun_try_fun_mode');
   irBtn.setAttribute('aria-label', irBtn.title);
   irBtn.setAttribute('aria-pressed', String(IR.on));
@@ -832,7 +859,12 @@ for (const ev of ['pointermove', 'pointerover', 'pointerdown']) {
 }
 document.documentElement.addEventListener('pointerleave', (e) => {
   const x = e.clientX, y = e.clientY;
-  if (IR.winFocused || x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) IR.ptr = null;
+  if (x <= 1 || y <= 1 || x >= innerWidth - 2 || y >= innerHeight - 2) { IR.ptr = null; return; }
+  // a leave from inside the panel: Chrome sends one when its window goes to the back with the pointer
+  // still here, so it is believed only if this window still has the focus a moment later and the
+  // pointer has not moved here since
+  const was = IR.ptr;
+  if (IR.winFocused) setTimeout(() => { if (IR.winFocused && IR.ptr === was) IR.ptr = null; }, 400);
 });
 chrome.windows.getCurrent().then((w) => { IR.winId = w.id; IR.winFocused = !!w.focused; }).catch(() => {});
 chrome.windows.onFocusChanged.addListener((id) => {
@@ -841,7 +873,7 @@ chrome.windows.onFocusChanged.addListener((id) => {
   IR.winFocused = f;
 });
 function irMayStart() {
-  if (IR.ptr) return false;
+  if (IR.ptr || document.documentElement.matches(':hover')) return false;
   if (document.querySelector('.menu:not([hidden]), .sheet:not([hidden]), [role=listbox]:not([hidden])')) return false;
   const q = $('search');
   if (q && q.value.trim()) return false;
@@ -851,9 +883,17 @@ function irMayStart() {
 }
 chrome.tabs.onActivated.addListener(() => { if (!IR.on) IR.active = Date.now(); });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (IR.on) cancelAnimationFrame(IR.raf); return; }
+  if (document.hidden) {
+    if (IR.on) { cancelAnimationFrame(IR.raf); IR.hidAt = performance.now(); }
+    return;
+  }
   IR.active = Date.now();
-  if (IR.on) { IR.last = performance.now(); IR.box = null; IR.raf = requestAnimationFrame(irFrame); }
+  if (IR.on) {
+    // the time out of sight does not count: the ways to play go on where they were
+    if (IR.hidAt) IR.t0 += performance.now() - IR.hidAt;
+    IR.hidAt = 0;
+    IR.last = performance.now(); IR.box = null; IR.raf = requestAnimationFrame(irFrame);
+  }
 });
 // how long it waits, in seconds (1–600; an older choice in minutes still counts)
 function irIdleSec() {
@@ -862,7 +902,9 @@ function irIdleSec() {
   return (Number(settings.idleRunMin) || 3) * 60;
 }
 setInterval(() => {
-  if (IR.on || settings.idleRun === false) return;
+  if (IR.on || settings.idleRun === false || settings.funButtons === false) return;
+  // out of sight (another desktop, the window covered or folded away): the time left alone does not count
+  if (document.hidden) { IR.active = Date.now(); return; }
   if (Date.now() - IR.active < irIdleSec() * 1000) return;
   if (irMayStart()) irStart(false);
 }, 1000);

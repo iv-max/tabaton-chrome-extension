@@ -40,10 +40,12 @@ async function clearAllClosed() {
   if (!parts.length) { note(tx('closed_the_closed_lists_are_empty')); return; }
   if (!(await ask(tx('closed_clear_all_ask', parts.map(([n, k]) => k.many(n)).join(', ')), { ok: tx('closed_clear'), danger: true }))) return;
   if (data.closedWindows.length) await send({ type: 'deleteWindowRec', all: true });
-  if (data.closed.length) {
-    for (const it of data.closed) unlinkGroup(it.uid);
+  // (what has its star on stays: favourites)
+  const gone = data.closed.filter((it) => !favKeep('g', it.uid));
+  if (gone.length) {
+    for (const it of gone) unlinkGroup(it.uid);
     await saveParents();
-    await send({ type: 'deleteGroups', uids: data.closed.map((it) => it.uid) });
+    await send({ type: 'deleteGroups', uids: gone.map((it) => it.uid) });
   }
   if (data.closedTabs.length) await send({ type: 'deleteClosedTabs', all: true });
   for (const k of CLOSED_KINDS) if (k.clearAll && k.count()) await k.clearAll();
@@ -141,6 +143,7 @@ function renderClosedWindow(rec, shown) {
   const open = ui.expanded.has(key) || !!shown;
   const box = el('div', 'wbox closedwin' + (open ? ' open' : ''));
   box.dataset.fold = key;
+  box.dataset.wuid = rec.wuid;
   const head = el('div', 'row whead closed');
   head.tabIndex = 0;
   head.setAttribute('aria-expanded', String(open));
@@ -154,9 +157,10 @@ function renderClosedWindow(rec, shown) {
   const actions = el('span', 'actions');
   // the window icon opens it as a new window at once; ↺ asks: a new window, or a group here
   actions.append(
+    favBtn('w', rec.wuid) || '',
     iconBtn('restore', tx('closed_restore_this_window'), () => askRestoreWindow(() => send({ type: 'restoreWindow', wuid: rec.wuid }),
       () => openClosedWindowAsGroup(rec))),
-    iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
+    closedX('w', rec.wuid, tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }))
   );
 
   headLayout(head, open, name, [count, el('span', 'spacer'), open ? '' : previewBox(rec.tabs), actions]);
@@ -168,7 +172,7 @@ function renderClosedWindow(rec, shown) {
     [tx('closed_open_as_new_window'), () => send({ type: 'restoreWindow', wuid: rec.wuid }), null, 'restore'],
     [tx('closed_open_as_a_group'), () => openClosedWindowAsGroup(rec)],
     null,
-    [tx('closed_remove_from_this_list'), () => send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => favHeld('w', rec.wuid) || send({ type: 'deleteWindowRec', wuid: rec.wuid }), null, 'trash']
   ]);
   // a feature may pick closed windows (Cmd / Ctrl + click) instead of folding them
   callHooks('closedHead', head, 'windows', rec.wuid);
@@ -246,6 +250,8 @@ function recordGroup(g, tabs, key) {
 function renderSavedTab(t, noChip) {
   const row = el('div', 'tab');
   row.title = (t.title || t.url) + '\n' + (t.url || '');
+  if (t.url) row.dataset.url = t.url;
+  if (t.tuid) row.dataset.tuid = t.tuid;
   const img = el('img');
   img.src = favicon(t.url);
   img.alt = '';
@@ -267,6 +273,8 @@ function renderSavedTab(t, noChip) {
 // a tab closed on its own, not with its window: a click opens it again and takes it off the list
 function renderClosedTab(rec) {
   const row = el('div', 'tab closedtab');
+  row.dataset.url = rec.url;
+  if (rec.tuid) row.dataset.tuid = rec.tuid;
   row.title = (rec.title || rec.url) + '\n' + rec.url + '\n' + tx('closed_closed_at', new Date(rec.closedAt).toLocaleString());
   const img = el('img');
   img.src = favicon(rec.url);
@@ -276,8 +284,9 @@ function renderClosedTab(rec) {
   if (rec.group) row.append(groupChip(rec.group.title, rec.group.color, tx('closed_was_in_group', rec.group.title || tx('panel_no_name_paren'))));
   const acts = el('span', 'tabacts');
   acts.append(
+    favBtn('t', rec) || '',
     iconBtn('restore', tx('closed_open_again'), () => reopenClosedTab(rec)),
-    iconBtn('close', tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
+    closedX('t', rec, tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }))
   );
   row.append(acts);
   row.dataset.cid = rec.cid;
@@ -292,7 +301,7 @@ function renderClosedTab(rec) {
     [tx('closed_open_again'), () => reopenClosedTab(rec), null, 'restore'],
     [tx('closed_copy_link'), () => navigator.clipboard.writeText(rec.url)],
     null,
-    [tx('closed_remove_from_this_list'), () => send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
+    [tx('closed_remove_from_this_list'), () => favHeld('t', rec) || send({ type: 'deleteClosedTabs', cids: [rec.cid] }), null, 'trash']
   ]);
   return row;
 }

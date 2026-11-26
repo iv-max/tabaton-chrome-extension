@@ -3,6 +3,38 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.51 — quick build
+- Favourites: a tab is starred as itself, not by its address. Two tabs with one address have stars of their own; a starred tab keeps its star when it closes (as a closed tab, or in its closed window or group) and when it is opened again from there, and clearing a list keeps only that copy. When Chrome starts again, a starred tab is found by its address. Stars set by address before are moved over once, each to the first tab with that address.
+- Automatic backup:
+  - Settings: "Choose folder" instead of the "Folder in Downloads" field, with the chosen folder's name next to it. Until one is chosen, backups go to Downloads/Tabaton as before. Files in a chosen folder are written in the background, with no "Save as" window ever; if Chrome wants access to the folder allowed again (after it starts again), nothing is saved and the button says "Allow access".
+  - A backup that was not really saved (cancelled, or Chrome asked where to save it) no longer counts: it is not in "files kept", and the next backup tries again. With Chrome's own "Ask where to save each file" on, the file is called off after a few seconds and Settings says so; automatic saving into Downloads then waits until a folder is chosen or "Back up now" works, so the question does not pop up every few minutes.
+  - "Files kept" counts the files still there (downloads deleted by hand or from Chrome's list drop out).
+  - Files are named tabaton-bk-<date>.json (were tab-groups-…); old files are thinned out as before.
+
+## 1.5.50 — quick build
+- Favourites, where the star sits:
+  - A starred group's header looks as before 1.5.49 again (the star no longer drops to a second line under the name and no longer pushes the counter away); its star sits after the counter.
+  - One star at a time: at rest a small gold star at the row's right end (a tab: right before its memory or 💤; a group: after its counter; a window, open or closed: after its counters and preview, at the right edge); under the pointer that star gives way to the lit star button among the other buttons.
+- Recently closed: a starred closed tab, group or window can't be taken off the list while its star is on: its × is greyed and only says to take the star off first, and so does "Remove from this list" in its menu. "Remove from this list" for the picked ones (Cmd / Ctrl) leaves the starred ones and removes the rest. Open starred tabs, groups and windows close as before.
+- Fun mode, started by themselves: the corridor at the bottom (the magnet and the button of the ways to play) no longer turns the run into one "started from the wand" for good. While the pointer is in the corridor you may play (drag the magnet, change the way to play) and the next way to play waits; once the pointer is out of the corridor anywhere in the panel, or the magnet is let go above it, they go home. A press anywhere out of the corridor (the search, the buttons, empty room) or a key pressed calls them home too; the magnet and the mode button never do. Started from the wand: as before.
+
+## 1.5.49 — quick build
+- Favourites (new feature favorites, for store 1.5.0): a star left of the moon on a tab, a group or a window, open or closed (on a closed tab or window, first of its buttons). What has its star on is kept: its window closing, clearing the closed lists or the lists growing long never takes it away (only its own × does). A small gold star stays after its name. The ★ next to Everywhere, under the search, shows only the starred ones (a window or a group holding one stays, with only its starred ones; a starred window or group shows whole). Tabs are starred by their address, groups and windows by the panel's record of them.
+- Close group (a group's menu): the question now says that Chrome keeps among its saved groups only a group closed in Chrome itself; closed here, the group stays in Tabaton under Recently closed (an extension has no way to close a group as Chrome does).
+- Recently closed: a click on a tab of a closed group opens just that tab, as in a closed window or a session (no message; what Chrome does with the group itself is told on the group's header).
+- Shift and click picks every tab from the last one clicked (or, with none in that window, from the window's open tab) to this one, in that window; Cmd / Ctrl and click picks or lets go one, and with Shift adds a run.
+- Messages at the bottom stay while the pointer is on them and go two seconds after it leaves; a × closes one at once.
+- Fun mode:
+  - Settings › Fun: one checkbox, "Fun mode and button": off, there is no Fun mode at all (no wand, nothing starts by itself), and the other Fun settings grey out.
+  - Started by themselves only after the pointer has really left the panel (a "leave" Chrome sends when its window goes to the back no longer counts, and not while the browser still shows the pointer over the panel). Started by themselves, the pointer coming into the panel calls them home, unless it comes in from outside straight into the corridor at the bottom (a pointer already inside no longer counts as coming in by the corridor).
+  - Out of sight (another desktop, the window covered or folded away): the time left alone does not count, and a run pauses (nothing moves, nothing is counted) and goes on where it was once back in sight; one started in a window Chrome is not drawing goes back at once.
+  - The runners stay under menus, sheets, messages and tips (they used to run over an open menu).
+  - Way to play 6 is now Thermals (was the lava lamp; that name is a trademark), with a thermometer on its button.
+- Full tab, the video on top: the video's part of the tab is as tall as the video at the tab's width (no black bands above and below it in a narrow, tall window; a player's subtitles keep the video's size), and the page shows right under it; a height pulled by hand is kept for the tab. A wide window is as it was. A new video's shape (a player that changes its video) sets that height again.
+- Full tab, the row of buttons on the video: it shows what the video really does (playing or paused, its speed), also when it starts by itself, the site sets its speed or the player puts a new video in.
+- Start text size (fresh install): taken up also when the install's note comes after the panel has opened (it was missed when the panel opened first; the test failed on slow GitHub runs).
+- Tests: the Full tab checks expect the video's own height instead of 90 % of the tab; the line is pulled down, not up.
+
 ## 1.5.48 — quick build
 - Fun mode, the ways to play (funActs):
   - Proteins: a group curls up into a ring of its own (its last tab bonds to its name; the name keeps one more bond, so rings and chains can join, never into a lump); window names and buttons bond too.

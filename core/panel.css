@@ -234,7 +234,7 @@ body.pulsetext .tab.active .tname .wl { transform-origin: 50% 75%; animation: le
 /* buttons, toolbars and rows are pressed, not read: a quick double press never selects their text */
 button, select, .toolbar, .sndtools, .row, .tab, .chev, .rowcount, .slots { -webkit-user-select: none; user-select: none; }
 .tab[draggable=true] { cursor: grab; }
-.tab.locked { cursor: default; color: var(--muted); }
+.tab.locked { cursor: pointer; color: var(--muted); }
 /* a tab that has just opened slides into the list (core/render.js keeps the moment it came, so
    a redraw in the middle carries on instead of starting over) */
 .tab.enter { animation: tabenter .22s cubic-bezier(.2, .7, .3, 1) both; animation-delay: var(--enter-at, 0ms); }
@@ -353,6 +353,12 @@ body.dragsoft .springring { border-color: var(--soft); }
 .barbtns button.danger { background: var(--alarm); color: var(--bg); font-weight: 600; }
 .toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
   background: var(--fg); color: var(--bg); }
+.toast:not([hidden]) { display: flex; align-items: flex-start; gap: 0.4em; }
+.toastmsg { flex: 1; min-width: 0; white-space: pre-line; }
+/* × closes a message at once */
+.toastx { flex: none; margin: -0.25em -0.45em -0.25em 0.2em; padding: 0 0.35em; background: transparent; color: var(--bg);
+  border: 0; font-size: 1.25em; line-height: 1.2; opacity: .7; cursor: pointer; }
+.toastx:hover { opacity: 1; }
 /* Undo, inside a message */
 .toastbtn { margin-left: 0.8em; padding: 0.1em 0.6em; background: transparent; color: var(--bg); border: 1px solid currentColor; font-weight: 600; }
 /* messages rise above the selection bar instead of covering it */

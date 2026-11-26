@@ -1958,9 +1958,6 @@
   "settings_without_permission_to_save_files_the": {
     "message": "Ohne Erlaubnis zum Speichern von Dateien bleibt die Sicherung aus."
   },
-  "settings_enter_a_folder_name_inside_downloads": {
-    "message": "Geben Sie einen Ordnernamen unter Downloads ein, zum Beispiel: Tabaton"
-  },
   "settings_enter_a_number_from_to": {
     "message": "$WHAT$: Geben Sie eine Zahl von $LO$ bis $HI$ ein.",
     "placeholders": {
@@ -2116,9 +2113,6 @@
   },
   "backup_automatic_backup": {
     "message": "Automatische Sicherung"
-  },
-  "backup_folder_in_downloads": {
-    "message": "Ordner unter Downloads"
   },
   "backup_a_backup_is_saved_only_if": {
     "message": "Eine Sicherung wird nur gespeichert, wenn sich etwas geändert hat"
@@ -2357,8 +2351,8 @@
   "idlerun_fun": {
     "message": "Spaß"
   },
-  "idlerun_show_fun_buttons": {
-    "message": "Spaß-Knöpfe anzeigen"
+  "idlerun_fun_mode_and_button": {
+    "message": "Spaßmodus und Knopf"
   },
   "idlerun_run_when_idle": {
     "message": "Tabs laufen herum, wenn nichts passiert"
@@ -3562,8 +3556,8 @@
   "funacts_act_flocks": {
     "message": "Fang sie"
   },
-  "funacts_act_lava": {
-    "message": "Lavalampe"
+  "funacts_act_thermals": {
+    "message": "Thermik"
   },
   "funacts_change_mode_every": {
     "message": "Von selbst gestartet, den Modus wechseln alle"
@@ -3575,9 +3569,63 @@
     "message": "Neu in 1.4.1"
   },
   "funacts_whats_new_ways_to_play": {
-    "message": "Fun mode, mehr Spielarten: Der Knopf neben dem Magneten wechselt zwischen Proteinen, Klebeflecken, Seetang, Fang sie und der Lavalampe; von selbst gestartet, wechseln sie alle paar Minuten (Settings › Fun)."
+    "message": "Fun mode, mehr Spielarten: Der Knopf neben dem Magneten wechselt zwischen Proteinen, Klebeflecken, Seetang, Fang sie und Thermik; von selbst gestartet, wechseln sie alle paar Minuten (Settings › Fun)."
   },
   "videobutton_whats_new_full_screen_fix": {
     "message": "Die Full-tab-Knöpfe gehen beiseite, solange ein Video im Vollbild des Browsers läuft, und kommen danach zurück."
+  },
+  "favorites_star": {
+    "message": "Mit Stern markieren: bleibt, auch wenn sein Fenster geschlossen oder Zuletzt geschlossen geleert wird"
+  },
+  "favorites_unstar": {
+    "message": "Stern entfernen"
+  },
+  "favorites_unstar_first": {
+    "message": "Zuerst den Stern entfernen: Markiertes bleibt in der Liste"
+  },
+  "favorites_only_starred": {
+    "message": "Nur die mit Stern (★)"
+  },
+  "panel_close_group_not_saved": {
+    "message": "Unter seinen gespeicherten Gruppen behält Chrome nur eine Gruppe, die in Chrome selbst geschlossen wurde (das Menü der Gruppe dort: Gruppe schließen). Hier geschlossen, bleibt die Gruppe in Tabaton, unter Zuletzt geschlossen."
+  },
+  "backup_save_to": {
+    "message": "Speichern in"
+  },
+  "backup_choose_folder": {
+    "message": "Ordner wählen"
+  },
+  "backup_allow_access": {
+    "message": "Zugriff erlauben"
+  },
+  "backup_allow_access_to_the_folder_first": {
+    "message": "Zugriff auf den Sicherungsordner erlauben: auf Zugriff erlauben drücken"
+  },
+  "backup_could_not_save_in_the_folder": {
+    "message": "Speichern im gewählten Ordner fehlgeschlagen"
+  },
+  "backup_chrome_asks_where_to_save": {
+    "message": "Chrome fragt bei jeder Datei nach dem Speicherort: einen Ordner für Sicherungen wählen oder in den Download-Einstellungen von Chrome „Vor dem Download von Dateien nach dem Speicherort fragen“ ausschalten"
+  },
+  "backup_the_file_was_not_saved": {
+    "message": "Die Sicherungsdatei wurde nicht gespeichert"
+  },
+  "panel_whats_new_in_1_4_2": {
+    "message": "Neu in 1.4.2"
+  },
+  "favorites_whats_new_star": {
+    "message": "Favoriten: Ein Stern an einem Tab, einer Gruppe oder einem Fenster, offen oder geschlossen, behält sie: Weder das Schließen des Fensters noch das Leeren von „Zuletzt geschlossen“ nimmt sie weg. Der ★ neben Everywhere zeigt nur die markierten."
+  },
+  "backup_whats_new_choose_folder": {
+    "message": "Automatische Sicherung: einen beliebigen Ordner für die Dateien wählen (Settings › Automatic backup › Choose folder); sie werden im Hintergrund gespeichert, ohne Speichern-Fenster. Gezählt werden nur wirklich gespeicherte Dateien."
+  },
+  "panel_whats_new_shift_range": {
+    "message": "Umschalt + Klick markiert alle Tabs zwischen dem zuletzt angeklickten und diesem; Cmd / Strg + Klick einzeln. Meldungen unten bleiben, solange der Zeiger darauf ist, und haben ein ×."
+  },
+  "idlerun_whats_new_steadier": {
+    "message": "Fun mode: startet von selbst erst, wenn der Zeiger das Panel verlassen hat, pausiert, solange das Panel nicht zu sehen ist, läuft unter Menüs; eine Einstellung, „Fun mode and button“. Die Lavalampe heißt jetzt Thermals."
+  },
+  "videobutton_whats_new_narrow_window": {
+    "message": "Full tab in einem schmalen Fenster: Das Video nimmt nur seine eigene Höhe ein, ohne schwarze Balken, und die Seite ist direkt darunter zu sehen."
   }
 }

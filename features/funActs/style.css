@@ -23,10 +23,10 @@ body:not(.irun) .iract { opacity: 0; pointer-events: none; }
 /* the bonds (proteins) and the stalks (seaweed): thin lines under everything */
 .irbands.fabonds path { fill: none; stroke: var(--muted, #80868b); stroke-width: 0.2em; stroke-linecap: round; opacity: .85; }
 .irbands.fabonds path.weed { stroke: #4f9a62; stroke-width: 0.32em; opacity: .55; }
-/* the lava lamp: warm at the bottom (a faint red), cool at the top (a faint blue); the warm and the
+/* thermals: warm at the bottom (a faint red), cool at the top (a faint blue); the warm and the
    cool ones glow faintly */
-/* the lava lamp: a faint blue where it cools (the top eighth) and a faint red where it warms (the bottom eighth) */
-.irlayer.falava { background: linear-gradient(to bottom, rgba(70, 140, 255, .16), rgba(70, 140, 255, .07) 12%, rgba(70, 140, 255, 0) 20%,
+/* thermals: a faint blue where it cools (the top eighth) and a faint red where it warms (the bottom eighth) */
+.irlayer.fatherm { background: linear-gradient(to bottom, rgba(70, 140, 255, .16), rgba(70, 140, 255, .07) 12%, rgba(70, 140, 255, 0) 20%,
   rgba(255, 80, 50, 0) 80%, rgba(255, 80, 50, .08) 88%, rgba(255, 80, 50, .18)) !important; }
 .irs.fahot { box-shadow: 0 0 0 2px rgba(255, 96, 60, .45), 0 0 8px rgba(255, 96, 60, .35); }
 .irs.facold { box-shadow: 0 0 0 2px rgba(70, 140, 255, .4), 0 0 8px rgba(70, 140, 255, .3); }

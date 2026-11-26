@@ -403,7 +403,9 @@ function groupMenu(it) {
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id, keepTabs: true });
     }]);
     items.push([tx('panel_close_group'), async () => {
-      if (!(await ask(txp('panel_close_group_ask', it.tabs.length, gname(it)), { ok: tx('panel_close_group'), danger: true }))) return;
+      // closed by an extension, a group is not kept among Chrome's saved groups (no way to ask for it):
+      // the question says so; the group stays here, under Recently closed
+      if (!(await ask(txp('panel_close_group_ask', it.tabs.length, gname(it)) + '\n\n' + tx('panel_close_group_not_saved'), { ok: tx('panel_close_group'), danger: true }))) return;
       await chrome.tabs.remove(it.tabs.map((t) => t.id));
     }]);
     items.push([tx('panel_delete_group'), async () => {
@@ -413,7 +415,7 @@ function groupMenu(it) {
       await send({ type: 'deleteLiveGroup', uid: isTmp(it.uid) ? null : it.uid, groupId: g.id });
     }, null, 'trash']);
   } else {
-    items.push([tx('panel_remove_from_this_list'), () => forgetClosedGroup(it), null, 'trash']);
+    items.push([tx('panel_remove_from_this_list'), () => favHeld('g', it.uid) || forgetClosedGroup(it), null, 'trash']);
   }
   return items;
 }
@@ -476,7 +478,8 @@ async function saveAllToBookmarks() {
 }
 
 async function purgeClosed(olderThanDays) {
-  const stale = data.closed.filter((it) => !olderThanDays || Date.now() - it.lastSeen > olderThanDays * DAY);
+  // (a starred one stays: favourites)
+  const stale = data.closed.filter((it) => (!olderThanDays || Date.now() - it.lastSeen > olderThanDays * DAY) && !favKeep('g', it.uid));
   if (!stale.length) { note(tx('panel_no_matching_closed_groups')); return; }
   const what = olderThanDays
     ? txp('panel_remove_closed_groups_not_seen_for', stale.length, olderThanDays)

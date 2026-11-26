@@ -11,7 +11,32 @@ function serial(fn) {
 importScripts('core/i18n.js', 'core/bg/sessions.js');
 
 // what the features add: message handlers (HANDLERS, below) and these hooks
-const BG = { wake: [], tabRemoved: [] };
+const BG = { wake: [], tabRemoved: [], keep: [], tabInfo: [], tabsOpened: [] };
+// keep: what a feature keeps when a closed list is cleared or trimmed (favourites); each gives,
+// once read, a test (kind 't': a closed tab, 'w': a closed window's record) → true to keep it
+// tabInfo: once per snapshot, given the open tabs, each gives a function (tab) → { tuid } or null:
+// a tab's own id that a feature keeps (favourites), written with the tab into the records of its
+// group and its window and into a closed tab's record, so it lives on while the tab is closed
+// tabsOpened: tabs opened again from records, [{ id, rec }] (the new tab's id, the record it came
+// from), so a feature can give the new tab its record's own id back
+async function keeper() {
+  if (!BG.keep.length) return () => false;
+  const tests = await Promise.all(BG.keep.map((f) => f().catch(() => () => false)));
+  return (kind, r) => tests.some((f) => f(kind, r));
+}
+// the tab's own id (tabInfo), the same for every snapshot of this run
+async function tabInfo(tabs) {
+  if (!BG.tabInfo.length) return () => null;
+  const fns = await Promise.all(BG.tabInfo.map((f) => f(tabs).catch(() => () => null)));
+  return (t) => { for (const f of fns) { const x = f(t); if (x) return x; } return null; };
+}
+const withInfo = (info, t, rec) => { const x = info(t); return x ? { ...rec, ...x } : rec; };
+async function tabsOpened(pairs) {
+  if (!pairs.length || !pairs.some((p) => p.rec && p.rec.tuid)) return;
+  for (const fn of BG.tabsOpened) await Promise.resolve(fn(pairs)).catch(() => {});
+}
+// the first max of a list, and whatever further on is kept
+const capKeep = (list, max, keep) => list.filter((r, i) => i < max || keep(r));
 
 // ---- snapshot of open groups --------------------------------------------
 
@@ -21,11 +46,12 @@ const BG = { wake: [], tabRemoved: [] };
 // Without this every snapshot rewrote all groups and all windows, and each write woke the panel.
 const SEEN_FRESH_MS = 60000;
 const sameTabs = (a, b) => !!a && !!b && a.length === b.length && a.every((t, i) => t.title === b[i].title && t.url === b[i].url &&
-  !!t.pinned === !!b[i].pinned && (t.group ? !!b[i].group && t.group.title === b[i].group.title && t.group.color === b[i].group.color : !b[i].group));
+  !!t.pinned === !!b[i].pinned && (t.tuid || '') === (b[i].tuid || '') && (t.group ? !!b[i].group && t.group.title === b[i].group.title && t.group.color === b[i].group.color : !b[i].group));
 const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 async function snapshot() {
   const [live, tabs] = await Promise.all([chrome.tabGroups.query({}), chrome.tabs.query({})]);
+  const info = await tabInfo(tabs);
   const { groups = {} } = await chrome.storage.local.get('groups');
   const { idToUid = {} } = await chrome.storage.session.get('idToUid');
   const idsBefore = JSON.stringify(idToUid);
@@ -49,7 +75,7 @@ async function snapshot() {
     const list = tabs
       .filter((t) => t.groupId === g.id)
       .sort((a, b) => a.index - b.index)
-      .map((t) => ({ title: t.title || t.url || t.pendingUrl || '', url: t.url || t.pendingUrl || '' }))
+      .map((t) => withInfo(info, t, { title: t.title || t.url || t.pendingUrl || '', url: t.url || t.pendingUrl || '' }))
       .filter((t) => t.url);
     const prev = groups[uid];
     const next = { uid, title: g.title || '', color: g.color, tabs: list.length ? list : ((prev && prev.tabs) || []), lastSeen: now };
@@ -60,7 +86,7 @@ async function snapshot() {
   }
   if (JSON.stringify(idToUid) !== idsBefore) await chrome.storage.session.set({ idToUid });
   if (dirty) await chrome.storage.local.set({ groups });
-  await snapshotWindows(tabs, live);
+  await snapshotWindows(tabs, live, info);
 }
 
 // ---- closed tabs ----------------------------------------------------------
@@ -71,7 +97,7 @@ async function snapshot() {
 
 const MAX_CLOSED_TABS = 60;
 
-async function noteTabs(tabs, liveGroups) {
+async function noteTabs(tabs, liveGroups, info) {
   const byId = {};
   for (const g of liveGroups) byId[g.id] = g;
   const self = chrome.runtime.getURL('');
@@ -80,8 +106,8 @@ async function noteTabs(tabs, liveGroups) {
     const url = t.url || t.pendingUrl || '';
     if (!url || url.startsWith(self)) continue;
     const g = t.groupId !== -1 ? byId[t.groupId] : null;
-    tabCache[t.id] = { title: t.title || url, url, groupId: t.groupId,
-      group: g ? { title: g.title || '', color: g.color } : null };
+    tabCache[t.id] = withInfo(info, t, { title: t.title || url, url, groupId: t.groupId,
+      group: g ? { title: g.title || '', color: g.color } : null });
   }
   // the same note as last time is not written again (the worker's own memory; after it has slept
   // the first note is simply written once more)
@@ -100,8 +126,9 @@ async function tabClosed(rec) {
   if (!rec || !/^(https?|file|ftp):/.test(rec.url) || goneLately(rec.groupId)) return;
   const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   closedTabs.unshift({ cid: crypto.randomUUID(), title: rec.title, url: rec.url, group: rec.group,
-    groupId: rec.groupId, closedAt: Date.now() });
-  await chrome.storage.local.set({ closedTabs: closedTabs.slice(0, MAX_CLOSED_TABS) });
+    groupId: rec.groupId, closedAt: Date.now(), ...(rec.tuid ? { tuid: rec.tuid } : {}) });
+  const keep = closedTabs.length > MAX_CLOSED_TABS ? await keeper() : () => false;
+  await chrome.storage.local.set({ closedTabs: capKeep(closedTabs, MAX_CLOSED_TABS, (r) => keep('t', r)) });
 }
 
 // a whole group just closed: its tabs belong to Closed groups, not to Closed tabs
@@ -135,20 +162,22 @@ async function restoreClosedTab({ cid, windowId }) {
   if (!rec) throw new Error(tx('panel_that_tab_is_no_longer_in'));
   const props = { url: rec.url, active: true };
   if (windowId) props.windowId = windowId;
-  await chrome.tabs.create(props);
+  const nt = await chrome.tabs.create(props);
   await chrome.storage.local.set({ closedTabs: closedTabs.filter((r) => r.cid !== cid) });
+  await tabsOpened([{ id: nt.id, rec }]);
 }
 
 async function deleteClosedTabs({ cids, all }) {
   const { closedTabs = [] } = await chrome.storage.local.get('closedTabs');
   const drop = new Set(cids || []);
-  await chrome.storage.local.set({ closedTabs: all ? [] : closedTabs.filter((r) => !drop.has(r.cid)) });
+  const keep = all ? await keeper() : null;
+  await chrome.storage.local.set({ closedTabs: all ? closedTabs.filter((r) => keep('t', r)) : closedTabs.filter((r) => !drop.has(r.cid)) });
 }
 
 const MAX_CLOSED_WINDOWS = 40;
 
 // remembers what every open window holds, so a closed one can be brought back
-async function snapshotWindows(tabs, liveGroups) {
+async function snapshotWindows(tabs, liveGroups, info) {
   const wins = await chrome.windows.getAll({ windowTypes: ['normal'] });
   const { windows: store = {}, lastOpen: openBefore } = await chrome.storage.local.get(['windows', 'lastOpen']);
   const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
@@ -171,10 +200,10 @@ async function snapshotWindows(tabs, liveGroups) {
       .sort((a, b) => a.index - b.index)
       .map((t) => {
         const g = t.groupId !== -1 ? byId[t.groupId] : null;
-        return {
+        return withInfo(info, t, {
           title: t.title || t.url || '', url: t.url || t.pendingUrl || '', pinned: !!t.pinned,
           group: g ? { title: g.title || '', color: g.color } : null
-        };
+        });
       })
       .filter((t) => t.url);
     // a window seen for the first time may be one Chrome just reopened: take over its old record
@@ -192,7 +221,9 @@ async function snapshotWindows(tabs, liveGroups) {
   }
 
   const keep = {};
-  for (const rec of Object.values(store).sort((a, b) => b.lastSeen - a.lastSeen).slice(0, MAX_CLOSED_WINDOWS)) {
+  // (read only when the list is over its length: snapshots are frequent)
+  const kept = Object.keys(store).length > MAX_CLOSED_WINDOWS ? await keeper() : () => false;
+  for (const rec of capKeep(Object.values(store).sort((a, b) => b.lastSeen - a.lastSeen), MAX_CLOSED_WINDOWS, (r) => kept('w', r))) {
     keep[rec.wuid] = rec;
   }
   if (lastRun) await endSession(lastRun, store, taken);
@@ -204,7 +235,7 @@ async function snapshotWindows(tabs, liveGroups) {
     await chrome.storage.local.set({ lastOpen: { at: now, wuids: openNow } });
   }
   const own = new Set(wins.map((w) => w.id));
-  await noteTabs(tabs.filter((t) => own.has(t.windowId)), liveGroups);
+  await noteTabs(tabs.filter((t) => own.has(t.windowId)), liveGroups, info);
 }
 
 async function restoreWindow({ wuid }) {
@@ -229,6 +260,7 @@ async function openWindowFromTabs(list) {
       made.push({ rec: t, id: nt.id });
     } catch (e) { /* some URLs cannot be reopened */ }
   }
+  await tabsOpened(made.map((m) => ({ id: m.id, rec: m.rec })));
 
   // rebuild groups from neighbouring tabs that shared one
   let run = null;
@@ -272,7 +304,8 @@ async function deleteWindowRec({ wuid, all }) {
   if (all) {
     const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
     const open = new Set(Object.values(idToWuid));
-    for (const key of Object.keys(windows)) if (!open.has(key)) delete windows[key];
+    const keep = await keeper();
+    for (const key of Object.keys(windows)) if (!open.has(key) && !keep('w', windows[key])) delete windows[key];
   } else {
     delete windows[wuid];
   }
@@ -293,18 +326,20 @@ async function restore({ uid, windowId, newWindow }) {
   const { groups = {} } = await chrome.storage.local.get('groups');
   const s = groups[uid];
   if (!s) throw new Error(tx('panel_group_not_found'));
-  const ids = [];
+  const ids = [], made = [];
   let first = 0;
   if (newWindow && s.tabs.length) {
     const win = await chrome.windows.create({ url: s.tabs[0].url });
     windowId = win.id;
     ids.push(win.tabs[0].id);
+    made.push({ id: win.tabs[0].id, rec: s.tabs[0] });
     first = 1;
   }
   for (const t of s.tabs.slice(first)) {
-    try { ids.push((await chrome.tabs.create({ url: t.url, active: false, windowId })).id); }
+    try { const id = (await chrome.tabs.create({ url: t.url, active: false, windowId })).id; ids.push(id); made.push({ id, rec: t }); }
     catch (e) { /* some internal URLs cannot be opened */ }
   }
+  await tabsOpened(made);
   if (!ids.length) throw new Error(tx('panel_none_of_the_tabs_in_this'));
   const gid = await chrome.tabs.group({ tabIds: ids, createProperties: { windowId } });
   const { idToUid = {} } = await chrome.storage.session.get('idToUid');
@@ -391,7 +426,8 @@ async function importClosedTabs({ tabs: incoming }) {
     added++;
   }
   closedTabs.sort((a, b) => b.closedAt - a.closedAt);
-  await chrome.storage.local.set({ closedTabs: closedTabs.slice(0, MAX_CLOSED_TABS) });
+  const keep = await keeper();
+  await chrome.storage.local.set({ closedTabs: capKeep(closedTabs, MAX_CLOSED_TABS, (r) => keep('t', r)) });
   return added;
 }
 
@@ -501,4 +537,4 @@ chrome.tabGroups.onRemoved.addListener((group) => {
 
 // ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
 // (one line: a store build takes out the files of the features it leaves out)
-importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/layouts/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js');
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/layouts/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js', 'features/favorites/bg.js');

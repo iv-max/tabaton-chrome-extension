@@ -1958,9 +1958,6 @@
   "settings_without_permission_to_save_files_the": {
     "message": "Sin permiso para guardar archivos, la copia de seguridad sigue desactivada."
   },
-  "settings_enter_a_folder_name_inside_downloads": {
-    "message": "Escribe el nombre de una carpeta dentro de Descargas, por ejemplo: Tabaton"
-  },
   "settings_enter_a_number_from_to": {
     "message": "$WHAT$: escribe un número del $LO$ al $HI$.",
     "placeholders": {
@@ -2116,9 +2113,6 @@
   },
   "backup_automatic_backup": {
     "message": "Copia de seguridad automática"
-  },
-  "backup_folder_in_downloads": {
-    "message": "Carpeta en Descargas"
   },
   "backup_a_backup_is_saved_only_if": {
     "message": "Solo se guarda una copia si algo cambió"
@@ -2357,8 +2351,8 @@
   "idlerun_fun": {
     "message": "Diversión"
   },
-  "idlerun_show_fun_buttons": {
-    "message": "Mostrar botones divertidos"
+  "idlerun_fun_mode_and_button": {
+    "message": "Modo divertido y botón"
   },
   "idlerun_run_when_idle": {
     "message": "Las pestañas corren si no haces nada"
@@ -3559,8 +3553,8 @@
   "funacts_act_flocks": {
     "message": "Atrápalas"
   },
-  "funacts_act_lava": {
-    "message": "Lámpara de lava"
+  "funacts_act_thermals": {
+    "message": "Corrientes térmicas"
   },
   "funacts_change_mode_every": {
     "message": "Al empezar solas, cambiar de modo cada"
@@ -3572,9 +3566,63 @@
     "message": "Novedades de la 1.4.1"
   },
   "funacts_whats_new_ways_to_play": {
-    "message": "Fun mode, más formas de jugar: el botón junto al imán pasa por proteínas, parches pegajosos, algas, atrápalos y la lámpara de lava; si empieza solo, cambia cada pocos minutos (Settings › Fun)."
+    "message": "Fun mode, más formas de jugar: el botón junto al imán pasa por proteínas, parches pegajosos, algas, atrápalos y corrientes térmicas; si empieza solo, cambia cada pocos minutos (Settings › Fun)."
   },
   "videobutton_whats_new_full_screen_fix": {
     "message": "Los botones de Full tab se apartan mientras un vídeo está a pantalla completa en el navegador y vuelven después."
+  },
+  "favorites_star": {
+    "message": "Marcar con estrella: se queda, también al cerrar su ventana o al vaciar Cerradas recientemente"
+  },
+  "favorites_unstar": {
+    "message": "Quitar la estrella"
+  },
+  "favorites_unstar_first": {
+    "message": "Quita primero la estrella: lo marcado se queda en la lista"
+  },
+  "favorites_only_starred": {
+    "message": "Solo las marcadas con estrella (★)"
+  },
+  "panel_close_group_not_saved": {
+    "message": "Chrome guarda entre sus grupos guardados solo un grupo cerrado en el propio Chrome (el menú del grupo allí: Cerrar grupo). Cerrado aquí, el grupo se queda en Tabaton, en Cerradas recientemente."
+  },
+  "backup_save_to": {
+    "message": "Guardar en"
+  },
+  "backup_choose_folder": {
+    "message": "Elegir carpeta"
+  },
+  "backup_allow_access": {
+    "message": "Permitir acceso"
+  },
+  "backup_allow_access_to_the_folder_first": {
+    "message": "Permite el acceso a la carpeta de copias: pulsa Permitir acceso"
+  },
+  "backup_could_not_save_in_the_folder": {
+    "message": "No se pudo guardar en la carpeta elegida"
+  },
+  "backup_chrome_asks_where_to_save": {
+    "message": "Chrome pregunta dónde guardar cada archivo: elige una carpeta para las copias o desactiva «Preguntar dónde guardar cada archivo» en la configuración de descargas de Chrome"
+  },
+  "backup_the_file_was_not_saved": {
+    "message": "El archivo de copia no se guardó"
+  },
+  "panel_whats_new_in_1_4_2": {
+    "message": "Novedades de la 1.4.2"
+  },
+  "favorites_whats_new_star": {
+    "message": "Favoritos: una estrella en una pestaña, un grupo o una ventana, abiertos o cerrados, los conserva: cerrar su ventana o vaciar Cerradas recientemente nunca los quita. La ★ junto a Everywhere muestra solo los marcados."
+  },
+  "backup_whats_new_choose_folder": {
+    "message": "Copia automática: elige cualquier carpeta para los archivos (Settings › Automatic backup › Choose folder); se guardan en segundo plano, sin ventana de Guardar. Solo cuentan los archivos guardados de verdad."
+  },
+  "panel_whats_new_shift_range": {
+    "message": "Mayús + clic marca todas las pestañas entre la última pulsada y esta; Cmd / Ctrl + clic, de una en una. Los mensajes de abajo se quedan mientras el puntero está encima y tienen una ×."
+  },
+  "idlerun_whats_new_steadier": {
+    "message": "Fun mode: arranca solo cuando el puntero ha salido del panel, se pausa mientras el panel no se ve y corre por debajo de los menús; un solo ajuste, «Fun mode and button». La lámpara de lava ahora es Thermals."
+  },
+  "videobutton_whats_new_narrow_window": {
+    "message": "Full tab en una ventana estrecha: el vídeo ocupa solo su propia altura, sin bandas negras, y la página se ve justo debajo."
   }
 }
