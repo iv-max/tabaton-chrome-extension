@@ -3,8 +3,11 @@
 // S next to a tab's play button is Solo: every other playing tab pauses (several S keep them all
 // playing). The ducker makes the other tabs quieter while its tab plays; its tab wears a duck.
 // Autopause (for one tab, or the globe for every tab): a tab that starts playing pauses the others,
-// and when it stops they play again.
-// The view's own row gets the crossed duck (remove every ducker) and the crossed S (take every S
+// and when it stops they play again. The globe is the same as AutoPause ticked on every tab: while
+// it is on every tab's box shows ticked (and waits); each tab's own tick is kept under it and is
+// there again once the globe is off. Held down for two seconds, the globe clears every tab's own
+// tick, and only the globe is left.
+// The view's own row gets the crossed duck (Reset Ducker) and the crossed S (Remove Solo, every S
 // off). Settings › Sound menu: Show time always, Always show (the player's buttons, Volume,
 // Ducker under a folded tab) and the colour of the ♪ button and the view.
 //
@@ -29,8 +32,8 @@ Object.assign(HINTS, {
   solo: tx('soundplus_solo_only_the_tabs_with_s'),
   ducker: tx('soundplus_ducker_while_this_tab_plays_every'),
   dim: tx('soundplus_how_quiet_the_other_tabs_get'),
-  duckOff: tx('soundplus_remove_every_ducker'),
-  soloOff: tx('soundplus_take_every_s_off_the_tabs')
+  duckOff: tx('soundplus_reset_ducker'),
+  soloOff: tx('soundplus_remove_solo_hint')
 });
 
 // ---- a tab's row: the duck after its name, S after its play button ----
@@ -96,12 +99,15 @@ function duckerRow(t, st) {
   dim.classList.add('snddim');
   const dimLabel = hinted(el('span', 'snddimlabel', tx('soundplus_dim_others_to')), 'dim');
   dim.dataset.hint = HINTS.dim;
-  // "Auto" and the pause sign after it
-  const { label: al, box: ac } = soundCheck(tx('soundplus_auto'), !!st.autopause);
+  // "Auto" and the pause sign after it; with AutoPause for every tab (the globe) it is ticked here
+  // too and waits, the tab's own tick kept under it
+  const every = !!settings.autoPause;
+  const { label: al, box: ac } = soundCheck(tx('soundplus_auto'), every || !!st.autopause);
   al.classList.add('sndautobox');
   al.setAttribute('aria-label', tx('soundplus_autopause'));
   const ai = el('span', 'sndicon sndpause'); ai.innerHTML = ICON_AUTO; al.append(ai);
   hinted(al, 'autopause');
+  if (every) { ac.disabled = true; al.classList.add('every'); al.title = tx('soundplus_auto_on_for_every_tab'); }
   ac.onchange = () => tickStep(t, 'autopause', ac.checked, tx('soundplus_autopause'));
   hinted(dl, 'ducker');
   al.classList.add('sndautoend');
@@ -127,13 +133,46 @@ soundHook('folded', soundQuick);
 
 $('sndAutoAll').innerHTML = '<input type="checkbox" tabindex="-1" aria-hidden="true"><span class="sndicon">' + ICON_GLOBE + '</span><span></span><span class="sndicon sndpause">' + ICON_AUTO + '</span>';
 $('sndAutoAll').querySelector('span:nth-of-type(2)').textContent = tx('soundplus_auto');
-$('sndAutoAll').onclick = () => run(async () => {
-  const on = !settings.autoPause;
-  const { settings: saved } = await chrome.storage.local.get('settings');
-  settings = { ...settings, autoPause: on };
-  paintSoundBtn();
-  await chrome.storage.local.set({ settings: { ...(saved || {}), autoPause: on } });
+const autoAll = { timer: 0, held: false };
+const AUTO_HOLD_MS = 2000;
+const autoAllBtn = $('sndAutoAll');
+autoAllBtn.onclick = () => {
+  if (autoAll.held) { autoAll.held = false; return; }
+  run(async () => {
+    const on = !settings.autoPause;
+    const { settings: saved } = await chrome.storage.local.get('settings');
+    settings = { ...settings, autoPause: on };
+    paintSoundBtn();
+    render();
+    await chrome.storage.local.set({ settings: { ...(saved || {}), autoPause: on } });
+  });
+};
+// held down: an outline draws itself round it (as round the magnifier), then every tab's own
+// AutoPause tick goes; only the globe is left
+const autoHoldEnd = () => { clearTimeout(autoAll.timer); springOff(autoAllBtn); };
+autoAllBtn.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  autoAll.held = false;
+  autoHoldEnd();
+  springRing(autoAllBtn, 0);
+  const ring = autoAllBtn.querySelector(':scope > .springring');
+  if (ring) ring.style.setProperty('--spring-ms', AUTO_HOLD_MS + 'ms');
+  autoAll.timer = setTimeout(() => {
+    autoHoldEnd();
+    autoAll.held = true;
+    for (const id of Object.keys(sound.state.tabs)) if (sound.state.tabs[id].autopause) sound.state.tabs[id] = { ...sound.state.tabs[id], autopause: false };
+    render();
+    run(() => send({ type: 'audioAutoReset' }));
+    note(tx('soundplus_tab_autopauses_reset'));
+  }, AUTO_HOLD_MS);
 });
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) {
+  autoAllBtn.addEventListener(ev, () => {
+    autoHoldEnd();
+    // a hold that ended away from the button brings no click: the next click is a click again
+    if (autoAll.held) setTimeout(() => { autoAll.held = false; }, 0);
+  });
+}
 soundTopHint('sndAutoAll', 'autoAll');
 soundHook('paint', () => {
   const b = $('sndAutoAll');

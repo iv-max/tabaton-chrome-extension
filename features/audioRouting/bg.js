@@ -63,10 +63,9 @@ async function audioStop({ tabId }) {
   if (s.volume !== 100) await playerVolume(tabId, s.volume);
 }
 
-// Bypass all: every tab straight to the system; switched off again, the tabs that went
-// through the panel before do so again (the panel hands over fresh stream ids for them)
-async function audioBypassAll({ on, restart }) {
-  const a = await audioState();
+// Bypass all (soundGlobal): every tab straight to the system; switched off again, the tabs that
+// went through the panel before do so again (the panel hands over fresh stream ids for them)
+SOUND_BG.bypass.push(async (on, a, restart) => {
   if (on) {
     a.routedBefore = Object.entries(a.tabs).filter(([, s]) => s.routed).map(([id]) => Number(id));
     for (const id of a.routedBefore) {
@@ -74,40 +73,24 @@ async function audioBypassAll({ on, restart }) {
       a.tabs[id] = { ...tabAudio(a, id), routed: false, bypass: true };
       if (a.tabs[id].volume !== 100) await playerVolume(id, a.tabs[id].volume);
     }
-    a.bypassAll = true;
-    await saveAudio(a);
-    await closeEngineIfIdle(a);
-    return { stopped: a.routedBefore.length };
+    return () => closeEngineIfIdle(a);
   }
-  a.bypassAll = false;
   a.routedBefore = [];
-  await saveAudio(a);
-  let failed = 0;
-  for (const r of restart || []) {
-    try { await audioStart(r); } catch (e) { failed++; }
-  }
-  return { failed };
-}
+  return async () => {
+    let failed = 0;
+    for (const r of restart) {
+      try { await audioStart(r); } catch (e) { failed++; }
+    }
+    return { failed };
+  };
+});
 
-// Default: every tab back to how Chrome plays it — full volume, centre, system device, Bypass,
-// no duckers, no solo, Bypass all off
-async function audioDefaults() {
-  const a = await audioState();
-  for (const [id, s] of Object.entries(a.tabs)) {
-    if (s.routed) await engine({ cmd: 'stop', tabId: Number(id) }).catch(() => {});
-    else if (s.volume != null && s.volume !== 100) await playerVolume(Number(id), 100);
-  }
-  // @feature playingTabsPlus
-  for (const id of Object.keys(a.held)) await releaseTab(a, Number(id));
-  await autoReleaseAll(a);
-  // @end
-  const fresh = { tabs: {}, bypassAll: false, routedBefore: [], solo: [], held: {} };
-  await saveAudio(fresh);
-  await closeEngineIfIdle(fresh);
-  // @feature playingTabsPlus
-  await updateDucking();
-  // @end
-}
+// Default (soundGlobal): no tab goes through the panel any more (the engine closes); centre and
+// the system's device come with the fresh state
+SOUND_BG.reset.push(async (a) => {
+  for (const [id, s] of Object.entries(a.tabs)) if (s.routed) await engine({ cmd: 'stop', tabId: Number(id) }).catch(() => {});
+  return () => closeEngineIfIdle({ tabs: {} });
+});
 
 async function audioEnded({ tabId }) {
   const a = await audioState();
@@ -162,5 +145,5 @@ SOUND_BG.gone.push(async (tabId, was, a) => {
   return null;
 });
 
-Object.assign(HANDLERS, { audioStart, audioStop, audioBypassAll, audioDefaults, audioEnded });
+Object.assign(HANDLERS, { audioStart, audioStop, audioEnded });
 BG.wake.push(() => serial(setupSoundMenu).catch(() => {}));

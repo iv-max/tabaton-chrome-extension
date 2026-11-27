@@ -8,7 +8,8 @@ $('moreBtn').onclick = (e) => {
     [tx('panel_export_session_to_file'), exportAll],
     [tx('panel_import_from_file'), async () => $('importFile').click()],
     null,
-    [tx('panel_show_tips'), async () => openSheet('tips', 'tipsClose'), null, 'help'],
+    // a feature may put its own line here (the tips on hover); else the sheet of tips
+    callHooks('tipsItem').find(Boolean) || [tx('panel_show_tips'), async () => openSheet('tips', 'tipsClose'), null, 'help'],
     [tx('panel_whats_new'), async () => openSheet('news', 'newsClose')],
     [tx('panel_report_a_bug'), reportBug],
     [tx('panel_rate_tabaton'), () => chrome.tabs.create({ url: STORE_PAGE + '/reviews' })]

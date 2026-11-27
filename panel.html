@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="features/playingTabs/style.css">
 <link rel="stylesheet" href="features/playingTabsPlus/style.css">
 <link rel="stylesheet" href="features/audioRouting/style.css">
+<link rel="stylesheet" href="features/soundGlobal/style.css">
 <link rel="stylesheet" href="features/videoPeek/style.css">
 <link rel="stylesheet" href="features/memory/style.css">
 <link rel="stylesheet" href="features/zoom/style.css">
@@ -22,6 +23,7 @@
 <link rel="stylesheet" href="features/idleRun/style.css">
 <link rel="stylesheet" href="features/funActs/style.css">
 <link rel="stylesheet" href="features/favorites/style.css">
+<link rel="stylesheet" href="features/hoverTips/style.css">
 </head>
 <body>
   <header>
@@ -89,21 +91,21 @@
          theirs; the marks stay flat, one after another, so a build can cut any of them) -->
     <div class="sndtools">
     <!-- @end -->
-      <!-- @feature audioRouting -->
-      <button id="sndDefault" class="sndtop" type="button" data-i18n-title="routing_every_tab_back_to_normal" data-i18n="routing_default"></button>
-      <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" data-i18n-title="routing_bypass_all_every_tab_straight_to_2" data-i18n="routing_bypass"></button>
+      <!-- @feature soundGlobal -->
+      <button id="sndDefault" class="sndtop" type="button" data-i18n-title="soundglobal_default_title" data-i18n="soundglobal_default"></button>
+      <button id="sndBypass" class="sndtop" type="button" aria-pressed="false" data-i18n-title="soundglobal_bypass_title" data-i18n="soundglobal_bypass"></button>
       <!-- @end -->
       <!-- @feature playingTabsPlus -->
-      <button id="sndAutoAll" class="sndtop sndautoall" type="button" aria-pressed="false" data-i18n-title="soundplus_autopause_for_every_tab"></button>
+      <button id="sndAutoAll" class="sndtop sndautoall" type="button" aria-pressed="false" data-i18n-title="soundplus_autopause_for_every_tab_hold"></button>
       <!-- @end -->
       <!-- @feature playingTabs -->
       <button id="sndPlayAll" class="ico" type="button" data-i18n-title="sound_pause_everything_that_plays" data-i18n-aria="sound_pause_everything_that_plays"></button>
       <!-- @end -->
       <!-- @feature playingTabsPlus -->
-      <button id="sndDuckOff" class="ico" type="button" data-i18n-title="soundplus_remove_every_ducker_2" data-i18n-aria="soundplus_remove_every_ducker_2">
+      <button id="sndDuckOff" class="ico" type="button" data-i18n-title="soundplus_reset_ducker" data-i18n-aria="soundplus_reset_ducker">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 8.1c1 .6 2.1.7 3.3.6 1.1-.1 2.2-.6 3.6-.6 1.5 0 2.6.4 3.6.1.8-.3 1.3-.8 1.6-1.5.7.9 1 1.9 1 2.9 0 2.4-2.5 4-6.3 4C4 13.6 1.6 12 1.6 9.4z" fill="currentColor"/><circle cx="10.3" cy="5" r="2.6" fill="currentColor"/><path d="M12.5 4.2 15.3 5l-2.8 1z" fill="currentColor"/><path d="M2 2l12 12" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2 2l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
-      <button id="sndSoloOff" class="ico" type="button" data-i18n-title="soundplus_take_every_s_off" data-i18n-aria="soundplus_take_every_s_off">
+      <button id="sndSoloOff" class="ico" type="button" data-i18n-title="soundplus_remove_solo" data-i18n-aria="soundplus_remove_solo">
         <svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.3" text-anchor="middle" font-size="12" font-weight="700" font-family="system-ui, sans-serif" fill="currentColor">S</text><path d="M2.5 2.5l11 11" stroke="var(--sound-soft)" stroke-width="3.6" stroke-linecap="round"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
       <!-- @end -->
@@ -194,9 +196,12 @@
         <!-- @feature videoPeek -->
         <li data-i18n="videopeek_tip"></li>
         <!-- @end -->
+        <!-- @feature soundGlobal -->
+        <li data-i18n="soundglobal_tip"></li>
+        <!-- @end -->
         <!-- @feature audioRouting -->
         <li data-i18n="routing_bypass_on_by_default_sends_a"></li>
-        <li data-i18n="routing_on_the_second_row_default_puts"></li>
+        <li data-i18n="routing_tip_reset"></li>
         <!-- @end -->
       </ul>
     </div>
@@ -360,6 +365,7 @@
   <script src="features/playingTabs/page.js"></script>
   <script src="features/playingTabs/panel.js"></script>
   <script src="features/playingTabsPlus/panel.js"></script>
+  <script src="features/soundGlobal/panel.js"></script>
   <script src="features/audioRouting/panel.js"></script>
   <script src="features/videoPeek/panel.js"></script>
   <script src="features/memory/panel.js"></script>
@@ -375,6 +381,7 @@
   <script src="features/funActs/physics.js"></script>
   <script src="features/funActs/panel.js"></script>
   <script src="features/favorites/panel.js"></script>
+  <script src="features/hoverTips/panel.js"></script>
   <script src="features/undoRedo/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>

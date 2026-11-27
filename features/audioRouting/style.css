@@ -1,7 +1,4 @@
-/* ---------- audio routing: Bypass, Balance, Device; Default and Bypass all ---------- */
-/* Bypass all on the view's own row: faded while off, in the sound colour while on */
-#sndBypass[aria-pressed=false] { opacity: .55; }
-#sndBypass[aria-pressed=true] { background: var(--sound, #ff7f50); color: #fff; opacity: 1; font-weight: 600; }
+/* ---------- audio routing: Bypass, Balance, Device ---------- */
 .sndaside { color: var(--muted); font-size: .85em; margin-left: 0.4em; }
 /* the keys Chrome wants pressed, right under the tab's Bypass */
 .sndcall { margin: 0.3em 0 0.4em; padding: 0.5em 0.7em; border-radius: 6px; background: var(--sound-bg, #fff2ec);

@@ -106,6 +106,7 @@ function textBtn(cls, label, title, onClick) {
 
 function iconBtn(name, title, onClick) {
   const b = el('button', 'act ico');
+  b.dataset.act = name;
   b.innerHTML = ICONS[name];
   b.title = title;
   b.setAttribute('aria-label', title);

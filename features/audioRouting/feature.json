@@ -1,8 +1,10 @@
 {
   "id": "audioRouting",
-  "name": "Audio routing: Bypass, balance, output device",
-  "store": "1.7.0",
-  "requires": ["playingTabs"],
+  "name": "Audio routing: a tab's sound through the panel (its Bypass box, Balance, output Device)",
+  "store": "2.0.0",
+  "requires": [
+    "playingTabs"
+  ],
   "permissions": [
     "activeTab",
     "contextMenus"
@@ -33,8 +35,6 @@
     "routeRows",
     "ensureEngine",
     "loadDevices",
-    "captureFromGesture",
-    "sndBypass",
-    "sndDefault"
+    "captureFromGesture"
   ]
 }

@@ -1,0 +1,4 @@
+/* ---------- Default and Bypass all on the sound view's own row ---------- */
+/* Bypass all: faded while off, in the sound colour while on */
+#sndBypass[aria-pressed=false] { opacity: .55; }
+#sndBypass[aria-pressed=true] { background: var(--sound, #ff7f50); color: #fff; opacity: 1; font-weight: 600; }

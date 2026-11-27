@@ -10,7 +10,6 @@ body.bmview #show, body.bmview #contentBtn { display: none !important; }
 /* results that are tabs (open or closed): no bookmark background */
 .bmhitsec .tab { padding-left: 0.6em; }
 .bmhitsec .bmpath { margin-left: auto; }
-body.bmview .toolbar { justify-content: flex-end; }
 .bmrow { background: var(--bm-bg); margin: 1px 0; }
 .bmrow:hover { background: linear-gradient(color-mix(in srgb, var(--fg) 7%, transparent), color-mix(in srgb, var(--fg) 7%, transparent)), var(--bm-bg); }
 .bmrow.selected { background: var(--sel); }
@@ -30,3 +29,7 @@ body.bmview .toolbar { justify-content: flex-end; }
 .bmficon svg { width: 1.05em; height: 1.05em; }
 .bmfolder > .inner { padding-left: 1em; }
 .empty.small { font-size: .85em; padding: 0.3em 0.6em; }
+/* B keeps one size whichever view is open: the sign inside it changes (B turns into the T), the
+   button does not */
+header .toolbar #bmBtn { flex: 1 1 0; min-width: 2.1em; max-width: 2.6em; overflow: hidden; }
+header .toolbar #bmBtn svg, header .toolbar #bmBtn .blabel { flex: none; }

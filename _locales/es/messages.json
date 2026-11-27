@@ -1253,20 +1253,8 @@
   "panel_more_actions": {
     "message": "Más acciones"
   },
-  "routing_every_tab_back_to_normal": {
-    "message": "Todas las pestañas a la normalidad"
-  },
-  "routing_bypass_all_every_tab_straight_to_2": {
-    "message": "Bypass para todas: cada pestaña directamente al sistema"
-  },
   "sound_pause_everything_that_plays": {
     "message": "Pausar todo lo que suena"
-  },
-  "soundplus_remove_every_ducker_2": {
-    "message": "Quitar todos los Ducker"
-  },
-  "soundplus_take_every_s_off": {
-    "message": "Quitar todas las S"
   },
   "memory_show_the_load": {
     "message": "Mostrar la carga"
@@ -1342,9 +1330,6 @@
   },
   "routing_bypass_on_by_default_sends_a": {
     "message": "Bypass, activado de forma predeterminada, envía el sonido de una pestaña directamente al sistema, sin retraso; Volumen funciona entonces a través del reproductor. Desmárcalo para ajustar Balance y Dispositivo: Chrome pide permiso la primera vez y puede pedir que la extensión se llame una vez en esa pestaña (Alt (Option)+Shift+S o clic derecho en la página)."
-  },
-  "routing_on_the_second_row_default_puts": {
-    "message": "En la segunda fila, Normal devuelve todas las pestañas a la normalidad y Bypass las envía todas directamente al sistema. Haz doble clic en Balance o Dispositivo para restablecerlo."
   },
   "bookmarks_b_next_to_the_text_size": {
     "message": "B, junto a los botones de tamaño del texto, muestra los marcadores de Chrome sobre su propio fondo cálido y tenue (Configuración › Marcadores). Un clic abre uno en esta ventana; la búsqueda también los recorre. La T de Tabaton en su lugar te lleva de vuelta."
@@ -1438,9 +1423,6 @@
   },
   "panel_larger_text_by_default_a_and": {
     "message": "Texto más grande de forma predeterminada; A− y A+ lo cambian."
-  },
-  "routing_default": {
-    "message": "Reset"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -2774,12 +2756,6 @@
   "soundplus_how_quiet_the_other_tabs_get": {
     "message": "Cuánto bajan las demás pestañas mientras suena un Ducker: 1 mucho más bajo, 9 apenas."
   },
-  "soundplus_remove_every_ducker": {
-    "message": "Quitar todos los Ducker."
-  },
-  "soundplus_take_every_s_off_the_tabs": {
-    "message": "Quitar todas las S: las pestañas que Solo pausó vuelven a sonar."
-  },
   "soundplus_ducker_other_tabs_get_quieter_while": {
     "message": "Ducker: las demás pestañas bajan mientras suena esta"
   },
@@ -2816,12 +2792,6 @@
   "routing_which_speakers_or_headphones_play_this": {
     "message": "Qué altavoces o auriculares reproducen esta pestaña. Doble clic: vuelve al dispositivo del sistema."
   },
-  "routing_every_tab_back_to_normal_full": {
-    "message": "Todas las pestañas a la normalidad: volumen máximo, centro, dispositivo del sistema, Bypass, sin Ducker, sin Solo."
-  },
-  "routing_bypass_all_every_tab_straight_to": {
-    "message": "Bypass para todas: cada pestaña directamente al sistema. Pulsa de nuevo y las pestañas que pasaban por el panel vuelven a hacerlo."
-  },
   "routing_centre": {
     "message": "Centro"
   },
@@ -2851,12 +2821,6 @@
   },
   "routing_now_press_alt_option_shift_s_2": {
     "message": "Ahora pulsa Alt (Option)+Shift+S en esa pestaña: ya está abierta. Chrome lo pide una vez por pestaña."
-  },
-  "routing_put_every_tab_back_to_normal": {
-    "message": "¿Devolver todas las pestañas a la normalidad?\n\nVolumen máximo, centro, dispositivo del sistema, Bypass, sin Ducker, sin Solo."
-  },
-  "routing_reset": {
-    "message": "Restablecer"
   },
   "routing_system_default": {
     "message": "Predeterminado del sistema"
@@ -3442,11 +3406,8 @@
   "videopeek_without_that_permission": {
     "message": "Sin ese permiso, el vídeo de YouTube no se puede mostrar aquí."
   },
-  "videopeek_show_video_the_tabs_video": {
-    "message": "Mostrar vídeo: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre (el sonido sigue en la pestaña). YouTube, Vimeo, Twitch y archivos de vídeo normales; en gris donde el sitio no lo permite. Pulsa de nuevo para ocultarlo."
-  },
   "videopeek_tip": {
-    "message": "Mostrar vídeo (de prueba), en la fila del reproductor de una pestaña desplegada: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre y al compás de la pestaña, para ver lo que muestra sin ir a ella. YouTube, Vimeo, Twitch y archivos de vídeo normales."
+    "message": "Mostrar vídeo (de prueba), en la fila del reproductor de una pestaña abierta: el vídeo de la pestaña se reproduce justo bajo su nombre, desde donde estaba, y la pestaña se pausa; un clic en el vídeo lo pausa o reproduce. Al desactivarlo, la pestaña sigue desde donde llegó el vídeo. YouTube, Vimeo, Twitch y archivos de vídeo normales."
   },
   "sound_muted_in_chrome_unmute": {
     "message": "Esta pestaña está silenciada en Chrome. Haz clic para activar el sonido"
@@ -3624,5 +3585,89 @@
   },
   "videobutton_whats_new_narrow_window": {
     "message": "Full tab en una ventana estrecha: el vídeo ocupa solo su propia altura, sin bandas negras, y la página se ve justo debajo."
+  },
+  "soundplus_reset_ducker": {
+    "message": "Restablecer Ducker"
+  },
+  "soundplus_remove_solo": {
+    "message": "Quitar Solo"
+  },
+  "soundplus_remove_solo_hint": {
+    "message": "Quitar Solo: las pestañas que Solo pausó vuelven a sonar."
+  },
+  "soundglobal_default": {
+    "message": "Reset"
+  },
+  "soundglobal_default_title": {
+    "message": "Todas las pestañas a la normalidad"
+  },
+  "soundglobal_default_hint": {
+    "message": "Reset: todas las pestañas a la normalidad — volumen máximo, sin Ducker, sin Solo, sin AutoPause (para todas o para una), Bypass desactivado."
+  },
+  "soundglobal_default_ask": {
+    "message": "¿Devolver todas las pestañas a la normalidad?\n\nVolumen máximo, sin Ducker, sin Solo, sin AutoPause, Bypass desactivado."
+  },
+  "soundglobal_reset": {
+    "message": "Restablecer"
+  },
+  "soundglobal_bypass": {
+    "message": "Bypass"
+  },
+  "soundglobal_bypass_title": {
+    "message": "Bypass para todas: Ducker y Solo no actúan, cada pestaña suena tal cual"
+  },
+  "soundglobal_bypass_hint": {
+    "message": "Bypass para todas: Ducker y Solo dejan de actuar y cada pestaña suena directa, como la reproduce Chrome; AutoPause sigue funcionando. Pulsa otra vez y Ducker y Solo vuelven a actuar."
+  },
+  "soundglobal_tip": {
+    "message": "En la segunda fila, Reset devuelve todas las pestañas a la normalidad (sin Ducker, Solo ni AutoPause); Bypass deja fuera Ducker y Solo hasta que se pulse otra vez, y AutoPause sigue funcionando."
+  },
+  "routing_tip_reset": {
+    "message": "Bypass en la segunda fila también envía cada pestaña directa al sistema. Doble clic en Balance o Dispositivo para restablecerlo."
+  },
+  "soundplus_autopause_for_every_tab_hold": {
+    "message": "AutoPause para todas las pestañas\nMantén 2 segundos para quitar las AutoPause de cada pestaña"
+  },
+  "soundplus_auto_on_for_every_tab": {
+    "message": "AutoPause está activada para todas las pestañas (el globo de la segunda fila); la marca propia de esta pestaña vuelve al desactivar el globo"
+  },
+  "soundplus_tab_autopauses_reset": {
+    "message": "Se quitó la AutoPause propia de cada pestaña; solo queda AutoPause para todas"
+  },
+  "videopeek_hint": {
+    "message": "Mostrar vídeo: el vídeo de la pestaña se reproduce aquí, bajo su nombre, desde donde estaba la pestaña y con sonido; la pestaña se pausa. Haz clic en el vídeo para pausarlo o reproducirlo. Pulsa otra vez y la pestaña sigue desde donde llegó el vídeo. YouTube, Vimeo, Twitch y archivos de vídeo normales; gris donde el sitio no lo permite."
+  },
+  "videopeek_click_play_pause": {
+    "message": "Clic: pausar o reproducir"
+  },
+  "videopeek_tip_more": {
+    "message": "La pestaña principal se pausa y su vídeo se abre aquí en el mismo minuto, con sonido; un clic lo pausa o reproduce. No funciona en todos los sitios. Al desactivarlo, la pestaña principal sigue desde el nuevo minuto (se vuelve a abrir en ese punto si su página no deja moverlo). Útil para videopódcasts y música."
+  },
+  "tips_auto_1_sec_tip": {
+    "message": "Auto: consejo en 1 s"
+  },
+  "tips_tip": {
+    "message": "Consejo"
+  },
+  "tips_close_tab": {
+    "message": "La pestaña va a Cerradas recientemente: ↺ allí la vuelve a abrir."
+  },
+  "tips_close_window": {
+    "message": "La ventana va a Cerradas recientemente, con sus grupos y pestañas: ↺ allí la vuelve a abrir."
+  },
+  "tips_close_group": {
+    "message": "El grupo va a Cerradas recientemente, con sus pestañas: ↺ allí lo vuelve a abrir."
+  },
+  "tips_tab": {
+    "message": "Arrástrala a otra ventana o grupo para moverla allí. Las pestañas elegidas juntas (Cmd / Ctrl + clic, Mayús + clic para un rango) van todas."
+  },
+  "tips_tab_split": {
+    "message": "Mantenla sobre otra pestaña hasta que la fila se divida y suéltala: las dos forman una vista dividida, una al lado de la otra."
+  },
+  "favorites_tip_star": {
+    "message": "Con estrella se queda en Cerradas recientemente (una pestaña, un grupo o una ventana): vaciar la lista la deja, y no se quita de allí hasta quitar la estrella. × funciona como siempre."
+  },
+  "soundplus_tip_ducker": {
+    "message": "Ducker activado: cuando esta pestaña suena, las demás bajan de volumen. Útil para una clase con música de fondo. Varias pestañas con Ducker mantienen su volumen; las que no lo tienen se bajan."
   }
 }

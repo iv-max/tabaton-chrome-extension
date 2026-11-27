@@ -1,16 +1,22 @@
-/* ---------- Show video: a small player of a playing tab, under its name in the sound view ---------- */
+/* ---------- Show video: a playing tab's video plays under its name in the sound view ---------- */
 /* the place under the name, the width of the tab's box, 16:9; the player itself lies over it in a
    layer of its own (it would load again if it moved with the list) */
 .sndvideo { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.4em 0 0.1em; border-radius: 6px; background: #000;
-  display: flex; align-items: center; justify-content: center; }
+  display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .sndvideomsg { color: #ddd; font-size: .85em; padding: 0 1em; text-align: center; }
 /* where it is: right under the picture, as in a player; the thin line under the name gives way */
 .sndvidprog { margin: 0.3em 0 0.25em; height: 3px; transition: height .12s; }
 .sndvidprog:hover, .sndvidprog.dragging { height: 6px; }
 .sndbox:has(> .sndvideo) > .sndrow > .sndprog { display: none; }
 #peekLayer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 1; pointer-events: none; }
-/* the player is only to look at: the tab's own controls are ours, below it */
-#peekLayer .peekframe { position: absolute; border: 0; border-radius: 6px; background: #000; pointer-events: none; }
+/* the player is only to look at: the pointer never reaches it (a click lands on its place in the
+   list: play / pause), so none of its own buttons, panels or pictures show */
+#peekLayer .peekbox { position: absolute; border-radius: 6px; overflow: hidden; background: #000; pointer-events: none; }
+#peekLayer .peekframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; pointer-events: none; }
 #peekLayer video.peekframe { object-fit: contain; }
+/* paused: a dark veil with ▶ over the player's own pause picture */
+#peekLayer .peekveil { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .82); color: #fff; }
+#peekLayer .peekveil svg { width: 2.4em; height: 2.4em; opacity: .9; }
 /* the button: lit while the video shows */
 .sndpeek.on { color: var(--sound, #ff7f50); background: var(--sound-soft); }

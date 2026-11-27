@@ -1,0 +1,24 @@
+/* ---------- tips on hover (Show tips) ---------- */
+/* the small tip by the pointer; it lets the pointer through until it is open (or waits for a press) */
+.httip { position: fixed; z-index: 40; box-sizing: border-box; max-width: min(24em, calc(100vw - 12px)); max-height: 50vh; overflow: auto;
+  padding: 0.4em 0.6em; border-radius: 8px; background: var(--menu); color: var(--fg); border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: .88em; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere;
+  pointer-events: none; }
+/* the outline that runs round it before the longer tip opens (the core's, laid on its edge) */
+.httip.springing { position: fixed; overflow: visible; }
+.httip > .springring { inset: -1px; border-radius: 8px; }
+.httip.open, .httip.press { pointer-events: auto; }
+.httip.press { cursor: pointer; }
+.httip .htsmall { font-weight: 500; }
+.httip.open .htsmall { font-weight: 600; margin-bottom: 0.15em; }
+.httip .htmore { margin-top: 0.35em; color: var(--fg); }
+.httip .htmore + .htmore { margin-top: 0.45em; }
+.httip .htbtn { display: block; margin-top: 0.35em; padding: 0.1em 0.6em; font-size: .92em; background: var(--sel); color: var(--accent); }
+/* its line in the ⋯ menu: Show tips and, on the same line, Auto 1 sec tip */
+.htrow { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1em; row-gap: 0.3em; padding: 0.45em 0.7em; border-radius: 6px; }
+.htrow:hover { background: var(--hover); }
+.htcheck { display: inline-flex; align-items: center; gap: 0.4em; cursor: pointer; white-space: nowrap; }
+.htcheck input { margin: 0; }
+.htcheck .mi { margin-right: 0.1em; }
+.htauto { font-size: .92em; }
+.htauto.off { opacity: .45; cursor: default; }
