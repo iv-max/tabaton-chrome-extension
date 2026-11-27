@@ -228,7 +228,7 @@ function irStart(manual) {
   // the buttons up top leave by the right end of their row, so the rightmost goes first (none passes
   // through another)
   const buttons = [...document.querySelectorAll('header .toolbar button')]
-    .filter((b) => !b.hidden && b.getBoundingClientRect().width > 0)
+    .filter((b) => !b.hidden && b.getBoundingClientRect().width > 0 && getComputedStyle(b).visibility !== 'hidden')
     .sort((a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().left)
     .map((b) => ({ kind: 'btn', btn: b, grp: '' }));
   // three floors: strangers, then the groups' bands, then the groups crawling over them

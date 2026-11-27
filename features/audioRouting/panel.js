@@ -4,7 +4,9 @@
 // and, below it, Balance and Device, asleep while on Bypass. Unticking Bypass sends the tab's
 // sound through the panel: Chrome asks for the permissions the first time (only then), and may
 // want the extension called on that tab once (Alt (Option)+Shift+S, or the page's right-click menu).
-// The view's own row gets Default (every tab back to normal) and Bypass all.
+// Default and Bypass all on the view's own row are a module of their own (soundGlobal): this one
+// only does its part of them (Bypass all stops every tab going through the panel; switched off
+// again, those tabs go through it again).
 //
 // The background does the work (audioRouting/bg.js, and the engine page offscreen.html).
 // Everything here plugs into Playing Tabs through soundHook().
@@ -14,9 +16,7 @@ Object.assign(HINTS, {
   volume: 'Volume of this tab: on Bypass the player\'s own (its slider moves too); through the panel, on top of it. Double-click: back to 100%.',
   volumeNone: tx('routing_this_page_plays_sound_without_a'),
   balance: tx('routing_moves_this_tabs_sound_between_the'),
-  device: tx('routing_which_speakers_or_headphones_play_this'),
-  defaults: tx('routing_every_tab_back_to_normal_full'),
-  bypassAll: tx('routing_bypass_all_every_tab_straight_to')
+  device: tx('routing_which_speakers_or_headphones_play_this')
 });
 Object.assign(sound, { perms: false, devices: [], named: false });
 
@@ -120,38 +120,18 @@ function capture(t, patch) {
   } catch (e) { fail(); }
 }
 
-// ---- Default and Bypass all on the view's own row ----
+// ---- its part of Bypass all (soundGlobal) ----
 
-$('sndDefault').onclick = () => run(async () => {
-  if (!(await ask(tx('routing_put_every_tab_back_to_normal'), { ok: tx('routing_reset') }))) return;
-  sound.state = EMPTY_SOUND();
-  setNotice(null);
-  await send({ type: 'audioDefaults' });
-});
-$('sndBypass').onclick = () => {
-  if (!sound.state.bypassAll) { run(() => send({ type: 'audioBypassAll', on: true })); return; }
-  // back from Bypass all: the tabs that went through the panel need fresh stream ids, asked for
-  // right here inside the click
-  const ids = sound.state.routedBefore || [];
-  const asks = ids.map((tabId) => new Promise((done) => {
-    try {
-      chrome.tabCapture.getMediaStreamId({ targetTabId: tabId }, (streamId) => {
-        done(chrome.runtime.lastError || !streamId ? null : { tabId, streamId, patch: {} });
-      });
-    } catch (e) { done(null); }
-  }));
-  run(async () => {
-    const restart = (await Promise.all(asks)).filter(Boolean);
-    const r = await send({ type: 'audioBypassAll', on: false, restart });
-    const missed = ids.length - restart.length + ((r && r.failed) || 0);
-    if (missed) note(txp('routing_stayed_on_bypass', missed));
-  });
-};
-soundTopHint('sndDefault', 'defaults');
-soundTopHint('sndBypass', 'bypassAll');
-soundHook('paint', () => { $('sndBypass').setAttribute('aria-pressed', String(!!sound.state.bypassAll)); });
-// Bypass all counts as changed: the ♪ button pulses
-soundHook('changed', () => sound.state.bypassAll);
+// back from Bypass all: the tabs that went through the panel need fresh stream ids, asked for
+// right here inside the click
+soundHook('bypassBack', () => (sound.state.routedBefore || []).map((tabId) => new Promise((done) => {
+  try {
+    chrome.tabCapture.getMediaStreamId({ targetTabId: tabId }, (streamId) => {
+      done(chrome.runtime.lastError || !streamId ? null : { tabId, streamId, patch: {} });
+    });
+  } catch (e) { done(null); }
+})));
+soundHook('bypassMissed', (n) => note(txp('routing_stayed_on_bypass', n)));
 
 // ---- devices ----
 

@@ -18,3 +18,11 @@
 /* @feature reload */
 body.zoommode .tab .arl { display: none; }
 /* @end */
+/* the magnifier belongs to the Tabaton view: in ♪ and in the bookmarks its place stays, empty, so
+   no other button moves */
+/* @feature playingTabs */
+body.audioview #zoomBtn { visibility: hidden; pointer-events: none; }
+/* @end */
+/* @feature bookmarks */
+body.bmview #zoomBtn { visibility: hidden; pointer-events: none; }
+/* @end */

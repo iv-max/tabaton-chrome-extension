@@ -1,0 +1,10 @@
+{
+  "id": "soundGlobal",
+  "name": "Default and Bypass all on the sound view's row: every tab back to normal; Ducker and Solo left out while Bypass is on",
+  "store": "1.7.0",
+  "requires": ["playingTabs"],
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["audioDefaults", "audioBypassAll", "sndDefault", "sndBypass"]
+}

@@ -1,13 +1,28 @@
 {
   "id": "videoPeek",
-  "name": "Show video: the picture of a playing tab, small, in the sound view (a trial)",
+  "name": "Show video: a playing tab's video plays in the sound view, under its name, from where the tab was; the tab pauses, and plays on from there when it is switched off (a trial)",
   "store": "1.9.0",
-  "requires": ["playingTabs"],
+  "requires": [
+    "playingTabs"
+  ],
   "permissions": [],
-  "optional_permissions": ["declarativeNetRequestWithHostAccess"],
+  "optional_permissions": [
+    "declarativeNetRequestWithHostAccess"
+  ],
   "host_permissions": [],
   "uses": {
     "declarativeNetRequestWithHostAccess": "chrome.declarativeNetRequest"
   },
-  "symbols": ["peekSourceOf", "peekToggle", "peekPlace", "peekSync", "PEEK_RULE", "peekLayer", "pagePeekSrc"]
+  "symbols": [
+    "peekSourceOf",
+    "peekToggle",
+    "peekPlace",
+    "peekStop",
+    "PEEK_RULE",
+    "peekLayer",
+    "pagePeekSrc",
+    "pagePeekBack",
+    "peekBack",
+    "peekTimeUrl"
+  ]
 }

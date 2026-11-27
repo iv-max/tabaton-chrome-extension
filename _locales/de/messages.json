@@ -1253,20 +1253,8 @@
   "panel_more_actions": {
     "message": "Weitere Aktionen"
   },
-  "routing_every_tab_back_to_normal": {
-    "message": "Alle Tabs zurück auf normal"
-  },
-  "routing_bypass_all_every_tab_straight_to_2": {
-    "message": "Bypass für alle: jeder Tab direkt ans System"
-  },
   "sound_pause_everything_that_plays": {
     "message": "Alles pausieren, was abspielt"
-  },
-  "soundplus_remove_every_ducker_2": {
-    "message": "Alle Ducker entfernen"
-  },
-  "soundplus_take_every_s_off": {
-    "message": "Alle S ausschalten"
   },
   "memory_show_the_load": {
     "message": "Auslastung anzeigen"
@@ -1342,9 +1330,6 @@
   },
   "routing_bypass_on_by_default_sends_a": {
     "message": "Bypass, standardmäßig an, schickt den Ton eines Tabs ohne Verzögerung direkt an Ihr System; „Lautstärke“ wirkt dann über den Player. Nehmen Sie das Häkchen heraus, um Balance und Gerät einzustellen: Chrome fragt beim ersten Mal um Erlaubnis und möchte die Erweiterung eventuell einmal auf diesem Tab aufgerufen haben (Alt (Option)+Shift+S oder Rechtsklick auf die Seite)."
-  },
-  "routing_on_the_second_row_default_puts": {
-    "message": "In der zweiten Reihe setzt „Standard“ alle Tabs auf normal zurück, Bypass schickt alle direkt ans System. Doppelklick auf Balance oder Gerät setzt es zurück."
   },
   "bookmarks_b_next_to_the_text_size": {
     "message": "B neben den Textgrößen-Schaltflächen zeigt die Lesezeichen von Chrome auf ihrem eigenen blassen, warmen Hintergrund (Einstellungen › Lesezeichen). Ein Klick öffnet eines in diesem Fenster; die Suche durchsucht sie mit. Das Tabaton-T an seiner Stelle bringt Sie zurück."
@@ -1438,9 +1423,6 @@
   },
   "panel_larger_text_by_default_a_and": {
     "message": "Standardmäßig größerer Text; A− und A+ ändern ihn."
-  },
-  "routing_default": {
-    "message": "Reset"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -2777,12 +2759,6 @@
   "soundplus_how_quiet_the_other_tabs_get": {
     "message": "Wie leise die anderen Tabs werden, während ein Ducker spielt: 1 viel leiser, 9 kaum leiser."
   },
-  "soundplus_remove_every_ducker": {
-    "message": "Alle Ducker entfernen."
-  },
-  "soundplus_take_every_s_off_the_tabs": {
-    "message": "Alle S ausschalten: Die von Solo pausierten Tabs spielen wieder."
-  },
   "soundplus_ducker_other_tabs_get_quieter_while": {
     "message": "Ducker: Andere Tabs werden leiser, solange dieser spielt"
   },
@@ -2819,12 +2795,6 @@
   "routing_which_speakers_or_headphones_play_this": {
     "message": "Welche Lautsprecher oder Kopfhörer diesen Tab abspielen. Doppelklick: zurück zum Systemgerät."
   },
-  "routing_every_tab_back_to_normal_full": {
-    "message": "Alle Tabs zurück auf normal: volle Lautstärke, Mitte, Systemgerät, Bypass, keine Ducker, kein Solo."
-  },
-  "routing_bypass_all_every_tab_straight_to": {
-    "message": "Bypass für alle: jeder Tab direkt ans System. Erneut drücken, und die Tabs, die durch den Bereich liefen, tun es wieder."
-  },
   "routing_centre": {
     "message": "Mitte"
   },
@@ -2854,12 +2824,6 @@
   },
   "routing_now_press_alt_option_shift_s_2": {
     "message": "Drücken Sie jetzt Alt (Option)+Shift+S auf diesem Tab – er ist jetzt offen. Chrome fragt einmal pro Tab danach."
-  },
-  "routing_put_every_tab_back_to_normal": {
-    "message": "Alle Tabs auf normal zurücksetzen?\n\nVolle Lautstärke, Mitte, Systemgerät, Bypass, keine Ducker, kein Solo."
-  },
-  "routing_reset": {
-    "message": "Zurücksetzen"
   },
   "routing_system_default": {
     "message": "Systemstandard"
@@ -3445,11 +3409,8 @@
   "videopeek_without_that_permission": {
     "message": "Ohne diese Berechtigung lässt sich das YouTube-Video hier nicht zeigen."
   },
-  "videopeek_show_video_the_tabs_video": {
-    "message": "Video zeigen: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen (der Ton bleibt im Tab). YouTube, Vimeo, Twitch und einfache Videodateien; grau, wo die Website es nicht erlaubt. Erneut drücken zum Ausblenden."
-  },
   "videopeek_tip": {
-    "message": "Video zeigen (zum Ausprobieren), in der Player-Zeile eines aufgeklappten Tabs: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen und im Takt mit dem Tab – so sehen Sie, was er zeigt, ohne hinzuwechseln. YouTube, Vimeo, Twitch und einfache Videodateien."
+    "message": "Video zeigen (Test), in der Player-Zeile eines geöffneten Tabs: Das Video des Tabs spielt direkt unter seinem Namen weiter, an derselben Stelle, und der Tab pausiert; ein Klick aufs Video pausiert oder spielt es. Ausgeschaltet spielt der Tab dort weiter, wo das Video angekommen ist. YouTube, Vimeo, Twitch und normale Videodateien."
   },
   "sound_muted_in_chrome_unmute": {
     "message": "Dieser Tab ist in Chrome stummgeschaltet. Klicken, um den Ton einzuschalten"
@@ -3627,5 +3588,89 @@
   },
   "videobutton_whats_new_narrow_window": {
     "message": "Full tab in einem schmalen Fenster: Das Video nimmt nur seine eigene Höhe ein, ohne schwarze Balken, und die Seite ist direkt darunter zu sehen."
+  },
+  "soundplus_reset_ducker": {
+    "message": "Ducker zurücksetzen"
+  },
+  "soundplus_remove_solo": {
+    "message": "Solo entfernen"
+  },
+  "soundplus_remove_solo_hint": {
+    "message": "Solo entfernen: Die von Solo pausierten Tabs spielen wieder."
+  },
+  "soundglobal_default": {
+    "message": "Reset"
+  },
+  "soundglobal_default_title": {
+    "message": "Alle Tabs wieder normal"
+  },
+  "soundglobal_default_hint": {
+    "message": "Reset: alle Tabs wieder normal — volle Lautstärke, kein Ducker, kein Solo, keine AutoPause (für alle Tabs oder einzelne), Bypass aus."
+  },
+  "soundglobal_default_ask": {
+    "message": "Alle Tabs auf normal zurücksetzen?\n\nVolle Lautstärke, kein Ducker, kein Solo, keine AutoPause, Bypass aus."
+  },
+  "soundglobal_reset": {
+    "message": "Zurücksetzen"
+  },
+  "soundglobal_bypass": {
+    "message": "Bypass"
+  },
+  "soundglobal_bypass_title": {
+    "message": "Bypass für alle: Ducker und Solo sind aus, jeder Tab spielt, wie er ist"
+  },
+  "soundglobal_bypass_hint": {
+    "message": "Bypass für alle: Ducker und Solo wirken nicht mehr, jeder Tab spielt direkt, wie Chrome ihn abspielt; AutoPause arbeitet weiter. Noch einmal drücken, und Ducker und Solo wirken wieder."
+  },
+  "soundglobal_tip": {
+    "message": "In der zweiten Reihe setzt Reset alle Tabs zurück (kein Ducker, Solo oder AutoPause); Bypass schaltet Ducker und Solo aus, bis man ihn wieder drückt, AutoPause arbeitet weiter."
+  },
+  "routing_tip_reset": {
+    "message": "Bypass in der zweiten Reihe schickt außerdem jeden Tab direkt ans System. Doppelklick auf Balance oder Gerät stellt es zurück."
+  },
+  "soundplus_autopause_for_every_tab_hold": {
+    "message": "AutoPause für alle Tabs\n2 Sekunden halten, um die AutoPause der einzelnen Tabs zurückzusetzen"
+  },
+  "soundplus_auto_on_for_every_tab": {
+    "message": "AutoPause ist für alle Tabs an (der Globus in der zweiten Reihe); das eigene Häkchen dieses Tabs kommt zurück, wenn der Globus aus ist"
+  },
+  "soundplus_tab_autopauses_reset": {
+    "message": "Die eigene AutoPause jedes Tabs ist aus; nur AutoPause für alle Tabs bleibt"
+  },
+  "videopeek_hint": {
+    "message": "Video zeigen: Das Video des Tabs spielt hier unter seinem Namen weiter, an derselben Stelle und mit Ton; der Tab selbst pausiert. Ein Klick aufs Video pausiert oder spielt es. Noch einmal drücken, und der Tab spielt dort weiter, wo das Video angekommen ist. YouTube, Vimeo, Twitch und normale Videodateien; grau, wo die Website es nicht erlaubt."
+  },
+  "videopeek_click_play_pause": {
+    "message": "Klick: Pause oder Wiedergabe"
+  },
+  "videopeek_tip_more": {
+    "message": "Der Haupttab pausiert, und sein Video öffnet sich hier an derselben Stelle, mit Ton; ein Klick darauf pausiert oder spielt es. Das geht nicht auf jeder Website. Ausgeschaltet spielt der Haupttab ab der neuen Stelle weiter (er wird an dieser Stelle neu geöffnet, wenn seine Seite das Springen nicht erlaubt). Praktisch für Video-Podcasts und Musik."
+  },
+  "tips_auto_1_sec_tip": {
+    "message": "Auto: Tipp nach 1 s"
+  },
+  "tips_tip": {
+    "message": "Tipp"
+  },
+  "tips_close_tab": {
+    "message": "Der Tab kommt nach „Zuletzt geschlossen“: ↺ dort öffnet ihn wieder."
+  },
+  "tips_close_window": {
+    "message": "Das Fenster kommt mit seinen Gruppen und Tabs nach „Zuletzt geschlossen“: ↺ dort öffnet es wieder."
+  },
+  "tips_close_group": {
+    "message": "Die Gruppe kommt mit ihren Tabs nach „Zuletzt geschlossen“: ↺ dort öffnet sie wieder."
+  },
+  "tips_tab": {
+    "message": "In ein anderes Fenster oder eine Gruppe ziehen, um ihn dorthin zu verschieben. Zusammen gewählte Tabs (Cmd / Strg + Klick, Umschalt + Klick für einen Bereich) gehen alle mit."
+  },
+  "tips_tab_split": {
+    "message": "Über einem anderen Tab halten, bis sich die Zeile teilt, dann loslassen: Die beiden werden zur geteilten Ansicht, nebeneinander."
+  },
+  "favorites_tip_star": {
+    "message": "Mit Stern bleibt es in „Zuletzt geschlossen“ (ein Tab, eine Gruppe oder ein Fenster): Das Leeren der Liste lässt es stehen, und entfernt wird es dort erst, wenn der Stern weg ist. × funktioniert wie immer."
+  },
+  "soundplus_tip_ducker": {
+    "message": "Ducker an: Wenn dieser Tab spielt, werden die anderen leiser. Praktisch für eine Vorlesung über Musik. Mehrere Tabs mit Ducker behalten ihre Lautstärke, Tabs ohne werden leiser gestellt."
   }
 }
