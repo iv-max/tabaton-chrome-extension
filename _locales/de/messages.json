@@ -1344,7 +1344,7 @@
     "message": "Halten Sie beim Ziehen über einem eingeklappten Fenster oder einer Gruppe inne: Ein Umriss zeichnet sich darum, und es klappt auf, damit Sie darin ablegen können. Lassen Sie dort los, wo sich nichts ändert, und die Zeile gleitet an ihren Platz zurück."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +: Er ändert nur diesen Tab, nicht die ganze Website. Die Lupe gedrückt halten, um alle Tabs auf den normalen Zoom zurückzusetzen."
+    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +.\nEr ändert nur diesen Tab, nicht alle Seiten dieser Website.\nDie Lupe gedrückt halten, um alle Tabs auf Chromes Standardzoom zurückzusetzen (Chrome-Einstellungen › Darstellung › Seitenzoom)."
   },
   "panel_close_whats_new": {
     "message": "Neuigkeiten schließen"
