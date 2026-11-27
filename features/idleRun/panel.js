@@ -724,21 +724,20 @@ function irKey(e) {
   if (e.key === 'Escape') { e.preventDefault(); irWake(); return; }
   if (IR.auto && !['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Fn'].includes(e.key)) irWake();
 }
-// run out by themselves: a press anywhere out of the corridor calls them home (the search, the
-// buttons up top, the empty room); the magnet and the button of the ways to play never do
+// a press anywhere calls them home, however they were started (the list, Recently closed, the
+// search, the buttons up top, the empty room, the corridor); the magnet and the button of the ways
+// to play never do
 function irDown(e) {
-  if (!IR.auto || IR.phase !== 'run' || IR.mag) return;
+  if (IR.phase !== 'run' || IR.mag) return;
   if (e.target && e.target.closest && e.target.closest('.irmagnet, .iract')) return;
-  if (e.clientY >= irCorridor()) return;
   irWake();
 }
-// a click in the list while they run does nothing else; it calls them home when it lands on a
-// window or a group (run out by themselves: anywhere)
+// a click in the list while they run (or go home) does nothing else: it only calls them home
 function irClick(e) {
   if (!IR.on) return;
   e.preventDefault();
   e.stopPropagation();
-  if (IR.auto || (e.target.closest && e.target.closest('.winbox, .gbox'))) irWake();
+  irWake();
 }
 
 // ---- the magnet: waits at the bottom; dragged, they chase it; let go, they tumble apart ----

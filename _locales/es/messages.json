@@ -1344,7 +1344,7 @@
     "message": "Al arrastrar, mantén el puntero sobre una ventana o un grupo contraído: se dibuja un contorno a su alrededor y se abre, para que puedas soltar dentro. Suelta donde no cambie nada y la fila vuelve suavemente a su sitio."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "La lupa muestra el zoom propio de cada pestaña con − y +: cambia solo esa pestaña, no todo el sitio. Mantén pulsada la lupa para devolver el zoom normal a todas las pestañas."
+    "message": "La lupa muestra el zoom propio de cada pestaña con − y +.\nSolo cambia esa pestaña, no todas las páginas de ese sitio.\nMantén pulsada la lupa para devolver todas las pestañas al zoom predeterminado de Chrome (configuración de Chrome › Aspecto › Zoom de la página)."
   },
   "panel_close_whats_new": {
     "message": "Cerrar novedades"

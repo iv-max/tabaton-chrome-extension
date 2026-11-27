@@ -1356,7 +1356,7 @@
     "message": "While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside. Let go where nothing changes, and the row glides back to its place."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "The magnifier shows each tab's own zoom with − and +: it changes only that tab, not the whole site. Hold the magnifier down to put every tab back to normal zoom."
+    "message": "The magnifier shows each tab's own zoom with − and +.\nIt changes only that tab, not every page of that site.\nHold the magnifier down to put every tab back to Chrome's own default zoom (Chrome settings › Appearance › Page zoom)."
   },
   "panel_close_whats_new": {
     "message": "Close what's new"

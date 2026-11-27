@@ -21,7 +21,7 @@
 
 const HT_SMALL_MS = 600;
 const HT_RING_MS = 1000;
-const HT_LEAVE_MS = 280;
+const HT_LEAVE_MS = 600;
 
 // the longer tips: [selector, () => texts], the first that matches the thing under the pointer
 const HT_TIPS = [
@@ -165,7 +165,8 @@ function htFill() {
   const small = el('div', 'htsmall', htSmallText(HT.anchor));
   box.replaceChildren(small);
   if (HT.open) {
-    for (const p of HT.more) box.append(el('div', 'htmore', p));
+    // each line of a text is a paragraph of its own, set apart as the text is from the bold line
+    for (const p of HT.more) for (const line of p.split('\n')) if (line.trim()) box.append(el('div', 'htmore', line.trim()));
   } else if (HT.more.length && settings.autoTip === false) {
     // the longer tip with a press: on the small text, or on Tip
     const b = el('button', 'htbtn', tx('tips_tip'));
@@ -177,12 +178,15 @@ function htFill() {
 
 function htPlace() {
   const box = HT.box;
+  // measured at the left edge first: placed near the right edge, the box would be squeezed into
+  // the little room left there (a column of words) and stay that narrow once moved
+  box.style.left = box.style.top = '0px';
   const w = box.offsetWidth, h = box.offsetHeight;
   const W = document.documentElement.clientWidth, H = innerHeight;
-  let x = HT.x + 12, y = HT.y + 18;
+  let x = HT.x + 12, y = HT.y + 14;
   if (x + w > W - 6) x = Math.max(6, W - 6 - w);
   if (y + h > H - 6) y = HT.y - 10 - h;
-  if (y < 6) y = Math.max(6, Math.min(H - 6 - h, HT.y + 18));
+  if (y < 6) y = Math.max(6, Math.min(H - 6 - h, HT.y + 14));
   box.style.left = x + 'px';
   box.style.top = y + 'px';
 }
@@ -235,20 +239,29 @@ document.addEventListener('pointerover', (e) => {
   if (HT.box && HT.box.contains(e.target)) return;
   const a = htAnchorOf(e.target);
   if (a === HT.anchor) { clearTimeout(HT.leave); return; }
-  // left the thing: a moment to reach the tip, then it goes
-  if (HT.anchor && HT.box && !HT.box.hidden && !a) {
+  // left the thing while its tip shows: a moment to reach the tip, even across the tab below it;
+  // the pointer resting elsewhere by then, the tip goes and that thing's own tip comes
+  if (HT.anchor && HT.box && !HT.box.hidden) {
     clearTimeout(HT.leave);
-    HT.leave = setTimeout(htHide, HT_LEAVE_MS);
+    HT.leave = setTimeout(() => {
+      htHide();
+      const under = document.elementFromPoint(HT.px, HT.py);
+      if (under && !(HT.box && HT.box.contains(under))) htBegin(under, HT.px, HT.py);
+    }, HT_LEAVE_MS);
     return;
   }
   htHide();
-  if (!a) return;
-  HT.anchor = a;
-  HT.x = e.clientX;
-  HT.y = e.clientY;
-  htStrip(e.target);
-  HT.timer = setTimeout(htShow, HT_SMALL_MS);
+  htBegin(e.target, e.clientX, e.clientY);
 }, true);
+function htBegin(target, x, y) {
+  const a = htAnchorOf(target);
+  if (!a || HT.off) return;
+  HT.anchor = a;
+  HT.x = x;
+  HT.y = y;
+  htStrip(target);
+  HT.timer = setTimeout(htShow, HT_SMALL_MS);
+}
 document.addEventListener('pointermove', (e) => {
   HT.px = e.clientX;
   HT.py = e.clientY;
