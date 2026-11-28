@@ -3,6 +3,12 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.54 — quick build
+- Tips: the longer tips are broken into paragraphs where the sense changes (what it is, how to use it, what happens switched off, what it is handy for), in English, Russian, Spanish and German alike. A line that starts with ** is set in bold.
+- Show video: three short paragraphs and, at the bottom in bold, "Disclaimer: Beta. Does not work on every site." The remark about a click on the video is gone (it is plain enough).
+- AutoPause: the small tip on a tab's Auto box now says "AutoPause" (it said "Auto"), and "AutoPause for every tab" is now "Global AutoPause" in every tip and tooltip.
+- The magnifier in the ♪ and bookmarks views stays in its place, grey and inactive (no click, no hold, no blue), instead of an empty space.
+
 ## 1.5.53 — quick build
 - Tips on hover: a tip near the right edge of the panel is no longer squeezed into a narrow column of words (it was measured where little room was left); a short tip is as wide as its text, the longer one at least a fair width.
 - The pointer can go down onto a tip even across the tab below it: leaving the thing, it has a moment (about 0.6 s) to reach the tip, which stays while the pointer is on it; the small tip can be reached too, before the longer one opens.

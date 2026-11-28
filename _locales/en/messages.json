@@ -1293,16 +1293,16 @@
     "message": "Drag a group onto the top or bottom of another group to move it there."
   },
   "panel_drag_a_group_into_an_open": {
-    "message": "Drag a group into an open group to nest it among that group's tabs: the line shows where it lands. Drop it on the gap under a group, or on a window header, to take it out again."
+    "message": "Drag a group into an open group to nest it among that group's tabs: the line shows where it lands.\nDrop it on the gap under a group, or on a window header, to take it out again."
   },
   "panel_drag_tabs_onto_the_middle_of": {
     "message": "Drag tabs onto the middle of a group header to put them in that group, between rows to place them there, or onto a window header to send them to the bottom of that window."
   },
   "panel_drag_a_whole_window_by_its": {
-    "message": "Drag a whole window by its header: onto another window's header or between rows, and choose Merge (its tabs and groups as they are) or Move as new group (its tabs in one group named after the window, its groups nested inside). Onto a group's header everything merges into that group; dropped inside a group, its own groups land nested in that group."
+    "message": "Drag a whole window by its header: onto another window's header or between rows, and choose Merge (its tabs and groups as they are) or Move as new group (its tabs in one group named after the window, its groups nested inside).\nOnto a group's header everything merges into that group; dropped inside a group, its own groups land nested in that group."
   },
   "split_two_tabs_chrome_shows_side_by": {
-    "message": "Two tabs Chrome shows side by side (split view) are one row, split in half. Point at a half: the other one shrinks to its icon, and this one shows its name and buttons. Drag the row to move the pair; drag ✋, the first of a half's buttons, to pull that tab out, anywhere, also right above or below the pair. ⇄ in the middle swaps the halves."
+    "message": "Two tabs Chrome shows side by side (split view) are one row, split in half.\nPoint at a half: the other one shrinks to its icon, and this one shows its name and buttons.\nDrag the row to move the pair; drag ✋, the first of a half's buttons, to pull that tab out, anywhere, also right above or below the pair. ⇄ in the middle swaps the halves."
   },
   "split_from_chrome_155_drop_a_tab": {
     "message": "From Chrome 155: drop a tab on the middle of a half to put it in that half's place (the tab that was there goes right under the pair), or hold a tab over another one until the row splits, then drop it to make a pair."
@@ -1317,43 +1317,43 @@
     "message": "Memory and CPU"
   },
   "memory_counters_read_tabs_groups_memory_16t": {
-    "message": "Counters read tabs, groups, memory: 16t/2g/0.3G. G is memory in gigabytes: 0.1G is about 100 MB, refreshed every 30 seconds. Settings, in the ⋯ menu, choose which counters to show."
+    "message": "Counters read tabs, groups, memory: 16t/2g/0.3G.\nG is memory in gigabytes: 0.1G is about 100 MB, refreshed every 30 seconds.\nSettings, in the ⋯ menu, choose which counters to show."
   },
   "memory_the_line_at_the_very_bottom": {
-    "message": "The line at the very bottom counts windows, groups and tabs, then the computer's memory in use of all it has, and the tabs' share of it. The speedometer at its end adds the load: CPU of the computer and of the tabs, read every 5 seconds."
+    "message": "The line at the very bottom counts windows, groups and tabs, then the computer's memory in use of all it has, and the tabs' share of it.\nThe speedometer at its end adds the load: CPU of the computer and of the tabs, read every 5 seconds."
   },
   "panel_sound": {
     "message": "Sound (♪)"
   },
   "sound_shows_only_tabs_that_play_sound": {
-    "message": "♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×. The Tabaton T in its place takes you back. The note pulses while some tab's sound differs from normal."
+    "message": "♪ shows only tabs that play sound or hold paused audio or video, each with play/pause and ×.\nThe Tabaton T in its place takes you back.\nThe note pulses while some tab's sound differs from normal."
   },
   "sound_volume_sets_the_players_own_volume": {
     "message": "Volume sets the player's own volume, so the site's own slider moves with it. Double-click it to put it back to 100%."
   },
   "sound_the_four_corners_left_of_play": {
-    "message": "The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge. Top right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back. Press again, or Esc in that tab, to go back; a reload of the page also puts it back."
+    "message": "The four corners left of play (they show while the pointer is on the tab) stretch the video over its own tab, edge to edge.\nTop right on the video, while the mouse moves: play / pause, the speed, and the button that puts it back.\nPress again, or Esc in that tab, to go back; a reload of the page also puts it back."
   },
   "soundplus_ducker_while_that_tab_plays_the": {
     "message": "Ducker: while that tab plays, the others get quieter, down to \"Dim others to\" (1 much quieter, 9 barely)."
   },
   "soundplus_s_next_to_play_is_solo": {
-    "message": "S next to play is Solo: every other playing tab pauses. S on several tabs keeps them all playing; when the last S goes off, the paused tabs play again."
+    "message": "S next to play is Solo: every other playing tab pauses.\nS on several tabs keeps them all playing; when the last S goes off, the paused tabs play again."
   },
   "routing_bypass_on_by_default_sends_a": {
-    "message": "Bypass, on by default, sends a tab's sound straight to your system with no delay; Volume then works through the player. Untick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt (Option)+Shift+S, or right-click the page)."
+    "message": "Bypass, on by default, sends a tab's sound straight to your system with no delay; Volume then works through the player.\nUntick it to set Balance and Device: Chrome asks for permission the first time, and may want the extension called on that tab once (Alt (Option)+Shift+S, or right-click the page)."
   },
   "bookmarks_b_next_to_the_text_size": {
-    "message": "B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks). A click opens one in this window; search looks through them. The Tabaton T in its place takes you back."
+    "message": "B, next to the text size buttons, shows Chrome's own bookmarks, on their own faint warm background (Settings › Bookmarks).\nA click opens one in this window; search looks through them.\nThe Tabaton T in its place takes you back."
   },
   "panel_the_content_button_also_searches_the": {
-    "message": "The Content button also searches the text inside open pages. While you search, the blue tag under it picks where: Everywhere, This window or Closed only (it stays in sight while it is not Everywhere)."
+    "message": "The Content button also searches the text inside open pages.\nWhile you search, the blue tag under it picks where: Everywhere, This window or Closed only (it stays in sight while it is not Everywhere)."
   },
   "reload_auto_reload_a_tabs_menu_reloads": {
-    "message": "Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed. Hover the green sign on the tab for the time left; its × stops it."
+    "message": "Auto-reload (a tab's menu) reloads that tab every so often, also with the panel closed.\nHover the green sign on the tab for the time left; its × stops it."
   },
   "panel_while_dragging_hold_over_a_folded": {
-    "message": "While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside. Let go where nothing changes, and the row glides back to its place."
+    "message": "While dragging, hold over a folded window or group: an outline draws around it and it opens, so you can drop inside.\nLet go where nothing changes, and the row glides back to its place."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
     "message": "The magnifier shows each tab's own zoom with − and +.\nIt changes only that tab, not every page of that site.\nHold the magnifier down to put every tab back to Chrome's own default zoom (Chrome settings › Appearance › Page zoom)."
@@ -2694,31 +2694,31 @@
     "message": "(no name)"
   },
   "sound_sound_settings_of_this_tab_a": {
-    "message": "Sound settings of this tab. A pulsing note means something here differs from the default."
+    "message": "Sound settings of this tab.\nA pulsing note means something here differs from the default."
   },
   "sound_play_or_pause_the_audio_or": {
     "message": "Play or pause the audio or video on this page."
   },
   "sound_full_tab_the_video_fills_its": {
-    "message": "Full tab: the video fills its own tab, edge to edge, with its player's buttons. Top right on the video: play / pause, the speed, and the way back. Press again, or Esc in the tab, to go back. A reload of the page also puts it back."
+    "message": "Full tab: the video fills its own tab, edge to edge, with its player's buttons.\nTop right on the video: play / pause, the speed, and the way back.\nPress again, or Esc in the tab, to go back.\nA reload of the page also puts it back."
   },
   "sound_close_this_tab": {
     "message": "Close this tab."
   },
   "sound_volume_of_this_tab_the_players": {
-    "message": "Volume of this tab: the player's own, so its slider moves too. Double-click: back to 100%."
+    "message": "Volume of this tab: the player's own, so its slider moves too.\nDouble-click: back to 100%."
   },
   "sound_this_page_plays_sound_without_a": {
     "message": "This page plays sound without a player the panel can reach."
   },
   "sound_time_played_of_the_whole_to": {
-    "message": "Time played of the whole. To move along, click or drag the thin line under the tab's name."
+    "message": "Time played of the whole.\nTo move along, click or drag the thin line under the tab's name."
   },
   "sound_a_live_stream_it_has_no": {
     "message": "A live stream: it has no end to move along."
   },
   "sound_previous_back_10_seconds_the_time": {
-    "message": "Previous, back 10 seconds, the time played of the whole, forward 10 seconds, next. Greyed out where this player does not allow it."
+    "message": "Previous, back 10 seconds, the time played of the whole, forward 10 seconds, next.\nGreyed out where this player does not allow it."
   },
   "sound_playback_speed_of_this_tabs_player": {
     "message": "Playback speed of this tab's player."
@@ -2833,10 +2833,10 @@
     "message": "The page did not answer"
   },
   "soundplus_solo_only_the_tabs_with_s": {
-    "message": "Solo: only the tabs with S on keep playing, every other tab is paused. Take the last S off and they play again."
+    "message": "Solo: only the tabs with S on keep playing, every other tab is paused.\nTake the last S off and they play again."
   },
   "soundplus_ducker_while_this_tab_plays_every": {
-    "message": "Ducker: while this tab plays, every other tab gets quieter. Several duckers dim the others but not each other."
+    "message": "Ducker: while this tab plays, every other tab gets quieter.\nSeveral duckers dim the others but not each other."
   },
   "soundplus_how_quiet_the_other_tabs_get": {
     "message": "How quiet the other tabs get while a ducker plays: 1 much quieter, 9 barely quieter."
@@ -2866,13 +2866,13 @@
     "message": "That output device is not available now."
   },
   "routing_bypass_the_sound_goes_straight_to": {
-    "message": "Bypass: the sound goes straight to your system, untouched and with no delay. Untick it to set volume, balance and device here."
+    "message": "Bypass: the sound goes straight to your system, untouched and with no delay.\nUntick it to set volume, balance and device here."
   },
   "routing_this_page_plays_sound_without_a": {
     "message": "This page plays sound without a player the panel can reach: untick Bypass to set its volume."
   },
   "routing_moves_this_tabs_sound_between_the": {
-    "message": "Moves this tab's sound between the left and the right speaker. Double-click: back to the centre."
+    "message": "Moves this tab's sound between the left and the right speaker.\nDouble-click: back to the centre."
   },
   "routing_which_speakers_or_headphones_play_this": {
     "message": "Which speakers or headphones play this tab. Double-click: back to the system device."
@@ -3459,10 +3459,10 @@
     "message": "AutoPause"
   },
   "soundplus_autopause_when_this_tab_starts": {
-    "message": "AutoPause: when this tab starts playing, the other tabs that play pause; when it stops, exactly those play again. Tabs with AutoPause on can play together."
+    "message": "AutoPause: when this tab starts playing, the other tabs that play pause; when it stops, exactly those play again.\nTabs with AutoPause on can play together."
   },
   "soundplus_autopause_for_every_tab": {
-    "message": "AutoPause for every tab: a tab that starts playing pauses the others; when it stops, they play again"
+    "message": "Global AutoPause: a tab that starts playing pauses the others; when it stops, they play again"
   },
   "soundplus_autopause_other_tabs_pause_while": {
     "message": "AutoPause: other tabs pause while this one plays"
@@ -3474,7 +3474,7 @@
     "message": "Solo on"
   },
   "soundplus_tip_autopause": {
-    "message": "AutoPause: a tab that starts playing pauses the other tabs that play, and when it stops (paused, or at its end) exactly those play again. For one tab: the AutoPause box in its settings; for every tab: Auto on the second row. Tabs with their own AutoPause can play together; while Solo is on, Solo decides."
+    "message": "AutoPause: a tab that starts playing pauses the other tabs that play, and when it stops (paused, or at its end) exactly those play again.\nFor one tab: the AutoPause box in its settings; global: Auto (the globe) on the second row.\nTabs with their own AutoPause can play together; while Solo is on, Solo decides."
   },
   "videopeek_show_video": {
     "message": "Show video"
@@ -3702,7 +3702,7 @@
     "message": "Bypass all: Ducker and Solo are left out, every tab plays as it is"
   },
   "soundglobal_bypass_hint": {
-    "message": "Bypass all: Ducker and Solo stop acting and every tab plays straight, as Chrome plays it; AutoPause keeps working. Press again and Ducker and Solo act again."
+    "message": "Bypass all: Ducker and Solo stop acting and every tab plays straight, as Chrome plays it; AutoPause keeps working.\nPress again and Ducker and Solo act again."
   },
   "soundglobal_tip": {
     "message": "On the second row Default puts every tab back to normal (no Ducker, Solo or AutoPause); Bypass leaves Ducker and Solo out until it is pressed again, while AutoPause keeps working."
@@ -3711,13 +3711,13 @@
     "message": "Bypass on the second row also sends every tab straight to the system. Double-click Balance or Device to put it back."
   },
   "soundplus_autopause_for_every_tab_hold": {
-    "message": "AutoPause for every tab\nHold 2 seconds to reset tab autopauses"
+    "message": "Global AutoPause\nHold 2 seconds to reset tab autopauses"
   },
   "soundplus_auto_on_for_every_tab": {
-    "message": "AutoPause is on for every tab (the globe on the second row); this tab's own tick comes back when the globe is off"
+    "message": "Global AutoPause is on (the globe on the second row); this tab's own tick comes back when the globe is off"
   },
   "soundplus_tab_autopauses_reset": {
-    "message": "Every tab's own AutoPause is off; only AutoPause for every tab is left"
+    "message": "Every tab's own AutoPause is off; only Global AutoPause is left"
   },
   "videopeek_hint": {
     "message": "Show video: the tab's video plays here, under its name, from where the tab was, with its sound; the tab itself pauses. Click the video to pause or play it. Press again and the tab plays on from where the video got to. YouTube, Vimeo, Twitch and plain video files; grey where the site does not allow it."
@@ -3726,7 +3726,7 @@
     "message": "Click: pause or play"
   },
   "videopeek_tip_more": {
-    "message": "The main tab pauses and its video opens here at the same time code, with its sound; a click on it pauses or plays it. It does not work on every site. Switched off, the main tab plays on from the new time (opened again at that time when its page does not let it be moved). Handy for video podcasts and music."
+    "message": "The main tab pauses and its video opens here at the same time code, with its sound.\nSwitched off, the main tab plays on from the new time (opened again at that time when its page does not let it be moved).\nHandy for video podcasts and music.\n**Disclaimer: Beta. Does not work on every site."
   },
   "tips_auto_1_sec_tip": {
     "message": "Auto 1 sec tip"
@@ -3744,7 +3744,7 @@
     "message": "The group goes to Recently closed, with its tabs: ↺ there opens it again."
   },
   "tips_tab": {
-    "message": "Drag it into another window or group to move it there. Tabs picked together (Cmd / Ctrl + click, Shift + click for a range) all go along."
+    "message": "Drag it into another window or group to move it there.\nTabs picked together (Cmd / Ctrl + click, Shift + click for a range) all go along."
   },
   "tips_tab_split": {
     "message": "Hold it over another tab until the row splits, then drop it: the two become a split view, side by side."
@@ -3753,6 +3753,6 @@
     "message": "Starred, it stays in Recently closed (a tab, a group or a window): clearing the list leaves it, and it is not removed from there until the star is taken off. × works as usual."
   },
   "soundplus_tip_ducker": {
-    "message": "Ducker on: when this tab plays, other tabs get quieter. Handy for a lecture over music. Several tabs with Ducker keep their volume; tabs without it are turned down."
+    "message": "Ducker on: when this tab plays, other tabs get quieter.\nHandy for a lecture over music.\nSeveral tabs with Ducker keep their volume; tabs without it are turned down."
   }
 }
