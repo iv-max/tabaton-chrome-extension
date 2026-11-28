@@ -117,3 +117,27 @@ body.setpage { background: var(--menu); }
 .homehead h3 { margin: 0; }
 .homehead .remember { margin-left: auto; display: inline-flex; align-items: center; gap: 0.25em; white-space: nowrap; font-size: 0.95em; }
 .homehead .remember input { margin: 0; }
+/* 1.5.56: Window style, Active window style, Active tab style: each heading is drawn as what it
+   sets (a window not in focus, the window in focus, the open tab), the settings of a window inside
+   its frame */
+.setpage .wsample { margin-top: 1.25em; }
+.setpage .wsample > .whead { padding: 0.45em 0.6em; cursor: default; }
+.setpage .wsample > .whead:hover { filter: none; }
+.setpage .wsample h3.name { margin: 0; font-size: 1em; font-weight: 700; color: inherit; }
+.setpage .wsample > .inner { padding: 0.25em 0.6em 0.35em; }
+.setpage .tsample { margin: 1.25em 0 0.3em; padding: 0.45em 0.6em; cursor: default; }
+.setpage .tsample:hover { background: none; }
+.setpage .tsample h3.tname { margin: 0; font-size: 1em; }
+/* sliders with a word and a number: Header saturation and Strength (and Shadow intensity) are as
+   long as each other and start at the same place, whatever the words */
+.opt.slrow .lbl { flex: 1 1 auto; min-width: 0; }
+.opt.slrow input.sl { flex: 0 0 42%; min-width: 4em; margin-left: auto; }
+.opt.slrow .num { min-width: 1.6em; }
+
+/* @feature backup */
+/* 1.5.56: Automatic backup: a box no wider than its largest number, and a word stays with its box
+   (when the line is too long, "2 per earlier day" goes down whole, its box with it) */
+.opt .keep { display: inline-flex; align-items: center; gap: 0.5em; flex: none; white-space: nowrap; }
+.opt input.mb.n3 { width: 3.9em; padding: 0.2em 0.3em; box-sizing: border-box; }
+.opt input.mb.n4 { width: 4.5em; padding: 0.2em 0.3em; box-sizing: border-box; }
+/* @end */

@@ -17,7 +17,7 @@ const look = () => yt.evaluate(() => {
     stretched: document.getElementById('movie_player').matches(':popover-open'), column: document.getElementById('player').hasAttribute('popover') };
 });
 await yt.bringToFront();
-await panel.evaluate((tid) => fullTab(data.tabById[tid], true), id);
+await panel.evaluate((tid) => { fullSplit.on = true; return fullTab(data.tabById[tid], true); }, id);   // (1.5.56: video on top only when last used)
 await wait(1200);
 const a = await look();
 ok('Full tab on a page built as YouTube\'s: the player\'s own box is stretched, not the boxes around it', a.stretched && !a.column, JSON.stringify(a));

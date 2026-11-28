@@ -224,7 +224,7 @@ function recordTabs(tabs, keyBase) {
 
 function recordGroup(g, tabs, key) {
   const open = ui.expanded.has(key) || !!ui.query;
-  const color = COLORS[g.color] || COLORS.grey;
+  const color = groupColor(g.color);
   const box = el('div', 'gbox closedbox recgroup' + (open ? ' open' : ''));
   box.style.borderColor = fade(color, 0.45);
   const head = el('div', 'row ghead closed');

@@ -11,6 +11,9 @@
 <!-- @feature memory -->
 <link rel="stylesheet" href="../memory/style.css">
 <!-- @end -->
+<!-- @feature windowMark -->
+<link rel="stylesheet" href="../windowMark/style.css">
+<!-- @end -->
 </head>
 <body class="setpage">
   <main class="sheetbox">
@@ -96,21 +99,21 @@
       <span id="setBackupWhere" class="grow"></span>
     </div>
     <div class="opt sub" data-i18n-title="backup_a_backup_is_saved_only_if">
-      <label for="setBackupEvery" data-i18n="backup_every"></label>
-      <input type="number" id="setBackupEvery" min="1" max="1000" class="mb">
-      <span data-i18n="backup_minutes"></span>
+      <span class="keep"><label for="setBackupEvery" data-i18n="backup_every"></label>
+      <input type="number" id="setBackupEvery" min="1" max="3000" class="mb n4">
+      <span data-i18n="backup_minutes"></span></span>
     </div>
     <div class="opt sub">
-      <label for="setBackupToday" data-i18n="backup_today_keep_up_to"></label>
-      <input type="number" id="setBackupToday" min="1" max="100" class="mb">
-      <span data-i18n="backup_files"></span>
+      <span class="keep"><label for="setBackupToday" data-i18n="backup_today_keep_up_to"></label>
+      <input type="number" id="setBackupToday" min="1" max="300" class="mb n3">
+      <span data-i18n="backup_files"></span></span>
     </div>
     <div class="opt sub">
-      <label for="setBackupDays" data-i18n="backup_keep"></label>
-      <input type="number" id="setBackupDays" min="1" max="1000" class="mb">
-      <label for="setBackupPerDay" data-i18n="backup_days"></label>
-      <input type="number" id="setBackupPerDay" min="1" max="100" class="mb">
-      <span data-i18n="backup_per_earlier_day"></span>
+      <span class="keep"><label for="setBackupDays" data-i18n="backup_keep"></label>
+      <input type="number" id="setBackupDays" min="1" max="999" class="mb n3">
+      <label for="setBackupDays" data-i18n="backup_days"></label></span>
+      <span class="keep"><input type="number" id="setBackupPerDay" min="1" max="300" class="mb n3">
+      <label for="setBackupPerDay" data-i18n="backup_per_earlier_day"></label></span>
     </div>
     <div class="opt sub">
       <button type="button" id="setBackupNow" data-i18n="backup_back_up_now"></button>
@@ -148,26 +151,6 @@
       <button type="button" role="radio" data-closed="tabs" data-i18n="closedview_tab_view"></button>
     </div>
     <!-- @end -->
-
-    <h2 class="part" data-i18n="settings_active_tab"></h2>
-    <div class="opt crow">
-      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
-      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
-      <span id="setActiveAlphaVal" class="num">100%</span>
-      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
-      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <div class="opt">
-      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
-      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
-      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
-    </div>
-    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
-      <span class="lbl" data-i18n="settings_add_pulsation"></span>
-      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
-      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
-      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
-    </div>
 
     <div class="parthead">
       <h2 class="part" data-i18n="settings_styles"></h2>
@@ -241,7 +224,11 @@
       </span>
     </div>
 
-    <h3 data-i18n="settings_window_style"></h3>
+    <!-- 1.5.56: each of these is drawn as what it sets: a window not in focus, the window in focus,
+         the open tab (colours, frame, shadow and pulse as in the panel) -->
+    <div class="wbox winbox open wm wsample" id="sampleWin">
+      <div class="row whead"><h3 class="name" data-i18n="settings_window_style"></h3></div>
+      <div class="inner">
     <div class="opt wrap">
       <label for="setFrame" class="grow" data-i18n="settings_frame_colour"></label>
       <span class="tail">
@@ -262,8 +249,40 @@
       <input type="color" id="setBg" data-i18n-aria="settings_window_background_colour">
       <button type="button" id="setBgReset" data-i18n="settings_reset_default"></button>
     </div>
+      </div>
+    </div>
 
-    <h3 data-i18n="settings_groups"></h3>
+    <!-- @feature windowMark -->
+    <div class="wbox winbox open wm focus wsample" id="sampleAwin">
+      <div class="row whead"><h3 class="name" data-i18n="settings_active_window_style"></h3></div>
+      <div class="inner">
+    <div class="opt">
+      <label for="setAwFrame" class="grow" data-i18n="settings_frame_colour"></label>
+      <input type="color" id="setAwFrame" data-i18n-aria="settings_frame_colour_of_the_window_in">
+      <button type="button" id="setAwFrameReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt">
+      <label for="setAwHead" class="grow" data-i18n="settings_header_background"></label>
+      <input type="color" id="setAwHead" data-i18n-aria="settings_header_background_of_the_window_in">
+      <button type="button" id="setAwHeadReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt crow">
+      <label for="setAwBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setAwBgAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_background_opacity_of_the_window_in">
+      <span id="setAwBgAlphaVal" class="num">0%</span>
+      <input type="color" id="setAwBg" data-i18n-aria="settings_background_colour_of_the_window_in">
+      <button type="button" id="setAwBgReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt slrow">
+      <label for="setAwShadow" class="lbl" data-i18n="settings_shadow_intensity"></label>
+      <input type="range" id="setAwShadow" min="0" max="5" step="1" class="sl">
+      <span id="setAwShadowVal" class="num">2</span>
+    </div>
+      </div>
+    </div>
+    <!-- @end -->
+
+    <h3 data-i18n="settings_group_style"></h3>
     <div class="opt crow">
       <label for="setGroupBg" class="lbl" data-i18n="settings_background"></label>
       <input type="range" id="setGroupAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity_how_much_the_group_covers" data-i18n-aria="settings_group_background_opacity">
@@ -271,13 +290,39 @@
       <input type="color" id="setGroupBg" data-i18n-aria="settings_background_under_a_groups_tabs">
       <button type="button" id="setGroupReset" data-i18n="settings_reset_default"></button>
     </div>
+    <div class="opt slrow" data-i18n-title="settings_the_colour_of_a_groups_header">
+      <label for="setGroupSat" class="lbl" data-i18n="settings_header_saturation"></label>
+      <input type="range" id="setGroupSat" min="0" max="10" step="1" class="sl">
+      <span id="setGroupSatVal" class="num">10</span>
+    </div>
     <label class="opt"><input type="checkbox" id="setTint"> <span data-i18n="settings_faint_group_colour_under_its_tabs"></span></label>
-    <div class="opt tree">
+    <div class="opt tree slrow">
       <span class="branch" aria-hidden="true"></span>
       <label for="setTintLevel" class="lbl" data-i18n="settings_strength"></label>
-      <input type="range" id="setTintLevel" min="1" max="5" step="1" class="grow">
+      <input type="range" id="setTintLevel" min="1" max="5" step="1" class="sl">
       <span id="setTintLevelVal" class="num">3</span>
     </div>
+
+    <div class="tab active tsample" id="sampleTab"><h3 class="tname" data-i18n="settings_active_tab_style"></h3></div>
+    <div class="opt crow">
+      <label for="setActiveBg" class="lbl" data-i18n="settings_background"></label>
+      <input type="range" id="setActiveAlpha" min="0" max="100" step="5" class="alpha" data-i18n-tip="settings_opacity" data-i18n-aria="settings_opacity_of_the_open_tabs_background">
+      <span id="setActiveAlphaVal" class="num">100%</span>
+      <input type="color" id="setActiveBg" data-i18n-aria="settings_background_under_the_open_tab">
+      <button type="button" id="setActiveBgReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt">
+      <label class="grow"><input type="checkbox" id="setActiveFrame"> <span data-i18n="settings_frame"></span></label>
+      <input type="color" id="setActiveFrameColor" data-i18n-aria="settings_colour_of_the_frame_around_the">
+      <button type="button" id="setActiveFrameReset" data-i18n="settings_reset_default"></button>
+    </div>
+    <div class="opt pulserow" data-i18n-title="settings_about_half_a_second_every_two">
+      <span class="lbl" data-i18n="settings_add_pulsation"></span>
+      <label><input type="checkbox" id="setPulseText"> <span data-i18n="settings_text"></span></label>
+      <label><input type="checkbox" id="setPulseBg"> <span data-i18n="settings_background"></span></label>
+      <label><input type="checkbox" id="setPulseFrame"> <span data-i18n="settings_frame"></span></label>
+    </div>
+
 
     <!-- the language of Tabaton's own words: Chrome's, or one picked here -->
     <h2 class="part" data-i18n="settings_language"></h2>

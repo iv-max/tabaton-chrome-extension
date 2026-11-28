@@ -149,8 +149,9 @@ async function fullTab(t, on) {
       .sort((a, b) => (b.result.playing - a.result.playing) || (b.result.area - a.result.area))[0];
     if (!best) { note(tx('sound_no_video_to_stretch_on_this')); return; }
     // a video inside frames: every frame gets ready to stretch the one that holds it
-    // always the video at the width of the tab with the page below it (the height pulled by hand on this site, if any)
-    const split = -1;   // the page keeps a height pulled by hand for its own tab
+    // 1.5.56: the way used last time: the whole tab (the first time too), or the video on top with
+    // the page below it (the page keeps a height pulled by hand for its own tab)
+    const split = fullSplit.on ? -1 : 0;
     if (best.frameId !== 0) await visitPage({ tabId: t.id, allFrames: true }, pageFull, ['arm', null, null, split], 2500, 'MAIN');
     // the player's commands stay in its frame first, for the speed button on the video
     await visitPage({ tabId: t.id, frameIds: [best.frameId] }, pageMedia, ['keep'], 2500, 'MAIN').catch(() => {});
@@ -180,6 +181,9 @@ chrome.storage.session.get('fullTabs').then(({ fullTabs: ids }) => {
 // on each site; which full tabs are that way now (the height, in hundredths of the tab's)
 const fullSplit = { on: false, h: {} };
 const splitTabs = new Map();
+// how many times the button on the video switched the way, per tab: a new press is the way to keep
+const fullWayPicks = new Map();
+const fullWayKeep = (on) => { if (fullSplit.on === on) return; fullSplit.on = on; chrome.storage.local.set({ fullSplit }).catch(() => {}); };
 chrome.storage.local.get('fullSplit').then(({ fullSplit: s }) => { if (s && s.h) Object.assign(fullSplit, s); }).catch(() => {});
 const hostOf = (t) => { try { return new URL(t.url).hostname; } catch (e) { return ''; } };
 function splitSeen(id, vh, dragged) {
@@ -199,10 +203,12 @@ function splitSeen(id, vh, dragged) {
 async function splitTab(t) {
   const on = !splitTabs.get(t.id);
   const res = await visitPage({ tabId: t.id, frameIds: [0] }, pageFull, ['split', null, null, on ? -1 : 0, true], 2500, 'MAIN');
+  fullWayKeep(on);
   splitSeen(t.id, (res[0] && res[0].result) || 0, false);
   render();
 }
-const pageIsFull = () => (window.__tgpFull ? (window === window.top && window.__tgpSplit ? { vh: window.__tgpSplit, drag: !!window.__tgpSplitDrag } : true) : false);
+const pageIsFull = () => (window.__tgpFull ? (window === window.top
+  ? { vh: window.__tgpSplit || 0, drag: !!window.__tgpSplitDrag, pick: window.__tgpSplitPick || 0 } : true) : false);
 let fullChecking = false;
 async function checkFullTabs() {
   if (fullChecking || !fullTabs.size) return;
@@ -210,15 +216,18 @@ async function checkFullTabs() {
   let changed = false;
   try {
     for (const id of [...fullTabs]) {
-      let full = false, vh = 0, drag = false;
+      let full = false, vh = 0, drag = false, pick = 0;
       try {
         const res = await visitPage({ tabId: id, allFrames: true }, pageIsFull, [], 1500, 'MAIN');
         full = res.some((r) => r && r.result);
         const top = res.find((r) => r && r.frameId === 0);
-        if (top && top.result && typeof top.result === 'object') { vh = top.result.vh; drag = top.result.drag; }
+        if (top && top.result && typeof top.result === 'object') ({ vh, drag, pick } = top.result);
       } catch (e) { full = false; }
       if (!full) { fullTabs.delete(id); splitTabs.delete(id); changed = true; }
-      else if (splitSeen(id, vh, drag)) changed = true;
+      else {
+        if (pick && pick !== (fullWayPicks.get(id) || 0)) { fullWayPicks.set(id, pick); fullWayKeep(vh > 0); }
+        if (splitSeen(id, vh, drag)) changed = true;
+      }
     }
   } finally { fullChecking = false; }
   if (changed) { saveFullTabs(); render(); }

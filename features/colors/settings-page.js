@@ -2,9 +2,11 @@
 // so the result is visible while you choose.
 
 // @feature styles
-// a style slot holds the colours, the sound view's look and the text: line height, letter width
-// and height, and the text size (zoom)
-const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'bmAlpha', 'linePct', 'letterWidth', 'letterHeight'];
+// a style slot holds the colours (wherever they are set: the Music page button, the bookmarks too),
+// the sound view's look and the text: line height, letter width and height, and the text size
+// (zoom); since 1.5.56 also the layout and the closed lists
+const SLOT_KEYS = [...COLOR_KEYS, 'soundColor', 'showTime', 'bmBg', 'bmAlpha', 'linePct', 'letterWidth', 'letterHeight',
+  'layout', 'closedView'];
 const SLOTS = 5;
 let slots = Array(SLOTS).fill(null);
 // @end
@@ -54,7 +56,7 @@ function save(patch, colour) {
 // accident costs one click on the back arrow and nothing has to ask "are you sure?". A slider or
 // a colour box dragged about is one step, not a hundred. The steps live as long as Chrome runs.
 const HIST_MAX = 20;
-const HIST_KEYS = [...COLOR_KEYS, 'linePct', 'letterWidth', 'letterHeight', 'soundColor', 'bmBg', 'bmAlpha'];
+const HIST_KEYS = [...COLOR_KEYS, 'linePct', 'letterWidth', 'letterHeight', 'soundColor', 'bmBg', 'bmAlpha', 'layout', 'closedView'];
 const hist = { list: [], at: -1, stamp: 0, key: '', join: 0, ready: false };
 const histShot = () => ({ ...Object.fromEntries(HIST_KEYS.filter((k) => settings[k] !== undefined).map((k) => [k, settings[k]])), zoom: zoomNow });
 // (the same look whatever order its settings are listed in: a stored look comes back reordered)
@@ -257,7 +259,7 @@ function fill() {
   $('setBtnBg').value = hexOr(c.btnLink ? c.headBg : c.btnBg, c.btnLink ? '--hover' : '--btn');
   $('setBtnBg').disabled = c.btnLink;
   $('setFrameLink').checked = c.frameLink;
-  $('setFrame').value = hexOr(c.frameLink ? c.headBg : c.frame, c.frameLink ? '--hover' : '--wline');
+  $('setFrame').value = hexOr(c.frameLink ? c.headBg : c.frame, c.frameLink ? '--hover' : '--wframe');
   $('setFrame').disabled = c.frameLink;
   $('setHead').value = hexOr(c.headBg, '--hover');
   $('setBg').value = hexOr(c.bg, '--bg');
@@ -270,6 +272,21 @@ function fill() {
   $('setTintLevel').value = String(c.tintLevel);
   $('setTintLevel').disabled = !c.groupTint;
   $('setTintLevelVal').textContent = String(c.tintLevel);
+  const gs = groupSatOf(c);
+  $('setGroupSat').value = String(gs);
+  $('setGroupSatVal').textContent = String(gs);
+  // @feature windowMark
+  // the window in focus: left empty, the boxes show the colours worked out for it
+  const accent = hexOr('', '--accent'), head = hexOr(c.headBg, '--hover');
+  $('setAwFrame').value = isHex(c.awFrame) ? c.awFrame : mixHex(accent, head, 0.4);
+  $('setAwHead').value = isHex(c.awHead) ? c.awHead : mixHex(accent, head, 0.12);
+  $('setAwBg').value = isHex(c.awBg) ? c.awBg : hexOr(c.bg, '--bg');
+  const awa = Math.min(100, Math.max(0, Number(c.awBgAlpha) || 0));
+  $('setAwBgAlpha').value = String(awa);
+  $('setAwBgAlphaVal').textContent = awa + '%';
+  $('setAwShadow').value = String(awShadowOf(c));
+  $('setAwShadowVal').textContent = String(awShadowOf(c));
+  // @end
   $('setGroupAlpha').value = String(c.groupAlpha);
   $('setGroupAlphaVal').textContent = c.groupAlpha + '%';
   const aa = Number.isFinite(Number(c.activeAlpha)) ? Number(c.activeAlpha) : 100;
@@ -282,9 +299,30 @@ function fill() {
   $('setPulseBg').checked = c.activePulseBg != null ? !!c.activePulseBg : !!c.activePulse;
   $('setPulseFrame').checked = !!c.activePulseFrame;
   for (const r of document.querySelectorAll('input[type=range]')) paintRange(r);
+  paintSamples(c);
   // @feature styles
   fillSlots();
   // @end
+}
+
+// a colour between two others: share of a, the rest b
+function mixHex(a, b, share) {
+  const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  return '#' + [16, 8, 0].map((sh) => Math.round(((x >> sh) & 255) * share + ((y >> sh) & 255) * (1 - share))
+    .toString(16).padStart(2, '0')).join('');
+}
+
+// 1.5.56: the headings of Window style, Active window style and Active tab style are drawn as what
+// they set, with the colours the panel works out (colors.js)
+function paintSamples(c) {
+  const dark = isDark(settings);
+  putVars($('sampleWin').style, windowVars(c));
+  // @feature windowMark
+  putVars($('sampleAwin').style, { ...windowVars(c), ...activeWindowVars(c, dark) });
+  // @end
+  const at = activeTabVars(c, dark);
+  putVars($('sampleTab').style, at.vars);
+  for (const [k, on] of Object.entries(at.classes)) document.body.classList.toggle(k, on);
 }
 
 // the thin sliders are filled up to their knob
@@ -527,7 +565,10 @@ $('setBackup').onchange = async (e) => {
   save({ backupOn: on });
   setTimeout(showBackupStatus, 300);
 };
+// 1.5.56: no more digits than the largest number takes (typed or pasted), cut while typing
 const numberSetting = (id, key, lo, hi, what) => {
+  const digits = String(hi).length;
+  $(id).oninput = (e) => { const v = e.target.value; if (v.length > digits) e.target.value = v.slice(0, digits); };
   $(id).onchange = (e) => {
     const n = Math.round(Number(e.target.value));
     if (!Number.isFinite(n) || n < lo || n > hi) {
@@ -538,10 +579,10 @@ const numberSetting = (id, key, lo, hi, what) => {
     save({ [key]: n });
   };
 };
-numberSetting('setBackupEvery', 'backupEvery', 1, 1000, tx('settings_minutes_between_backups'));
-numberSetting('setBackupToday', 'backupToday', 1, 100, tx('settings_files_kept_today'));
-numberSetting('setBackupDays', 'backupDays', 1, 1000, tx('settings_days_of_backups'));
-numberSetting('setBackupPerDay', 'backupPerDay', 1, 100, tx('settings_files_per_earlier_day'));
+numberSetting('setBackupEvery', 'backupEvery', 1, 3000, tx('settings_minutes_between_backups'));
+numberSetting('setBackupToday', 'backupToday', 1, 300, tx('settings_files_kept_today'));
+numberSetting('setBackupDays', 'backupDays', 1, 999, tx('settings_days_of_backups'));
+numberSetting('setBackupPerDay', 'backupPerDay', 1, 300, tx('settings_files_per_earlier_day'));
 $('setBackupNow').onclick = async () => {
   if (!backupDirNow && !(await allowFiles())) { note(tx('settings_without_permission_to_save_files_no')); return; }
   try {
@@ -556,9 +597,12 @@ async function showBackupStatus() {
   try { st = await send({ type: 'backupStatus' }); } catch (e) { return; }
   const where = st.dir || 'Downloads/' + st.folder;
   const last = st.last ? tx('settings_last_saved', new Date(st.last).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })) : tx('settings_nothing_saved_yet');
+  // 1.5.56: how much the files take, always in megabytes with one decimal (300 KB is 0.3 MB)
+  const mb = (Math.round((st.bytes || 0) / 104857.6) / 10).toLocaleString([], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   $('setBackupStatus').textContent = txp('settings_backup_status', st.kept, st.on ? tx('settings_on') : tx('settings_off'), where, last) +
+    ' · ' + tx('backup_size_mb', mb) +
     (st.problem ? ' · ' + (st.problem === 'access' ? tx('backup_allow_access_to_the_folder_first') : st.problem === 'asked' ? tx('backup_chrome_asks_where_to_save') : tx('backup_the_file_was_not_saved')) : '');
-  $('setBackupShow').disabled = !st.lastId;
+  $('setBackupShow').disabled = !st.canShow;
 }
 showBackupStatus();
 // @end
@@ -629,6 +673,19 @@ $('setGroupReset').onclick = () => save({ groupBg: '', groupAlpha: 0 }, true);
 $('setTint').onchange = (e) => save({ groupTint: e.target.checked }, true);
 $('setTintLevel').oninput = (e) => save({ tintLevel: Number(e.target.value) }, true);
 $('setGroupAlpha').oninput = (e) => save({ groupAlpha: Number(e.target.value) }, true);
+// 1.5.56: how much of Chrome's colour a group's header and frame keep (a Chrome style stays on)
+$('setGroupSat').oninput = (e) => save({ groupSat: Number(e.target.value) });
+// @feature windowMark
+// the window in focus: frame, header, background, shadow (a Chrome style stays on)
+$('setAwFrame').oninput = (e) => save({ awFrame: e.target.value });
+$('setAwFrameReset').onclick = () => save({ awFrame: '' });
+$('setAwHead').oninput = (e) => save({ awHead: e.target.value });
+$('setAwHeadReset').onclick = () => save({ awHead: '' });
+$('setAwBg').oninput = (e) => save({ awBg: e.target.value, awBgAlpha: Number(settings.awBgAlpha) || 15 });
+$('setAwBgAlpha').oninput = (e) => save({ awBgAlpha: Number(e.target.value) });
+$('setAwBgReset').onclick = () => save({ awBg: '', awBgAlpha: 0 });
+$('setAwShadow').oninput = (e) => save({ awShadow: Number(e.target.value) });
+// @end
 // the open tab: its background, a frame and a pulse
 $('setActiveBg').oninput = (e) => save({ activeBg: e.target.value, activeAlpha: Number(colorsNow().activeAlpha) || 100 }, true);
 $('setActiveAlpha').oninput = (e) => save({ activeAlpha: Number(e.target.value) }, true);

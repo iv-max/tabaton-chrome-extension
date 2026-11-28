@@ -146,7 +146,7 @@ const rid = await idOf('ready');
 const page = pg('ready');
 await page.bringToFront();
 const R = () => page.evaluate(() => { const r = document.getElementById('player').getBoundingClientRect(); return { top: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), W: innerWidth, H: innerHeight, r: window.__tgpRatio || 9 / 16, bar: !!document.querySelector('tabaton-split') }; });
-await panel.evaluate((id) => fullTab(data.tabById[id], true), rid);
+await panel.evaluate((id) => { fullSplit.on = true; return fullTab(data.tabById[id], true); }, rid);   // (1.5.56: video on top only when last used)
 await wait(1000);
 let r1 = await R();
 const splitH = (o) => Math.round(o.H * Math.max(15, Math.min(90, Math.ceil(o.W * o.r / o.H * 100))) / 100);
@@ -155,7 +155,7 @@ await page.keyboard.press('Escape');
 await wait(500);
 await page.setViewportSize({ width: 800, height: 400 });
 await wait(300);
-await panel.evaluate((id) => fullTab(data.tabById[id], true), rid);
+await panel.evaluate((id) => { fullSplit.on = true; return fullTab(data.tabById[id], true); }, rid);   // (1.5.56: video on top only when last used)
 await wait(1000);
 r1 = await R();
 ok('  ...a tab too short for that: the video takes the whole tab, no strip below', r1.h === r1.H && !r1.bar, JSON.stringify(r1));
@@ -171,7 +171,7 @@ const y0 = await ytp.evaluate(() => scrollY);
 const bef = await ytp.evaluate(() => ({ app: document.querySelector('ytd-app').getAttribute('style'), v: document.getElementById('v').getAttribute('style') }));
 const VR = () => ytp.evaluate(() => { const r = document.getElementById('v').getBoundingClientRect(); return { top: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), W: innerWidth, H: innerHeight, sy: scrollY,
   bar: !!document.querySelector('tabaton-exit'), line: !!document.querySelector('tabaton-split') }; });
-await panel.evaluate((id) => fullTab(data.tabById[id], true), yid);
+await panel.evaluate((id) => { fullSplit.on = true; return fullTab(data.tabById[id], true); }, yid);
 await wait(1200);
 let v1 = await VR();
 ok('a page with YouTube\'s rules: the buttons of Tabaton are on the video', v1.bar, JSON.stringify(v1));

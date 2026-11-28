@@ -3,6 +3,17 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.56 — quick build
+- Settings › Styles: the order is Panel style, Window style, Active window style, Group style, Active tab style (the Active tab block moved down from above Styles). Window style, Active window style and Active tab style are drawn as what they set: a window not in focus, the window in focus, the open tab (with its pulse).
+- Window style is now the look of a window not in focus; its frame is paler by default (#d6d6d6 in light).
+- Active window style (new, with the window colours and numbers): the window in focus gets its own frame colour (by default a darker blue than before), header background, background, and Shadow intensity 0–5 (2 is the shadow until now; 0 none).
+- Group style › Header saturation 0–10: a group's colour from Chrome, for its header and frame, moved toward grey (10 as in Chrome, 0 grey). Header saturation and Strength are sliders of one length, starting at the same place.
+- Style slots also keep the layout and the closed lists (as well as every colour, the Music page button colour included).
+- Full tab: the first time it fills the whole tab; after that it opens the way used last (whole tab, or the video on top with the page below), from the panel and from the button on a video.
+- Full tab, video on top: on sites that keep rewriting the player frame's size (Canvas / AWS Academy) the video stayed in the middle of the whole tab; the size of "video on top" now wins over the whole-tab one.
+- Automatic backup: the boxes take at most 3000 minutes, 300 files today, 999 days, 300 per earlier day (no more digits can be typed), and are only as wide as that; a word stays with its box when the line wraps. The status says how much the files take, in MB with one decimal. Show in folder works whenever a backup file is kept (not only after Back up now); for a folder chosen by hand Chrome cannot open it, and says so.
+- Tests: files named by what they check instead of by version (fixes-1.45 … fixes-1.5.8, fable-review); the tests of old store releases 1.2.1, 1.2.5 and 1.4.0 removed; tests brought up to date (Full tab on top by choice, backup limit 3000, Settings sections).
+
 ## 1.5.55 — store 1.5.0 ready
 - store/release.json → 1.5.0: the store build brings everything but audio routing. On top of 1.4.2 it adds tips on hover (hoverTips), Default and Bypass (soundGlobal) and Show video (videoPeek), with the core's changes of 1.5.52–1.5.55 (tips, the header's buttons, only the list scrolls, the grey magnifier). Audio routing (Balance, Device) stays for later (2.0.0).
 - Show video brings one optional permission, declarativeNetRequestWithHostAccess, asked for the first time a YouTube video is shown; it gives no install warning. The install warnings are the same five.
