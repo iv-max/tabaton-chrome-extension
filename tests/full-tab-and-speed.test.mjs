@@ -37,7 +37,8 @@ const allBack = async () => ({ page: await covered(), tool: await tool().evaluat
 
 await full();
 const on = await covered();
-ok('Full tab: the video covers the menu and the field the page draws above its content, the page stays below it', on.menu === 'lti' && on.field === 'lti' && on.bar === 'foot' && on.top, JSON.stringify(on));
+// (1.5.56: the first Full tab fills the whole tab, the page's bar too; "on top" only by choice)
+ok('Full tab: the video covers the whole tab the first time, the menu, the field the page draws above its content and its bar', on.menu === 'lti' && on.field === 'lti' && on.bar === 'lti' && on.top, JSON.stringify(on));
 const mid = await tool().evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return e && (e.id || e.tagName); });
 ok('  ...the frame in between stretches the player\'s frame too', mid === 'player', String(mid));
 await page.bringToFront();
