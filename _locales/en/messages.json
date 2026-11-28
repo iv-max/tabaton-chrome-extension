@@ -3751,5 +3751,23 @@
   },
   "soundplus_tip_ducker": {
     "message": "Ducker on: when this tab plays, other tabs get quieter.\nHandy for a lecture over music.\nSeveral tabs with Ducker keep their volume; tabs without it are turned down."
+  },
+  "panel_whats_new_in_1_5": {
+    "message": "What's new in 1.5"
+  },
+  "hovertips_whats_new_tips": {
+    "message": "Tips on hover: rest the pointer on a button, a tab or a group, and a short tip says what it is; where there is more to tell, an outline runs round it and a longer tip opens. Turn them on or off in the ⋯ menu (Show tips, Auto 1 sec tip)."
+  },
+  "videopeek_whats_new_show_video": {
+    "message": "Show video (beta): in the sound view, a playing tab's video plays right under its name, from where the tab was, and the tab pauses; switched off, the tab plays on from there. YouTube, Vimeo, Twitch and plain video files."
+  },
+  "soundglobal_whats_new_default_bypass": {
+    "message": "Sound view: Default puts every tab back to normal (full volume, no Ducker, Solo or AutoPause); Bypass leaves Ducker and Solo out until it is pressed again, while AutoPause keeps working."
+  },
+  "soundplus_whats_new_global_autopause": {
+    "message": "Global AutoPause works for every tab at once; each tab's own tick comes back when it is off. Hold the globe for 2 seconds to clear the tabs' own ticks."
+  },
+  "panel_whats_new_steady_header": {
+    "message": "The buttons at the top keep their places in every view, and only the list scrolls, under the header. In the sound and bookmarks views the magnifier stays in place, grey."
   }
 }

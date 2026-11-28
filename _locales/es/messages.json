@@ -3666,5 +3666,23 @@
   },
   "soundplus_tip_ducker": {
     "message": "Ducker activado: cuando esta pestaña suena, las demás bajan de volumen.\nÚtil para una clase con música de fondo.\nVarias pestañas con Ducker mantienen su volumen; las que no lo tienen se bajan."
+  },
+  "panel_whats_new_in_1_5": {
+    "message": "Novedades de la 1.5"
+  },
+  "hovertips_whats_new_tips": {
+    "message": "Consejos al pasar el puntero: déjelo sobre un botón, una pestaña o un grupo y un consejo breve dice qué es; donde hay más que contar, un contorno lo recorre y se abre un consejo más largo. Se activan o desactivan en el menú ⋯ (Mostrar consejos, Auto: consejo en 1 s)."
+  },
+  "videopeek_whats_new_show_video": {
+    "message": "Mostrar vídeo (beta): en la vista de sonido, el vídeo de una pestaña que suena se reproduce justo bajo su nombre, desde donde iba, y la pestaña se pausa; al apagarlo, la pestaña sigue desde ahí. YouTube, Vimeo, Twitch y archivos de vídeo normales."
+  },
+  "soundglobal_whats_new_default_bypass": {
+    "message": "Vista de sonido: Reset devuelve todas las pestañas a lo normal (volumen completo, sin Ducker, Solo ni Pausa auto); Bypass deja fuera Ducker y Solo hasta pulsarlo de nuevo, mientras la Pausa auto sigue funcionando."
+  },
+  "soundplus_whats_new_global_autopause": {
+    "message": "La Pausa auto global actúa en todas las pestañas a la vez; la marca propia de cada pestaña vuelve al apagarla. Mantenga el globo 2 segundos para quitar las marcas de las pestañas."
+  },
+  "panel_whats_new_steady_header": {
+    "message": "Los botones de arriba mantienen su sitio en todas las vistas, y solo se desplaza la lista, bajo la cabecera. En las vistas de sonido y marcadores la lupa queda en su sitio, en gris."
   }
 }

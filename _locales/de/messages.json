@@ -3669,5 +3669,23 @@
   },
   "soundplus_tip_ducker": {
     "message": "Ducker an: Wenn dieser Tab spielt, werden die anderen leiser.\nPraktisch für eine Vorlesung über Musik.\nMehrere Tabs mit Ducker behalten ihre Lautstärke, Tabs ohne werden leiser gestellt."
+  },
+  "panel_whats_new_in_1_5": {
+    "message": "Neu in 1.5"
+  },
+  "hovertips_whats_new_tips": {
+    "message": "Tipps beim Zeigen: Bleibt der Zeiger auf einer Schaltfläche, einem Tab oder einer Gruppe, sagt ein kurzer Tipp, was es ist; gibt es mehr zu sagen, läuft ein Rahmen herum und ein längerer Tipp öffnet sich. Ein- und ausschalten im Menü ⋯ (Tipps anzeigen, Auto: Tipp nach 1 s)."
+  },
+  "videopeek_whats_new_show_video": {
+    "message": "Video zeigen (Beta): In der Tonansicht spielt das Video eines Tabs direkt unter seinem Namen, ab der Stelle, an der der Tab war, und der Tab pausiert; ausgeschaltet spielt der Tab von dort weiter. YouTube, Vimeo, Twitch und einfache Videodateien."
+  },
+  "soundglobal_whats_new_default_bypass": {
+    "message": "Tonansicht: Reset setzt jeden Tab zurück (volle Lautstärke, kein Ducker, Solo oder AutoPause); Bypass lässt Ducker und Solo außen vor, bis es erneut gedrückt wird, AutoPause arbeitet weiter."
+  },
+  "soundplus_whats_new_global_autopause": {
+    "message": "Globale AutoPause gilt für alle Tabs zugleich; das eigene Häkchen jedes Tabs kehrt zurück, wenn sie aus ist. Den Globus 2 Sekunden halten entfernt die Häkchen der Tabs."
+  },
+  "panel_whats_new_steady_header": {
+    "message": "Die Schaltflächen oben bleiben in jeder Ansicht an ihrem Platz, und nur die Liste scrollt, unter der Kopfzeile. In der Ton- und Lesezeichenansicht bleibt die Lupe grau an ihrem Platz."
   }
 }

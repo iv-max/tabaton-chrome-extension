@@ -1,7 +1,7 @@
 {
   "id": "videoPeek",
   "name": "Show video: a playing tab's video plays in the sound view, under its name, from where the tab was; the tab pauses, and plays on from there when it is switched off (a trial)",
-  "store": "1.9.0",
+  "store": "1.5.0",
   "requires": [
     "playingTabs"
   ],
