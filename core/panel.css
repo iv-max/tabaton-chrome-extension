@@ -448,3 +448,7 @@ mark.hit { display: inline-block; background: none; color: inherit; transform-or
 .sesshead .wmain > .name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sesshead .wtail { flex: 1 1 3em; }
 .sesshead .wtail .actions { flex: none; }
+
+/* an icon set in a line of text (iconText) */
+.txicon { display: inline-block; vertical-align: -0.15em; }
+.txicon svg { width: 1.1em; height: 1.1em; }

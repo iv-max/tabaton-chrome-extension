@@ -169,7 +169,7 @@ function htFill() {
     for (const p of HT.more) for (const line of p.split('\n')) {
       const t = line.trim();
       // a line that starts with ** is set in bold (a note, such as a disclaimer)
-      if (t) box.append(el('div', t.startsWith('**') ? 'htmore htbold' : 'htmore', t.replace(/^\*\*\s*/, '')));
+      if (t) box.append(iconText(el('div', t.startsWith('**') ? 'htmore htbold' : 'htmore'), t.replace(/^\*\*\s*/, '')));
     }
   } else if (HT.more.length && settings.autoTip === false) {
     // the longer tip with a press: on the small text, or on Tip

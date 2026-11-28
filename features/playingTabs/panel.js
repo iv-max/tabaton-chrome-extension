@@ -48,7 +48,6 @@ const ICON_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.6
 
 const HINTS = {
   fold: tx('sound_sound_settings_of_this_tab_a'),
-  play: tx('sound_play_or_pause_the_audio_or'),
   full: tx('sound_full_tab_the_video_fills_its'),
   close: tx('sound_close_this_tab'),
   volume: tx('sound_volume_of_this_tab_the_players'),
@@ -462,7 +461,7 @@ function renderSoundTab(t) {
     row.append(full);
   } else row.append(el('span', 'sndfull none'));
   if (f.media) {
-    const play = hinted(el('button', 'sndplay' + (f.playing ? ' playing' : '')), 'play');
+    const play = el('button', 'sndplay' + (f.playing ? ' playing' : ''));
     play.type = 'button';
     play.innerHTML = f.playing ? ICON_PAUSE : ICON_PLAY;
     play.setAttribute('aria-label', f.playing ? tx('sound_pause') : tx('sound_play'));

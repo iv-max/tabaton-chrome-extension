@@ -2696,9 +2696,6 @@
   "sound_sound_settings_of_this_tab_a": {
     "message": "Sound settings of this tab.\nA pulsing note means something here differs from the default."
   },
-  "sound_play_or_pause_the_audio_or": {
-    "message": "Play or pause the audio or video on this page."
-  },
   "sound_full_tab_the_video_fills_its": {
     "message": "Full tab: the video fills its own tab, edge to edge, with its player's buttons.\nTop right on the video: play / pause, the speed, and the way back.\nPress again, or Esc in the tab, to go back.\nA reload of the page also puts it back."
   },
@@ -2875,7 +2872,7 @@
     "message": "Moves this tab's sound between the left and the right speaker.\nDouble-click: back to the centre."
   },
   "routing_which_speakers_or_headphones_play_this": {
-    "message": "Which speakers or headphones play this tab. Double-click: back to the system device."
+    "message": "Which speakers or headphones play this tab.\nDouble-click: back to the system device."
   },
   "routing_centre": {
     "message": "Centre"
@@ -3735,13 +3732,13 @@
     "message": "Tip"
   },
   "tips_close_tab": {
-    "message": "The tab goes to Recently closed: ↺ there opens it again."
+    "message": "The tab goes to Recently closed: {restore} there opens it again."
   },
   "tips_close_window": {
-    "message": "The window goes to Recently closed, with its groups and tabs: ↺ there opens it again."
+    "message": "The window goes to Recently closed, with its groups and tabs: {restore} there opens it again."
   },
   "tips_close_group": {
-    "message": "The group goes to Recently closed, with its tabs: ↺ there opens it again."
+    "message": "The group goes to Recently closed, with its tabs: {restore} there opens it again."
   },
   "tips_tab": {
     "message": "Drag it into another window or group to move it there.\nTabs picked together (Cmd / Ctrl + click, Shift + click for a range) all go along."
