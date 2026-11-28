@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.55 — quick build
+- Sound view: the play button no longer has the long tip ("Play or pause the audio or video on this page"); only its short Play / Pause remains.
+- The restore sign in the tips (the tips of × on a tab, a group and a window) is now the very icon of Recently closed, not a look-alike character: a text carries a {restore} mark and the panel draws ICONS.restore in its place (one function, iconText, for any icon in any text), so changing the icon changes it everywhere.
+- Tips: every tip was gone through again in all four languages; the device tip joined the others broken into paragraphs by sense.
+
 ## 1.5.54 — quick build
 - Tips: the longer tips are broken into paragraphs where the sense changes (what it is, how to use it, what happens switched off, what it is handy for), in English, Russian, Spanish and German alike. A line that starts with ** is set in bold.
 - Show video: three short paragraphs and, at the bottom in bold, "Disclaimer: Beta. Does not work on every site." The remark about a click on the video is gone (it is plain enough).

@@ -2611,9 +2611,6 @@
   "sound_sound_settings_of_this_tab_a": {
     "message": "Ajustes de sonido de esta pestaña.\nUna nota que late significa que algo aquí no es el valor predeterminado."
   },
-  "sound_play_or_pause_the_audio_or": {
-    "message": "Reproduce o pausa el audio o vídeo de esta página."
-  },
   "sound_full_tab_the_video_fills_its": {
     "message": "Pestaña completa: el vídeo ocupa toda su pestaña, de borde a borde, con los botones de su reproductor.\nArriba a la derecha del vídeo: reproducir / pausa, la velocidad y la forma de volver.\nPulsa de nuevo, o Esc en la pestaña, para volver.\nRecargar la página también lo devuelve."
   },
@@ -2790,7 +2787,7 @@
     "message": "Mueve el sonido de esta pestaña entre el altavoz izquierdo y el derecho.\nDoble clic: vuelve al centro."
   },
   "routing_which_speakers_or_headphones_play_this": {
-    "message": "Qué altavoces o auriculares reproducen esta pestaña. Doble clic: vuelve al dispositivo del sistema."
+    "message": "Qué altavoces o auriculares reproducen esta pestaña.\nDoble clic: vuelve al dispositivo del sistema."
   },
   "routing_centre": {
     "message": "Centro"
@@ -3650,13 +3647,13 @@
     "message": "Consejo"
   },
   "tips_close_tab": {
-    "message": "La pestaña va a Cerradas recientemente: ↺ allí la vuelve a abrir."
+    "message": "La pestaña va a Cerradas recientemente: {restore} allí la vuelve a abrir."
   },
   "tips_close_window": {
-    "message": "La ventana va a Cerradas recientemente, con sus grupos y pestañas: ↺ allí la vuelve a abrir."
+    "message": "La ventana va a Cerradas recientemente, con sus grupos y pestañas: {restore} allí la vuelve a abrir."
   },
   "tips_close_group": {
-    "message": "El grupo va a Cerradas recientemente, con sus pestañas: ↺ allí lo vuelve a abrir."
+    "message": "El grupo va a Cerradas recientemente, con sus pestañas: {restore} allí lo vuelve a abrir."
   },
   "tips_tab": {
     "message": "Arrástrala a otra ventana o grupo para moverla allí.\nLas pestañas elegidas juntas (Cmd / Ctrl + clic, Mayús + clic para un rango) van todas."

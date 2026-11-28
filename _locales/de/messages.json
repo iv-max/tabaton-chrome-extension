@@ -2614,9 +2614,6 @@
   "sound_sound_settings_of_this_tab_a": {
     "message": "Toneinstellungen dieses Tabs.\nEine pulsierende Note bedeutet, dass hier etwas vom Standard abweicht."
   },
-  "sound_play_or_pause_the_audio_or": {
-    "message": "Audio oder Video auf dieser Seite abspielen oder pausieren."
-  },
   "sound_full_tab_the_video_fills_its": {
     "message": "Ganzer Tab: Das Video füllt seinen Tab randlos, mit den Schaltflächen seines Players.\nOben rechts auf dem Video: Wiedergabe / Pause, die Geschwindigkeit und der Weg zurück.\nErneut drücken oder Esc im Tab stellt es zurück.\nEin Neuladen der Seite ebenfalls."
   },
@@ -2793,7 +2790,7 @@
     "message": "Verschiebt den Ton dieses Tabs zwischen linkem und rechtem Lautsprecher.\nDoppelklick: zurück zur Mitte."
   },
   "routing_which_speakers_or_headphones_play_this": {
-    "message": "Welche Lautsprecher oder Kopfhörer diesen Tab abspielen. Doppelklick: zurück zum Systemgerät."
+    "message": "Welche Lautsprecher oder Kopfhörer diesen Tab abspielen.\nDoppelklick: zurück zum Systemgerät."
   },
   "routing_centre": {
     "message": "Mitte"
@@ -3653,13 +3650,13 @@
     "message": "Tipp"
   },
   "tips_close_tab": {
-    "message": "Der Tab kommt nach „Zuletzt geschlossen“: ↺ dort öffnet ihn wieder."
+    "message": "Der Tab kommt nach „Zuletzt geschlossen“: {restore} dort öffnet ihn wieder."
   },
   "tips_close_window": {
-    "message": "Das Fenster kommt mit seinen Gruppen und Tabs nach „Zuletzt geschlossen“: ↺ dort öffnet es wieder."
+    "message": "Das Fenster kommt mit seinen Gruppen und Tabs nach „Zuletzt geschlossen“: {restore} dort öffnet es wieder."
   },
   "tips_close_group": {
-    "message": "Die Gruppe kommt mit ihren Tabs nach „Zuletzt geschlossen“: ↺ dort öffnet sie wieder."
+    "message": "Die Gruppe kommt mit ihren Tabs nach „Zuletzt geschlossen“: {restore} dort öffnet sie wieder."
   },
   "tips_tab": {
     "message": "In ein anderes Fenster oder eine Gruppe ziehen, um ihn dorthin zu verschieben.\nZusammen gewählte Tabs (Cmd / Strg + Klick, Umschalt + Klick für einen Bereich) gehen alle mit."
