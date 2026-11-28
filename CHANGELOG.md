@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.59 — quick build
+- Tips on hover: a smaller zone — the thing, the tip, and a narrow way from where the tip came to the tip. Out of it the tip goes at once (no more 0.6 s wait); a window header no longer keeps its tip over the window below.
+
 ## 1.5.58 — quick build
 - Recently closed (Tab view): a click on the list already open (Windows, Groups, Tabs, Sessions) folds it, the way a window's header folds; a click on any of them opens it again. The fold arrow by "Recently closed" is gone.
 
