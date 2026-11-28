@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.60 — quick build
+- Recently closed › Windows: a closed window shows its groups as groups, in their colours, the way it had them; tabs outside groups show as tabs. ↺ on such a group (or a right click) opens a copy of it, here or in a new window; the closed window stays in the list. The same goes for windows of a previous session.
+
 ## 1.5.59 — quick build
 - Tips on hover: a smaller zone — the thing, the tip, and a narrow way from where the tip came to the tip. Out of it the tip goes at once (no more 0.6 s wait); a window header no longer keeps its tip over the window below.
 
