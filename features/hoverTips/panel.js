@@ -166,7 +166,11 @@ function htFill() {
   box.replaceChildren(small);
   if (HT.open) {
     // each line of a text is a paragraph of its own, set apart as the text is from the bold line
-    for (const p of HT.more) for (const line of p.split('\n')) if (line.trim()) box.append(el('div', 'htmore', line.trim()));
+    for (const p of HT.more) for (const line of p.split('\n')) {
+      const t = line.trim();
+      // a line that starts with ** is set in bold (a note, such as a disclaimer)
+      if (t) box.append(el('div', t.startsWith('**') ? 'htmore htbold' : 'htmore', t.replace(/^\*\*\s*/, '')));
+    }
   } else if (HT.more.length && settings.autoTip === false) {
     // the longer tip with a press: on the small text, or on Tip
     const b = el('button', 'htbtn', tx('tips_tip'));

@@ -13,6 +13,7 @@
 .httip.open .htsmall { font-weight: 600; margin-bottom: 0.15em; }
 .httip .htmore { margin-top: 0.35em; color: var(--fg); }
 .httip .htmore + .htmore { margin-top: 0.45em; }
+.httip .htbold { font-weight: 600; }
 .httip .htbtn { display: block; margin-top: 0.35em; padding: 0.1em 0.6em; font-size: .92em; background: var(--sel); color: var(--accent); }
 /* its line in the ⋯ menu: Show tips and, on the same line, Auto 1 sec tip */
 .htrow { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1em; row-gap: 0.3em; padding: 0.45em 0.7em; border-radius: 6px; }

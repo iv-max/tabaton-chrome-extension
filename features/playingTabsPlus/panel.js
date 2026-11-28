@@ -105,6 +105,7 @@ function duckerRow(t, st) {
   const { label: al, box: ac } = soundCheck(tx('soundplus_auto'), every || !!st.autopause);
   al.classList.add('sndautobox');
   al.setAttribute('aria-label', tx('soundplus_autopause'));
+  al.title = tx('soundplus_autopause');
   const ai = el('span', 'sndicon sndpause'); ai.innerHTML = ICON_AUTO; al.append(ai);
   hinted(al, 'autopause');
   if (every) { ac.disabled = true; al.classList.add('every'); al.title = tx('soundplus_auto_on_for_every_tab'); }
