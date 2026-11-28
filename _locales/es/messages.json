@@ -3460,9 +3460,6 @@
   "winmark_show_number_on": {
     "message": "Mostrar el número de la ventana en"
   },
-  "closedview_show_hide_list": {
-    "message": "Mostrar u ocultar la lista de cerradas"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Modo divertido: pulsa la varita mágica de abajo (o deja el panel un rato) y tus pestañas, grupos y botones correrán por el borde del panel; arrastra el imán para reunirlos y haz clic en una ventana para que vuelvan. Settings › Fun."
   },

@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.58 — quick build
+- Recently closed (Tab view): a click on the list already open (Windows, Groups, Tabs, Sessions) folds it, the way a window's header folds; a click on any of them opens it again. The fold arrow by "Recently closed" is gone.
+
 ## 1.5.57 — quick build
 - Automatic backup › Choose folder: the folder dialog opens in the middle of the screen (Settings move there for it and go back), so its Select button is never past the screen's edge.
 - Automatic backup › Show in folder, for a folder chosen by hand: Chrome cannot open that folder in Finder / Explorer, so a file dialog opens in it instead, showing the backup files (close it with Cancel).

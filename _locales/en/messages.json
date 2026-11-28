@@ -3545,9 +3545,6 @@
   "winmark_show_number_on": {
     "message": "Show the window's number on"
   },
-  "closedview_show_hide_list": {
-    "message": "Show or hide the closed list"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Fun mode: press the magic wand at the bottom (or leave the panel alone for a while) and your tabs, groups and buttons run round the panel's edge; drag the magnet to gather them, click a window to call them home. Settings › Fun."
   },

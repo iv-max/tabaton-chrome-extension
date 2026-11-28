@@ -3463,9 +3463,6 @@
   "winmark_show_number_on": {
     "message": "Fensternummer zeigen auf"
   },
-  "closedview_show_hide_list": {
-    "message": "Liste der geschlossenen ein- oder ausblenden"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Spaßmodus: Tippe unten auf den Zauberstab (oder lass das Panel eine Weile in Ruhe), und deine Tabs, Gruppen und Knöpfe laufen am Rand des Panels herum; zieh den Magneten, um sie zu sammeln, klick auf ein Fenster, um sie zurückzurufen. Settings › Fun."
   },
