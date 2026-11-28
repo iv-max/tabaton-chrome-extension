@@ -32,7 +32,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature colors
   panelBg: '#808080', panelAlpha: 0, btnBg: '', btnLink: false,
   frame: '', frameLink: false, headBg: '', bg: '#808080', bgAlpha: 0,
-  groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3,
+  groupBg: '', groupAlpha: 0, groupTint: false, tintLevel: 3, groupSat: 10,
   activeBg: '', activeAlpha: 100, activeFrame: false, activeFrameColor: '', activePulse: false,
   activePulseText: true, activePulseBg: null, activePulseFrame: false,
   chromeMode: 'off', chromeSeed: '#1a73e8', scheme: 'auto',
@@ -47,7 +47,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   fullButton: true,
   // @end
   // @feature windowMark
-  winNumIcon: true,
+  winNumIcon: true, awFrame: '', awHead: '', awBg: '', awBgAlpha: 0, awShadow: 2,
   // @end
   // @feature idleRun
   funButtons: true, idleRun: true, idleRunSec: 180,
@@ -181,6 +181,13 @@ async function undoable(fn) {
 // { undoLabel, redoLabel, undo, redo }. Each view keeps a history of its own, in a feature
 // (undoRedo); without that feature nothing is kept.
 function undoStep(view, step) { callHooks('undoStep', view, step); }
+
+// a group's colour as the panel draws it: Chrome's, or as a feature tones it (Settings › Groups ›
+// Header saturation)
+function groupColor(key) {
+  const c = COLORS[key] || COLORS.grey;
+  return callHooks('groupColor', c).find(Boolean) || c;
+}
 
 function fade(hex, a) {
   const n = parseInt(hex.slice(1), 16);

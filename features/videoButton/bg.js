@@ -35,8 +35,10 @@ vbSync();
 async function vbFull(tabId, frameId) {
   const go = (target, func, args) => chrome.scripting.executeScript({ target, func, args, injectImmediately: true, world: 'MAIN' });
   const tab = await chrome.tabs.get(tabId);
-  // the video on top, a tenth of the tab left to the page (the page keeps a height pulled by hand for this tab)
-  const split = -1;
+  // 1.5.56: the way used last time (the sound view keeps it): the whole tab, or the video on top
+  // with the page below it (the page keeps a height pulled by hand for this tab)
+  const { fullSplit } = await chrome.storage.local.get('fullSplit').catch(() => ({}));
+  const split = fullSplit && fullSplit.on ? -1 : 0;
   if (frameId !== 0) await go({ tabId, allFrames: true }, pageFull, ['arm', null, null, split]);
   await go({ tabId, frameIds: [frameId] }, pageMedia, ['keep']).catch(() => {});
   await go({ tabId, frameIds: [frameId] }, pageFull, ['video', SPEEDS, { pause: tx('sound_pause'), play: tx('sound_play'), split: tx('sound_full_split_tip'),

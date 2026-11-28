@@ -27,10 +27,10 @@ async function backupRules() {
   return {
     on: !!s.backupOn,
     folder: safeFolder(s.backupFolder),
-    every: clampInt(s.backupEvery, 1, 1000, 5),
-    today: clampInt(s.backupToday, 1, 100, 100),
-    days: clampInt(s.backupDays, 1, 1000, 30),
-    perDay: clampInt(s.backupPerDay, 1, 100, 1)
+    every: clampInt(s.backupEvery, 1, 3000, 5),
+    today: clampInt(s.backupToday, 1, 300, 100),
+    days: clampInt(s.backupDays, 1, 999, 30),
+    perDay: clampInt(s.backupPerDay, 1, 300, 1)
   };
 }
 
@@ -231,18 +231,26 @@ async function thinBackups(r, dir) {
 async function backupNow() { return runBackup({ force: true }); }
 
 // the files still there: downloads that are complete and still on disk, files in the chosen folder
-// (when it can be looked into); the ones gone are taken off the list
+// (when it can be looked into); the ones gone are taken off the list. 1.5.56: with how many bytes
+// they take, as far as it is known (`size` on the list's own copies, not saved)
 async function backupsThere(backups, dir) {
   const there = [];
   const names = dir && await dirAllowed(dir) ? new Set() : null;
   if (names) { try { for await (const k of dir.keys()) names.add(k); } catch (e) { /* not readable now */ } }
   const dls = chrome.downloads && await canDownload();
+  let bytes = 0;
   for (const b of backups) {
-    if (typeof b.id === 'string') { if (!names || names.has(b.id.slice(2))) there.push(b); continue; }
+    if (typeof b.id === 'string') {
+      if (names && !names.has(b.id.slice(2))) continue;
+      there.push(b);
+      if (names) bytes += await dir.getFileHandle(b.id.slice(2)).then((h) => h.getFile()).then((f) => f.size, () => 0);
+      continue;
+    }
     if (!dls) { there.push(b); continue; }
     const [d] = await chrome.downloads.search({ id: b.id }).catch(() => []);
-    if (d && d.state === 'complete' && d.exists !== false) there.push(b);
+    if (d && d.state === 'complete' && d.exists !== false) { there.push(b); bytes += d.fileSize > 0 ? d.fileSize : d.bytesReceived || 0; }
   }
+  there.bytes = bytes;
   return there;
 }
 
@@ -251,15 +259,22 @@ async function backupStatus() {
   const dir = await backupDir();
   const { backups = [], backupState = {} } = await chrome.storage.local.get(['backups', 'backupState']);
   const there = await backupsThere(backups, dir);
-  if (there.length !== backups.length) await chrome.storage.local.set({ backups: there });
+  if (there.length !== backups.length) await chrome.storage.local.set({ backups: [...there] });
+  // 1.5.56: "Show in folder" works with any file kept (not only one saved since Chrome started)
   return { on: r.on, allowed: await canSave(), folder: r.folder, dir: dir ? dir.name : null, last: backupState.last || null,
-    lastId: typeof backupState.lastId === 'number' ? backupState.lastId : null, kept: there.length, problem: backupState.problem || null };
+    canShow: there.length > 0, kept: there.length, bytes: there.bytes, problem: backupState.problem || null };
 }
 
+// the newest file kept: a download is shown in its folder; a folder chosen by hand cannot be opened
+// by Chrome (it gives the folder's name only, not where it is), so that is said instead
 async function backupShow() {
-  const { backupState = {} } = await chrome.storage.local.get('backupState');
-  if (typeof backupState.lastId !== 'number' || !chrome.downloads) throw new Error(tx('backup_no_backup_saved_yet'));
-  chrome.downloads.show(backupState.lastId);
+  const { backups = [] } = await chrome.storage.local.get('backups');
+  const dir = await backupDir();
+  const there = await backupsThere(backups, dir);
+  if (!there.length) throw new Error(tx('backup_no_backup_saved_yet'));
+  const dl = [...there].reverse().find((b) => typeof b.id === 'number');
+  if (dl && chrome.downloads) { chrome.downloads.show(dl.id); return { shown: true }; }
+  throw new Error(tx('backup_chrome_cannot_open_the_chosen_folder', dir ? dir.name : '?'));
 }
 
 // what the next file would hold, without saving it: used by the tests and the status line

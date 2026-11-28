@@ -3,6 +3,39 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.60 — store 1.5.1 ready
+- store/release.json → 1.5.1: a bug-fix release on top of 1.5.0, the same features and permissions (no new install warning). It brings the core's and features' changes of 1.5.56–1.5.60: styles in Settings (windows, the active window, groups, the active tab, shadow intensity), groups in closed windows, Recently closed folding on a second click, tips that go at once, Full tab opening the way used last, the backup folder fixes.
+- What's new in 1.5.1, translated in ru, es, de.
+- Tests: Full tab expects the whole tab the first time (video-and-reload sets "on top" first, as the other Full tab tests do); What's new "Bug fixes" names no feature, so older store builds do not show feature words; the closed-pick test opens the Windows list only when it is not open already (a second click folds it since 1.5.58).
+
+## 1.5.60 — quick build
+- Recently closed › Windows: a closed window shows its groups as groups, in their colours, the way it had them; tabs outside groups show as tabs. ↺ on such a group (or a right click) opens a copy of it, here or in a new window; the closed window stays in the list. The same goes for windows of a previous session.
+
+## 1.5.59 — quick build
+- Tips on hover: a smaller zone — the thing, the tip, and a narrow way from where the tip came to the tip. Out of it the tip goes at once (no more 0.6 s wait); a window header no longer keeps its tip over the window below.
+
+## 1.5.58 — quick build
+- Recently closed (Tab view): a click on the list already open (Windows, Groups, Tabs, Sessions) folds it, the way a window's header folds; a click on any of them opens it again. The fold arrow by "Recently closed" is gone.
+
+## 1.5.57 — quick build
+- Automatic backup › Choose folder: the folder dialog opens in the middle of the screen (Settings move there for it and go back), so its Select button is never past the screen's edge.
+- Automatic backup › Show in folder, for a folder chosen by hand: Chrome cannot open that folder in Finder / Explorer, so a file dialog opens in it instead, showing the backup files (close it with Cancel).
+- Window style: the frame is paler by default (#e0e0e0, RGB 224, 224, 224, in light).
+- Active window style › Shadow intensity: a new scale. 1 is the old 2, 2 (the default) a little darker; up to 5 it grows much darker and only a little wider, and spreads a little on every side (above and below too), not only downward.
+- Active tab style: the sample's text pulse is the same wave running along the letters as in the panel (it was the whole name growing).
+- Tips on hover: leaving the thing and its tip (and the way between them, with a little room around), the tip goes at once instead of waiting 0.6 s.
+
+## 1.5.56 — quick build
+- Settings › Styles: the order is Panel style, Window style, Active window style, Group style, Active tab style (the Active tab block moved down from above Styles). Window style, Active window style and Active tab style are drawn as what they set: a window not in focus, the window in focus, the open tab (with its pulse).
+- Window style is now the look of a window not in focus; its frame is paler by default (#d6d6d6 in light).
+- Active window style (new, with the window colours and numbers): the window in focus gets its own frame colour (by default a darker blue than before), header background, background, and Shadow intensity 0–5 (2 is the shadow until now; 0 none).
+- Group style › Header saturation 0–10: a group's colour from Chrome, for its header and frame, moved toward grey (10 as in Chrome, 0 grey). Header saturation and Strength are sliders of one length, starting at the same place.
+- Style slots also keep the layout and the closed lists (as well as every colour, the Music page button colour included).
+- Full tab: the first time it fills the whole tab; after that it opens the way used last (whole tab, or the video on top with the page below), from the panel and from the button on a video.
+- Full tab, video on top: on sites that keep rewriting the player frame's size (Canvas / AWS Academy) the video stayed in the middle of the whole tab; the size of "video on top" now wins over the whole-tab one.
+- Automatic backup: the boxes take at most 3000 minutes, 300 files today, 999 days, 300 per earlier day (no more digits can be typed), and are only as wide as that; a word stays with its box when the line wraps. The status says how much the files take, in MB with one decimal. Show in folder works whenever a backup file is kept (not only after Back up now); for a folder chosen by hand Chrome cannot open it, and says so.
+- Tests: files named by what they check instead of by version (fixes-1.45 … fixes-1.5.8, fable-review); the tests of old store releases 1.2.1, 1.2.5 and 1.4.0 removed; tests brought up to date (Full tab on top by choice, backup limit 3000, Settings sections).
+
 ## 1.5.55 — store 1.5.0 ready
 - store/release.json → 1.5.0: the store build brings everything but audio routing. On top of 1.4.2 it adds tips on hover (hoverTips), Default and Bypass (soundGlobal) and Show video (videoPeek), with the core's changes of 1.5.52–1.5.55 (tips, the header's buttons, only the list scrolls, the grey magnifier). Audio routing (Balance, Device) stays for later (2.0.0).
 - Show video brings one optional permission, declarativeNetRequestWithHostAccess, asked for the first time a YouTube video is shown; it gives no install warning. The install warnings are the same five.

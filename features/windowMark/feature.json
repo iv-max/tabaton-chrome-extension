@@ -5,5 +5,11 @@
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["wmDraw", "wmMarks"]
+  "symbols": [
+    "wmDraw",
+    "wmMarks"
+  ],
+  "requires": [
+    "colors"
+  ]
 }

@@ -169,7 +169,7 @@ await panel.evaluate(async (base) => {
     { sid: 's3', endedAt: Date.now() - 1e6, windows: [win('gamma.html?s3')] }] });
 }, base);
 await wait(1500);
-const closedTab = (name) => panel.locator('.cttab', { hasText: name }).click();
+const closedTab = async (name) => { const t = panel.locator('.cttab', { hasText: name }); if (!(await t.getAttribute('class')).includes(' on')) await t.click(); };
 const counts = () => panel.evaluate(() => ({ w: data.closedWindows.length, g: data.closed.length, s: data.sessions.length }));
 const before = await counts();
 ok('Recently closed holds three windows, three groups and three sessions', before.w === 3 && before.g === 3 && before.s === 3, JSON.stringify(before));

@@ -2334,9 +2334,6 @@
   "settings_window_background_colour": {
     "message": "Window background colour"
   },
-  "settings_groups": {
-    "message": "Groups"
-  },
   "settings_group_background_opacity": {
     "message": "Group background opacity"
   },
@@ -2345,9 +2342,6 @@
   },
   "settings_strength": {
     "message": "Strength"
-  },
-  "settings_active_tab": {
-    "message": "Active tab"
   },
   "settings_opacity_of_the_open_tabs_background": {
     "message": "Opacity of the open tab's background"
@@ -3551,9 +3545,6 @@
   "winmark_show_number_on": {
     "message": "Show the window's number on"
   },
-  "closedview_show_hide_list": {
-    "message": "Show or hide the closed list"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Fun mode: press the magic wand at the bottom (or leave the panel alone for a while) and your tabs, groups and buttons run round the panel's edge; drag the magnet to gather them, click a window to call them home. Settings › Fun."
   },
@@ -3769,5 +3760,63 @@
   },
   "panel_whats_new_steady_header": {
     "message": "The buttons at the top keep their places in every view, and only the list scrolls, under the header. In the sound and bookmarks views the magnifier stays in place, grey."
+  },
+  "backup_size_mb": {
+    "message": "$MB$ MB",
+    "placeholders": {
+      "mb": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_chrome_cannot_open_the_chosen_folder": {
+    "message": "Chrome cannot open a folder chosen by hand. The backups are in the folder “$NAME$”.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_active_window_style": {
+    "message": "Active window style"
+  },
+  "settings_group_style": {
+    "message": "Group style"
+  },
+  "settings_active_tab_style": {
+    "message": "Active tab style"
+  },
+  "settings_shadow_intensity": {
+    "message": "Shadow intensity"
+  },
+  "settings_header_saturation": {
+    "message": "Header saturation"
+  },
+  "settings_the_colour_of_a_groups_header": {
+    "message": "The colour of a group's header and frame: 10 is Chrome's own, lower is greyer, 0 is grey"
+  },
+  "settings_frame_colour_of_the_window_in": {
+    "message": "Frame colour of the window in focus"
+  },
+  "settings_header_background_of_the_window_in": {
+    "message": "Header background of the window in focus"
+  },
+  "settings_background_opacity_of_the_window_in": {
+    "message": "Background opacity of the window in focus"
+  },
+  "settings_background_colour_of_the_window_in": {
+    "message": "Background colour of the window in focus"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "What's new in 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Settings: styles for windows, the active window, groups and the active tab, each with a sample, and a shadow intensity scale."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Recently closed › Windows: a closed window shows its groups as groups, in their colours; ↺ on one opens a copy of that group. A click on the open list folds Recently closed."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Bug fixes and small improvements."
   }
 }

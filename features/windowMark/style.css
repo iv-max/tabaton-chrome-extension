@@ -4,12 +4,15 @@
   vertical-align: 0.08em; transition: filter .2s, opacity .2s; }
 /* no outline around a window; the line around the name of the panel's own window stays */
 .winbox.wm { transition: box-shadow .2s; }
-/* the window in focus: its mark in full, its header a little bluer (Chrome's blue), a small dark shadow */
-.winbox.wm.focus { box-shadow: 0 1px 3px rgba(0, 0, 0, .24); }
-/* and a frame in its header's colour around its tabs (1.5.17) */
-.winbox.wm.focus.open { border-color: color-mix(in srgb, var(--accent) 12%, var(--head-bg, var(--hover))); }
-.winbox.wm.focus > .whead { background-image: linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 12%, transparent)); }
-:root.dark .winbox.wm.focus { box-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+/* the window in focus (Settings › Active window style, 1.5.56): its mark in full, a shadow (0–5,
+   2 by default), a frame (by default Chrome's blue mixed into its header's colour, darker than
+   before 1.5.56), its header a little bluer or a colour of its own, a background of its own */
+.winbox.wm.focus { box-shadow: var(--aw-shadow, 0 0 4px rgba(0, 0, 0, .2), 0 1px 3px rgba(0, 0, 0, .28)); background: var(--aw-bg, var(--win-bg, transparent)); }
+.winbox.wm.focus.open { border-color: var(--aw-frame, color-mix(in srgb, var(--accent) 40%, var(--head-bg, var(--hover)))); }
+.winbox.wm.focus > .whead { background-color: var(--aw-head, var(--head-bg, var(--hover))); color: var(--aw-head-fg, var(--head-fg, inherit));
+  background-image: var(--aw-head-img, linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 12%, transparent))); }
+@media (prefers-color-scheme: dark) { .winbox.wm.focus { box-shadow: var(--aw-shadow, 0 0 4px rgba(0, 0, 0, .36), 0 1px 3px rgba(0, 0, 0, .5)); } }
+:root.dark .winbox.wm.focus { box-shadow: var(--aw-shadow, 0 0 4px rgba(0, 0, 0, .36), 0 1px 3px rgba(0, 0, 0, .5)); }
 /* the others fade: their header paler, their mark toward grey */
 .winbox.wm:not(.focus) > .whead { filter: saturate(0.55); opacity: 0.85; }
 .winbox.wm:not(.focus) .wmdot { filter: saturate(0.6); opacity: 0.85; }

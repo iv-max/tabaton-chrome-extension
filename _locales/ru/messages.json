@@ -2332,9 +2332,6 @@
   "settings_window_background_colour": {
     "message": "Цвет фона окна"
   },
-  "settings_groups": {
-    "message": "Группы"
-  },
   "settings_group_background_opacity": {
     "message": "Прозрачность фона группы"
   },
@@ -2343,9 +2340,6 @@
   },
   "settings_strength": {
     "message": "Сила"
-  },
-  "settings_active_tab": {
-    "message": "Активная вкладка"
   },
   "settings_opacity_of_the_open_tabs_background": {
     "message": "Прозрачность фона открытой вкладки"
@@ -4811,9 +4805,6 @@
   "winmark_show_number_on": {
     "message": "Показывать номер окна на"
   },
-  "closedview_show_hide_list": {
-    "message": "Показать или скрыть список закрытых"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Весёлый режим: нажмите волшебную палочку внизу (или оставьте панель на время) — вкладки, группы и кнопки побегут по краю панели; потяните магнит, чтобы собрать их, щёлкните по окну, чтобы вернуть. Settings › Fun."
   },
@@ -5029,5 +5020,63 @@
   },
   "panel_whats_new_steady_header": {
     "message": "Кнопки наверху стоят на своих местах во всех видах, а прокручивается только список, под шапкой. В видах ♪ и закладок лупа остаётся на месте, серой."
+  },
+  "backup_size_mb": {
+    "message": "$MB$ МБ",
+    "placeholders": {
+      "mb": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_chrome_cannot_open_the_chosen_folder": {
+    "message": "Chrome не умеет открывать папку, выбранную вручную. Бэкапы лежат в папке «$NAME$».",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_active_window_style": {
+    "message": "Стиль активного окна"
+  },
+  "settings_group_style": {
+    "message": "Стиль групп"
+  },
+  "settings_active_tab_style": {
+    "message": "Стиль активной вкладки"
+  },
+  "settings_shadow_intensity": {
+    "message": "Сила тени"
+  },
+  "settings_header_saturation": {
+    "message": "Насыщенность шапки"
+  },
+  "settings_the_colour_of_a_groups_header": {
+    "message": "Цвет шапки и рамки группы: 10 — как в Chrome, меньше — серее, 0 — серый"
+  },
+  "settings_frame_colour_of_the_window_in": {
+    "message": "Цвет рамки окна в фокусе"
+  },
+  "settings_header_background_of_the_window_in": {
+    "message": "Фон шапки окна в фокусе"
+  },
+  "settings_background_opacity_of_the_window_in": {
+    "message": "Непрозрачность фона окна в фокусе"
+  },
+  "settings_background_colour_of_the_window_in": {
+    "message": "Цвет фона окна в фокусе"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "Что нового в 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Настройки: стили окон, активного окна, групп и активной вкладки, у каждого — образец, и шкала силы тени."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Недавно закрытые › Окна: закрытое окно показывает свои группы как группы, в их цветах; ↺ у группы открывает её копию. Щелчок по открытому списку сворачивает Недавно закрытые."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Исправления ошибок и мелкие улучшения."
   }
 }

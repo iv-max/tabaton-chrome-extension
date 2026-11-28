@@ -2,7 +2,8 @@
 
 // one block, four tabs: "Windows (3)  Groups (5)  Tabs (12)  Sessions (2)"; the picked one
 // gets a grey background, not bold letters, so its width never changes
-// folded (the arrow by "Recently closed"): the counts stay, no tab is picked, no list
+// folded (1.5.58: a click on the list already open, as a window's header folds; the arrow by
+// "Recently closed" is gone): the counts stay, no tab is picked, no list
 let closedFolded = false;
 try { closedFolded = localStorage.getItem('tgpClosedFolded') === '1'; } catch (e) { /* no storage */ }
 const setClosedFolded = (v) => { closedFolded = v; try { localStorage.setItem('tgpClosedFolded', v ? '1' : '0'); } catch (e) { /* no storage */ } render(); };
@@ -18,7 +19,12 @@ function renderClosedTabs() {
     // the full name shows on hover when the strip had to shorten it
     b.title = k.many(n);
     b.append(el('span', 'ctname', k.name), el('span', 'ctcount', '\u00a0(' + n + ')'));
-    b.onclick = (e) => { e.stopPropagation(); ui.closedTab = k.key; if (closedFolded) setClosedFolded(false); else render(); };
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (k === cur) { setClosedFolded(true); return; }
+      ui.closedTab = k.key;
+      if (closedFolded) setClosedFolded(false); else render();
+    };
     strip.append(b);
   }
   // ⋯ is always there, so the tabs never change size when another one is picked
@@ -48,16 +54,5 @@ function squeezeStrip(strip) {
 }
 new ResizeObserver(() => { for (const s of document.querySelectorAll('.ctstrip')) squeezeStrip(s); }).observe($('list'));
 
-hook('closedHeadFold', () => {
-  if (settings.closedView !== 'tabs') return null;
-  const b = el('button', 'ico ctfold');
-  b.type = 'button';
-  b.setAttribute('aria-expanded', String(!closedFolded));
-  b.title = tx('closedview_show_hide_list');
-  b.setAttribute('aria-label', b.title);
-  b.append(chevron(!closedFolded));
-  b.onclick = (e) => { e.stopPropagation(); setClosedFolded(!closedFolded); };
-  return b;
-});
 hook('closedArea', () => (settings.closedView === 'tabs' ? renderClosedTabs() : null));
 hook('rendered', () => { for (const strip of document.querySelectorAll('.ctstrip')) squeezeStrip(strip); });

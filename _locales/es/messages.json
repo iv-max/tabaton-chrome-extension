@@ -2252,9 +2252,6 @@
   "settings_window_background_colour": {
     "message": "Color del fondo de la ventana"
   },
-  "settings_groups": {
-    "message": "Grupos"
-  },
   "settings_group_background_opacity": {
     "message": "Opacidad del fondo del grupo"
   },
@@ -2263,9 +2260,6 @@
   },
   "settings_strength": {
     "message": "Intensidad"
-  },
-  "settings_active_tab": {
-    "message": "Pestaña activa"
   },
   "settings_opacity_of_the_open_tabs_background": {
     "message": "Opacidad del fondo de la pestaña abierta"
@@ -3466,9 +3460,6 @@
   "winmark_show_number_on": {
     "message": "Mostrar el número de la ventana en"
   },
-  "closedview_show_hide_list": {
-    "message": "Mostrar u ocultar la lista de cerradas"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Modo divertido: pulsa la varita mágica de abajo (o deja el panel un rato) y tus pestañas, grupos y botones correrán por el borde del panel; arrastra el imán para reunirlos y haz clic en una ventana para que vuelvan. Settings › Fun."
   },
@@ -3684,5 +3675,63 @@
   },
   "panel_whats_new_steady_header": {
     "message": "Los botones de arriba mantienen su sitio en todas las vistas, y solo se desplaza la lista, bajo la cabecera. En las vistas de sonido y marcadores la lupa queda en su sitio, en gris."
+  },
+  "backup_size_mb": {
+    "message": "$MB$ MB",
+    "placeholders": {
+      "mb": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_chrome_cannot_open_the_chosen_folder": {
+    "message": "Chrome no puede abrir una carpeta elegida a mano. Las copias están en la carpeta «$NAME$».",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_active_window_style": {
+    "message": "Estilo de la ventana activa"
+  },
+  "settings_group_style": {
+    "message": "Estilo de grupos"
+  },
+  "settings_active_tab_style": {
+    "message": "Estilo de la pestaña activa"
+  },
+  "settings_shadow_intensity": {
+    "message": "Intensidad de la sombra"
+  },
+  "settings_header_saturation": {
+    "message": "Saturación del encabezado"
+  },
+  "settings_the_colour_of_a_groups_header": {
+    "message": "El color del encabezado y del marco de un grupo: 10 es el de Chrome, menos es más gris, 0 es gris"
+  },
+  "settings_frame_colour_of_the_window_in": {
+    "message": "Color del marco de la ventana activa"
+  },
+  "settings_header_background_of_the_window_in": {
+    "message": "Fondo del encabezado de la ventana activa"
+  },
+  "settings_background_opacity_of_the_window_in": {
+    "message": "Opacidad del fondo de la ventana activa"
+  },
+  "settings_background_colour_of_the_window_in": {
+    "message": "Color de fondo de la ventana activa"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "Novedades de la 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Ajustes: estilos de las ventanas, la ventana activa, los grupos y la pestaña activa, cada uno con una muestra, y una escala de intensidad de la sombra."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Cerrado recientemente › Ventanas: una ventana cerrada muestra sus grupos como grupos, con sus colores; ↺ en uno abre una copia de ese grupo. Un clic en la lista abierta pliega Cerrado recientemente."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Corrección de errores y pequeñas mejoras."
   }
 }

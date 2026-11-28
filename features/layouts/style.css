@@ -15,7 +15,7 @@ body.lay-edge main { padding: 0 0 6.5em; }
 body.lay-edge .row { padding: 0.25em 0.3em; }
 body.lay-edge .wbox, body.lay-edge .wbox.open { margin: 0; border-radius: 0; border-width: 0 0 1px 3px;
   border-color: var(--line); border-left-color: var(--wline); }
-body.lay-edge .winbox, body.lay-edge .winbox.open { border-left-color: var(--win-frame, var(--wline)); }
+body.lay-edge .winbox, body.lay-edge .winbox.open { border-left-color: var(--win-frame, var(--wframe)); }
 body.lay-edge .wbox > .whead, body.lay-edge .wbox.open > .whead { margin: 0; border-radius: 0; }
 body.lay-edge .whead { padding: 0.4em 0.35em 0.4em 0.2em; }
 body.lay-edge .inner { padding: 0.1em 0; }

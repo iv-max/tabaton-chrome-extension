@@ -95,9 +95,6 @@ function renderClosedArea() {
   // Tab view (Settings › Closed lists), when that feature is part of this build
   const tabbed = callHooks('closedArea').find(Boolean);
   if (tabbed) {
-    // the arrow at the end of the heading that folds the list (Tab view)
-    const fold = callHooks('closedHeadFold').find(Boolean);
-    if (fold) { heading.classList.add('withfold'); heading.append(fold); }
     return [heading, tabbed];
   }
   return [heading, ...CLOSED_KINDS.map((k) => renderSection(k.key, k.name, k.count(), k.list, k.menu()))];
@@ -180,8 +177,9 @@ function renderClosedWindow(rec, shown) {
 
   if (open) {
     const inner = el('div', 'inner');
-    for (const t of shown || rec.tabs) inner.append(renderSavedTab(t));
-    box.append(inner);
+    // its groups show as groups, as the window had them (a search shows only the tabs it found)
+    box.append(shown ? inner : recordTabs(rec.tabs, key));
+    if (shown) for (const t of shown) inner.append(renderSavedTab(t));
   }
   return box;
 }
@@ -224,7 +222,7 @@ function recordTabs(tabs, keyBase) {
 
 function recordGroup(g, tabs, key) {
   const open = ui.expanded.has(key) || !!ui.query;
-  const color = COLORS[g.color] || COLORS.grey;
+  const color = groupColor(g.color);
   const box = el('div', 'gbox closedbox recgroup' + (open ? ' open' : ''));
   box.style.borderColor = fade(color, 0.45);
   const head = el('div', 'row ghead closed');
@@ -233,7 +231,14 @@ function recordGroup(g, tabs, key) {
   head.style.boxShadow = 'inset 0 0 0 2px ' + fade(color, 0.45);
   const dot = el('span', 'dot');
   dot.style.color = color;
-  head.append(chevron(open), dot, el('span', 'name', g.title || tx('panel_no_name_paren')), el('span', 'rowcount', tabs.length + 't'));
+  const gn = g.title || tx('panel_no_name_paren');
+  const actions = el('span', 'actions');
+  actions.append(iconBtn('restore', tx('panel_open_a_copy_here'), () => askOpenRecordGroup(g, tabs)));
+  head.append(chevron(open), dot, el('span', 'name', gn), el('span', 'rowcount', tabs.length + 't'), el('span', 'spacer'), actions);
+  head.oncontextmenu = (e) => openMenu(e, [
+    [tx('panel_open_a_copy_here'), () => openRecordGroup(tabs, data.currentWindowId), null, 'restore'],
+    [tx('panel_open_a_copy_in_a_new_window'), () => openRecordGroup(tabs, null)]
+  ]);
   const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
   head.onclick = (e) => { e.stopPropagation(); toggle(); };
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
@@ -244,6 +249,18 @@ function recordGroup(g, tabs, key) {
     box.append(inner);
   }
   return box;
+}
+
+// a group of a window record (a closed window, a window of a session) opened again: a copy, here
+// or in a new window, as ↺ of a closed group says; the record itself stays in its list
+async function askOpenRecordGroup(g, tabs) {
+  const how = await ask(tx('panel_open_a_copy_of_this_group_ask', g.title || tx('panel_no_name_paren')),
+    { ok: tx('panel_open_a_copy_here'), alt: tx('panel_open_a_copy_in_a_new_window') });
+  if (how === true) await openRecordGroup(tabs, data.currentWindowId);
+  else if (how === 'alt') await openRecordGroup(tabs, null);
+}
+function openRecordGroup(tabs, windowId) {
+  return run(() => send({ type: 'openAsGroups', windowId, parts: [{ title: '', tabs }] }));
 }
 
 // one tab of a closed window: a click just opens it, nothing to keep in sync

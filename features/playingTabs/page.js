@@ -149,11 +149,17 @@ function pageFull(mode, speeds, words, split, force) {
     const now = Date.now();
     if (now - (W.__tgpFightAt || 0) > 1000) { W.__tgpFightAt = now; W.__tgpFights = 0; }
     for (const el of new Set(list.map((m) => m.target))) {
+      // 1.5.56: once the stretched sizes are set again, the ones of the video on top go over them
+      // again too (they share the height: before, the whole tab won on a page that kept writing its
+      // frame's size, as Canvas does, and the video stayed in the middle of the tab)
+      let again = false;
       for (const map of held) {
         const want = map.get(el);
-        if (!want || !Object.keys(want).some((k) => el.style.getPropertyPriority(k) !== 'important')) continue;
-        if (++W.__tgpFights > 300) { watch.disconnect(); return; }
+        if (!want) continue;
+        if (!again && !Object.keys(want).some((k) => el.style.getPropertyPriority(k) !== 'important')) continue;
+        if (!again && ++W.__tgpFights > 300) { watch.disconnect(); return; }
         for (const [k, val] of Object.entries(want)) el.style.setProperty(k, val, 'important');
+        again = true;
       }
     }
   }));
@@ -372,7 +378,10 @@ function pageFull(mode, speeds, words, split, force) {
         for (let i = 0; i < frames.length; i++) try { frames[i].postMessage({ tabaton: 'full-off' }, '*'); } catch (err) {}
       } else if (m.tabaton === 'full-split') {
         // the button on the video: the top part of the tab, or the whole of it again
-        if (W === W.top && W.__tgpFull) W.__tgpSplitSet(W.__tgpSplit ? 0 : (W.__tgpSplitLast || -1), true);
+        if (W === W.top && W.__tgpFull) {
+          W.__tgpSplitSet(W.__tgpSplit ? 0 : (W.__tgpSplitLast || -1), true);
+          W.__tgpSplitPick = (W.__tgpSplitPick || 0) + 1;   // the panel keeps this way for the next Full tab
+        }
       } else if (m.tabaton === 'full-frame' && (W.__tgpArmed || 0) > Date.now()) {
         const f = [...document.querySelectorAll('iframe, frame')].find((x) => x.contentWindow === e.source);
         if (m.ratio > 0) W.__tgpRatio = m.ratio;

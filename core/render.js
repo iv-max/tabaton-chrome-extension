@@ -238,7 +238,7 @@ function afterGroupStrip(it, gEl) {
 function renderGroup(it, opts) {
   const flat = !!opts.flat;
   const open = ui.expanded.has(it.uid) || !!ui.query;
-  const color = COLORS[it.color] || COLORS.grey;
+  const color = groupColor(it.color);
   const box = el('div', 'gbox' + (open ? ' open' : '') + (it.live ? '' : ' closedbox'));
   box.dataset.uid = it.uid;
   box.dataset.fold = it.uid;

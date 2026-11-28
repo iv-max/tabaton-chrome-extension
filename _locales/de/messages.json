@@ -2252,9 +2252,6 @@
   "settings_window_background_colour": {
     "message": "Farbe des Fensterhintergrunds"
   },
-  "settings_groups": {
-    "message": "Gruppen"
-  },
   "settings_group_background_opacity": {
     "message": "Deckkraft des Gruppenhintergrunds"
   },
@@ -2263,9 +2260,6 @@
   },
   "settings_strength": {
     "message": "Stärke"
-  },
-  "settings_active_tab": {
-    "message": "Aktiver Tab"
   },
   "settings_opacity_of_the_open_tabs_background": {
     "message": "Deckkraft des Hintergrunds des offenen Tabs"
@@ -3469,9 +3463,6 @@
   "winmark_show_number_on": {
     "message": "Fensternummer zeigen auf"
   },
-  "closedview_show_hide_list": {
-    "message": "Liste der geschlossenen ein- oder ausblenden"
-  },
   "idlerun_whats_new_fun_mode": {
     "message": "Spaßmodus: Tippe unten auf den Zauberstab (oder lass das Panel eine Weile in Ruhe), und deine Tabs, Gruppen und Knöpfe laufen am Rand des Panels herum; zieh den Magneten, um sie zu sammeln, klick auf ein Fenster, um sie zurückzurufen. Settings › Fun."
   },
@@ -3687,5 +3678,63 @@
   },
   "panel_whats_new_steady_header": {
     "message": "Die Schaltflächen oben bleiben in jeder Ansicht an ihrem Platz, und nur die Liste scrollt, unter der Kopfzeile. In der Ton- und Lesezeichenansicht bleibt die Lupe grau an ihrem Platz."
+  },
+  "backup_size_mb": {
+    "message": "$MB$ MB",
+    "placeholders": {
+      "mb": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_chrome_cannot_open_the_chosen_folder": {
+    "message": "Chrome kann einen selbst gewählten Ordner nicht öffnen. Die Sicherungen liegen im Ordner „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_active_window_style": {
+    "message": "Stil des aktiven Fensters"
+  },
+  "settings_group_style": {
+    "message": "Gruppenstil"
+  },
+  "settings_active_tab_style": {
+    "message": "Stil des aktiven Tabs"
+  },
+  "settings_shadow_intensity": {
+    "message": "Schattenstärke"
+  },
+  "settings_header_saturation": {
+    "message": "Sättigung der Kopfzeile"
+  },
+  "settings_the_colour_of_a_groups_header": {
+    "message": "Die Farbe von Kopfzeile und Rahmen einer Gruppe: 10 wie in Chrome, weniger ist grauer, 0 ist grau"
+  },
+  "settings_frame_colour_of_the_window_in": {
+    "message": "Rahmenfarbe des Fensters im Fokus"
+  },
+  "settings_header_background_of_the_window_in": {
+    "message": "Kopfzeilenhintergrund des Fensters im Fokus"
+  },
+  "settings_background_opacity_of_the_window_in": {
+    "message": "Deckkraft des Hintergrunds des Fensters im Fokus"
+  },
+  "settings_background_colour_of_the_window_in": {
+    "message": "Hintergrundfarbe des Fensters im Fokus"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "Neu in 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Einstellungen: Stile für Fenster, das aktive Fenster, Gruppen und den aktiven Tab, jeweils mit Vorschau, und eine Skala für die Schattenstärke."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Kürzlich geschlossen › Fenster: Ein geschlossenes Fenster zeigt seine Gruppen als Gruppen, in ihren Farben; ↺ an einer öffnet eine Kopie dieser Gruppe. Ein Klick auf die offene Liste klappt Kürzlich geschlossen ein."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Fehlerbehebungen und kleine Verbesserungen."
   }
 }
