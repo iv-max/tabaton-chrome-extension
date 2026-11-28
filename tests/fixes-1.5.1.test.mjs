@@ -130,8 +130,8 @@ const shown = await panel.evaluate(() => {
     wide: spot.width > innerWidth * 0.8, muted: v && v.muted, playing: v && !v.paused, src: v && v.src.split('/').pop(),
     rowProg: getComputedStyle(b.querySelector('.sndrow .sndprog')).display };
 });
-ok('  ...pressed: under the name the video (the panel\'s width, no sound), under it the progress line, then the controls',
-  JSON.stringify(shown.kids) === '["name","video","progress","controls"]' && shown.over && shown.wide && shown.muted && shown.playing &&
+ok('  ...pressed: under the name the video (the panel\'s width, with its sound: 1.5.52), under it the progress line, then the controls',
+  JSON.stringify(shown.kids) === '["name","video","progress","controls"]' && shown.over && shown.wide && !shown.muted && shown.playing &&
   shown.src === 'clip.webm' && shown.rowProg === 'none', JSON.stringify(shown));
 const inStep = await panel.evaluate(() => {
   const id = Number(Object.keys(sound.found).find((k) => (data.tabById[k] || {}).url.endsWith('clip.html')));
@@ -150,9 +150,9 @@ const kinds = await panel.evaluate(() => [
 ].map((url) => { const s = peekSourceOf({ id: -1, url }); return s ? s.kind + ':' + (s.id || s.channel || s.video) : null; }));
 ok('  ...where a video can come from: YouTube, Vimeo, Twitch by their numbers; other pages only with a plain file',
   JSON.stringify(kinds) === '["youtube:dQw4w9WgXcQ","youtube:dQw4w9WgXcQ","youtube:abcdefghijk","vimeo:76979871","twitch:somechannel","twitch:123456789",null,null]', JSON.stringify(kinds));
-const urls = await panel.evaluate(() => [peekUrl({ kind: 'youtube', id: 'dQw4w9WgXcQ' }, 42), peekUrl({ kind: 'twitch', channel: 'x' }, 0)]);
-ok('  ...YouTube without sound and its own buttons, from the same moment; Twitch told it is inside this extension',
-  /mute=1/.test(urls[0]) && /controls=0/.test(urls[0]) && /start=42/.test(urls[0]) && urls[1].includes('parent=' + run.id) && /muted=true/.test(urls[1]), JSON.stringify(urls));
+const urls = await panel.evaluate(() => [peekUrl({ src: { kind: 'youtube', id: 'dQw4w9WgXcQ' }, playing: true }, 42), peekUrl({ src: { kind: 'twitch', channel: 'x' }, playing: true }, 0)]);
+ok('  ...YouTube with its sound, without its own buttons, from the same moment; Twitch told it is inside this extension',
+  !/mute=1/.test(urls[0]) && /controls=0/.test(urls[0]) && /start=42/.test(urls[0]) && urls[1].includes('parent=' + run.id) && /muted=false/.test(urls[1]), JSON.stringify(urls));
 const audioOnly = await panel.evaluate(() => {
   const b = [...document.querySelectorAll('.sndbox')].find((x) => x.querySelector('.sndrow[title$="/media.html"]'));
   const p = b && b.querySelector('.sndpeek');
