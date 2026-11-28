@@ -3732,6 +3732,6 @@
     "message": "Cerrado recientemente › Ventanas: una ventana cerrada muestra sus grupos como grupos, con sus colores; ↺ en uno abre una copia de ese grupo. Un clic en la lista abierta pliega Cerrado recientemente."
   },
   "panel_whats_new_bug_fixes": {
-    "message": "Corrección de errores y pequeñas mejoras: los consejos desaparecen en cuanto el puntero se aleja, Full tab se abre como la última vez, el diálogo de la carpeta de copia de seguridad y Show in folder."
+    "message": "Corrección de errores y pequeñas mejoras."
   }
 }

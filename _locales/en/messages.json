@@ -3817,6 +3817,6 @@
     "message": "Recently closed › Windows: a closed window shows its groups as groups, in their colours; ↺ on one opens a copy of that group. A click on the open list folds Recently closed."
   },
   "panel_whats_new_bug_fixes": {
-    "message": "Bug fixes and small improvements: tips on hover go as soon as the pointer leaves them, Full tab opens the way used last, the backup folder dialog and Show in folder."
+    "message": "Bug fixes and small improvements."
   }
 }
