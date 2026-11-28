@@ -3735,6 +3735,6 @@
     "message": "Kürzlich geschlossen › Fenster: Ein geschlossenes Fenster zeigt seine Gruppen als Gruppen, in ihren Farben; ↺ an einer öffnet eine Kopie dieser Gruppe. Ein Klick auf die offene Liste klappt Kürzlich geschlossen ein."
   },
   "panel_whats_new_bug_fixes": {
-    "message": "Fehlerbehebungen und kleine Verbesserungen: Tipps verschwinden, sobald der Zeiger sie verlässt, Full tab öffnet sich wie zuletzt, der Dialog für den Sicherungsordner und Show in folder."
+    "message": "Fehlerbehebungen und kleine Verbesserungen."
   }
 }

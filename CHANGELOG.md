@@ -6,7 +6,7 @@ these lists before a release. (Older history is in the project notes.)
 ## 1.5.60 — store 1.5.1 ready
 - store/release.json → 1.5.1: a bug-fix release on top of 1.5.0, the same features and permissions (no new install warning). It brings the core's and features' changes of 1.5.56–1.5.60: styles in Settings (windows, the active window, groups, the active tab, shadow intensity), groups in closed windows, Recently closed folding on a second click, tips that go at once, Full tab opening the way used last, the backup folder fixes.
 - What's new in 1.5.1, translated in ru, es, de.
-- Tests: Full tab expects the whole tab the first time; the closed-pick test opens the Windows list only when it is not open already (a second click folds it since 1.5.58).
+- Tests: Full tab expects the whole tab the first time (video-and-reload sets "on top" first, as the other Full tab tests do); What's new "Bug fixes" names no feature, so older store builds do not show feature words; the closed-pick test opens the Windows list only when it is not open already (a second click folds it since 1.5.58).
 
 ## 1.5.60 — quick build
 - Recently closed › Windows: a closed window shows its groups as groups, in their colours, the way it had them; tabs outside groups show as tabs. ↺ on such a group (or a right click) opens a copy of it, here or in a new window; the closed window stays in the list. The same goes for windows of a previous session.

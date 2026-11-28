@@ -48,6 +48,7 @@ const playerBox = () => film.evaluate(() => {
   const r = document.querySelector('.player').getBoundingClientRect(), c = document.getElementById('ctl').getBoundingClientRect();
   return { x: r.x, y: r.y, w: r.width, h: r.height, vw: innerWidth, vh: innerHeight, W: innerWidth, H: innerHeight, r: window.__tgpRatio || 9 / 16, ctlBottom: Math.round(c.bottom) };
 });
+await panel.evaluate(() => { fullSplit.on = true; });   // (1.5.56: video on top only when last used)
 await row.locator('.sndfull').click();
 await wait(800);
 let pb = await playerBox();
