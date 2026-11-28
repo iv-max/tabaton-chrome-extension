@@ -132,13 +132,16 @@ function groupTone(hex, c) {
 // @feature windowMark
 // Settings › Active window style: the window in focus. Left empty, a frame of Chrome's blue mixed
 // into the header colour, the header a little bluer, the window's own background; a shadow
-// 0–5 (2 is the one before 1.5.56; deeper and a little wider up to 5, none at 0)
-const AW_SHADOW = [null, [1, 2, 0.14], [1, 3, 0.24], [2, 5, 0.32], [3, 8, 0.4], [4, 12, 0.5]];
+// 0–5 (1.5.57: 1 is the 2 of 1.5.56, 2 by default; it spreads a little on every side, above and
+// below too, and grows darker much faster than wider, so it never reaches the panel's edges)
+// [blur all around px, its opacity, drop below px, its blur px, its opacity]
+const AW_SHADOW = [null, [3, 0.12, 1, 3, 0.2], [4, 0.2, 1, 3, 0.28], [4, 0.3, 1, 4, 0.36], [5, 0.4, 1, 4, 0.46], [5, 0.52, 2, 5, 0.56]];
 const awShadowOf = (c) => (Number.isFinite(Number(c.awShadow)) && c.awShadow !== '' && c.awShadow != null
   ? Math.min(5, Math.max(0, Math.round(Number(c.awShadow)))) : 2);
 function activeWindowVars(c, dark) {
   const sh = AW_SHADOW[awShadowOf(c)];
-  const k = dark ? 2.5 : 1;
+  const k = dark ? 1.8 : 1;
+  const a = (x) => Math.min(0.9, Math.round(x * k * 100) / 100);
   const alpha = Number(c.awBgAlpha) || 0;
   return {
     '--aw-frame': isHex(c.awFrame) ? c.awFrame : '',
@@ -146,7 +149,7 @@ function activeWindowVars(c, dark) {
     '--aw-head-img': isHex(c.awHead) ? 'none' : '',
     '--aw-head-fg': isHex(c.awHead) ? inkOn(c.awHead) : '',
     '--aw-bg': alpha > 0 ? fade(isHex(c.awBg) ? c.awBg : (isHex(c.bg) ? c.bg : '#808080'), alpha / 100) : '',
-    '--aw-shadow': sh ? `0 ${sh[0]}px ${sh[1]}px rgba(0, 0, 0, ${Math.min(0.85, Math.round(sh[2] * k * 100) / 100)})` : 'none'
+    '--aw-shadow': sh ? `0 0 ${sh[0]}px rgba(0, 0, 0, ${a(sh[1])}), 0 ${sh[2]}px ${sh[3]}px rgba(0, 0, 0, ${a(sh[4])})` : 'none'
   };
 }
 // @end

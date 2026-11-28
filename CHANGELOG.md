@@ -3,6 +3,14 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.57 — quick build
+- Automatic backup › Choose folder: the folder dialog opens in the middle of the screen (Settings move there for it and go back), so its Select button is never past the screen's edge.
+- Automatic backup › Show in folder, for a folder chosen by hand: Chrome cannot open that folder in Finder / Explorer, so a file dialog opens in it instead, showing the backup files (close it with Cancel).
+- Window style: the frame is paler by default (#e0e0e0, RGB 224, 224, 224, in light).
+- Active window style › Shadow intensity: a new scale. 1 is the old 2, 2 (the default) a little darker; up to 5 it grows much darker and only a little wider, and spreads a little on every side (above and below too), not only downward.
+- Active tab style: the sample's text pulse is the same wave running along the letters as in the panel (it was the whole name growing).
+- Tips on hover: leaving the thing and its tip (and the way between them, with a little room around), the tip goes at once instead of waiting 0.6 s.
+
 ## 1.5.56 — quick build
 - Settings › Styles: the order is Panel style, Window style, Active window style, Group style, Active tab style (the Active tab block moved down from above Styles). Window style, Active window style and Active tab style are drawn as what they set: a window not in focus, the window in focus, the open tab (with its pulse).
 - Window style is now the look of a window not in focus; its frame is paler by default (#d6d6d6 in light).

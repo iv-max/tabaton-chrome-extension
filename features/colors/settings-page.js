@@ -322,7 +322,25 @@ function paintSamples(c) {
   // @end
   const at = activeTabVars(c, dark);
   putVars($('sampleTab').style, at.vars);
+  waveSample();
   for (const [k, on] of Object.entries(at.classes)) document.body.classList.toggle(k, on);
+}
+
+// 1.5.57: the sample's name split into letters, as the panel does with the open tab's name, so its
+// text pulse is the same wave running along the letters (not the whole name growing)
+function waveSample() {
+  const name = document.querySelector('#sampleTab .tname');
+  if (!name || name.classList.contains('wave') || !name.textContent) return;
+  const chars = [...name.textContent];
+  name.textContent = '';
+  chars.forEach((ch, i) => {
+    const sp = document.createElement('span');
+    sp.className = 'wl';
+    sp.textContent = ch;
+    sp.style.setProperty('--i', String(i));
+    name.append(sp);
+  });
+  name.classList.add('wave');
 }
 
 // the thin sliders are filled up to their knob
@@ -533,6 +551,26 @@ async function showBackupDir() {
   $('setBackupPick').textContent = allowed ? tx('backup_choose_folder') : tx('backup_allow_access');
   $('setBackupPick').dataset.access = allowed ? '' : '1';
 }
+// 1.5.57: Chrome puts its folder and file dialogs in the middle of the window that asks; Settings
+// stand at the side of the screen, so the dialog's buttons fell past its edge. For the dialog the
+// window moves to the middle of the screen, and goes back to its place when the dialog closes.
+async function inMiddle(ask) {
+  glue.asking = true;
+  glue.busy = true;
+  const me = glue.me ? await chrome.windows.get(glue.me).catch(() => null) : null;
+  try {
+    if (me) {
+      const sx = screen.availLeft || 0, sy = screen.availTop || 0;
+      const left = Math.round(sx + (screen.availWidth - me.width) / 2);
+      const top = Math.round(sy + Math.max(0, (screen.availHeight - me.height) / 2));
+      await chrome.windows.update(me.id, { left, top }).catch(() => {});
+    }
+    return await ask();
+  } finally {
+    if (me) await chrome.windows.update(me.id, { left: me.left, top: me.top }).catch(() => {});
+    setTimeout(() => { glue.asking = false; glue.busy = false; if (glue.me) placeSoon(); }, 500);
+  }
+}
 $('setBackupPick').onclick = async () => {
   // the folder chosen before only needs its access allowed again
   if (backupDirNow && $('setBackupPick').dataset.access) {
@@ -543,10 +581,8 @@ $('setBackupPick').onclick = async () => {
   }
   if (typeof showDirectoryPicker !== 'function') { note(tx('backup_could_not_save_in_the_folder')); return; }
   let dir;
-  glue.asking = true;
-  try { dir = await showDirectoryPicker({ id: 'tabaton-backup', mode: 'readwrite' }); }
+  try { dir = await inMiddle(() => showDirectoryPicker({ id: 'tabaton-backup', mode: 'readwrite' })); }
   catch (e) { return; }   // the picker was closed
-  finally { setTimeout(() => { glue.asking = false; }, 500); }
   await backupDirKv(dir);
   // (the background schedules itself again on a settings change)
   save({ backupDirName: dir.name });
@@ -591,7 +627,17 @@ $('setBackupNow').onclick = async () => {
   } catch (e) { note(e.message || String(e)); }
   showBackupStatus();
 };
-$('setBackupShow').onclick = () => send({ type: 'backupShow' }).catch((e) => note(e.message || String(e)));
+// a folder chosen by hand: Chrome cannot open it in Finder / Explorer (it never learns where the
+// folder is), so the files are shown in a file dialog opened in that folder (1.5.57); the backups
+// in Downloads are shown in their folder by Chrome
+$('setBackupShow').onclick = async () => {
+  if (backupDirNow && typeof showOpenFilePicker === 'function') {
+    try { await inMiddle(() => showOpenFilePicker({ startIn: backupDirNow, types: [{ description: 'Tabaton backup', accept: { 'application/json': ['.json'] } }] })); }
+    catch (e) { if (e && e.name !== 'AbortError') note(tx('backup_chrome_cannot_open_the_chosen_folder', backupDirNow.name)); }
+    return;
+  }
+  send({ type: 'backupShow' }).catch((e) => note(e.message || String(e)));
+};
 async function showBackupStatus() {
   let st;
   try { st = await send({ type: 'backupStatus' }); } catch (e) { return; }
@@ -754,7 +800,7 @@ function wantedHeight() {
 }
 
 async function placeNow() {
-  if (!glue.me || !HOST) return;
+  if (!glue.me || !HOST || glue.asking) return;
   const host = await chrome.windows.get(HOST).catch(() => null);
   if (!host) return;
   const { panelBox, settingsW } = await chrome.storage.local.get(['panelBox', 'settingsW']);

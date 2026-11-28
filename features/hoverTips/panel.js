@@ -22,6 +22,9 @@
 const HT_SMALL_MS = 600;
 const HT_RING_MS = 1000;
 const HT_LEAVE_MS = 600;
+// 1.5.57: the zone the pointer may cross on its way to a tip shown: the thing and the tip, and
+// what lies between them, with this much more on every side; leaving it, the tip goes at once
+const HT_ZONE_PX = 16;
 
 // the longer tips: [selector, () => texts], the first that matches the thing under the pointer
 const HT_TIPS = [
@@ -153,7 +156,7 @@ function htBox() {
     HT.box = el('div', 'httip');
     HT.box.setAttribute('role', 'tooltip');
     HT.box.hidden = true;
-    HT.box.addEventListener('pointerenter', () => clearTimeout(HT.leave));
+    HT.box.addEventListener('pointerenter', () => { clearTimeout(HT.leave); HT.leave = 0; });
     HT.box.addEventListener('pointerleave', (e) => { if (!HT.anchor || !HT.anchor.isConnected || !HT.anchor.contains(e.relatedTarget)) htHide(); });
     document.body.append(HT.box);
   }
@@ -230,6 +233,7 @@ function htHide() {
   clearTimeout(HT.timer);
   clearTimeout(HT.ring);
   clearTimeout(HT.leave);
+  HT.leave = 0;
   if (HT.box) { springOff(HT.box); HT.box.hidden = true; HT.box.classList.remove('open', 'press'); }
   HT.open = false;
   htUnstrip();
@@ -242,21 +246,29 @@ document.addEventListener('pointerover', (e) => {
   if (!htOn() || HT.off || e.pointerType === 'touch') return;
   if (HT.box && HT.box.contains(e.target)) return;
   const a = htAnchorOf(e.target);
-  if (a === HT.anchor) { clearTimeout(HT.leave); return; }
+  if (a === HT.anchor) { clearTimeout(HT.leave); HT.leave = 0; return; }
   // left the thing while its tip shows: a moment to reach the tip, even across the tab below it;
   // the pointer resting elsewhere by then, the tip goes and that thing's own tip comes
   if (HT.anchor && HT.box && !HT.box.hidden) {
     clearTimeout(HT.leave);
-    HT.leave = setTimeout(() => {
-      htHide();
-      const under = document.elementFromPoint(HT.px, HT.py);
-      if (under && !(HT.box && HT.box.contains(under))) htBegin(under, HT.px, HT.py);
-    }, HT_LEAVE_MS);
+    HT.leave = setTimeout(htLeaveNow, HT_LEAVE_MS);
     return;
   }
   htHide();
   htBegin(e.target, e.clientX, e.clientY);
 }, true);
+function htLeaveNow() {
+  htHide();
+  const under = document.elementFromPoint(HT.px, HT.py);
+  if (under && !(HT.box && HT.box.contains(under))) htBegin(under, HT.px, HT.py);
+}
+// is the pointer still between the thing and its tip (the box round both, a little wider)?
+function htInZone(x, y) {
+  if (!HT.anchor || !HT.anchor.isConnected || !HT.box) return false;
+  const a = HT.anchor.getBoundingClientRect(), b = HT.box.getBoundingClientRect();
+  return x >= Math.min(a.left, b.left) - HT_ZONE_PX && x <= Math.max(a.right, b.right) + HT_ZONE_PX
+    && y >= Math.min(a.top, b.top) - HT_ZONE_PX && y <= Math.max(a.bottom, b.bottom) + HT_ZONE_PX;
+}
 function htBegin(target, x, y) {
   const a = htAnchorOf(target);
   if (!a || HT.off) return;
@@ -269,6 +281,13 @@ function htBegin(target, x, y) {
 document.addEventListener('pointermove', (e) => {
   HT.px = e.clientX;
   HT.py = e.clientY;
+  // on the way out of a tip shown: out of its zone, it goes now, without waiting
+  if (HT.leave && HT.anchor && HT.box && !HT.box.hidden && !HT.box.contains(e.target) && !htInZone(e.clientX, e.clientY)) {
+    clearTimeout(HT.leave);
+    HT.leave = 0;
+    htLeaveNow();
+    return;
+  }
   if (!HT.anchor || (HT.box && !HT.box.hidden)) return;
   HT.x = e.clientX;
   HT.y = e.clientY;
