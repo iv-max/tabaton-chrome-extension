@@ -3724,5 +3724,17 @@
   },
   "settings_background_colour_of_the_window_in": {
     "message": "Hintergrundfarbe des Fensters im Fokus"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "Neu in 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Einstellungen: Stile für Fenster, das aktive Fenster, Gruppen und den aktiven Tab, jeweils mit Vorschau, und eine Skala für die Schattenstärke."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Kürzlich geschlossen › Fenster: Ein geschlossenes Fenster zeigt seine Gruppen als Gruppen, in ihren Farben; ↺ an einer öffnet eine Kopie dieser Gruppe. Ein Klick auf die offene Liste klappt Kürzlich geschlossen ein."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Fehlerbehebungen und kleine Verbesserungen: Tipps verschwinden, sobald der Zeiger sie verlässt, Full tab öffnet sich wie zuletzt, der Dialog für den Sicherungsordner und Show in folder."
   }
 }

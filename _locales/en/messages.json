@@ -3806,5 +3806,17 @@
   },
   "settings_background_colour_of_the_window_in": {
     "message": "Background colour of the window in focus"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "What's new in 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Settings: styles for windows, the active window, groups and the active tab, each with a sample, and a shadow intensity scale."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Recently closed › Windows: a closed window shows its groups as groups, in their colours; ↺ on one opens a copy of that group. A click on the open list folds Recently closed."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Bug fixes and small improvements: tips on hover go as soon as the pointer leaves them, Full tab opens the way used last, the backup folder dialog and Show in folder."
   }
 }

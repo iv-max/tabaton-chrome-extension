@@ -3721,5 +3721,17 @@
   },
   "settings_background_colour_of_the_window_in": {
     "message": "Color de fondo de la ventana activa"
+  },
+  "panel_whats_new_in_1_5_1": {
+    "message": "Novedades de la 1.5.1"
+  },
+  "colors_whats_new_styles": {
+    "message": "Ajustes: estilos de las ventanas, la ventana activa, los grupos y la pestaña activa, cada uno con una muestra, y una escala de intensidad de la sombra."
+  },
+  "panel_whats_new_closed_window_groups": {
+    "message": "Cerrado recientemente › Ventanas: una ventana cerrada muestra sus grupos como grupos, con sus colores; ↺ en uno abre una copia de ese grupo. Un clic en la lista abierta pliega Cerrado recientemente."
+  },
+  "panel_whats_new_bug_fixes": {
+    "message": "Corrección de errores y pequeñas mejoras: los consejos desaparecen en cuanto el puntero se aleja, Full tab se abre como la última vez, el diálogo de la carpeta de copia de seguridad y Show in folder."
   }
 }
