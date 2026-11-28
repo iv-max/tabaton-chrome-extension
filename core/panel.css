@@ -29,7 +29,7 @@ body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% /
 }
 /* hidden always wins, even over display: flex */
 [hidden] { display: none !important; }
-/* the panel tint from Settings lies over the theme background, the sticky header included */
+/* the panel tint from Settings lies over the theme background, the header included */
 body, header { background: linear-gradient(var(--panel-tint, transparent), var(--panel-tint, transparent)), var(--bg); }
 body { margin: 0; color: var(--fg); }
 input, select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
@@ -39,7 +39,11 @@ button:hover { filter: brightness(0.95); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* ---------- top bar ---------- */
-header { position: sticky; top: 0; padding: 0.8em; border-bottom: 1px solid var(--line); z-index: 2; }
+/* the header stays put and only the list scrolls: the list is the box with the scroll bar, so a
+   scroll bar showing up (many tabs or bookmarks) never narrows the header or moves its buttons */
+html { height: 100%; }
+body { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+header { position: relative; flex: none; padding: 0.8em; border-bottom: 1px solid var(--line); z-index: 2; }
 .searchrow { display: flex; align-items: flex-start; gap: 0.4em; padding: 0 0.4em 0 0.6em; border: 1px solid var(--line); border-radius: 6px; }
 .searchrow:focus-within { border-color: var(--accent); }
 .sicon { width: 1.05em; height: 1.05em; flex: none; color: var(--muted); margin-top: 0.55em; }
@@ -90,7 +94,7 @@ header .toolbar #zoomOut, header .toolbar #zoomIn, header .toolbar .blabel { fon
 
 
 /* ---------- list ---------- */
-main { padding: 0.5em 0.8em 6.5em; }
+main { flex: 1 1 auto; min-height: 0; overflow-y: auto; position: relative; padding: 0.5em 0.8em 6.5em; }
 .empty { color: var(--muted); padding: 0.3em 0.5em; }
 /* the counts, at the very bottom of the panel, with the speedometer at their end */
 .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 0.4em;
@@ -444,3 +448,7 @@ mark.hit { display: inline-block; background: none; color: inherit; transform-or
 .sesshead .wmain > .name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sesshead .wtail { flex: 1 1 3em; }
 .sesshead .wtail .actions { flex: none; }
+
+/* an icon set in a line of text (iconText) */
+.txicon { display: inline-block; vertical-align: -0.15em; }
+.txicon svg { width: 1.1em; height: 1.1em; }

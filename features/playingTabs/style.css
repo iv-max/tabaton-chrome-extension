@@ -14,8 +14,7 @@ body.audioview, body.audioview header { background: linear-gradient(var(--sound-
 :root { --sound-soft: color-mix(in srgb, var(--sound, #ff7f50) 6.5%, var(--bg)); }
 body.audioview header .ico:not(#soundBtn), body.audioview .sndtop { background: var(--sound-soft); color: var(--fg); }
 body.audioview #show, body.audioview #contentBtn, body.audioview #scopeBtn { display: none !important; }
-/* with the window filter gone, the buttons go to the right edge */
-body.audioview .toolbar { justify-content: flex-end; }
+/* the buttons up top stay where they are in the Tabaton view (the magnifier's place stays, empty) */
 /* every button up here is the same height, the A− / A+ height */
 header .toolbar > button, header .sndtools > button, header .toolbar > select { height: 2.15em; box-sizing: border-box; }
 /* the sound buttons sit on their own row, only in the sound view */
@@ -174,3 +173,7 @@ body.sndframewhite .sndbox.open.playing > .sndrow { background: color-mix(in srg
 .sndbox.playing:hover, body.sndframewhite .sndbox.playing:hover { background: var(--sound-soft); }
 .sndsplit { visibility: visible; }
 .sndsplit[aria-pressed=false] { opacity: .55; }
+/* ♪ keeps one size whichever view is open: the sign inside it changes (♪ turns into the T), the
+   button does not */
+header .toolbar #soundBtn { flex: 1 1 0; min-width: 2.1em; max-width: 2.6em; overflow: hidden; }
+header .toolbar #soundBtn svg { flex: none; }

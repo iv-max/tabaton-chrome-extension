@@ -13,9 +13,14 @@
 //   changed(tabId, s, patch) after a tab's settings changed
 //   gone(tabId, was, a) → a closed tab: it clears its own part of the state (a) and may hand back
 //     a function to run once the state is saved
+//   reset(a) → Default on the view's row: each puts its own part back (a is the state before) and
+//     may hand back a function to run once the fresh state is saved
+//   bypass(on, a, restart) → Bypass all switched on or off (a.bypassAll is already the new one):
+//     each changes its part of a and may hand back a function to run once a is saved (its result,
+//     an object, goes back to the panel)
 
 const AUDIO_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3, autopause: false };
-const SOUND_BG = { volume: [], changed: [], gone: [] };
+const SOUND_BG = { volume: [], changed: [], gone: [], reset: [], bypass: [] };
 
 async function audioState() {
   const { audio } = await chrome.storage.session.get('audio');

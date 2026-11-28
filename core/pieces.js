@@ -95,6 +95,21 @@ const ICONS = {
   // @end
 };
 
+// A text with {name} marks (the name of an ICONS entry) is shown with that icon in the line, so a
+// text never carries its own copy of an icon: change ICONS.restore and every text follows
+function iconText(node, text) {
+  const parts = String(text).split(/\{(\w+)\}/);
+  parts.forEach((part, k) => {
+    if (k % 2 === 0) { if (part) node.append(part); return; }
+    if (!ICONS[part]) { node.append('{' + part + '}'); return; }
+    const mark = document.createElement('span');
+    mark.className = 'txicon';
+    mark.innerHTML = ICONS[part];
+    node.append(mark);
+  });
+  return node;
+}
+
 // a text button (+, ⋯, ●); the handler gets the click event
 function textBtn(cls, label, title, onClick) {
   const b = el('button', cls, label);
@@ -106,6 +121,7 @@ function textBtn(cls, label, title, onClick) {
 
 function iconBtn(name, title, onClick) {
   const b = el('button', 'act ico');
+  b.dataset.act = name;
   b.innerHTML = ICONS[name];
   b.title = title;
   b.setAttribute('aria-label', title);

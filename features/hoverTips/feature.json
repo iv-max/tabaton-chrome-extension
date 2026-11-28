@@ -1,0 +1,9 @@
+{
+  "id": "hoverTips",
+  "name": "Tips on hover: Show tips in the ⋯ menu turns the tooltips into tips by the pointer, which open into a longer tip after an outline runs round them (or with a press: Auto 1 sec tip)",
+  "store": "1.5.0",
+  "permissions": [],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "symbols": ["HT_TIPS", "htShow", "htExpand", "htMenuRow", "httip"]
+}

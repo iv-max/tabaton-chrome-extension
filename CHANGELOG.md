@@ -3,6 +3,40 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.55 — store 1.5.0 ready
+- store/release.json → 1.5.0: the store build brings everything but audio routing. On top of 1.4.2 it adds tips on hover (hoverTips), Default and Bypass (soundGlobal) and Show video (videoPeek), with the core's changes of 1.5.52–1.5.55 (tips, the header's buttons, only the list scrolls, the grey magnifier). Audio routing (Balance, Device) stays for later (2.0.0).
+- Show video brings one optional permission, declarativeNetRequestWithHostAccess, asked for the first time a YouTube video is shown; it gives no install warning. The install warnings are the same five.
+- What's new in 1.5: tips on hover, Show video, Default and Bypass, Global AutoPause, the header's buttons that stay; translated in ru, es, de.
+- Tests: store-1.2.5 and store-1.4.0 leave the 1.5 heading out.
+
+## 1.5.55 — quick build
+- Sound view: the play button no longer has the long tip ("Play or pause the audio or video on this page"); only its short Play / Pause remains.
+- The restore sign in the tips (the tips of × on a tab, a group and a window) is now the very icon of Recently closed, not a look-alike character: a text carries a {restore} mark and the panel draws ICONS.restore in its place (one function, iconText, for any icon in any text), so changing the icon changes it everywhere.
+- Tips: every tip was gone through again in all four languages; the device tip joined the others broken into paragraphs by sense.
+
+## 1.5.54 — quick build
+- Tips: the longer tips are broken into paragraphs where the sense changes (what it is, how to use it, what happens switched off, what it is handy for), in English, Russian, Spanish and German alike. A line that starts with ** is set in bold.
+- Show video: three short paragraphs and, at the bottom in bold, "Disclaimer: Beta. Does not work on every site." The remark about a click on the video is gone (it is plain enough).
+- AutoPause: the small tip on a tab's Auto box now says "AutoPause" (it said "Auto"), and "AutoPause for every tab" is now "Global AutoPause" in every tip and tooltip.
+- The magnifier in the ♪ and bookmarks views stays in its place, grey and inactive (no click, no hold, no blue), instead of an empty space.
+
+## 1.5.53 — quick build
+- Tips on hover: a tip near the right edge of the panel is no longer squeezed into a narrow column of words (it was measured where little room was left); a short tip is as wide as its text, the longer one at least a fair width.
+- The pointer can go down onto a tip even across the tab below it: leaving the thing, it has a moment (about 0.6 s) to reach the tip, which stays while the pointer is on it; the small tip can be reached too, before the longer one opens.
+- A longer tip with several lines shows them as paragraphs, set apart as the text is from its bold line. The magnifier's tip says it changes only that tab, not every page of the site, and that holding it down puts every tab back to Chrome's own default zoom (Chrome settings › Appearance › Page zoom).
+- Fun mode: a press anywhere in the panel now calls them home, whether it started by itself or by hand (Recently closed, the search, the buttons up top, the empty room, the bottom strip). Only the magnet and the button of the ways to play do not.
+
+## 1.5.52 — quick build
+- Show video (a trial) plays the video in the panel: pressed, the tab's video starts right under its name from where the tab was, with its sound and its speed, and the tab itself pauses. Only the player shows, small (so the site sends a small picture), and none of its own buttons, panels or pictures: a click on the video pauses or plays it, and a paused video gets a dark veil with ▶. The tab's controls in the sound view (play / pause, ±10 s, the progress line, the speed) work on this video while it shows; previous / next go back to the tab. Switched off, the view left or the panel closed: the tab plays on from where the video got to (its own player is moved there; a page that does not let that is opened again at that time, where its address can say one: YouTube, Vimeo, a Twitch video).
+- Tips on hover (new feature hoverTips, for store 1.5.0): Show tips in the ⋯ menu is now a box to tick, with "Auto 1 sec tip" on the same line (both on at first; Auto greys out while Show tips is off). The pointer rests on something: a small tip by the pointer says what it is (a tab: its name and address); where there is more to tell, an outline runs round it for a second and the longer tip opens: how to drag a tab, a group or a window, what × and the star do, Ducker, Show video, the sound view's controls and the rest of the old Tips. The pointer may go onto it to read or scroll; it goes when the pointer leaves. With Auto unticked the longer tip opens with a press on the small one (or its Tip button). Chrome's own tooltip does not show at the same time; with Show tips off, Chrome's tooltips are back as before.
+- Default and Bypass are a module of their own (soundGlobal, still for store 1.7.0); Balance, Device and a tab's sound through the panel stay in audio routing, which moves to the very end of the roadmap (2.0.0) and can be left out without touching Default, Bypass, Solo, Ducker or AutoPause.
+  - Default also clears AutoPause, for every tab and for each tab (and, as before, every Ducker and Solo).
+  - Bypass leaves Ducker and Solo out while it is on: no tab is dimmed, the tabs Solo paused play again, and the S stay to act again once Bypass is off. AutoPause keeps working.
+- AutoPause for every tab (the globe) is the same as AutoPause on every tab: while it is on, each tab's Auto box shows ticked and waits; a tab's own tick is kept under it and is there again once the globe is off. Held down for 2 seconds (an outline draws round it, as round the magnifier), the globe clears every tab's own AutoPause; only the globe is left.
+- The view buttons keep their places: the magnifier shows only in the Tabaton view (in ♪ and the bookmarks its place stays, empty), and B and ♪ no longer move when their view opens.
+- Only the list scrolls: a scroll bar (many tabs or bookmarks) starts under the header and never narrows it or moves its buttons.
+- Sound view: the crossed duck says "Reset Ducker", the crossed S "Remove Solo".
+
 ## 1.5.51 — quick build
 - Favourites: a tab is starred as itself, not by its address. Two tabs with one address have stars of their own; a starred tab keeps its star when it closes (as a closed tab, or in its closed window or group) and when it is opened again from there, and clearing a list keeps only that copy. When Chrome starts again, a starred tab is found by its address. Stars set by address before are moved over once, each to the first tab with that address.
 - Automatic backup:

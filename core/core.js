@@ -70,6 +70,9 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature bookmarks
   bmBg: '', bmAlpha: 100, bmButton: true,
   // @end
+  // @feature hoverTips
+  showTips: true, autoTip: true,
+  // @end
   // @feature backup
   backupOn: false, backupFolder: 'Tabaton', backupDirName: '', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1,
   // @end
@@ -103,6 +106,7 @@ let settings = { ...DEFAULT_SETTINGS };
 //   favKeep(kind, key) → true: clearing a whole closed list leaves this one (starred)
 //   favHeld(kind, key, quiet) → true: this closed one may not be taken off its list by hand (its star
 //   is on); unless quiet, the feature says why
+//   tipsItem() → its own line in the ⋯ menu in place of Show tips (a node), else nothing
 const hooks = {};
 function hook(name, fn) { (hooks[name] ||= []).push(fn); }
 function callHooks(name, ...args) { return (hooks[name] || []).map((fn) => fn(...args)); }

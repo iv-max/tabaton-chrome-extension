@@ -16,6 +16,10 @@
 //   opened() as the view opens · state(fresh) after the stored state changed
 //   paint() with the ♪ button · changed() → true while something differs from the default
 //   barText() → a message for the bar at the bottom · foot() → more for the bottom line
+//   found(found) → after every look for sound, before it is shown: what a module knows better about
+//     a tab (Show video: the video of that tab plays in the panel, not in the tab)
+//   steer(t, cmd, arg) → true when a module took a player command itself (Show video); cmd is one
+//     of 'play', 'pause', 'seekTo', 'seek', 'rate', 'prev', 'next'
 
 const SOUND_DEFAULTS = { volume: 100, balance: 0, device: '', bypass: true, ducker: false, dim: 3, autopause: false };
 const SOUND_POLL_MS = 2500;
@@ -44,7 +48,6 @@ const ICON_CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.4 2.6
 
 const HINTS = {
   fold: tx('sound_sound_settings_of_this_tab_a'),
-  play: tx('sound_play_or_pause_the_audio_or'),
   full: tx('sound_full_tab_the_video_fills_its'),
   close: tx('sound_close_this_tab'),
   volume: tx('sound_volume_of_this_tab_the_players'),
@@ -323,6 +326,7 @@ async function lookForSound() {
     if (at < started) { sound.touched.delete(id); continue; }
     if (sound.found[id]) found[id] = sound.found[id];
   }
+  callSound('found', found);
   // the list is drawn again only when what it shows changes; the time and the progress move by
   // themselves in place (soundTick)
   const shape = (all) => JSON.stringify(Object.entries(all).map(([id, x]) => [id, x.media, x.playing, x.video, x.full,
@@ -457,7 +461,7 @@ function renderSoundTab(t) {
     row.append(full);
   } else row.append(el('span', 'sndfull none'));
   if (f.media) {
-    const play = hinted(el('button', 'sndplay' + (f.playing ? ' playing' : '')), 'play');
+    const play = el('button', 'sndplay' + (f.playing ? ' playing' : ''));
     play.type = 'button';
     play.innerHTML = f.playing ? ICON_PAUSE : ICON_PLAY;
     play.setAttribute('aria-label', f.playing ? tx('sound_pause') : tx('sound_play'));
@@ -572,6 +576,7 @@ function stopSoundTicker() { clearInterval(soundTicker); soundTicker = 0; }
 async function playerDo(t, cmd, arg) {
   const f = sound.found[t.id];
   if (!f) return;
+  if (callSound('steer', t, cmd, arg).some(Boolean)) return;
   // (a missing argument is left out: Chrome refuses undefined in the arguments it passes on)
   const [r] = await visitPage({ tabId: t.id, frameIds: [f.frame || 0] }, pageMedia, arg === undefined ? [cmd] : [cmd, arg], 2500, 'MAIN');
   if (r && r.result === false) note(tx('sound_this_player_doesnt_let_the_panel'));
@@ -590,6 +595,7 @@ function seekBy(t, delta) {
 }
 
 async function playPause(t, play) {
+  if (callSound('steer', t, play ? 'play' : 'pause').some(Boolean)) { render(); return; }
   await visitPage({ tabId: t.id, allFrames: true }, soundToggle, [play], 2500, 'MAIN');
   sound.touched.set(t.id, Date.now());
   sound.found[t.id] = { ...(sound.found[t.id] || { media: true }), playing: play };
@@ -735,8 +741,10 @@ function tweak(id, patch, redraw) {
 // it plays exactly those again; with nothing remembered and one tab with a player, that one
 async function playPauseAll() {
   const playing = Object.entries(sound.found).filter(([, f]) => f.playing && f.media).map(([id]) => Number(id));
-  const pause = (id) => visitPage({ tabId: id, allFrames: true }, soundToggle, [false], 2500, 'MAIN').catch(() => {});
-  const play = (id) => visitPage({ tabId: id, allFrames: true }, soundToggle, [true], 2500, 'MAIN').catch(() => {});
+  // (a tab whose player a module steers, Show video, is told through it)
+  const steered = (id, cmd) => callSound('steer', data.tabById[id] || { id }, cmd).some(Boolean);
+  const pause = (id) => (steered(id, 'pause') ? Promise.resolve() : visitPage({ tabId: id, allFrames: true }, soundToggle, [false], 2500, 'MAIN').catch(() => {}));
+  const play = (id) => (steered(id, 'play') ? Promise.resolve() : visitPage({ tabId: id, allFrames: true }, soundToggle, [true], 2500, 'MAIN').catch(() => {}));
   if (playing.length) {
     await Promise.all(playing.map(pause));
     await chrome.storage.session.set({ pausedAll: playing });

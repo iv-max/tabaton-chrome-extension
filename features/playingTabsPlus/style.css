@@ -36,3 +36,9 @@ body.audioview .sndtop.sndautoall[aria-pressed=true], .sndautoall[aria-pressed=t
 .sndquick .sndbtns { margin: 0.25em 0 0.2em; }
 /* the time always in sight (Settings › Sound menu › Show time always) */
 body.timealways .sndtime { display: inline; }
+/* the globe held down: the outline draws itself right on its edge (the row's buttons cut off what
+   lies outside them) */
+.sndautoall.springing { overflow: visible; }
+.sndautoall > .springring { inset: 0; border-radius: 6px; }
+/* a tab's Auto while AutoPause for every tab is on: ticked, and waiting */
+.sndautobox.every { opacity: .7; cursor: default; }

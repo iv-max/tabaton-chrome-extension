@@ -1253,20 +1253,8 @@
   "panel_more_actions": {
     "message": "Más acciones"
   },
-  "routing_every_tab_back_to_normal": {
-    "message": "Todas las pestañas a la normalidad"
-  },
-  "routing_bypass_all_every_tab_straight_to_2": {
-    "message": "Bypass para todas: cada pestaña directamente al sistema"
-  },
   "sound_pause_everything_that_plays": {
     "message": "Pausar todo lo que suena"
-  },
-  "soundplus_remove_every_ducker_2": {
-    "message": "Quitar todos los Ducker"
-  },
-  "soundplus_take_every_s_off": {
-    "message": "Quitar todas las S"
   },
   "memory_show_the_load": {
     "message": "Mostrar la carga"
@@ -1293,16 +1281,16 @@
     "message": "Arrastra un grupo a la parte superior o inferior de otro grupo para moverlo allí."
   },
   "panel_drag_a_group_into_an_open": {
-    "message": "Arrastra un grupo dentro de un grupo abierto para anidarlo entre sus pestañas: la línea muestra dónde queda. Suéltalo en el hueco bajo un grupo, o en la cabecera de una ventana, para sacarlo de nuevo."
+    "message": "Arrastra un grupo dentro de un grupo abierto para anidarlo entre sus pestañas: la línea muestra dónde queda.\nSuéltalo en el hueco bajo un grupo, o en la cabecera de una ventana, para sacarlo de nuevo."
   },
   "panel_drag_tabs_onto_the_middle_of": {
     "message": "Arrastra pestañas al centro del encabezado de un grupo para meterlas en ese grupo, entre filas para colocarlas ahí, o al encabezado de una ventana para enviarlas al final de esa ventana."
   },
   "panel_drag_a_whole_window_by_its": {
-    "message": "Arrastra una ventana entera por su encabezado: al encabezado de otra ventana o entre filas, y elige Unir (sus pestañas y grupos tal cual) o Mover como grupo nuevo (sus pestañas en un grupo con el nombre de la ventana y sus grupos anidados dentro). En el encabezado de un grupo, todo se une a ese grupo; soltada dentro de un grupo, sus propios grupos quedan anidados en él."
+    "message": "Arrastra una ventana entera por su encabezado: al encabezado de otra ventana o entre filas, y elige Unir (sus pestañas y grupos tal cual) o Mover como grupo nuevo (sus pestañas en un grupo con el nombre de la ventana y sus grupos anidados dentro).\nEn el encabezado de un grupo, todo se une a ese grupo; soltada dentro de un grupo, sus propios grupos quedan anidados en él."
   },
   "split_two_tabs_chrome_shows_side_by": {
-    "message": "Dos pestañas que Chrome muestra una al lado de la otra (vista dividida) son una sola fila, partida por la mitad. Apunta a una mitad: la otra se reduce a su icono y esta muestra su nombre y sus botones. Arrastra la fila para mover el par; arrastra ✋, el primero de los botones de una mitad, para sacar esa pestaña a cualquier sitio, también justo encima o debajo del par. ⇄ en el centro intercambia las mitades."
+    "message": "Dos pestañas que Chrome muestra una al lado de la otra (vista dividida) son una sola fila, partida por la mitad.\nApunta a una mitad: la otra se reduce a su icono y esta muestra su nombre y sus botones.\nArrastra la fila para mover el par; arrastra ✋, el primero de los botones de una mitad, para sacar esa pestaña a cualquier sitio, también justo encima o debajo del par. ⇄ en el centro intercambia las mitades."
   },
   "split_from_chrome_155_drop_a_tab": {
     "message": "Desde Chrome 155: suelta una pestaña en el centro de una mitad para ponerla en su lugar (la pestaña que había va justo debajo del par), o mantén una pestaña sobre otra hasta que la fila se divida y suéltala para formar un par."
@@ -1317,49 +1305,46 @@
     "message": "Memoria y CPU"
   },
   "memory_counters_read_tabs_groups_memory_16t": {
-    "message": "Los contadores indican pestañas, grupos y memoria: 16t/2g/0.3G. G es la memoria en gigabytes: 0.1G son unos 100 MB, y se actualiza cada 30 segundos. En Configuración, dentro del menú ⋯, eliges qué contadores mostrar."
+    "message": "Los contadores indican pestañas, grupos y memoria: 16t/2g/0.3G.\nG es la memoria en gigabytes: 0.1G son unos 100 MB, y se actualiza cada 30 segundos.\nEn Configuración, dentro del menú ⋯, eliges qué contadores mostrar."
   },
   "memory_the_line_at_the_very_bottom": {
-    "message": "La línea de abajo del todo cuenta ventanas, grupos y pestañas, luego la memoria del ordenador en uso sobre el total y la parte de las pestañas. El velocímetro al final añade la carga: CPU del ordenador y de las pestañas, leída cada 5 segundos."
+    "message": "La línea de abajo del todo cuenta ventanas, grupos y pestañas, luego la memoria del ordenador en uso sobre el total y la parte de las pestañas.\nEl velocímetro al final añade la carga: CPU del ordenador y de las pestañas, leída cada 5 segundos."
   },
   "panel_sound": {
     "message": "Sonido (♪)"
   },
   "sound_shows_only_tabs_that_play_sound": {
-    "message": "♪ muestra solo las pestañas que reproducen sonido o tienen audio o vídeo en pausa, cada una con reproducir/pausa y ×. La T de Tabaton en su lugar te lleva de vuelta. La nota late mientras el sonido de alguna pestaña no sea el normal."
+    "message": "♪ muestra solo las pestañas que reproducen sonido o tienen audio o vídeo en pausa, cada una con reproducir/pausa y ×.\nLa T de Tabaton en su lugar te lleva de vuelta.\nLa nota late mientras el sonido de alguna pestaña no sea el normal."
   },
   "sound_volume_sets_the_players_own_volume": {
     "message": "Volumen ajusta el volumen del propio reproductor, así que el control del sitio se mueve con él. Haz doble clic para volver al 100%."
   },
   "sound_the_four_corners_left_of_play": {
-    "message": "Las cuatro esquinas a la izquierda de reproducir (aparecen mientras el puntero está sobre la pestaña) estiran el vídeo por toda su pestaña, de borde a borde. Arriba a la derecha del vídeo, mientras se mueve el ratón: reproducir / pausa, la velocidad y el botón que lo devuelve. Pulsa de nuevo, o Esc en esa pestaña, para volver; recargar la página también lo devuelve."
+    "message": "Las cuatro esquinas a la izquierda de reproducir (aparecen mientras el puntero está sobre la pestaña) estiran el vídeo por toda su pestaña, de borde a borde.\nArriba a la derecha del vídeo, mientras se mueve el ratón: reproducir / pausa, la velocidad y el botón que lo devuelve.\nPulsa de nuevo, o Esc en esa pestaña, para volver; recargar la página también lo devuelve."
   },
   "soundplus_ducker_while_that_tab_plays_the": {
     "message": "Ducker: mientras esa pestaña suena, las demás bajan de volumen, hasta \"Bajar las demás a\" (1 mucho más bajo, 9 apenas)."
   },
   "soundplus_s_next_to_play_is_solo": {
-    "message": "La S junto a reproducir es Solo: todas las demás pestañas que suenan se pausan. Con S en varias pestañas, todas siguen sonando; cuando se quita la última S, las pestañas pausadas vuelven a sonar."
+    "message": "La S junto a reproducir es Solo: todas las demás pestañas que suenan se pausan.\nCon S en varias pestañas, todas siguen sonando; cuando se quita la última S, las pestañas pausadas vuelven a sonar."
   },
   "routing_bypass_on_by_default_sends_a": {
-    "message": "Bypass, activado de forma predeterminada, envía el sonido de una pestaña directamente al sistema, sin retraso; Volumen funciona entonces a través del reproductor. Desmárcalo para ajustar Balance y Dispositivo: Chrome pide permiso la primera vez y puede pedir que la extensión se llame una vez en esa pestaña (Alt (Option)+Shift+S o clic derecho en la página)."
-  },
-  "routing_on_the_second_row_default_puts": {
-    "message": "En la segunda fila, Normal devuelve todas las pestañas a la normalidad y Bypass las envía todas directamente al sistema. Haz doble clic en Balance o Dispositivo para restablecerlo."
+    "message": "Bypass, activado de forma predeterminada, envía el sonido de una pestaña directamente al sistema, sin retraso; Volumen funciona entonces a través del reproductor.\nDesmárcalo para ajustar Balance y Dispositivo: Chrome pide permiso la primera vez y puede pedir que la extensión se llame una vez en esa pestaña (Alt (Option)+Shift+S o clic derecho en la página)."
   },
   "bookmarks_b_next_to_the_text_size": {
-    "message": "B, junto a los botones de tamaño del texto, muestra los marcadores de Chrome sobre su propio fondo cálido y tenue (Configuración › Marcadores). Un clic abre uno en esta ventana; la búsqueda también los recorre. La T de Tabaton en su lugar te lleva de vuelta."
+    "message": "B, junto a los botones de tamaño del texto, muestra los marcadores de Chrome sobre su propio fondo cálido y tenue (Configuración › Marcadores).\nUn clic abre uno en esta ventana; la búsqueda también los recorre.\nLa T de Tabaton en su lugar te lleva de vuelta."
   },
   "panel_the_content_button_also_searches_the": {
-    "message": "El botón Contenido también busca en el texto de las páginas abiertas. Mientras buscas, la etiqueta azul de debajo elige dónde: En todas partes, Esta ventana o Solo cerradas (sigue a la vista mientras no sea En todas partes)."
+    "message": "El botón Contenido también busca en el texto de las páginas abiertas.\nMientras buscas, la etiqueta azul de debajo elige dónde: En todas partes, Esta ventana o Solo cerradas (sigue a la vista mientras no sea En todas partes)."
   },
   "reload_auto_reload_a_tabs_menu_reloads": {
-    "message": "Recarga automática (menú de una pestaña) recarga esa pestaña cada cierto tiempo, también con el panel cerrado. Pasa el puntero por la señal verde de la pestaña para ver el tiempo que queda; su × la detiene."
+    "message": "Recarga automática (menú de una pestaña) recarga esa pestaña cada cierto tiempo, también con el panel cerrado.\nPasa el puntero por la señal verde de la pestaña para ver el tiempo que queda; su × la detiene."
   },
   "panel_while_dragging_hold_over_a_folded": {
-    "message": "Al arrastrar, mantén el puntero sobre una ventana o un grupo contraído: se dibuja un contorno a su alrededor y se abre, para que puedas soltar dentro. Suelta donde no cambie nada y la fila vuelve suavemente a su sitio."
+    "message": "Al arrastrar, mantén el puntero sobre una ventana o un grupo contraído: se dibuja un contorno a su alrededor y se abre, para que puedas soltar dentro.\nSuelta donde no cambie nada y la fila vuelve suavemente a su sitio."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "La lupa muestra el zoom propio de cada pestaña con − y +: cambia solo esa pestaña, no todo el sitio. Mantén pulsada la lupa para devolver el zoom normal a todas las pestañas."
+    "message": "La lupa muestra el zoom propio de cada pestaña con − y +.\nSolo cambia esa pestaña, no todas las páginas de ese sitio.\nMantén pulsada la lupa para devolver todas las pestañas al zoom predeterminado de Chrome (configuración de Chrome › Aspecto › Zoom de la página)."
   },
   "panel_close_whats_new": {
     "message": "Cerrar novedades"
@@ -1438,9 +1423,6 @@
   },
   "panel_larger_text_by_default_a_and": {
     "message": "Texto más grande de forma predeterminada; A− y A+ lo cambian."
-  },
-  "routing_default": {
-    "message": "Reset"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -2627,31 +2609,28 @@
     "message": "(sin nombre)"
   },
   "sound_sound_settings_of_this_tab_a": {
-    "message": "Ajustes de sonido de esta pestaña. Una nota que late significa que algo aquí no es el valor predeterminado."
-  },
-  "sound_play_or_pause_the_audio_or": {
-    "message": "Reproduce o pausa el audio o vídeo de esta página."
+    "message": "Ajustes de sonido de esta pestaña.\nUna nota que late significa que algo aquí no es el valor predeterminado."
   },
   "sound_full_tab_the_video_fills_its": {
-    "message": "Pestaña completa: el vídeo ocupa toda su pestaña, de borde a borde, con los botones de su reproductor. Arriba a la derecha del vídeo: reproducir / pausa, la velocidad y la forma de volver. Pulsa de nuevo, o Esc en la pestaña, para volver. Recargar la página también lo devuelve."
+    "message": "Pestaña completa: el vídeo ocupa toda su pestaña, de borde a borde, con los botones de su reproductor.\nArriba a la derecha del vídeo: reproducir / pausa, la velocidad y la forma de volver.\nPulsa de nuevo, o Esc en la pestaña, para volver.\nRecargar la página también lo devuelve."
   },
   "sound_close_this_tab": {
     "message": "Cerrar esta pestaña."
   },
   "sound_volume_of_this_tab_the_players": {
-    "message": "Volumen de esta pestaña: el del propio reproductor, así que su control también se mueve. Doble clic: vuelve al 100%."
+    "message": "Volumen de esta pestaña: el del propio reproductor, así que su control también se mueve.\nDoble clic: vuelve al 100%."
   },
   "sound_this_page_plays_sound_without_a": {
     "message": "Esta página reproduce sonido sin un reproductor al que pueda llegar el panel."
   },
   "sound_time_played_of_the_whole_to": {
-    "message": "Tiempo reproducido del total. Para moverte, haz clic o arrastra la línea fina bajo el nombre de la pestaña."
+    "message": "Tiempo reproducido del total.\nPara moverte, haz clic o arrastra la línea fina bajo el nombre de la pestaña."
   },
   "sound_a_live_stream_it_has_no": {
     "message": "Una emisión en directo: no tiene final por el que moverse."
   },
   "sound_previous_back_10_seconds_the_time": {
-    "message": "Anterior, atrás 10 segundos, el tiempo reproducido del total, adelante 10 segundos, siguiente. En gris donde este reproductor no lo permite."
+    "message": "Anterior, atrás 10 segundos, el tiempo reproducido del total, adelante 10 segundos, siguiente.\nEn gris donde este reproductor no lo permite."
   },
   "sound_playback_speed_of_this_tabs_player": {
     "message": "Velocidad de reproducción del reproductor de esta pestaña."
@@ -2766,19 +2745,13 @@
     "message": "La página no respondió"
   },
   "soundplus_solo_only_the_tabs_with_s": {
-    "message": "Solo: solo siguen sonando las pestañas con la S activada; todas las demás se pausan. Quita la última S y vuelven a sonar."
+    "message": "Solo: solo siguen sonando las pestañas con la S activada; todas las demás se pausan.\nQuita la última S y vuelven a sonar."
   },
   "soundplus_ducker_while_this_tab_plays_every": {
-    "message": "Ducker: mientras esta pestaña suena, todas las demás bajan de volumen. Varios Ducker bajan a las demás, pero no entre sí."
+    "message": "Ducker: mientras esta pestaña suena, todas las demás bajan de volumen.\nVarios Ducker bajan a las demás, pero no entre sí."
   },
   "soundplus_how_quiet_the_other_tabs_get": {
     "message": "Cuánto bajan las demás pestañas mientras suena un Ducker: 1 mucho más bajo, 9 apenas."
-  },
-  "soundplus_remove_every_ducker": {
-    "message": "Quitar todos los Ducker."
-  },
-  "soundplus_take_every_s_off_the_tabs": {
-    "message": "Quitar todas las S: las pestañas que Solo pausó vuelven a sonar."
   },
   "soundplus_ducker_other_tabs_get_quieter_while": {
     "message": "Ducker: las demás pestañas bajan mientras suena esta"
@@ -2805,22 +2778,16 @@
     "message": "Ese dispositivo de salida no está disponible ahora."
   },
   "routing_bypass_the_sound_goes_straight_to": {
-    "message": "Bypass: el sonido va directamente al sistema, sin tocar y sin retraso. Desmárcalo para ajustar aquí el volumen, el balance y el dispositivo."
+    "message": "Bypass: el sonido va directamente al sistema, sin tocar y sin retraso.\nDesmárcalo para ajustar aquí el volumen, el balance y el dispositivo."
   },
   "routing_this_page_plays_sound_without_a": {
     "message": "Esta página reproduce sonido sin un reproductor al que pueda llegar el panel: desmarca Bypass para ajustar su volumen."
   },
   "routing_moves_this_tabs_sound_between_the": {
-    "message": "Mueve el sonido de esta pestaña entre el altavoz izquierdo y el derecho. Doble clic: vuelve al centro."
+    "message": "Mueve el sonido de esta pestaña entre el altavoz izquierdo y el derecho.\nDoble clic: vuelve al centro."
   },
   "routing_which_speakers_or_headphones_play_this": {
-    "message": "Qué altavoces o auriculares reproducen esta pestaña. Doble clic: vuelve al dispositivo del sistema."
-  },
-  "routing_every_tab_back_to_normal_full": {
-    "message": "Todas las pestañas a la normalidad: volumen máximo, centro, dispositivo del sistema, Bypass, sin Ducker, sin Solo."
-  },
-  "routing_bypass_all_every_tab_straight_to": {
-    "message": "Bypass para todas: cada pestaña directamente al sistema. Pulsa de nuevo y las pestañas que pasaban por el panel vuelven a hacerlo."
+    "message": "Qué altavoces o auriculares reproducen esta pestaña.\nDoble clic: vuelve al dispositivo del sistema."
   },
   "routing_centre": {
     "message": "Centro"
@@ -2851,12 +2818,6 @@
   },
   "routing_now_press_alt_option_shift_s_2": {
     "message": "Ahora pulsa Alt (Option)+Shift+S en esa pestaña: ya está abierta. Chrome lo pide una vez por pestaña."
-  },
-  "routing_put_every_tab_back_to_normal": {
-    "message": "¿Devolver todas las pestañas a la normalidad?\n\nVolumen máximo, centro, dispositivo del sistema, Bypass, sin Ducker, sin Solo."
-  },
-  "routing_reset": {
-    "message": "Restablecer"
   },
   "routing_system_default": {
     "message": "Predeterminado del sistema"
@@ -3410,10 +3371,10 @@
     "message": "Pausa auto"
   },
   "soundplus_autopause_when_this_tab_starts": {
-    "message": "Pausa auto: cuando esta pestaña empieza a sonar, las demás que suenan se pausan; cuando se detiene, vuelven a sonar justo esas. Las pestañas con Pausa auto pueden sonar a la vez."
+    "message": "Pausa auto: cuando esta pestaña empieza a sonar, las demás que suenan se pausan; cuando se detiene, vuelven a sonar justo esas.\nLas pestañas con Pausa auto pueden sonar a la vez."
   },
   "soundplus_autopause_for_every_tab": {
-    "message": "Pausa auto para todas las pestañas: una pestaña que empieza a sonar pausa las demás; cuando se detiene, vuelven a sonar"
+    "message": "Pausa auto global: una pestaña que empieza a sonar pausa las demás; cuando se detiene, vuelven a sonar"
   },
   "soundplus_autopause_other_tabs_pause_while": {
     "message": "Pausa auto: las demás pestañas se pausan mientras suena esta"
@@ -3425,7 +3386,7 @@
     "message": "Solo activado"
   },
   "soundplus_tip_autopause": {
-    "message": "Pausa auto: una pestaña que empieza a sonar pausa las demás que suenan y, cuando se detiene (en pausa o al terminar), vuelven a sonar justo esas. Para una pestaña: la casilla Pausa auto en sus ajustes; para todas: Auto en la segunda fila. Las pestañas con su propia Pausa auto pueden sonar a la vez; mientras Solo está activado, decide Solo."
+    "message": "Pausa auto: una pestaña que empieza a sonar pausa las demás que suenan y, cuando se detiene (en pausa o al terminar), vuelven a sonar justo esas.\nPara una pestaña: la casilla Pausa auto en sus ajustes; global: Auto (el globo) en la segunda fila.\nLas pestañas con su propia Pausa auto pueden sonar a la vez; mientras Solo está activado, decide Solo."
   },
   "videopeek_show_video": {
     "message": "Mostrar vídeo"
@@ -3442,11 +3403,8 @@
   "videopeek_without_that_permission": {
     "message": "Sin ese permiso, el vídeo de YouTube no se puede mostrar aquí."
   },
-  "videopeek_show_video_the_tabs_video": {
-    "message": "Mostrar vídeo: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre (el sonido sigue en la pestaña). YouTube, Vimeo, Twitch y archivos de vídeo normales; en gris donde el sitio no lo permite. Pulsa de nuevo para ocultarlo."
-  },
   "videopeek_tip": {
-    "message": "Mostrar vídeo (de prueba), en la fila del reproductor de una pestaña desplegada: el vídeo de la pestaña, pequeño y sin sonido, justo debajo de su nombre y al compás de la pestaña, para ver lo que muestra sin ir a ella. YouTube, Vimeo, Twitch y archivos de vídeo normales."
+    "message": "Mostrar vídeo (de prueba), en la fila del reproductor de una pestaña abierta: el vídeo de la pestaña se reproduce justo bajo su nombre, desde donde estaba, y la pestaña se pausa; un clic en el vídeo lo pausa o reproduce. Al desactivarlo, la pestaña sigue desde donde llegó el vídeo. YouTube, Vimeo, Twitch y archivos de vídeo normales."
   },
   "sound_muted_in_chrome_unmute": {
     "message": "Esta pestaña está silenciada en Chrome. Haz clic para activar el sonido"
@@ -3624,5 +3582,107 @@
   },
   "videobutton_whats_new_narrow_window": {
     "message": "Full tab en una ventana estrecha: el vídeo ocupa solo su propia altura, sin bandas negras, y la página se ve justo debajo."
+  },
+  "soundplus_reset_ducker": {
+    "message": "Restablecer Ducker"
+  },
+  "soundplus_remove_solo": {
+    "message": "Quitar Solo"
+  },
+  "soundplus_remove_solo_hint": {
+    "message": "Quitar Solo: las pestañas que Solo pausó vuelven a sonar."
+  },
+  "soundglobal_default": {
+    "message": "Reset"
+  },
+  "soundglobal_default_title": {
+    "message": "Todas las pestañas a la normalidad"
+  },
+  "soundglobal_default_hint": {
+    "message": "Reset: todas las pestañas a la normalidad — volumen máximo, sin Ducker, sin Solo, sin AutoPause (para todas o para una), Bypass desactivado."
+  },
+  "soundglobal_default_ask": {
+    "message": "¿Devolver todas las pestañas a la normalidad?\n\nVolumen máximo, sin Ducker, sin Solo, sin AutoPause, Bypass desactivado."
+  },
+  "soundglobal_reset": {
+    "message": "Restablecer"
+  },
+  "soundglobal_bypass": {
+    "message": "Bypass"
+  },
+  "soundglobal_bypass_title": {
+    "message": "Bypass para todas: Ducker y Solo no actúan, cada pestaña suena tal cual"
+  },
+  "soundglobal_bypass_hint": {
+    "message": "Bypass para todas: Ducker y Solo dejan de actuar y cada pestaña suena directa, como la reproduce Chrome; AutoPause sigue funcionando.\nPulsa otra vez y Ducker y Solo vuelven a actuar."
+  },
+  "soundglobal_tip": {
+    "message": "En la segunda fila, Reset devuelve todas las pestañas a la normalidad (sin Ducker, Solo ni AutoPause); Bypass deja fuera Ducker y Solo hasta que se pulse otra vez, y AutoPause sigue funcionando."
+  },
+  "routing_tip_reset": {
+    "message": "Bypass en la segunda fila también envía cada pestaña directa al sistema. Doble clic en Balance o Dispositivo para restablecerlo."
+  },
+  "soundplus_autopause_for_every_tab_hold": {
+    "message": "AutoPause global\nMantén 2 segundos para quitar las AutoPause de cada pestaña"
+  },
+  "soundplus_auto_on_for_every_tab": {
+    "message": "AutoPause global está activada (el globo de la segunda fila); la marca propia de esta pestaña vuelve al desactivar el globo"
+  },
+  "soundplus_tab_autopauses_reset": {
+    "message": "Se quitó la AutoPause propia de cada pestaña; solo queda la AutoPause global"
+  },
+  "videopeek_hint": {
+    "message": "Mostrar vídeo: el vídeo de la pestaña se reproduce aquí, bajo su nombre, desde donde estaba la pestaña y con sonido; la pestaña se pausa. Haz clic en el vídeo para pausarlo o reproducirlo. Pulsa otra vez y la pestaña sigue desde donde llegó el vídeo. YouTube, Vimeo, Twitch y archivos de vídeo normales; gris donde el sitio no lo permite."
+  },
+  "videopeek_click_play_pause": {
+    "message": "Clic: pausar o reproducir"
+  },
+  "videopeek_tip_more": {
+    "message": "La pestaña principal se pausa y su vídeo se abre aquí en el mismo minuto, con sonido.\nAl desactivarlo, la pestaña principal sigue desde el nuevo minuto (se vuelve a abrir en ese punto si su página no deja moverlo).\nÚtil para videopódcasts y música.\n**Aviso: beta. No funciona en todos los sitios."
+  },
+  "tips_auto_1_sec_tip": {
+    "message": "Auto: consejo en 1 s"
+  },
+  "tips_tip": {
+    "message": "Consejo"
+  },
+  "tips_close_tab": {
+    "message": "La pestaña va a Cerradas recientemente: {restore} allí la vuelve a abrir."
+  },
+  "tips_close_window": {
+    "message": "La ventana va a Cerradas recientemente, con sus grupos y pestañas: {restore} allí la vuelve a abrir."
+  },
+  "tips_close_group": {
+    "message": "El grupo va a Cerradas recientemente, con sus pestañas: {restore} allí lo vuelve a abrir."
+  },
+  "tips_tab": {
+    "message": "Arrástrala a otra ventana o grupo para moverla allí.\nLas pestañas elegidas juntas (Cmd / Ctrl + clic, Mayús + clic para un rango) van todas."
+  },
+  "tips_tab_split": {
+    "message": "Mantenla sobre otra pestaña hasta que la fila se divida y suéltala: las dos forman una vista dividida, una al lado de la otra."
+  },
+  "favorites_tip_star": {
+    "message": "Con estrella se queda en Cerradas recientemente (una pestaña, un grupo o una ventana): vaciar la lista la deja, y no se quita de allí hasta quitar la estrella. × funciona como siempre."
+  },
+  "soundplus_tip_ducker": {
+    "message": "Ducker activado: cuando esta pestaña suena, las demás bajan de volumen.\nÚtil para una clase con música de fondo.\nVarias pestañas con Ducker mantienen su volumen; las que no lo tienen se bajan."
+  },
+  "panel_whats_new_in_1_5": {
+    "message": "Novedades de la 1.5"
+  },
+  "hovertips_whats_new_tips": {
+    "message": "Consejos al pasar el puntero: déjelo sobre un botón, una pestaña o un grupo y un consejo breve dice qué es; donde hay más que contar, un contorno lo recorre y se abre un consejo más largo. Se activan o desactivan en el menú ⋯ (Mostrar consejos, Auto: consejo en 1 s)."
+  },
+  "videopeek_whats_new_show_video": {
+    "message": "Mostrar vídeo (beta): en la vista de sonido, el vídeo de una pestaña que suena se reproduce justo bajo su nombre, desde donde iba, y la pestaña se pausa; al apagarlo, la pestaña sigue desde ahí. YouTube, Vimeo, Twitch y archivos de vídeo normales."
+  },
+  "soundglobal_whats_new_default_bypass": {
+    "message": "Vista de sonido: Reset devuelve todas las pestañas a lo normal (volumen completo, sin Ducker, Solo ni Pausa auto); Bypass deja fuera Ducker y Solo hasta pulsarlo de nuevo, mientras la Pausa auto sigue funcionando."
+  },
+  "soundplus_whats_new_global_autopause": {
+    "message": "La Pausa auto global actúa en todas las pestañas a la vez; la marca propia de cada pestaña vuelve al apagarla. Mantenga el globo 2 segundos para quitar las marcas de las pestañas."
+  },
+  "panel_whats_new_steady_header": {
+    "message": "Los botones de arriba mantienen su sitio en todas las vistas, y solo se desplaza la lista, bajo la cabecera. En las vistas de sonido y marcadores la lupa queda en su sitio, en gris."
   }
 }

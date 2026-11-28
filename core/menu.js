@@ -68,6 +68,8 @@ function openMenu(e, items, header, level = 0) {
 
   for (const item of items) {
     if (!item) { m.append(el('hr')); continue; }
+    // a line a feature built itself (a row of boxes to tick): as it is
+    if (item instanceof Node) { m.append(item); continue; }
     const [label, fn, sub, icon, off] = item;
     const b = el('button', sub ? 'sub' : null);
     // an item that does not apply right now stays in its place, greyed out

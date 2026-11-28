@@ -9,6 +9,10 @@
 // not empty every other tab that plays is paused, or muted when its sound has no audio or video
 // element to pause. Taking the last S off plays and unmutes exactly the tabs solo stopped.
 //
+// Bypass all (a.bypassAll, the soundGlobal module's button) leaves both out while it is on: no tab
+// is dimmed, the tabs Solo stopped play again, and the S stay where they are, to act again once
+// Bypass is off. AutoPause is not touched by it.
+//
 // It plugs into Playing Tabs (playingTabs/bg.js) through SOUND_BG.
 
 const webTab = (t) => !t.discarded && /^(https?|file):/.test(t.url || '');
@@ -64,6 +68,13 @@ let duckTimer = null, duckRound = 0, mediaTabs = new Set(), watchWaiting = false
 
 async function updateDucking() {
   const a = await audioState();
+  // Bypass all: nothing dims, nothing is held by Solo, no watch runs
+  if (a.bypassAll) {
+    clearInterval(duckTimer);
+    duckTimer = null;
+    await applyDuck(new Map(), a);
+    return;
+  }
   const duckers = Object.entries(a.tabs).filter(([, s]) => s.ducker).map(([id, s]) => ({ id: Number(id), dim: Math.max(1, Math.min(9, s.dim ?? 3)) }));
   // one watch every 1.5 s while a ducker or a solo is on
   if (!duckers.length && !a.solo.length) {
@@ -192,7 +203,7 @@ async function audioSolo({ tabId, on }) {
     a.solo = a.solo.filter((x) => x !== tabId);
     if (!a.solo.length) {
       for (const id of Object.keys(a.held)) await releaseTab(a, Number(id));
-    } else {
+    } else if (!a.bypassAll) {
       const t = await chrome.tabs.get(tabId).catch(() => null);
       if (t) await holdTab(a, t);
     }
@@ -213,7 +224,8 @@ async function audioSoloOff() {
 // A tab that starts playing pauses the other tabs that play; when it stops (paused, at its end or
 // closed) exactly those play again, as with the play/pause for everything. For every tab
 // (Settings › autoPause, the globe on the view's row) or for one tab (its own Autopause box).
-// Tabs that have their own Autopause may play together. While solo is on, solo decides.
+// Tabs that have their own Autopause may play together. While solo is on, solo decides (not while
+// Bypass all leaves Solo out).
 // a.auto: { [tab that started]: { [tab it stopped]: 'paused' | 'muted' } }, kept with the sound
 // state, so a held tab waits for the tab that holds it, and a chain unwinds in order.
 
@@ -242,7 +254,7 @@ const autoHolder = (a, id) => Object.keys(a.auto || {}).find((k) => a.auto[k][id
 
 async function autoStarted(tabId) {
   const a = await audioState();
-  if (a.solo.length || (autoResumed.get(tabId) || 0) > Date.now()) return;
+  if ((a.solo.length && !a.bypassAll) || (autoResumed.get(tabId) || 0) > Date.now()) return;
   a.auto = a.auto || {};
   // a tab played again by hand while another one held it is no longer held by it
   const was = autoHolder(a, tabId);
@@ -288,7 +300,15 @@ async function autoStopped(tabId) {
   await autoRelease(list);
 }
 
-// every hold let go at once (Default on the view's row)
+// the globe held down: every tab's own AutoPause tick goes (the globe stays as it is)
+async function audioAutoReset() {
+  const a = await audioState();
+  for (const id of Object.keys(a.tabs)) if (a.tabs[id].autopause) a.tabs[id] = { ...a.tabs[id], autopause: false };
+  await saveAudio(a);
+  await autoWire();
+}
+
+// every hold let go at once (Default on the view's row, below)
 async function autoReleaseAll(a) {
   const all = a.auto || {};
   a.auto = {};
@@ -371,6 +391,21 @@ chrome.tabs.onUpdated.addListener((tabId, info) => {
   if ('audible' in info && duckTimer) serial(updateDucking).catch(() => {});
 });
 
-Object.assign(HANDLERS, { audioDuckReset, audioSolo, audioSoloOff });
+// Default (soundGlobal): the tabs Solo or AutoPause stopped play again, and AutoPause for every tab
+// goes off too (the duckers, the S and each tab's own AutoPause go with the fresh state)
+SOUND_BG.reset.push(async (a) => {
+  for (const id of Object.keys(a.held)) await releaseTab(a, Number(id));
+  await autoReleaseAll(a);
+  const { settings } = await chrome.storage.local.get('settings');
+  if (settings && settings.autoPause) await chrome.storage.local.set({ settings: { ...settings, autoPause: false } });
+  return async () => { await updateDucking(); await autoWire(); };
+});
+// Bypass all on: the tabs Solo stopped play again (the S stay); on or off, the ducking follows
+SOUND_BG.bypass.push(async (on, a) => {
+  if (on) for (const id of Object.keys(a.held)) await releaseTab(a, Number(id));
+  return () => updateDucking();
+});
+
+Object.assign(HANDLERS, { audioDuckReset, audioSolo, audioSoloOff, audioAutoReset });
 // the worker may have slept: a ducker that is on keeps working
 serial(updateDucking).catch(() => {});

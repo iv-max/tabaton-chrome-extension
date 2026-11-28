@@ -1253,20 +1253,8 @@
   "panel_more_actions": {
     "message": "Weitere Aktionen"
   },
-  "routing_every_tab_back_to_normal": {
-    "message": "Alle Tabs zurück auf normal"
-  },
-  "routing_bypass_all_every_tab_straight_to_2": {
-    "message": "Bypass für alle: jeder Tab direkt ans System"
-  },
   "sound_pause_everything_that_plays": {
     "message": "Alles pausieren, was abspielt"
-  },
-  "soundplus_remove_every_ducker_2": {
-    "message": "Alle Ducker entfernen"
-  },
-  "soundplus_take_every_s_off": {
-    "message": "Alle S ausschalten"
   },
   "memory_show_the_load": {
     "message": "Auslastung anzeigen"
@@ -1293,16 +1281,16 @@
     "message": "Ziehen Sie eine Gruppe auf den oberen oder unteren Rand einer anderen Gruppe, um sie dorthin zu verschieben."
   },
   "panel_drag_a_group_into_an_open": {
-    "message": "Ziehen Sie eine Gruppe in eine offene Gruppe, um sie zwischen deren Tabs zu verschachteln: Die Linie zeigt, wo sie landet. Lassen Sie sie in der Lücke unter einer Gruppe oder auf einem Fensterkopf los, um sie wieder herauszunehmen."
+    "message": "Ziehen Sie eine Gruppe in eine offene Gruppe, um sie zwischen deren Tabs zu verschachteln: Die Linie zeigt, wo sie landet.\nLassen Sie sie in der Lücke unter einer Gruppe oder auf einem Fensterkopf los, um sie wieder herauszunehmen."
   },
   "panel_drag_tabs_onto_the_middle_of": {
     "message": "Ziehen Sie Tabs auf die Mitte einer Gruppenkopfzeile, um sie in diese Gruppe zu legen, zwischen Zeilen, um sie dort zu platzieren, oder auf eine Fensterkopfzeile, um sie ans Ende dieses Fensters zu schicken."
   },
   "panel_drag_a_whole_window_by_its": {
-    "message": "Ziehen Sie ein ganzes Fenster an seiner Kopfzeile: auf die Kopfzeile eines anderen Fensters oder zwischen Zeilen, und wählen Sie „Zusammenführen“ (seine Tabs und Gruppen, wie sie sind) oder „Als neue Gruppe verschieben“ (seine Tabs in einer Gruppe mit dem Namen des Fensters, seine Gruppen darin verschachtelt). Auf der Kopfzeile einer Gruppe wird alles mit dieser Gruppe zusammengeführt; innerhalb einer Gruppe abgelegt, werden seine eigenen Gruppen darin verschachtelt."
+    "message": "Ziehen Sie ein ganzes Fenster an seiner Kopfzeile: auf die Kopfzeile eines anderen Fensters oder zwischen Zeilen, und wählen Sie „Zusammenführen“ (seine Tabs und Gruppen, wie sie sind) oder „Als neue Gruppe verschieben“ (seine Tabs in einer Gruppe mit dem Namen des Fensters, seine Gruppen darin verschachtelt).\nAuf der Kopfzeile einer Gruppe wird alles mit dieser Gruppe zusammengeführt; innerhalb einer Gruppe abgelegt, werden seine eigenen Gruppen darin verschachtelt."
   },
   "split_two_tabs_chrome_shows_side_by": {
-    "message": "Zwei Tabs, die Chrome nebeneinander zeigt (geteilte Ansicht), sind eine Zeile, in der Mitte geteilt. Zeigen Sie auf eine Hälfte: Die andere schrumpft auf ihr Symbol, diese zeigt Namen und Schaltflächen. Ziehen Sie die Zeile, um das Paar zu verschieben; ziehen Sie ✋, die erste Schaltfläche einer Hälfte, um diesen Tab herauszuziehen, wohin Sie wollen, auch direkt über oder unter das Paar. ⇄ in der Mitte tauscht die Hälften."
+    "message": "Zwei Tabs, die Chrome nebeneinander zeigt (geteilte Ansicht), sind eine Zeile, in der Mitte geteilt.\nZeigen Sie auf eine Hälfte: Die andere schrumpft auf ihr Symbol, diese zeigt Namen und Schaltflächen.\nZiehen Sie die Zeile, um das Paar zu verschieben; ziehen Sie ✋, die erste Schaltfläche einer Hälfte, um diesen Tab herauszuziehen, wohin Sie wollen, auch direkt über oder unter das Paar. ⇄ in der Mitte tauscht die Hälften."
   },
   "split_from_chrome_155_drop_a_tab": {
     "message": "Ab Chrome 155: Legen Sie einen Tab auf die Mitte einer Hälfte, um ihn an deren Stelle zu setzen (der bisherige Tab kommt direkt unter das Paar), oder halten Sie einen Tab über einen anderen, bis sich die Zeile teilt, und lassen Sie ihn los, um ein Paar zu bilden."
@@ -1317,49 +1305,46 @@
     "message": "Speicher und CPU"
   },
   "memory_counters_read_tabs_groups_memory_16t": {
-    "message": "Die Zähler zeigen Tabs, Gruppen, Speicher: 16t/2g/0.3G. G ist Speicher in Gigabyte: 0.1G sind etwa 100 MB, alle 30 Sekunden aktualisiert. In den Einstellungen im Menü ⋯ wählen Sie, welche Zähler angezeigt werden."
+    "message": "Die Zähler zeigen Tabs, Gruppen, Speicher: 16t/2g/0.3G.\nG ist Speicher in Gigabyte: 0.1G sind etwa 100 MB, alle 30 Sekunden aktualisiert.\nIn den Einstellungen im Menü ⋯ wählen Sie, welche Zähler angezeigt werden."
   },
   "memory_the_line_at_the_very_bottom": {
-    "message": "Die Zeile ganz unten zählt Fenster, Gruppen und Tabs, dann den belegten Speicher des Computers vom gesamten und den Anteil der Tabs daran. Der Tacho am Ende ergänzt die Auslastung: CPU des Computers und der Tabs, alle 5 Sekunden gelesen."
+    "message": "Die Zeile ganz unten zählt Fenster, Gruppen und Tabs, dann den belegten Speicher des Computers vom gesamten und den Anteil der Tabs daran.\nDer Tacho am Ende ergänzt die Auslastung: CPU des Computers und der Tabs, alle 5 Sekunden gelesen."
   },
   "panel_sound": {
     "message": "Ton (♪)"
   },
   "sound_shows_only_tabs_that_play_sound": {
-    "message": "♪ zeigt nur Tabs, die Ton abspielen oder pausiertes Audio oder Video enthalten, jeweils mit Wiedergabe/Pause und ×. Das Tabaton-T an seiner Stelle bringt Sie zurück. Die Note pulsiert, solange der Ton eines Tabs vom Normalzustand abweicht."
+    "message": "♪ zeigt nur Tabs, die Ton abspielen oder pausiertes Audio oder Video enthalten, jeweils mit Wiedergabe/Pause und ×.\nDas Tabaton-T an seiner Stelle bringt Sie zurück.\nDie Note pulsiert, solange der Ton eines Tabs vom Normalzustand abweicht."
   },
   "sound_volume_sets_the_players_own_volume": {
     "message": "„Lautstärke“ stellt die Lautstärke des Players selbst ein, sodass der Regler der Website mitläuft. Doppelklick setzt sie auf 100 % zurück."
   },
   "sound_the_four_corners_left_of_play": {
-    "message": "Die vier Ecken links von Wiedergabe (sichtbar, solange der Zeiger auf dem Tab ist) dehnen das Video über seinen ganzen Tab, randlos. Oben rechts auf dem Video, solange sich die Maus bewegt: Wiedergabe / Pause, die Geschwindigkeit und die Schaltfläche zum Zurücksetzen. Erneut drücken oder Esc in diesem Tab stellt es zurück; ein Neuladen der Seite ebenfalls."
+    "message": "Die vier Ecken links von Wiedergabe (sichtbar, solange der Zeiger auf dem Tab ist) dehnen das Video über seinen ganzen Tab, randlos.\nOben rechts auf dem Video, solange sich die Maus bewegt: Wiedergabe / Pause, die Geschwindigkeit und die Schaltfläche zum Zurücksetzen.\nErneut drücken oder Esc in diesem Tab stellt es zurück; ein Neuladen der Seite ebenfalls."
   },
   "soundplus_ducker_while_that_tab_plays_the": {
     "message": "Ducker: Solange dieser Tab spielt, werden die anderen leiser, bis „Andere absenken auf“ (1 viel leiser, 9 kaum)."
   },
   "soundplus_s_next_to_play_is_solo": {
-    "message": "S neben Wiedergabe ist Solo: Alle anderen spielenden Tabs pausieren. S auf mehreren Tabs lässt sie alle spielen; wenn das letzte S aus ist, spielen die pausierten Tabs wieder."
+    "message": "S neben Wiedergabe ist Solo: Alle anderen spielenden Tabs pausieren.\nS auf mehreren Tabs lässt sie alle spielen; wenn das letzte S aus ist, spielen die pausierten Tabs wieder."
   },
   "routing_bypass_on_by_default_sends_a": {
-    "message": "Bypass, standardmäßig an, schickt den Ton eines Tabs ohne Verzögerung direkt an Ihr System; „Lautstärke“ wirkt dann über den Player. Nehmen Sie das Häkchen heraus, um Balance und Gerät einzustellen: Chrome fragt beim ersten Mal um Erlaubnis und möchte die Erweiterung eventuell einmal auf diesem Tab aufgerufen haben (Alt (Option)+Shift+S oder Rechtsklick auf die Seite)."
-  },
-  "routing_on_the_second_row_default_puts": {
-    "message": "In der zweiten Reihe setzt „Standard“ alle Tabs auf normal zurück, Bypass schickt alle direkt ans System. Doppelklick auf Balance oder Gerät setzt es zurück."
+    "message": "Bypass, standardmäßig an, schickt den Ton eines Tabs ohne Verzögerung direkt an Ihr System; „Lautstärke“ wirkt dann über den Player.\nNehmen Sie das Häkchen heraus, um Balance und Gerät einzustellen: Chrome fragt beim ersten Mal um Erlaubnis und möchte die Erweiterung eventuell einmal auf diesem Tab aufgerufen haben (Alt (Option)+Shift+S oder Rechtsklick auf die Seite)."
   },
   "bookmarks_b_next_to_the_text_size": {
-    "message": "B neben den Textgrößen-Schaltflächen zeigt die Lesezeichen von Chrome auf ihrem eigenen blassen, warmen Hintergrund (Einstellungen › Lesezeichen). Ein Klick öffnet eines in diesem Fenster; die Suche durchsucht sie mit. Das Tabaton-T an seiner Stelle bringt Sie zurück."
+    "message": "B neben den Textgrößen-Schaltflächen zeigt die Lesezeichen von Chrome auf ihrem eigenen blassen, warmen Hintergrund (Einstellungen › Lesezeichen).\nEin Klick öffnet eines in diesem Fenster; die Suche durchsucht sie mit.\nDas Tabaton-T an seiner Stelle bringt Sie zurück."
   },
   "panel_the_content_button_also_searches_the": {
-    "message": "Die Schaltfläche „Inhalt“ durchsucht auch den Text offener Seiten. Während der Suche wählt das blaue Schild darunter, wo: „Überall“, „Dieses Fenster“ oder „Nur geschlossene“ (es bleibt sichtbar, solange nicht „Überall“ gewählt ist)."
+    "message": "Die Schaltfläche „Inhalt“ durchsucht auch den Text offener Seiten.\nWährend der Suche wählt das blaue Schild darunter, wo: „Überall“, „Dieses Fenster“ oder „Nur geschlossene“ (es bleibt sichtbar, solange nicht „Überall“ gewählt ist)."
   },
   "reload_auto_reload_a_tabs_menu_reloads": {
-    "message": "Auto-Neuladen (im Menü eines Tabs) lädt diesen Tab in Abständen neu, auch bei geschlossenem Bereich. Zeigen Sie auf das grüne Zeichen am Tab, um die verbleibende Zeit zu sehen; sein × stoppt es."
+    "message": "Auto-Neuladen (im Menü eines Tabs) lädt diesen Tab in Abständen neu, auch bei geschlossenem Bereich.\nZeigen Sie auf das grüne Zeichen am Tab, um die verbleibende Zeit zu sehen; sein × stoppt es."
   },
   "panel_while_dragging_hold_over_a_folded": {
-    "message": "Halten Sie beim Ziehen über einem eingeklappten Fenster oder einer Gruppe inne: Ein Umriss zeichnet sich darum, und es klappt auf, damit Sie darin ablegen können. Lassen Sie dort los, wo sich nichts ändert, und die Zeile gleitet an ihren Platz zurück."
+    "message": "Halten Sie beim Ziehen über einem eingeklappten Fenster oder einer Gruppe inne: Ein Umriss zeichnet sich darum, und es klappt auf, damit Sie darin ablegen können.\nLassen Sie dort los, wo sich nichts ändert, und die Zeile gleitet an ihren Platz zurück."
   },
   "zoom_the_magnifier_shows_each_tabs_own": {
-    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +: Er ändert nur diesen Tab, nicht die ganze Website. Die Lupe gedrückt halten, um alle Tabs auf den normalen Zoom zurückzusetzen."
+    "message": "Die Lupe zeigt den eigenen Zoom jedes Tabs mit − und +.\nEr ändert nur diesen Tab, nicht alle Seiten dieser Website.\nDie Lupe gedrückt halten, um alle Tabs auf Chromes Standardzoom zurückzusetzen (Chrome-Einstellungen › Darstellung › Seitenzoom)."
   },
   "panel_close_whats_new": {
     "message": "Neuigkeiten schließen"
@@ -1438,9 +1423,6 @@
   },
   "panel_larger_text_by_default_a_and": {
     "message": "Standardmäßig größerer Text; A− und A+ ändern ihn."
-  },
-  "routing_default": {
-    "message": "Reset"
   },
   "routing_bypass": {
     "message": "Bypass"
@@ -2630,31 +2612,28 @@
     "message": "(ohne Namen)"
   },
   "sound_sound_settings_of_this_tab_a": {
-    "message": "Toneinstellungen dieses Tabs. Eine pulsierende Note bedeutet, dass hier etwas vom Standard abweicht."
-  },
-  "sound_play_or_pause_the_audio_or": {
-    "message": "Audio oder Video auf dieser Seite abspielen oder pausieren."
+    "message": "Toneinstellungen dieses Tabs.\nEine pulsierende Note bedeutet, dass hier etwas vom Standard abweicht."
   },
   "sound_full_tab_the_video_fills_its": {
-    "message": "Ganzer Tab: Das Video füllt seinen Tab randlos, mit den Schaltflächen seines Players. Oben rechts auf dem Video: Wiedergabe / Pause, die Geschwindigkeit und der Weg zurück. Erneut drücken oder Esc im Tab stellt es zurück. Ein Neuladen der Seite ebenfalls."
+    "message": "Ganzer Tab: Das Video füllt seinen Tab randlos, mit den Schaltflächen seines Players.\nOben rechts auf dem Video: Wiedergabe / Pause, die Geschwindigkeit und der Weg zurück.\nErneut drücken oder Esc im Tab stellt es zurück.\nEin Neuladen der Seite ebenfalls."
   },
   "sound_close_this_tab": {
     "message": "Diesen Tab schließen."
   },
   "sound_volume_of_this_tab_the_players": {
-    "message": "Lautstärke dieses Tabs: die des Players, sodass sein Regler mitläuft. Doppelklick: zurück auf 100 %."
+    "message": "Lautstärke dieses Tabs: die des Players, sodass sein Regler mitläuft.\nDoppelklick: zurück auf 100 %."
   },
   "sound_this_page_plays_sound_without_a": {
     "message": "Diese Seite spielt Ton ohne einen Player ab, den der Bereich erreichen kann."
   },
   "sound_time_played_of_the_whole_to": {
-    "message": "Gespielte Zeit von der Gesamtzeit. Zum Springen klicken oder ziehen Sie die dünne Linie unter dem Namen des Tabs."
+    "message": "Gespielte Zeit von der Gesamtzeit.\nZum Springen klicken oder ziehen Sie die dünne Linie unter dem Namen des Tabs."
   },
   "sound_a_live_stream_it_has_no": {
     "message": "Ein Livestream: Er hat kein Ende, zu dem man springen könnte."
   },
   "sound_previous_back_10_seconds_the_time": {
-    "message": "Zurück, 10 Sekunden zurück, gespielte Zeit von der Gesamtzeit, 10 Sekunden vor, weiter. Grau, wo dieser Player es nicht erlaubt."
+    "message": "Zurück, 10 Sekunden zurück, gespielte Zeit von der Gesamtzeit, 10 Sekunden vor, weiter.\nGrau, wo dieser Player es nicht erlaubt."
   },
   "sound_playback_speed_of_this_tabs_player": {
     "message": "Wiedergabegeschwindigkeit des Players in diesem Tab."
@@ -2769,19 +2748,13 @@
     "message": "Die Seite hat nicht geantwortet"
   },
   "soundplus_solo_only_the_tabs_with_s": {
-    "message": "Solo: Nur die Tabs mit eingeschaltetem S spielen weiter, alle anderen pausieren. Schalten Sie das letzte S aus, und sie spielen wieder."
+    "message": "Solo: Nur die Tabs mit eingeschaltetem S spielen weiter, alle anderen pausieren.\nSchalten Sie das letzte S aus, und sie spielen wieder."
   },
   "soundplus_ducker_while_this_tab_plays_every": {
-    "message": "Ducker: Solange dieser Tab spielt, werden alle anderen leiser. Mehrere Ducker senken die anderen ab, aber nicht sich gegenseitig."
+    "message": "Ducker: Solange dieser Tab spielt, werden alle anderen leiser.\nMehrere Ducker senken die anderen ab, aber nicht sich gegenseitig."
   },
   "soundplus_how_quiet_the_other_tabs_get": {
     "message": "Wie leise die anderen Tabs werden, während ein Ducker spielt: 1 viel leiser, 9 kaum leiser."
-  },
-  "soundplus_remove_every_ducker": {
-    "message": "Alle Ducker entfernen."
-  },
-  "soundplus_take_every_s_off_the_tabs": {
-    "message": "Alle S ausschalten: Die von Solo pausierten Tabs spielen wieder."
   },
   "soundplus_ducker_other_tabs_get_quieter_while": {
     "message": "Ducker: Andere Tabs werden leiser, solange dieser spielt"
@@ -2808,22 +2781,16 @@
     "message": "Dieses Ausgabegerät ist gerade nicht verfügbar."
   },
   "routing_bypass_the_sound_goes_straight_to": {
-    "message": "Bypass: Der Ton geht direkt an Ihr System, unverändert und ohne Verzögerung. Nehmen Sie das Häkchen heraus, um Lautstärke, Balance und Gerät hier einzustellen."
+    "message": "Bypass: Der Ton geht direkt an Ihr System, unverändert und ohne Verzögerung.\nNehmen Sie das Häkchen heraus, um Lautstärke, Balance und Gerät hier einzustellen."
   },
   "routing_this_page_plays_sound_without_a": {
     "message": "Diese Seite spielt Ton ohne einen Player ab, den der Bereich erreichen kann: Nehmen Sie das Häkchen bei Bypass heraus, um ihre Lautstärke einzustellen."
   },
   "routing_moves_this_tabs_sound_between_the": {
-    "message": "Verschiebt den Ton dieses Tabs zwischen linkem und rechtem Lautsprecher. Doppelklick: zurück zur Mitte."
+    "message": "Verschiebt den Ton dieses Tabs zwischen linkem und rechtem Lautsprecher.\nDoppelklick: zurück zur Mitte."
   },
   "routing_which_speakers_or_headphones_play_this": {
-    "message": "Welche Lautsprecher oder Kopfhörer diesen Tab abspielen. Doppelklick: zurück zum Systemgerät."
-  },
-  "routing_every_tab_back_to_normal_full": {
-    "message": "Alle Tabs zurück auf normal: volle Lautstärke, Mitte, Systemgerät, Bypass, keine Ducker, kein Solo."
-  },
-  "routing_bypass_all_every_tab_straight_to": {
-    "message": "Bypass für alle: jeder Tab direkt ans System. Erneut drücken, und die Tabs, die durch den Bereich liefen, tun es wieder."
+    "message": "Welche Lautsprecher oder Kopfhörer diesen Tab abspielen.\nDoppelklick: zurück zum Systemgerät."
   },
   "routing_centre": {
     "message": "Mitte"
@@ -2854,12 +2821,6 @@
   },
   "routing_now_press_alt_option_shift_s_2": {
     "message": "Drücken Sie jetzt Alt (Option)+Shift+S auf diesem Tab – er ist jetzt offen. Chrome fragt einmal pro Tab danach."
-  },
-  "routing_put_every_tab_back_to_normal": {
-    "message": "Alle Tabs auf normal zurücksetzen?\n\nVolle Lautstärke, Mitte, Systemgerät, Bypass, keine Ducker, kein Solo."
-  },
-  "routing_reset": {
-    "message": "Zurücksetzen"
   },
   "routing_system_default": {
     "message": "Systemstandard"
@@ -3413,10 +3374,10 @@
     "message": "AutoPause"
   },
   "soundplus_autopause_when_this_tab_starts": {
-    "message": "AutoPause: Wenn dieser Tab zu spielen beginnt, pausieren die anderen spielenden Tabs; hört er auf, spielen genau diese wieder. Tabs mit AutoPause können gemeinsam spielen."
+    "message": "AutoPause: Wenn dieser Tab zu spielen beginnt, pausieren die anderen spielenden Tabs; hört er auf, spielen genau diese wieder.\nTabs mit AutoPause können gemeinsam spielen."
   },
   "soundplus_autopause_for_every_tab": {
-    "message": "AutoPause für alle Tabs: Ein Tab, der zu spielen beginnt, pausiert die anderen; hört er auf, spielen sie wieder"
+    "message": "Globale AutoPause: Ein Tab, der zu spielen beginnt, pausiert die anderen; hört er auf, spielen sie wieder"
   },
   "soundplus_autopause_other_tabs_pause_while": {
     "message": "AutoPause: Andere Tabs pausieren, solange dieser spielt"
@@ -3428,7 +3389,7 @@
     "message": "Solo an"
   },
   "soundplus_tip_autopause": {
-    "message": "AutoPause: Ein Tab, der zu spielen beginnt, pausiert die anderen spielenden Tabs, und wenn er aufhört (pausiert oder zu Ende), spielen genau diese wieder. Für einen Tab: das Kästchen AutoPause in seinen Einstellungen; für alle Tabs: Auto in der zweiten Reihe. Tabs mit eigener AutoPause können gemeinsam spielen; solange Solo an ist, entscheidet Solo."
+    "message": "AutoPause: Ein Tab, der zu spielen beginnt, pausiert die anderen spielenden Tabs, und wenn er aufhört (pausiert oder zu Ende), spielen genau diese wieder.\nFür einen Tab: das Kästchen AutoPause in seinen Einstellungen; global: Auto (der Globus) in der zweiten Reihe.\nTabs mit eigener AutoPause können gemeinsam spielen; solange Solo an ist, entscheidet Solo."
   },
   "videopeek_show_video": {
     "message": "Video zeigen"
@@ -3445,11 +3406,8 @@
   "videopeek_without_that_permission": {
     "message": "Ohne diese Berechtigung lässt sich das YouTube-Video hier nicht zeigen."
   },
-  "videopeek_show_video_the_tabs_video": {
-    "message": "Video zeigen: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen (der Ton bleibt im Tab). YouTube, Vimeo, Twitch und einfache Videodateien; grau, wo die Website es nicht erlaubt. Erneut drücken zum Ausblenden."
-  },
   "videopeek_tip": {
-    "message": "Video zeigen (zum Ausprobieren), in der Player-Zeile eines aufgeklappten Tabs: das Video des Tabs, klein und ohne Ton, direkt unter seinem Namen und im Takt mit dem Tab – so sehen Sie, was er zeigt, ohne hinzuwechseln. YouTube, Vimeo, Twitch und einfache Videodateien."
+    "message": "Video zeigen (Test), in der Player-Zeile eines geöffneten Tabs: Das Video des Tabs spielt direkt unter seinem Namen weiter, an derselben Stelle, und der Tab pausiert; ein Klick aufs Video pausiert oder spielt es. Ausgeschaltet spielt der Tab dort weiter, wo das Video angekommen ist. YouTube, Vimeo, Twitch und normale Videodateien."
   },
   "sound_muted_in_chrome_unmute": {
     "message": "Dieser Tab ist in Chrome stummgeschaltet. Klicken, um den Ton einzuschalten"
@@ -3627,5 +3585,107 @@
   },
   "videobutton_whats_new_narrow_window": {
     "message": "Full tab in einem schmalen Fenster: Das Video nimmt nur seine eigene Höhe ein, ohne schwarze Balken, und die Seite ist direkt darunter zu sehen."
+  },
+  "soundplus_reset_ducker": {
+    "message": "Ducker zurücksetzen"
+  },
+  "soundplus_remove_solo": {
+    "message": "Solo entfernen"
+  },
+  "soundplus_remove_solo_hint": {
+    "message": "Solo entfernen: Die von Solo pausierten Tabs spielen wieder."
+  },
+  "soundglobal_default": {
+    "message": "Reset"
+  },
+  "soundglobal_default_title": {
+    "message": "Alle Tabs wieder normal"
+  },
+  "soundglobal_default_hint": {
+    "message": "Reset: alle Tabs wieder normal — volle Lautstärke, kein Ducker, kein Solo, keine AutoPause (für alle Tabs oder einzelne), Bypass aus."
+  },
+  "soundglobal_default_ask": {
+    "message": "Alle Tabs auf normal zurücksetzen?\n\nVolle Lautstärke, kein Ducker, kein Solo, keine AutoPause, Bypass aus."
+  },
+  "soundglobal_reset": {
+    "message": "Zurücksetzen"
+  },
+  "soundglobal_bypass": {
+    "message": "Bypass"
+  },
+  "soundglobal_bypass_title": {
+    "message": "Bypass für alle: Ducker und Solo sind aus, jeder Tab spielt, wie er ist"
+  },
+  "soundglobal_bypass_hint": {
+    "message": "Bypass für alle: Ducker und Solo wirken nicht mehr, jeder Tab spielt direkt, wie Chrome ihn abspielt; AutoPause arbeitet weiter.\nNoch einmal drücken, und Ducker und Solo wirken wieder."
+  },
+  "soundglobal_tip": {
+    "message": "In der zweiten Reihe setzt Reset alle Tabs zurück (kein Ducker, Solo oder AutoPause); Bypass schaltet Ducker und Solo aus, bis man ihn wieder drückt, AutoPause arbeitet weiter."
+  },
+  "routing_tip_reset": {
+    "message": "Bypass in der zweiten Reihe schickt außerdem jeden Tab direkt ans System. Doppelklick auf Balance oder Gerät stellt es zurück."
+  },
+  "soundplus_autopause_for_every_tab_hold": {
+    "message": "Globale AutoPause\n2 Sekunden halten, um die AutoPause der einzelnen Tabs zurückzusetzen"
+  },
+  "soundplus_auto_on_for_every_tab": {
+    "message": "Globale AutoPause ist an (der Globus in der zweiten Reihe); das eigene Häkchen dieses Tabs kommt zurück, wenn der Globus aus ist"
+  },
+  "soundplus_tab_autopauses_reset": {
+    "message": "Die eigene AutoPause jedes Tabs ist aus; nur die Globale AutoPause bleibt"
+  },
+  "videopeek_hint": {
+    "message": "Video zeigen: Das Video des Tabs spielt hier unter seinem Namen weiter, an derselben Stelle und mit Ton; der Tab selbst pausiert. Ein Klick aufs Video pausiert oder spielt es. Noch einmal drücken, und der Tab spielt dort weiter, wo das Video angekommen ist. YouTube, Vimeo, Twitch und normale Videodateien; grau, wo die Website es nicht erlaubt."
+  },
+  "videopeek_click_play_pause": {
+    "message": "Klick: Pause oder Wiedergabe"
+  },
+  "videopeek_tip_more": {
+    "message": "Der Haupttab pausiert, und sein Video öffnet sich hier an derselben Stelle, mit Ton.\nAusgeschaltet spielt der Haupttab ab der neuen Stelle weiter (er wird an dieser Stelle neu geöffnet, wenn seine Seite das Springen nicht erlaubt).\nPraktisch für Video-Podcasts und Musik.\n**Hinweis: Beta. Funktioniert nicht auf jeder Website."
+  },
+  "tips_auto_1_sec_tip": {
+    "message": "Auto: Tipp nach 1 s"
+  },
+  "tips_tip": {
+    "message": "Tipp"
+  },
+  "tips_close_tab": {
+    "message": "Der Tab kommt nach „Zuletzt geschlossen“: {restore} dort öffnet ihn wieder."
+  },
+  "tips_close_window": {
+    "message": "Das Fenster kommt mit seinen Gruppen und Tabs nach „Zuletzt geschlossen“: {restore} dort öffnet es wieder."
+  },
+  "tips_close_group": {
+    "message": "Die Gruppe kommt mit ihren Tabs nach „Zuletzt geschlossen“: {restore} dort öffnet sie wieder."
+  },
+  "tips_tab": {
+    "message": "In ein anderes Fenster oder eine Gruppe ziehen, um ihn dorthin zu verschieben.\nZusammen gewählte Tabs (Cmd / Strg + Klick, Umschalt + Klick für einen Bereich) gehen alle mit."
+  },
+  "tips_tab_split": {
+    "message": "Über einem anderen Tab halten, bis sich die Zeile teilt, dann loslassen: Die beiden werden zur geteilten Ansicht, nebeneinander."
+  },
+  "favorites_tip_star": {
+    "message": "Mit Stern bleibt es in „Zuletzt geschlossen“ (ein Tab, eine Gruppe oder ein Fenster): Das Leeren der Liste lässt es stehen, und entfernt wird es dort erst, wenn der Stern weg ist. × funktioniert wie immer."
+  },
+  "soundplus_tip_ducker": {
+    "message": "Ducker an: Wenn dieser Tab spielt, werden die anderen leiser.\nPraktisch für eine Vorlesung über Musik.\nMehrere Tabs mit Ducker behalten ihre Lautstärke, Tabs ohne werden leiser gestellt."
+  },
+  "panel_whats_new_in_1_5": {
+    "message": "Neu in 1.5"
+  },
+  "hovertips_whats_new_tips": {
+    "message": "Tipps beim Zeigen: Bleibt der Zeiger auf einer Schaltfläche, einem Tab oder einer Gruppe, sagt ein kurzer Tipp, was es ist; gibt es mehr zu sagen, läuft ein Rahmen herum und ein längerer Tipp öffnet sich. Ein- und ausschalten im Menü ⋯ (Tipps anzeigen, Auto: Tipp nach 1 s)."
+  },
+  "videopeek_whats_new_show_video": {
+    "message": "Video zeigen (Beta): In der Tonansicht spielt das Video eines Tabs direkt unter seinem Namen, ab der Stelle, an der der Tab war, und der Tab pausiert; ausgeschaltet spielt der Tab von dort weiter. YouTube, Vimeo, Twitch und einfache Videodateien."
+  },
+  "soundglobal_whats_new_default_bypass": {
+    "message": "Tonansicht: Reset setzt jeden Tab zurück (volle Lautstärke, kein Ducker, Solo oder AutoPause); Bypass lässt Ducker und Solo außen vor, bis es erneut gedrückt wird, AutoPause arbeitet weiter."
+  },
+  "soundplus_whats_new_global_autopause": {
+    "message": "Globale AutoPause gilt für alle Tabs zugleich; das eigene Häkchen jedes Tabs kehrt zurück, wenn sie aus ist. Den Globus 2 Sekunden halten entfernt die Häkchen der Tabs."
+  },
+  "panel_whats_new_steady_header": {
+    "message": "Die Schaltflächen oben bleiben in jeder Ansicht an ihrem Platz, und nur die Liste scrollt, unter der Kopfzeile. In der Ton- und Lesezeichenansicht bleibt die Lupe grau an ihrem Platz."
   }
 }
