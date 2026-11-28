@@ -3,6 +3,12 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.55 — store 1.5.0 ready
+- store/release.json → 1.5.0: the store build brings everything but audio routing. On top of 1.4.2 it adds tips on hover (hoverTips), Default and Bypass (soundGlobal) and Show video (videoPeek), with the core's changes of 1.5.52–1.5.55 (tips, the header's buttons, only the list scrolls, the grey magnifier). Audio routing (Balance, Device) stays for later (2.0.0).
+- Show video brings one optional permission, declarativeNetRequestWithHostAccess, asked for the first time a YouTube video is shown; it gives no install warning. The install warnings are the same five.
+- What's new in 1.5: tips on hover, Show video, Default and Bypass, Global AutoPause, the header's buttons that stay; translated in ru, es, de.
+- Tests: store-1.2.5 and store-1.4.0 leave the 1.5 heading out.
+
 ## 1.5.55 — quick build
 - Sound view: the play button no longer has the long tip ("Play or pause the audio or video on this page"); only its short Play / Pause remains.
 - The restore sign in the tips (the tips of × on a tab, a group and a window) is now the very icon of Recently closed, not a look-alike character: a text carries a {restore} mark and the panel draws ICONS.restore in its place (one function, iconText, for any icon in any text), so changing the icon changes it everywhere.
