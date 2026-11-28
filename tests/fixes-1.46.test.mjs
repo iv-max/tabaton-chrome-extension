@@ -15,7 +15,8 @@ const wait = (ms) => panel.waitForTimeout(ms);
 // ---- fresh install: the starting settings ----
 await panel.waitForSelector('.closedhead');
 const fresh = await panel.evaluate(async () => ({
-  saved: (await chrome.storage.local.get('settings')).settings || null,
+  // (showTips: false is the tests' own, tests/lib.mjs: the tips on hover stay out of the clicks' way)
+  saved: (({ showTips, ...rest }) => Object.keys(rest).length ? rest : null)((await chrome.storage.local.get('settings')).settings || {}),
   pulse: document.body.classList.contains('pulsetext'), tabbed: !!document.querySelector('.closedtabs')
 }));
 ok('fresh install: the open tab\'s text pulses, Recently closed shows as tabs (nothing saved but Compact, these are the defaults)',

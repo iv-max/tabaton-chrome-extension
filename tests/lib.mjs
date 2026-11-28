@@ -44,7 +44,7 @@ function serve() {
 // pages: names from site/ to open as tabs, in order; height: the panel's height in pixels
 // profile: a folder to keep between two launches (a Chrome restart); otherwise a fresh one
 // ext: the folder to load (the repository itself, or a store build)
-export async function launch({ pages = [], height = 900, colorScheme = 'light', profile: keep = null, ext = EXT, firstRun = false } = {}) {
+export async function launch({ pages = [], height = 900, colorScheme = 'light', profile: keep = null, ext = EXT, firstRun = false, tips = false } = {}) {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   const profile = keep || fs.mkdtempSync(path.join(os.tmpdir(), 'tgwm-test-'));
@@ -70,6 +70,9 @@ export async function launch({ pages = [], height = 900, colorScheme = 'light', 
   // a fresh install starts the text one pixel smaller than Chrome's tab titles (features/startFont);
   // the tests keep the usual 14 unless they look at that first start themselves
   if (!firstRun) await sw.evaluate(async () => { const { zoom } = await chrome.storage.local.get('zoom'); if (!zoom) await chrome.storage.local.set({ zoom: 14 }); });
+  // tips on hover (features/hoverTips) are on at first; a tip by the pointer would lie over the
+  // next thing a test clicks, so the tests run with them off unless they look at them (tips: true)
+  if (!firstRun && !tips) await sw.evaluate(async () => { const { settings } = await chrome.storage.local.get('settings'); if (!settings || settings.showTips === undefined) await chrome.storage.local.set({ settings: { ...(settings || {}), showTips: false } }); });
 
   const [first, ...rest] = pages;
   if (first) await ctx.pages()[0].goto(base + first + '.html');
