@@ -149,7 +149,7 @@ const lay = await sp.evaluate(() => {
     linkText: document.getElementById('setBtnLink').parentElement.textContent.trim(),
     every: every.title, everyText: every.textContent.replace(/\s+/g, ' ').trim(), tall };
 });
-ok('Settings: Sound menu, Automatic backup, Bookmarks, Active tab, Styles, Language, Fun at the bottom, each under a line (1.5.13, 1.5.29)', JSON.stringify(lay.parts) === '["Sound menu","Automatic backup","Bookmarks","Active tab","Styles","Language","Fun"]', JSON.stringify(lay.parts));
+ok('Settings: Sound menu, Automatic backup, Bookmarks, Styles (Active tab style inside since 1.5.56), Language, Fun at the bottom, each under a line (1.5.13, 1.5.29)', JSON.stringify(lay.parts) === '["Sound menu","Automatic backup","Bookmarks","Styles","Language","Fun"]', JSON.stringify(lay.parts));
 ok('  ...the text controls under Styles; hints, Show time always and the music button colour in Sound menu', lay.font && lay.soundMenu, JSON.stringify(lay));
 ok('  ..."Same as header" sits on the Frame colour and Buttons background rows', lay.frame && lay.btn && lay.linkText === 'Same as header', JSON.stringify(lay));
 ok('  ..."only if something changed" is a hint on the minutes', lay.every === 'A backup is saved only if something changed' && lay.everyText === 'Every minutes', lay.everyText);

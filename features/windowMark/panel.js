@@ -40,6 +40,9 @@ hook('winHead', (w, head, box) => {
   name.setAttribute('aria-label', windowName(w));
 });
 
+// Settings › Active window style (colors.js works the colours out)
+hook('style', (root) => putVars(root, activeWindowVars(colorsNow(), isDark())));
+
 hook('winMenu', (w) => (data.windows.length > 1 ? [[tx('winmark_change_colour'), () => wmLoad(w.id)]] : []));
 
 // only the look of the boxes changes: nothing is drawn again, so a drag that starts as the

@@ -2252,9 +2252,6 @@
   "settings_window_background_colour": {
     "message": "Farbe des Fensterhintergrunds"
   },
-  "settings_groups": {
-    "message": "Gruppen"
-  },
   "settings_group_background_opacity": {
     "message": "Deckkraft des Gruppenhintergrunds"
   },
@@ -2263,9 +2260,6 @@
   },
   "settings_strength": {
     "message": "Stärke"
-  },
-  "settings_active_tab": {
-    "message": "Aktiver Tab"
   },
   "settings_opacity_of_the_open_tabs_background": {
     "message": "Deckkraft des Hintergrunds des offenen Tabs"
@@ -3687,5 +3681,51 @@
   },
   "panel_whats_new_steady_header": {
     "message": "Die Schaltflächen oben bleiben in jeder Ansicht an ihrem Platz, und nur die Liste scrollt, unter der Kopfzeile. In der Ton- und Lesezeichenansicht bleibt die Lupe grau an ihrem Platz."
+  },
+  "backup_size_mb": {
+    "message": "$MB$ MB",
+    "placeholders": {
+      "mb": {
+        "content": "$1"
+      }
+    }
+  },
+  "backup_chrome_cannot_open_the_chosen_folder": {
+    "message": "Chrome kann einen selbst gewählten Ordner nicht öffnen. Die Sicherungen liegen im Ordner „$NAME$“.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "settings_active_window_style": {
+    "message": "Stil des aktiven Fensters"
+  },
+  "settings_group_style": {
+    "message": "Gruppenstil"
+  },
+  "settings_active_tab_style": {
+    "message": "Stil des aktiven Tabs"
+  },
+  "settings_shadow_intensity": {
+    "message": "Schattenstärke"
+  },
+  "settings_header_saturation": {
+    "message": "Sättigung der Kopfzeile"
+  },
+  "settings_the_colour_of_a_groups_header": {
+    "message": "Die Farbe von Kopfzeile und Rahmen einer Gruppe: 10 wie in Chrome, weniger ist grauer, 0 ist grau"
+  },
+  "settings_frame_colour_of_the_window_in": {
+    "message": "Rahmenfarbe des Fensters im Fokus"
+  },
+  "settings_header_background_of_the_window_in": {
+    "message": "Kopfzeilenhintergrund des Fensters im Fokus"
+  },
+  "settings_background_opacity_of_the_window_in": {
+    "message": "Deckkraft des Hintergrunds des Fensters im Fokus"
+  },
+  "settings_background_colour_of_the_window_in": {
+    "message": "Hintergrundfarbe des Fensters im Fokus"
   }
 }

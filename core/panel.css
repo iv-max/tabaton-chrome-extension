@@ -2,7 +2,7 @@
 :root {
   --bg: #ffffff; --fg: #202124; --muted: #6b6f76; --line: #e3e5e8; --hover: #f1f3f4;
   --btn: #f1f3f4; --accent: #1a73e8; --menu: #ffffff; --sel: #e8f0fe;
-  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
+  --dropline: #1a73e8; --soft: #74b36a; --wline: #b4b8be; --wframe: #d6d6d6; --alarm: #d93025; --reload: #188038; --bm-base: #f1eeea; --bm-bg: var(--bm-base);
   font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
   line-height: var(--lh, 1.45);
   /* things that travel (the outline that draws itself, a split row's divider, a pair forming):
@@ -21,11 +21,11 @@ body.squash .ti { display: inline-block; vertical-align: top; width: calc(100% /
    class), since Chrome's own Light / Dark switch is not told to extensions */
 :root.dark { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
           --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
-          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; color-scheme: dark; }
+          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --wframe: #55585e; --alarm: #f28b82; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root { --reload: #81c995; --bm-base: #2f2b26; --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --hover: #2d2f33;
           --btn: #35363a; --accent: #8ab4f8; --menu: #2d2f33; --sel: #1f3a5f;
-          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --alarm: #f28b82; }
+          --dropline: #8ab4f8; --soft: #9ccf8f; --wline: #6b7078; --wframe: #55585e; --alarm: #f28b82; }
 }
 /* hidden always wins, even over display: flex */
 [hidden] { display: none !important; }
@@ -171,7 +171,8 @@ main { flex: 1 1 auto; min-height: 0; overflow-y: auto; position: relative; padd
 .wbox > .whead { margin: -2px -2px 0; border-radius: 6px; }
 .wbox.open > .whead { border-radius: 6px 6px 0 0; }
 .wbox.open { border-color: var(--line); }
-.winbox, .winbox.open { border-color: var(--win-frame, var(--wline)); background: var(--win-bg, transparent); }
+/* 1.5.56: a window not in focus has a paler frame by default (Settings › Window style) */
+.winbox, .winbox.open { border-color: var(--win-frame, var(--wframe)); background: var(--win-bg, transparent); }
 .winbox > .whead { margin: 0; }
 .closedwin { opacity: .85; }
 .secbox { margin-top: 0.6em; }
