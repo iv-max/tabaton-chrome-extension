@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.63 — quick build (look only, no checks)
+- Snapshots: a group's snapshot looks like a closed group — a ring in its colour before its name and a frame in its colour. A snapshot's tab count sits at the end of its row, before the buttons, and stays on the name's line while it fits.
+
 ## 1.5.62 — quick build
 - Picked tabs: the bar's buttons are Add to new window · Add to new group · ✕ Close · Clear selection. Close is pale red and sits between the others; Clear selection, the safe one, is last on the right.
 - Snapshots have no list (or tab) of their own any more: under Recently closed › Windows, Groups and Sessions, after the closed ones, a thin "Snapshots" heading and the snapshots of that kind. Each of those lists' menus has Clear snapshots in this list and Clear all snapshots. A list's count is still its closed ones only.
