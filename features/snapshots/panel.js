@@ -67,10 +67,13 @@ function snpRow(x, short, shown) {
   const name = el('span', 'name');
   if (short) name.append(snpWhen(x.at));
   else name.append(el('span', 'wn', snpLabel(x)), ' · ' + snpWhen(x.at));
-  if (x.kind === 'g' && !short) {
-    const dot = el('span', 'dot');
-    dot.style.color = groupColor(snpRec(x).color);
-    name.prepend(dot);
+  // a group's snapshot looks like a closed group (1.5.63): a ring in its colour before the name,
+  // a frame in its colour around it
+  const gc = x.kind === 'g' ? groupColor(snpRec(x).color) : null;
+  if (gc) {
+    box.classList.add('snpgroup');
+    box.style.borderColor = fade(gc, 0.45);
+    head.style.boxShadow = 'inset 0 0 0 2px ' + fade(gc, 0.45);
   }
   const wins = x.kind === 's' ? (snpRec(x).windows || []).length : 0;
   const count = el('span', 'rowcount', tabs.length + 't' + (wins ? '/' + wins + 'w' : ''));
@@ -78,7 +81,13 @@ function snpRow(x, short, shown) {
   actions.append(iconBtn('restore', tx('snap_open_this_snapshot'), () => snpAskOpen(x)),
     iconBtn('close', tx('snap_remove_this_snapshot'), () => snpDrop(x)));
   const pv = x.kind === 'g' ? tabs : tabs.map((t) => (t.group ? { group: t.group } : { url: t.url, title: t.title }));
-  headLayout(head, open, name, [count, el('span', 'spacer'), open ? '' : previewBox(pv), actions]);
+  // the count at the end, as other rows have it, before the buttons
+  headLayout(head, open, name, [el('span', 'spacer'), open ? '' : previewBox(pv), count, actions]);
+  if (gc && !short) {
+    const dot = el('span', 'dot');
+    dot.style.color = gc;
+    head.querySelector('.wmain').prepend(dot);
+  }
   const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
   head.onclick = (e) => { e.stopPropagation(); toggle(); };
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
