@@ -3,6 +3,14 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.61 — quick build
+- New feature `snapshots` (store 1.6.0): Snapshots (Recently restored). Just before a closed window, group or session is opened again from Recently closed (↺, as a group, picked several at once, a previous session), a copy of it as it was is kept in a new list, Snapshots, under Recently closed. Signed-in tabs can lose the sign-in when a window opens again; its snapshot keeps the addresses it had. Each snapshot shows the time it was taken; several of one window, group or session sit together under its name. ↺ on a snapshot opens a copy (a new window opens in the middle of the screen, not full size); the snapshot stays. Clear all closed lists leaves the snapshots; each closed list's menu has Clear all snapshots. Settings › Snapshots (Recently restored): Enable snapshots, and how many to keep per window, group and session (1–5, default 1).
+- A window opened again from Recently closed (or from a previous session) stays the same window: it keeps its own id and name, so closed again it is the same record (and its snapshots and star follow it).
+- Settings › History: how many steps Undo can take back — 10, 20 (default), 30, 40 or 50.
+- Picked tabs: the bar's buttons are Add to new window · Add to new group · Clear selection · ✕ Close. Add to new window moves the tabs to a new window; a group whose tabs are all picked moves as the group it is, tabs taken out of a group make a group of the same name and colour.
+- A tab's (or picked tabs') right-click menu: Move to → each window, and New window.
+- ⋯ menu: the import item is a short "Import session from file" (the long line stays in the import question, where it now wraps instead of being cut).
+
 ## 1.5.60 — store 1.5.1 ready
 - store/release.json → 1.5.1: a bug-fix release on top of 1.5.0, the same features and permissions (no new install warning). It brings the core's and features' changes of 1.5.56–1.5.60: styles in Settings (windows, the active window, groups, the active tab, shadow intensity), groups in closed windows, Recently closed folding on a second click, tips that go at once, Full tab opening the way used last, the backup folder fixes.
 - What's new in 1.5.1, translated in ru, es, de.

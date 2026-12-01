@@ -11,7 +11,9 @@ function serial(fn) {
 importScripts('core/i18n.js', 'core/bg/sessions.js');
 
 // what the features add: message handlers (HANDLERS, below) and these hooks
-const BG = { wake: [], tabRemoved: [], keep: [], tabInfo: [], tabsOpened: [] };
+const BG = { wake: [], tabRemoved: [], keep: [], tabInfo: [], tabsOpened: [], restoring: [] };
+// restoring: a closed window ('w', wuid), group ('g', uid) or session ('s', sid) is about to be
+// opened again from its record; each gets (kind, key, a copy of the record) first (snapshots)
 // keep: what a feature keeps when a closed list is cleared or trimmed (favourites); each gives,
 // once read, a test (kind 't': a closed tab, 'w': a closed window's record) → true to keep it
 // tabInfo: once per snapshot, given the open tabs, each gives a function (tab) → { tuid } or null:
@@ -31,6 +33,11 @@ async function tabInfo(tabs) {
   return (t) => { for (const f of fns) { const x = f(t); if (x) return x; } return null; };
 }
 const withInfo = (info, t, rec) => { const x = info(t); return x ? { ...rec, ...x } : rec; };
+async function restoring(kind, key, rec, msg) {
+  if (!rec || (msg && msg.noSnap) || !BG.restoring.length) return;
+  const copy = JSON.parse(JSON.stringify(rec));
+  for (const fn of BG.restoring) await Promise.resolve(fn(kind, key, copy)).catch(() => {});
+}
 async function tabsOpened(pairs) {
   if (!pairs.length || !pairs.some((p) => p.rec && p.rec.tuid)) return;
   for (const fn of BG.tabsOpened) await Promise.resolve(fn(pairs)).catch(() => {});
@@ -238,14 +245,29 @@ async function snapshotWindows(tabs, liveGroups, info) {
   await noteTabs(tabs.filter((t) => own.has(t.windowId)), liveGroups, info);
 }
 
-async function restoreWindow({ wuid }) {
+async function restoreWindow(msg) {
+  const { wuid } = msg;
   const { windows = {} } = await chrome.storage.local.get('windows');
   const rec = windows[wuid];
   if (!rec || !rec.tabs.length) throw new Error(tx('panel_that_window_is_no_longer_in'));
+  await restoring('w', wuid, rec, msg);
   const id = await openWindowFromTabs(rec.tabs);
+  await tieWindow(id, wuid, rec.name);
   delete windows[wuid];
   await chrome.storage.local.set({ windows });
   return id;
+}
+
+// a window opened again from its record stays the same window: its own id (wuid) and its name, so
+// closed again it is the same record, and its snapshots and star follow it
+async function tieWindow(winId, wuid, name) {
+  if (winId == null || !wuid) return;
+  const { idToWuid = {}, winNames = {} } = await chrome.storage.session.get(['idToWuid', 'winNames']);
+  if (Object.values(idToWuid).includes(wuid)) return;
+  idToWuid[winId] = wuid;
+  const put = { idToWuid };
+  if (name) { winNames[winId] = String(name); put.winNames = winNames; }
+  await chrome.storage.session.set(put);
 }
 
 // a new window with these tabs, pinned ones pinned, and groups rebuilt from neighbouring
@@ -322,10 +344,14 @@ async function deleteGroups({ uids }) {
 
 // a closed group opened again (a copy, where Chrome still keeps the group itself): in a window, or
 // in a new window of its own
-async function restore({ uid, windowId, newWindow }) {
+async function restore(msg) {
+  let { uid, windowId, newWindow } = msg;
   const { groups = {} } = await chrome.storage.local.get('groups');
   const s = groups[uid];
   if (!s) throw new Error(tx('panel_group_not_found'));
+  // a closed group (not a copy of one open now)
+  const { idToUid: live = {} } = await chrome.storage.session.get('idToUid');
+  if (!Object.values(live).includes(uid)) await restoring('g', uid, s, msg);
   const ids = [], made = [];
   let first = 0;
   if (newWindow && s.tabs.length) {
@@ -537,4 +563,4 @@ chrome.tabGroups.onRemoved.addListener((group) => {
 
 // ---- the features: each one adds its own handlers to HANDLERS and its own hooks to BG ----
 // (one line: a store build takes out the files of the features it leaves out)
-importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/soundGlobal/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/layouts/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js', 'features/videoPeek/bg.js', 'features/favorites/bg.js');
+importScripts('features/backup/plan.js', 'features/backup/bg.js', 'features/playingTabs/page.js', 'features/playingTabs/bg.js', 'features/playingTabsPlus/bg.js', 'features/soundGlobal/bg.js', 'features/audioRouting/bg.js', 'features/reload/bg.js', 'features/zoom/bg.js', 'features/layouts/bg.js', 'features/startFont/bg.js', 'features/windowMark/bg.js', 'features/videoButton/bg.js', 'features/videoPeek/bg.js', 'features/favorites/bg.js', 'features/snapshots/bg.js');

@@ -3733,5 +3733,143 @@
   },
   "panel_whats_new_bug_fixes": {
     "message": "Corrección de errores y pequeñas mejoras."
+  },
+  "panel_import_session_from_file": {
+    "message": "Importar sesión desde archivo"
+  },
+  "panel_add_to_new_window": {
+    "message": "Añadir a una ventana nueva"
+  },
+  "panel_new_window": {
+    "message": "Ventana nueva"
+  },
+  "snap_snapshots": {
+    "message": "Instantáneas"
+  },
+  "snap_settings_heading": {
+    "message": "Instantáneas (restauradas recientemente)"
+  },
+  "snap_section_tip": {
+    "message": "Instantáneas (restauradas recientemente): una ventana, grupo o sesión que se abre de nuevo desde Cerradas recientemente se guarda aquí primero, tal como estaba antes de restaurarla.\nUna ventana con muchas pestañas con sesión iniciada puede perder la sesión al abrirse de nuevo (las páginas van a otra parte); su instantánea guarda las direcciones de antes."
+  },
+  "snap_tip_w": {
+    "message": "Instantánea de la ventana antes de restaurarla"
+  },
+  "snap_tip_g": {
+    "message": "Instantánea del grupo antes de restaurarlo"
+  },
+  "snap_tip_s": {
+    "message": "Instantánea de la sesión antes de restaurarla"
+  },
+  "snap_taken": {
+    "message": "Tomada: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_window": {
+    "message": "Ventana"
+  },
+  "snap_group": {
+    "message": "Grupo"
+  },
+  "snap_session": {
+    "message": "Sesión"
+  },
+  "snap_window_n": {
+    "message": "Ventana $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_open_this_snapshot": {
+    "message": "Abrir esta instantánea"
+  },
+  "snap_remove_this_snapshot": {
+    "message": "Quitar esta instantánea"
+  },
+  "snap_how_group": {
+    "message": "¿Cómo abrir este grupo?"
+  },
+  "snap_open_here": {
+    "message": "Abrir aquí"
+  },
+  "snap_open_in_new_window": {
+    "message": "Abrir en una ventana nueva"
+  },
+  "snap_how_session": {
+    "message": "¿Cómo abrir esta sesión?"
+  },
+  "snap_all_windows": {
+    "message": "Cada ventana por separado"
+  },
+  "snap_one_window": {
+    "message": "Una ventana con grupos"
+  },
+  "snap_clear_all_snapshots": {
+    "message": "Borrar todas las instantáneas"
+  },
+  "snap_clear_all_ask_one": {
+    "message": "¿Quitar $COUNT$ instantánea? No se podrá recuperar.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_clear_all_ask_other": {
+    "message": "¿Quitar las $COUNT$ instantáneas? No se podrán recuperar.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_one": {
+    "message": "$COUNT$ instantánea",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_other": {
+    "message": "$COUNT$ instantáneas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_cleared": {
+    "message": "Instantáneas borradas"
+  },
+  "snap_none": {
+    "message": "No hay instantáneas"
+  },
+  "snap_enable": {
+    "message": "Activar instantáneas"
+  },
+  "snap_per_window": {
+    "message": "Por ventana"
+  },
+  "snap_per_group": {
+    "message": "Por grupo"
+  },
+  "snap_per_session": {
+    "message": "Por sesión"
+  },
+  "snap_about": {
+    "message": "Antes de que una ventana, grupo o sesión se abra de nuevo desde Cerradas recientemente, se guarda en Instantáneas tal como estaba. Las pestañas con sesión iniciada pueden perderla al abrirse la ventana: la instantánea guarda sus direcciones de antes. Cada vez que se restaura la misma, llega una instantánea nueva y se va la más antigua por encima de este número."
+  },
+  "undo_history": {
+    "message": "Historial"
+  },
+  "undo_steps_to_undo": {
+    "message": "Pasos que ↶ puede deshacer"
   }
 }

@@ -73,6 +73,12 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   // @feature hoverTips
   showTips: true, autoTip: true,
   // @end
+  // @feature undoRedo
+  undoMax: 20,
+  // @end
+  // @feature snapshots
+  snapOn: true, snapWin: 1, snapGroup: 1, snapSess: 1,
+  // @end
   // @feature backup
   backupOn: false, backupFolder: 'Tabaton', backupDirName: '', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1,
   // @end
@@ -94,6 +100,7 @@ let settings = { ...DEFAULT_SETTINGS };
 //   closedTabRow(row, rec) · closedTabClick(e, rec) → true when a feature handled the click
 //   winHead(w, head, box) → after a window's header is built (a mark on it) · winMenu(w) → items for its menu
 //   closedHead(head, kind, key) → the header of a closed window, group or session ('windows', 'groups', 'sessions')
+//   closedMenuTail() → items under "Clear all closed lists" in each closed list's menu
 //   undoWatch(fn) → runs fn (a click or a drop) and keeps what it changed, to take back (one feature)
 //   undoStep(view, step) → a change in a feature's own view ('sound', 'bookmarks'), to take back
 //   scope() → the choice under the search for a feature's own view: { label, changed, items }

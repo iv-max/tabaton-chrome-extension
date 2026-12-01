@@ -5,5 +5,19 @@
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["undoStacks", "undoView", "undoKeep", "undoLook", "undoStepOf", "undoGo", "undoShow", "undoFlash", "placeTabs", "closeAgain", "UNDO_ICONS"]
+  "symbols": [
+    "undoStacks",
+    "undoView",
+    "undoKeep",
+    "undoLook",
+    "undoStepOf",
+    "undoGo",
+    "undoShow",
+    "undoFlash",
+    "placeTabs",
+    "closeAgain",
+    "UNDO_ICONS",
+    "undoMax",
+    "undoSetFill"
+  ]
 }

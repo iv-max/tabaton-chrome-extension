@@ -3736,5 +3736,143 @@
   },
   "panel_whats_new_bug_fixes": {
     "message": "Fehlerbehebungen und kleine Verbesserungen."
+  },
+  "panel_import_session_from_file": {
+    "message": "Sitzung aus Datei importieren"
+  },
+  "panel_add_to_new_window": {
+    "message": "Zu neuem Fenster hinzufügen"
+  },
+  "panel_new_window": {
+    "message": "Neues Fenster"
+  },
+  "snap_snapshots": {
+    "message": "Schnappschüsse"
+  },
+  "snap_settings_heading": {
+    "message": "Schnappschüsse (kürzlich wiederhergestellt)"
+  },
+  "snap_section_tip": {
+    "message": "Schnappschüsse (kürzlich wiederhergestellt): Ein Fenster, eine Gruppe oder eine Sitzung, die aus „Zuletzt geschlossen“ wieder geöffnet wird, wird zuerst hier gespeichert – so, wie sie vor der Wiederherstellung war.\nEin Fenster mit vielen angemeldeten Tabs kann beim erneuten Öffnen die Anmeldungen verlieren (die Seiten leiten weiter); sein Schnappschuss behält die Adressen von vorher."
+  },
+  "snap_tip_w": {
+    "message": "Schnappschuss des Fensters vor der Wiederherstellung"
+  },
+  "snap_tip_g": {
+    "message": "Schnappschuss der Gruppe vor der Wiederherstellung"
+  },
+  "snap_tip_s": {
+    "message": "Schnappschuss der Sitzung vor der Wiederherstellung"
+  },
+  "snap_taken": {
+    "message": "Aufgenommen: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_window": {
+    "message": "Fenster"
+  },
+  "snap_group": {
+    "message": "Gruppe"
+  },
+  "snap_session": {
+    "message": "Sitzung"
+  },
+  "snap_window_n": {
+    "message": "Fenster $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_open_this_snapshot": {
+    "message": "Diesen Schnappschuss öffnen"
+  },
+  "snap_remove_this_snapshot": {
+    "message": "Diesen Schnappschuss entfernen"
+  },
+  "snap_how_group": {
+    "message": "Wie soll diese Gruppe geöffnet werden?"
+  },
+  "snap_open_here": {
+    "message": "Hier öffnen"
+  },
+  "snap_open_in_new_window": {
+    "message": "In neuem Fenster öffnen"
+  },
+  "snap_how_session": {
+    "message": "Wie soll diese Sitzung geöffnet werden?"
+  },
+  "snap_all_windows": {
+    "message": "Jedes Fenster einzeln"
+  },
+  "snap_one_window": {
+    "message": "Ein Fenster mit Gruppen"
+  },
+  "snap_clear_all_snapshots": {
+    "message": "Alle Schnappschüsse löschen"
+  },
+  "snap_clear_all_ask_one": {
+    "message": "$COUNT$ Schnappschuss entfernen? Er lässt sich nicht zurückholen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_clear_all_ask_other": {
+    "message": "Alle $COUNT$ Schnappschüsse entfernen? Sie lassen sich nicht zurückholen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_one": {
+    "message": "$COUNT$ Schnappschuss",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_other": {
+    "message": "$COUNT$ Schnappschüsse",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_cleared": {
+    "message": "Schnappschüsse gelöscht"
+  },
+  "snap_none": {
+    "message": "Keine Schnappschüsse"
+  },
+  "snap_enable": {
+    "message": "Schnappschüsse aktivieren"
+  },
+  "snap_per_window": {
+    "message": "Pro Fenster"
+  },
+  "snap_per_group": {
+    "message": "Pro Gruppe"
+  },
+  "snap_per_session": {
+    "message": "Pro Sitzung"
+  },
+  "snap_about": {
+    "message": "Bevor ein Fenster, eine Gruppe oder eine Sitzung aus „Zuletzt geschlossen“ wieder geöffnet wird, wird sie unter Schnappschüsse so gespeichert, wie sie war. Angemeldete Tabs können beim erneuten Öffnen die Anmeldung verlieren: Der Schnappschuss behält ihre früheren Adressen. Jedes Mal, wenn dasselbe wiederhergestellt wird, kommt ein neuer Schnappschuss hinzu, und der älteste über dieser Zahl geht."
+  },
+  "undo_history": {
+    "message": "Verlauf"
+  },
+  "undo_steps_to_undo": {
+    "message": "Schritte, die ↶ zurücknehmen kann"
   }
 }
