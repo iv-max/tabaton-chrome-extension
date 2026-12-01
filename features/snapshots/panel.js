@@ -80,9 +80,10 @@ function snpRow(x, short, shown) {
   const actions = el('span', 'actions');
   actions.append(iconBtn('restore', tx('snap_open_this_snapshot'), () => snpAskOpen(x)),
     iconBtn('close', tx('snap_remove_this_snapshot'), () => snpDrop(x)));
-  const pv = x.kind === 'g' ? tabs : tabs.map((t) => (t.group ? { group: t.group } : { url: t.url, title: t.title }));
+  // a group's snapshot has no site icons, as a closed group in Recently closed has none (#130)
+  const pv = x.kind === 'g' || open ? '' : previewBox(tabs.map((t) => (t.group ? { group: t.group } : { url: t.url, title: t.title })));
   // the count at the end, as other rows have it, before the buttons
-  headLayout(head, open, name, [el('span', 'spacer'), open ? '' : previewBox(pv), count, actions]);
+  headLayout(head, open, name, [el('span', 'spacer'), pv, count, actions]);
   if (gc && !short) {
     const dot = el('span', 'dot');
     dot.style.color = gc;

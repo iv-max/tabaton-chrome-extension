@@ -3,6 +3,9 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.65 — quick build (no checks)
+- Snapshots: a group's snapshot no longer shows its sites' icons in its row, as a closed group in Recently closed has none. Window and session snapshots keep theirs.
+
 ## 1.5.64 — quick build (no checks)
 - Snapshots: the longer tip (Tip) on a snapshot and on the Snapshots heading now opens: what a snapshot is (the saved version from Recently closed, taken as it is opened again) and that signed-in windows keep their full addresses in it, while the restored window's pages may be redirected.
 - Settings › Snapshots: the explanation is hidden by default; an "i" button by Enable snapshots shows it, a second press hides it. The text says the same as the tip.
