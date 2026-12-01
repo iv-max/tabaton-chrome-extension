@@ -25,10 +25,14 @@ const CLOSED_KINDS = [
 // (a feature adds its own list here with withMenu: previous sessions come with the backup)
 // name: the list's heading · many(n): "3 closed windows", as a sentence says it (each language
 // keeps its own capitals: no name is lower-cased in the code)
+// A list marked apart (snapshots) is not one of the closed lists: Clear all closed lists leaves
+// it. Under that line a feature may add its own (closedMenuTail: Clear all snapshots).
 function withMenu(k) {
   k.menu = () => {
-    const total = CLOSED_KINDS.reduce((sum, x) => sum + x.count(), 0);
-    return [...k.own(k.count()), null, [tx('closed_clear_all_closed_lists'), clearAllClosed, null, 'trash', !total]];
+    const total = CLOSED_KINDS.filter((x) => !x.apart).reduce((sum, x) => sum + x.count(), 0);
+    const own = k.own(k.count());
+    return [...own, ...(own.length ? [null] : []), [tx('closed_clear_all_closed_lists'), clearAllClosed, null, 'trash', !total],
+      ...callHooks('closedMenuTail').flat()];
   };
   return k;
 }
@@ -36,7 +40,7 @@ CLOSED_KINDS.forEach(withMenu);
 
 // everything under Recently closed, after one question
 async function clearAllClosed() {
-  const parts = CLOSED_KINDS.map((k) => [k.count(), k]).filter(([n]) => n);
+  const parts = CLOSED_KINDS.filter((k) => !k.apart).map((k) => [k.count(), k]).filter(([n]) => n);
   if (!parts.length) { note(tx('closed_the_closed_lists_are_empty')); return; }
   if (!(await ask(tx('closed_clear_all_ask', parts.map(([n, k]) => k.many(n)).join(', ')), { ok: tx('closed_clear'), danger: true }))) return;
   if (data.closedWindows.length) await send({ type: 'deleteWindowRec', all: true });
@@ -48,7 +52,7 @@ async function clearAllClosed() {
     await send({ type: 'deleteGroups', uids: gone.map((it) => it.uid) });
   }
   if (data.closedTabs.length) await send({ type: 'deleteClosedTabs', all: true });
-  for (const k of CLOSED_KINDS) if (k.clearAll && k.count()) await k.clearAll();
+  for (const k of CLOSED_KINDS) if (k.clearAll && !k.apart && k.count()) await k.clearAll();
   note(tx('closed_the_closed_lists_are_cleared'));
 }
 
@@ -97,16 +101,17 @@ function renderClosedArea() {
   if (tabbed) {
     return [heading, tabbed];
   }
-  return [heading, ...CLOSED_KINDS.map((k) => renderSection(k.key, k.name, k.count(), k.list, k.menu()))];
+  return [heading, ...CLOSED_KINDS.map((k) => renderSection(k.key, k.name, k.count(), k.list, k.menu(), k.tip))];
 }
 
 // a framed block that looks like a window: a grey header that folds, the list inside;
 // an empty one is just its header with (0): nothing to fold, nothing to clear
-function renderSection(key, name, count, children, menu) {
+function renderSection(key, name, count, children, menu, tip) {
   const title = name + ' (' + count + ')';
   if (!count) {
     const box = el('div', 'wbox secbox empty0');
     const head = el('div', 'row whead sechd');
+    if (tip) head.title = tip;
     headLayout(head, false, el('span', 'name', title), [], true);
     box.append(head);
     return box;
@@ -117,6 +122,7 @@ function renderSection(key, name, count, children, menu) {
   const head = el('div', 'row whead sechd');
   head.tabIndex = 0;
   head.setAttribute('aria-expanded', String(open));
+  if (tip) head.title = tip;
   const actions = el('span', 'actions');
   if (menu) {
     actions.append(textBtn('more', '⋯', title + ' menu', (e) => openMenu(e, menu)));
@@ -193,15 +199,15 @@ async function askRestoreWindow(asWindow, asGroup) {
 }
 // a closed window as a group here; it leaves the Closed windows list, as when restored
 async function openClosedWindowAsGroup(rec) {
-  await send({ type: 'openAsGroups', windowId: data.currentWindowId, parts: [{ title: rec.name || '', tabs: rec.tabs }] });
+  await send({ type: 'openAsGroups', windowId: data.currentWindowId, parts: [{ title: rec.name || '', tabs: rec.tabs }], snap: { kind: 'w', key: rec.wuid } });
   await send({ type: 'deleteWindowRec', wuid: rec.wuid });
 }
 
 // Records of windows (a closed window, the windows of a session) opened as groups: each one's
 // loose tabs become a group named after it, its own groups nested inside that one. In the given
 // window, or (none) together in one new window. parts: [{ title, tabs }]
-function openRecordsAsGroups(parts, windowId) {
-  return run(() => send({ type: 'openAsGroups', windowId: windowId || null, parts }));
+function openRecordsAsGroups(parts, windowId, snap) {
+  return run(() => send({ type: 'openAsGroups', windowId: windowId || null, parts, snap }));
 }
 
 // the tabs of a window record, as the window had them: a run of tabs that shared a group shows as

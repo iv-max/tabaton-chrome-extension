@@ -6,7 +6,7 @@ $('moreBtn').onclick = (e) => {
     ...top, ...(top.length ? [null] : []),
     [tx('panel_save_everything_to_bookmarks'), saveAllToBookmarks],
     [tx('panel_export_session_to_file'), exportAll],
-    [tx('panel_import_from_file'), async () => $('importFile').click()],
+    [tx('panel_import_session_from_file'), async () => $('importFile').click()],
     null,
     // a feature may put its own line here (the tips on hover); else the sheet of tips
     callHooks('tipsItem').find(Boolean) || [tx('panel_show_tips'), async () => openSheet('tips', 'tipsClose'), null, 'help'],

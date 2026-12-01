@@ -3818,5 +3818,143 @@
   },
   "panel_whats_new_bug_fixes": {
     "message": "Bug fixes and small improvements."
+  },
+  "panel_import_session_from_file": {
+    "message": "Import session from file"
+  },
+  "panel_add_to_new_window": {
+    "message": "Add to new window"
+  },
+  "panel_new_window": {
+    "message": "New window"
+  },
+  "snap_snapshots": {
+    "message": "Snapshots"
+  },
+  "snap_settings_heading": {
+    "message": "Snapshots (Recently restored)"
+  },
+  "snap_section_tip": {
+    "message": "Snapshots (recently restored): a window, group or session opened again from Recently closed is saved here first, as it was before it was restored.\nA window with many signed-in tabs can lose the sign-ins when it opens again (the pages go elsewhere); its snapshot keeps the addresses it had before."
+  },
+  "snap_tip_w": {
+    "message": "Pre-restored snapshot of window"
+  },
+  "snap_tip_g": {
+    "message": "Pre-restored snapshot of group"
+  },
+  "snap_tip_s": {
+    "message": "Pre-restored snapshot of session"
+  },
+  "snap_taken": {
+    "message": "Taken: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_window": {
+    "message": "Window"
+  },
+  "snap_group": {
+    "message": "Group"
+  },
+  "snap_session": {
+    "message": "Session"
+  },
+  "snap_window_n": {
+    "message": "Window $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_open_this_snapshot": {
+    "message": "Open this snapshot"
+  },
+  "snap_remove_this_snapshot": {
+    "message": "Remove this snapshot"
+  },
+  "snap_how_group": {
+    "message": "How to open this group?"
+  },
+  "snap_open_here": {
+    "message": "Open here"
+  },
+  "snap_open_in_new_window": {
+    "message": "Open in a new window"
+  },
+  "snap_how_session": {
+    "message": "How to open this session?"
+  },
+  "snap_all_windows": {
+    "message": "Every window as a window"
+  },
+  "snap_one_window": {
+    "message": "One window with groups"
+  },
+  "snap_clear_all_snapshots": {
+    "message": "Clear all snapshots"
+  },
+  "snap_clear_all_ask_one": {
+    "message": "Remove $COUNT$ snapshot? It cannot be brought back.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_clear_all_ask_other": {
+    "message": "Remove all $COUNT$ snapshots? They cannot be brought back.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_one": {
+    "message": "$COUNT$ snapshot",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_other": {
+    "message": "$COUNT$ snapshots",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_cleared": {
+    "message": "Snapshots cleared"
+  },
+  "snap_none": {
+    "message": "There are no snapshots"
+  },
+  "snap_enable": {
+    "message": "Enable snapshots"
+  },
+  "snap_per_window": {
+    "message": "Per window"
+  },
+  "snap_per_group": {
+    "message": "Per group"
+  },
+  "snap_per_session": {
+    "message": "Per session"
+  },
+  "snap_about": {
+    "message": "Before a window, group or session opens again from Recently closed, it is saved under Snapshots as it was. Signed-in tabs can lose the sign-in when a window opens again: the snapshot keeps the addresses they had. Each time the same one is restored, a new snapshot comes in and the oldest above this number goes."
+  },
+  "undo_history": {
+    "message": "History"
+  },
+  "undo_steps_to_undo": {
+    "message": "Steps that ↶ can take back"
   }
 }

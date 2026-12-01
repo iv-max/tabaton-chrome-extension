@@ -70,6 +70,46 @@ async function groupTabs(ids) {
   sel.clear();
 }
 
+// tabs to another window, or to a new one (windowId null), in their order: a group whose tabs all
+// go moves as the group it is; tabs taken out of a group make a group of the same name and colour
+async function moveTabsToWindow(ids, windowId) {
+  const tabs = [];
+  for (const id of ids) { try { tabs.push(await chrome.tabs.get(id)); } catch (e) { /* gone */ } }
+  if (!tabs.length) return;
+  tabs.sort((a, b) => (a.windowId - b.windowId) || (a.index - b.index));
+  let target = windowId, blank = null;
+  if (target == null) {
+    // a new window opens with a tab of its own, closed once the tabs are in
+    const win = await chrome.windows.create({ focused: true });
+    target = win.id;
+    blank = win.tabs && win.tabs[0] ? win.tabs[0].id : null;
+  }
+  const units = [];
+  for (const t of tabs) {
+    const last = units[units.length - 1];
+    if (t.groupId !== -1 && last && last.gid === t.groupId) last.tabs.push(t);
+    else units.push({ gid: t.groupId, tabs: [t] });
+  }
+  for (const u of units) {
+    const ids = u.tabs.map((t) => t.id);
+    if (u.gid === -1) {
+      const move = u.tabs.filter((t) => t.windowId !== target).map((t) => t.id);
+      if (move.length) await chrome.tabs.move(move, { windowId: target, index: -1 });
+      continue;
+    }
+    let g = null;
+    try { g = await chrome.tabGroups.get(u.gid); } catch (e) { /* gone */ }
+    if (g && g.windowId === target) continue;
+    const whole = g && (await chrome.tabs.query({ groupId: u.gid })).length === ids.length;
+    if (whole) { await chrome.tabGroups.move(u.gid, { windowId: target, index: -1 }); continue; }
+    await chrome.tabs.move(ids, { windowId: target, index: -1 });
+    const ng = await chrome.tabs.group({ tabIds: ids, createProperties: { windowId: target } });
+    if (g) await chrome.tabGroups.update(ng, { title: g.title, color: g.color });
+  }
+  if (blank != null) await chrome.tabs.remove(blank).catch(() => {});
+  await chrome.windows.update(target, { focused: true }).catch(() => {});
+}
+
 async function setGroupsCollapsed(w, collapsed) {
   // all of them at once: Chrome folds twenty groups as fast as one
   const jobs = [];

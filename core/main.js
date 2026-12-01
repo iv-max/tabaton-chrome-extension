@@ -132,6 +132,13 @@ $('barGroup').onclick = () => run(() => undoable(async () => {
   if (!sel.size) { note(tx('panel_no_tabs_selected')); return; }
   await groupTabs([...sel]);
 }));
+// Close in the bar: a cross before the word
+document.querySelector('#bar .barx').innerHTML = ICONS.close;
+$('barWindow').onclick = () => run(() => undoable(async () => {
+  if (!sel.size) { note(tx('panel_no_tabs_selected')); return; }
+  await moveTabsToWindow([...sel], null);
+  sel.clear();
+}));
 $('barClose').onclick = () => run(() => undoable(async () => {
   const own = callHooks('selection').find(Boolean);
   if (own) { await own.del(); return; }

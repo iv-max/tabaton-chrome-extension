@@ -2,7 +2,7 @@
 // own: the tabs (tabs, groups and windows), the sound view (volume, speed, Solo, play / pause,
 // opening and folding a tab) and the bookmarks (moving, deleting, a new folder); those two views
 // hand their steps over through the core's undoStep(). Settings keep theirs in their own window.
-// Up to 20 steps each, kept only while the panel is open. In the tabs view, what a step was is read from what
+// Up to 20 steps each (Settings › History: 10 to 50), kept only while the panel is open. In the tabs view, what a step was is read from what
 // changed: the panel notes where every tab was before a click or a drop (core's undoable) and
 // compares after. Tabs that moved go back where they were; tabs that closed open again from
 // Recently closed (a window or a group as a whole); tabs that opened (a restore) close again; and
@@ -11,6 +11,7 @@
 // over the other buttons, and fades.
 
 const UNDO_MAX = 20;
+const undoMax = () => { const n = Number(settings.undoMax); return n >= 10 && n <= 50 ? n : UNDO_MAX; };
 const UNDO_ICONS = {
   undo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 3.4 2.6 6.4l3 3M3 6.4h7a3.4 3.4 0 0 1 0 6.8H7.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   redo: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.4 3.4l3 3-3 3M13 6.4H6a3.4 3.4 0 0 0 0 6.8h2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -21,7 +22,7 @@ const undoView = () => (ui.audio ? 'sound' : ui.bookmarks ? 'bookmarks' : 'tabs'
 function undoKeep(view, step) {
   const h = undoStacks[view] || undoStacks.tabs;
   h.undo.push(step);
-  if (h.undo.length > UNDO_MAX) h.undo.shift();
+  while (h.undo.length > undoMax()) h.undo.shift();
   h.redo.length = 0;
   undoShow();
 }
@@ -287,7 +288,7 @@ async function reopen(memo) {
   // whole windows: their record brings back the groups and their nesting too
   for (const [w, wuid] of Object.entries(memo.wins)) {
     if (wuid && st.windows && st.windows[wuid]) {
-      await send({ type: 'restoreWindow', wuid });
+      await send({ type: 'restoreWindow', wuid, noSnap: true });
       for (const x of memo.list) if (String(x.windowId) === w) done.add(x.id);
     }
   }
@@ -295,7 +296,7 @@ async function reopen(memo) {
   for (const [g, uid] of Object.entries(memo.groups)) {
     const tabs = memo.list.filter((x) => String(x.groupId) === g && !done.has(x.id));
     if (!tabs.length || !uid || !st.groups || !st.groups[uid] || !wins.has(tabs[0].windowId)) continue;
-    await send({ type: 'restore', uid, windowId: tabs[0].windowId });
+    await send({ type: 'restore', uid, windowId: tabs[0].windowId, noSnap: true });
     for (const x of tabs) done.add(x.id);
   }
   // the rest one by one, at their places

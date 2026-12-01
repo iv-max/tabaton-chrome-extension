@@ -123,6 +123,28 @@
     </div>
     <!-- @end -->
 
+    <!-- @feature snapshots -->
+    <h2 class="part" data-i18n="snap_settings_heading"></h2>
+    <label class="opt"><input type="checkbox" id="setSnapOn"> <span data-i18n="snap_enable"></span></label>
+    <div class="opt pair sub" id="setSnapCounts">
+      <label><span data-i18n="snap_per_window"></span>
+        <select id="setSnapWin"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label><span data-i18n="snap_per_group"></span>
+        <select id="setSnapGroup"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label><span data-i18n="snap_per_session"></span>
+        <select id="setSnapSess"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <div class="opt sub sample" data-i18n="snap_about"></div>
+    <!-- @end -->
+
+    <!-- @feature undoRedo -->
+    <h3 data-i18n="undo_history"></h3>
+    <div class="opt">
+      <label><span data-i18n="undo_steps_to_undo"></span>
+        <select id="setUndoMax"><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option></select></label>
+    </div>
+    <!-- @end -->
+
     <!-- @feature bookmarks -->
     <h2 class="part" data-i18n="bookmarks_bookmarks"></h2>
     <label class="opt"><input type="checkbox" id="setBmButton"> <span data-i18n="bookmarks_add_bookmarks_button"></span></label>
@@ -363,6 +385,12 @@
   <!-- @feature iconScroll -->
   <script src="../iconScroll/strip.js"></script>
   <script src="../iconScroll/settings.js"></script>
+  <!-- @end -->
+  <!-- @feature snapshots -->
+  <script src="../snapshots/settings.js"></script>
+  <!-- @end -->
+  <!-- @feature undoRedo -->
+  <script src="../undoRedo/settings.js"></script>
   <!-- @end -->
 </body>
 </html>
