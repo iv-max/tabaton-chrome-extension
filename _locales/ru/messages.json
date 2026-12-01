@@ -5158,6 +5158,9 @@
   "snap_clear_all_snapshots": {
     "message": "Очистить все снимки"
   },
+  "snap_clear_these": {
+    "message": "Очистить снимки этого списка"
+  },
   "snap_clear_all_ask_one": {
     "message": "Удалить $COUNT$ снимок? Вернуть его будет нельзя.",
     "placeholders": {

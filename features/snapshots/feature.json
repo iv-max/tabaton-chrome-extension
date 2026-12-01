@@ -5,5 +5,5 @@
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],
-  "symbols": ["snpList", "snpRow", "snpItem", "snpRender", "snpClearAll", "SNP_KIND", "snpSync", "snpRules", "snapOpen", "snapDelete", "snpSetFill"]
+  "symbols": ["snpList", "snpRow", "snpItem", "snpRender", "snpClearAll", "snpClearKind", "snpOf", "snpRules", "snapOpen", "snapDelete", "snpSetFill"]
 }

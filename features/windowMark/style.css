@@ -16,3 +16,8 @@
 /* the others fade: their header paler, their mark toward grey */
 .winbox.wm:not(.focus) > .whead { filter: saturate(0.55); opacity: 0.85; }
 .winbox.wm:not(.focus) .wmdot { filter: saturate(0.6); opacity: 0.85; }
+/* 1.5.62: a window that is not open (Recently closed, a snapshot): its mark always, and a frame in
+   its colour, as a closed group has */
+.wbox.closedwin.wmc { border-color: color-mix(in srgb, var(--wc) 45%, transparent); }
+.wbox.closedwin.wmc > .whead { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--wc) 45%, transparent); }
+.wbox.closedwin.wmc .wmdot { filter: saturate(0.8); }

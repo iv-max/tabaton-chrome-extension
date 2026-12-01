@@ -11,7 +11,9 @@ function serial(fn) {
 importScripts('core/i18n.js', 'core/bg/sessions.js');
 
 // what the features add: message handlers (HANDLERS, below) and these hooks
-const BG = { wake: [], tabRemoved: [], keep: [], tabInfo: [], tabsOpened: [], restoring: [] };
+const BG = { wake: [], tabRemoved: [], keep: [], tabInfo: [], tabsOpened: [], restoring: [], winRefs: [] };
+// winRefs: windows (wuids) a feature still holds while they are neither open nor closed records
+// (snapshots), so they keep their number
 // restoring: a closed window ('w', wuid), group ('g', uid) or session ('s', sid) is about to be
 // opened again from its record; each gets (kind, key, a copy of the record) first (snapshots)
 // keep: what a feature keeps when a closed list is cleared or trimmed (favourites); each gives,
@@ -236,6 +238,7 @@ async function snapshotWindows(tabs, liveGroups, info) {
   if (lastRun) await endSession(lastRun, store, taken);
   if (JSON.stringify(idToWuid) !== idsBefore) await chrome.storage.session.set({ idToWuid });
   if (dirty || Object.keys(keep).length !== countBefore) await chrome.storage.local.set({ windows: keep });
+  await numberWindows(wins, idToWuid, keep);
   // which windows are open: when Chrome starts again, these become the last session
   const openNow = wins.map((w) => idToWuid[w.id]).filter((u) => keep[u]);
   if (openNow.length && !(openBefore && sameJson(openBefore.wuids, openNow) && now - openBefore.at < SEEN_FRESH_MS)) {
@@ -243,6 +246,29 @@ async function snapshotWindows(tabs, liveGroups, info) {
   }
   const own = new Set(wins.map((w) => w.id));
   await noteTabs(tabs.filter((t) => own.has(t.windowId)), liveGroups, info);
+}
+
+// 1.5.62: each window keeps its number ("Win 4") for as long as it is anywhere: open, in Recently
+// closed, in a snapshot (BG.winRefs). A new window takes the smallest number that is free; a
+// number is free again only once its window is gone from all of them. winNums: { wuid: n }
+async function numberWindows(wins, idToWuid, records) {
+  const { winNums = {} } = await chrome.storage.local.get('winNums');
+  const before = JSON.stringify(winNums);
+  const open = wins.slice().sort((a, b) => a.id - b.id).map((w) => idToWuid[w.id]).filter(Boolean);
+  const alive = new Set(open);
+  const closed = Object.values(records).filter((r) => !alive.has(r.wuid)).sort((a, b) => b.lastSeen - a.lastSeen).map((r) => r.wuid);
+  for (const k of closed) alive.add(k);
+  for (const f of BG.winRefs) for (const k of f()) alive.add(k);
+  for (const k of Object.keys(winNums)) if (!alive.has(k)) delete winNums[k];
+  const used = new Set(Object.values(winNums));
+  for (const k of alive) {
+    if (winNums[k]) continue;
+    let n = 1;
+    while (used.has(n)) n++;
+    winNums[k] = n;
+    used.add(n);
+  }
+  if (JSON.stringify(winNums) !== before) await chrome.storage.local.set({ winNums });
 }
 
 async function restoreWindow(msg) {
