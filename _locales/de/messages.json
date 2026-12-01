@@ -3816,6 +3816,9 @@
   "snap_clear_all_snapshots": {
     "message": "Alle Schnappschüsse löschen"
   },
+  "snap_clear_these": {
+    "message": "Schnappschüsse dieser Liste löschen"
+  },
   "snap_clear_all_ask_one": {
     "message": "$COUNT$ Schnappschuss entfernen? Er lässt sich nicht zurückholen.",
     "placeholders": {

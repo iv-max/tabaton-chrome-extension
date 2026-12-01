@@ -7,7 +7,9 @@
   "host_permissions": [],
   "symbols": [
     "wmDraw",
-    "wmMarks"
+    "wmMarks",
+    "wmMarkName",
+    "wmWuidColors"
   ],
   "requires": [
     "colors"

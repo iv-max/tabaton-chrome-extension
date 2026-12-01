@@ -13,7 +13,9 @@ const WM_COLORS = ['#b87c2e', '#6f9130', '#2f77b1', '#53936a', '#c66b2f', '#784e
 // colour (the next free one after its own, or a given index)
 async function wmMarks(change) {
   const wins = (await chrome.windows.getAll({ windowTypes: ['normal'] })).sort((a, b) => a.id - b.id);
-  const [ss, ls] = await Promise.all([chrome.storage.session.get(['idToWuid', 'winColor']), chrome.storage.local.get('winColors')]);
+  const [ss, ls] = await Promise.all([chrome.storage.session.get(['idToWuid', 'winColor']), chrome.storage.local.get(['winColors', 'winNums'])]);
+  // 1.5.62: windows still somewhere (open, Recently closed, a snapshot) keep their colour, as their number
+  const nums = ls.winNums || null;
   const idToWuid = ss.idToWuid || {};
   const byId = {};
   const byWuid = ls.winColors || {};
@@ -36,26 +38,41 @@ async function wmMarks(change) {
     const wuid = idToWuid[change.winId];
     if (wuid) byWuid[wuid] = c;
   }
-  // new windows: a random colour that no other window has (the least used, if all are taken)
+  // new windows: a random colour that no other open window has (the least used, if all are
+  // taken), and among those one that no closed window or snapshot still holds, if there is one
+  const openWuids = new Set(wins.map((w) => idToWuid[w.id]).filter(Boolean));
+  const held = nums ? Object.keys(nums).filter((k) => !openWuids.has(k) && byWuid[k] != null).map((k) => byWuid[k]) : [];
   for (const w of wins) {
     if (byId[w.id] != null) continue;
-    const used = WM_COLORS.map((_, i) => wins.filter((x) => byId[x.id] === i).length);
+    const used = WM_COLORS.map((_, i) => wins.filter((x) => byId[x.id] === i).length * 1000 + held.filter((c) => c === i).length);
     const least = Math.min(...used);
     const pick = used.map((n, i) => (n === least ? i : -1)).filter((i) => i >= 0);
     byId[w.id] = pick[Math.floor(Math.random() * pick.length)];
   }
-  // kept: by id for now, by record for the next start (only the last 100 records)
+  // kept: by id for now, by record for the next start and for the closed window and its snapshots;
+  // a window gone from everywhere frees its colour (before winNums: only the last 100 records)
   for (const w of wins) {
     const wuid = idToWuid[w.id];
     if (wuid && byWuid[wuid] !== byId[w.id]) byWuid[wuid] = byId[w.id];
   }
-  const keys = Object.keys(byWuid);
-  for (const k of keys.slice(0, Math.max(0, keys.length - 100))) delete byWuid[k];
+  if (nums) {
+    for (const k of Object.keys(byWuid)) if (nums[k] == null && !openWuids.has(k)) delete byWuid[k];
+  } else {
+    const keys = Object.keys(byWuid);
+    for (const k of keys.slice(0, Math.max(0, keys.length - 100))) delete byWuid[k];
+  }
   if (JSON.stringify([byId, byWuid]) !== had) {
     await Promise.all([chrome.storage.session.set({ winColor: byId }), chrome.storage.local.set({ winColors: byWuid })]);
   }
+  // each window's own number (winNums, the background's core keeps it); one not numbered yet takes
+  // the smallest free, as the panel does
   const out = {};
-  wins.forEach((w, i) => { out[w.id] = { num: i + 1, color: WM_COLORS[byId[w.id]] }; });
+  const used = new Set(Object.values(nums || {}));
+  for (const w of wins) {
+    let n = (nums || {})[idToWuid[w.id]];
+    if (!n) { n = 1; while (used.has(n)) n++; used.add(n); }
+    out[w.id] = { num: n, color: WM_COLORS[byId[w.id]] };
+  }
   return out;
 }
 
@@ -157,6 +174,13 @@ async function wmApply() {
   } catch (e) { /* a window closed in the middle of it */ }
 }
 
+// 1.5.62: the colours of windows that are not open (Recently closed, snapshots): { wuid: colour }
+HANDLERS.wuidColors = async () => {
+  const { winColors = {}, winNums = {} } = await chrome.storage.local.get(['winColors', 'winNums']);
+  const out = {};
+  for (const k of Object.keys(winNums)) if (Number.isInteger(winColors[k]) && WM_COLORS[winColors[k]]) out[k] = WM_COLORS[winColors[k]];
+  return out;
+};
 HANDLERS.windowMarks = async (msg) => {
   const marks = await wmMarks(msg && msg.next != null ? { winId: msg.next } : null);
   wmSoon();

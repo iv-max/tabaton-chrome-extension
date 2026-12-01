@@ -170,7 +170,8 @@ await panel.mouse.click(more.x + more.width / 2, more.y + more.height / 2);
 await wait(300);
 const items = await panel.evaluate(() => [...document.querySelectorAll('#menu > button')].map((b) => [b.textContent.trim(), b.disabled]));
 ok('a closed list\'s ⋯ also offers "Clear all closed lists"', items[0][0] === 'Clear closed windows list' && !items[0][1] &&
-  items[items.length - 1][0] === 'Clear all closed lists' && !items[items.length - 1][1], JSON.stringify(items));
+  // (snapshots add their own two lines below it since 1.5.61)
+  items.some(([t, off]) => t === 'Clear all closed lists' && !off), JSON.stringify(items));
 const all = await panel.locator('#menu > button', { hasText: 'Clear all closed lists' }).boundingBox();
 await panel.mouse.click(all.x + all.width / 2, all.y + all.height / 2);
 await wait(2000);

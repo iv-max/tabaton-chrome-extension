@@ -9,13 +9,42 @@ let wmMarksNow = {};
 let wmKey = '';
 let wmFocus = null;
 
+// the colours of windows that are not open (Recently closed, snapshots): { wuid: colour }
+let wmWuidColors = {};
 async function wmLoad(next) {
-  try { wmMarksNow = await send({ type: 'windowMarks', next }) || {}; } catch (e) { return; }
+  try {
+    [wmMarksNow, wmWuidColors] = await Promise.all([send({ type: 'windowMarks', next }), send({ type: 'wuidColors' })]);
+    wmMarksNow = wmMarksNow || {};
+    wmWuidColors = wmWuidColors || {};
+  } catch (e) { return; }
   render();
 }
 hook('refreshed', () => {
-  const key = data.windows.map((w) => w.id).join(',');
+  const key = data.windows.map((w) => w.id + ':' + w.num).join(',') + '|' + Object.keys(data.winNums || {}).join(',');
   if (key !== wmKey) { wmKey = key; wmLoad(); }
+});
+
+// "Win 4": the mark takes the place of the number, wherever the language puts it
+function wmMarkName(at, num, dot) {
+  const [before, after = ''] = tx('panel_win_n', '⁣').split('⁣');
+  at.replaceChildren(before, dot, after);
+}
+
+// 1.5.62: a window that is not open (Recently closed, a snapshot of it) shows the number and
+// colour it had, and keeps them while it is anywhere; its frame takes the colour, as a group's
+hook('closedWinHead', (wuid, head, box) => {
+  const num = (data.winNums || {})[wuid];
+  const color = wmWuidColors[wuid];
+  if (!num || !color) return;
+  box.classList.add('wmc');
+  box.style.setProperty('--wc', color);
+  const at = head.querySelector('.name .wn');
+  if (!at) return;
+  const dot = el('span', 'wmdot', String(num));
+  dot.setAttribute('aria-hidden', 'true');
+  if (at.textContent !== tx('panel_win_n', num)) { at.append(' ', dot); return; }
+  at.setAttribute('aria-label', at.textContent);
+  wmMarkName(at, num, dot);
 });
 
 // the window drawn in full: the one clicked last, else the panel's own
@@ -34,9 +63,7 @@ hook('winHead', (w, head, box) => {
   if (!name) return;
   const at = name.querySelector('.ti') || name;
   if (w.label) { at.append(' ', dot); return; }
-  // "Win 3": the mark takes the place of the number, wherever the language puts it
-  const [before, after = ''] = tx('panel_win_n', '⁣').split('⁣');
-  at.replaceChildren(before, dot, after);
+  wmMarkName(at, w.num, dot);
   name.setAttribute('aria-label', windowName(w));
 });
 

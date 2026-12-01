@@ -3813,6 +3813,9 @@
   "snap_clear_all_snapshots": {
     "message": "Borrar todas las instantáneas"
   },
+  "snap_clear_these": {
+    "message": "Borrar las instantáneas de esta lista"
+  },
   "snap_clear_all_ask_one": {
     "message": "¿Quitar $COUNT$ instantánea? No se podrá recuperar.",
     "placeholders": {

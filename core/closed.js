@@ -27,13 +27,22 @@ const CLOSED_KINDS = [
 // keeps its own capitals: no name is lower-cased in the code)
 // A list marked apart (snapshots) is not one of the closed lists: Clear all closed lists leaves
 // it. Under that line a feature may add its own (closedMenuTail: Clear all snapshots).
+// A feature may add rows of its own under a list, after its own (closedTail: snapshots of closed
+// windows under Windows, under a thin heading of their own; closedExtra: how many there are, so a
+// list with none of its own still opens; closedFoundTail: the same for a search). The list's count
+// stays its own.
 function withMenu(k) {
   k.menu = () => {
     const total = CLOSED_KINDS.filter((x) => !x.apart).reduce((sum, x) => sum + x.count(), 0);
     const own = k.own(k.count());
     return [...own, ...(own.length ? [null] : []), [tx('closed_clear_all_closed_lists'), clearAllClosed, null, 'trash', !total],
-      ...callHooks('closedMenuTail').flat()];
+      ...callHooks('closedMenuTail', k.key).flat()];
   };
+  const list = k.list;
+  k.list = () => [...list(), ...callHooks('closedTail', k.key).flat()];
+  const found = k.found;
+  if (found) k.found = () => [...found(), ...callHooks('closedFoundTail', k.key).flat()];
+  k.extra = () => callHooks('closedExtra', k.key).reduce((sum, n) => sum + (n || 0), 0);
   return k;
 }
 CLOSED_KINDS.forEach(withMenu);
@@ -101,14 +110,14 @@ function renderClosedArea() {
   if (tabbed) {
     return [heading, tabbed];
   }
-  return [heading, ...CLOSED_KINDS.map((k) => renderSection(k.key, k.name, k.count(), k.list, k.menu(), k.tip))];
+  return [heading, ...CLOSED_KINDS.map((k) => renderSection(k.key, k.name, k.count(), k.list, k.menu(), k.tip, k.extra()))];
 }
 
 // a framed block that looks like a window: a grey header that folds, the list inside;
 // an empty one is just its header with (0): nothing to fold, nothing to clear
-function renderSection(key, name, count, children, menu, tip) {
+function renderSection(key, name, count, children, menu, tip, extra) {
   const title = name + ' (' + count + ')';
-  if (!count) {
+  if (!count && !extra) {
     const box = el('div', 'wbox secbox empty0');
     const head = el('div', 'row whead sechd');
     if (tip) head.title = tip;
@@ -154,7 +163,10 @@ function renderClosedWindow(rec, shown) {
 
   const groups = new Set(rec.tabs.filter((t) => t.group).map((t) => t.group.title + '|' + t.group.color));
   const date = new Date(rec.lastSeen).toLocaleDateString();
-  const name = el('span', 'name', rec.name ? rec.name + ' · ' + date : date);
+  // 1.5.62: "Win 4 · 01.12.2026": the number it had while open, and keeps (its own name, if it has one)
+  const label = closedWinLabel(rec.wuid, rec.name);
+  const name = el('span', 'name');
+  if (label) name.append(el('span', 'wn', label), ' · ' + date); else name.append(date);
   const count = el('span', 'rowcount', counterBase([groups.size, rec.tabs.length]));
 
   const actions = el('span', 'actions');
@@ -179,6 +191,8 @@ function renderClosedWindow(rec, shown) {
   ]);
   // a feature may pick closed windows (Cmd / Ctrl + click) instead of folding them
   callHooks('closedHead', head, 'windows', rec.wuid);
+  // its number and colour, as the open window had them (windowMark)
+  callHooks('closedWinHead', rec.wuid, head, box);
   box.append(head);
 
   if (open) {

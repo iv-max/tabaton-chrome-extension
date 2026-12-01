@@ -33,7 +33,7 @@ function renderClosedTabs() {
   strip.oncontextmenu = (e) => openMenu(e, menuOf());
   box.append(strip);
   if (!cur) box.classList.remove('open');
-  if (cur && cur.count()) {
+  if (cur && (cur.count() || cur.extra())) {
     const inner = el('div', 'inner');
     inner.append(...cur.list());
     box.append(inner);

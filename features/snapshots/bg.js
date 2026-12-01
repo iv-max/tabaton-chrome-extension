@@ -95,3 +95,11 @@ async function snapOpen({ id, how, windowId }) {
 }
 
 Object.assign(HANDLERS, { snapDelete, snapOpen });
+
+// 1.5.62: a window with a snapshot keeps its number ("Win 4") while it is neither open nor in
+// Recently closed (the windows the snapshots are of, kept here, read again only when they change)
+let snpWuids = [];
+const snpWuidsOf = (list) => (list || []).filter((x) => x && x.kind === 'w' && x.key).map((x) => x.key);
+chrome.storage.local.get('snapshots').then((r) => { snpWuids = snpWuidsOf(r.snapshots); }).catch(() => {});
+chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.snapshots) snpWuids = snpWuidsOf(c.snapshots.newValue); });
+BG.winRefs.push(() => snpWuids);

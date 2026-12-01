@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.62 — quick build
+- Picked tabs: the bar's buttons are Add to new window · Add to new group · ✕ Close · Clear selection. Close is pale red and sits between the others; Clear selection, the safe one, is last on the right.
+- Snapshots have no list (or tab) of their own any more: under Recently closed › Windows, Groups and Sessions, after the closed ones, a thin "Snapshots" heading and the snapshots of that kind. Each of those lists' menus has Clear snapshots in this list and Clear all snapshots. A list's count is still its closed ones only.
+- Each window keeps its number ("Win 4") for as long as it is anywhere: open, in Recently closed or in a snapshot. A closed window and its snapshots show "Win 4" with the window's round mark and a frame in its colour, as a closed group does. A new window takes the smallest number that is free; a number and its colour are free again only once the window is gone from all of them.
+
 ## 1.5.61 — quick build
 - New feature `snapshots` (store 1.6.0): Snapshots (Recently restored). Just before a closed window, group or session is opened again from Recently closed (↺, as a group, picked several at once, a previous session), a copy of it as it was is kept in a new list, Snapshots, under Recently closed. Signed-in tabs can lose the sign-in when a window opens again; its snapshot keeps the addresses it had. Each snapshot shows the time it was taken; several of one window, group or session sit together under its name. ↺ on a snapshot opens a copy (a new window opens in the middle of the screen, not full size); the snapshot stays. Clear all closed lists leaves the snapshots; each closed list's menu has Clear all snapshots. Settings › Snapshots (Recently restored): Enable snapshots, and how many to keep per window, group and session (1–5, default 1).
 - A window opened again from Recently closed (or from a previous session) stays the same window: it keeps its own id and name, so closed again it is the same record (and its snapshots and star follow it).

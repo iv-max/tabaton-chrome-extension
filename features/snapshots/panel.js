@@ -1,12 +1,13 @@
-// Snapshots (Recently restored), the panel's part: one more list under Recently closed. A window,
+// Snapshots (Recently restored), the panel's part: under Windows, Groups and Sessions of Recently
+// closed (1.5.62; before, a list of its own). A window,
 // group or session opened again from Recently closed leaves a snapshot here, as it was before (the
 // background takes it, bg.js). Several snapshots of the same one sit together under its name,
-// each with the time it was taken. Clear all closed lists leaves them (the list is apart); each
-// closed list's menu has Clear all snapshots. With Settings › Enable snapshots off the list is not
-// shown and no snapshot is taken.
+// each with the time it was taken. Clear all closed lists leaves them; each closed list's menu has
+// Clear snapshots in this list and Clear all snapshots. With Settings › Enable snapshots off no
+// snapshot is taken and, once none are kept, none are shown.
 
 let snpList = [];
-chrome.storage.local.get('snapshots').then((r) => { snpList = r.snapshots || []; snpSync(); if (data) render(); }).catch(() => {});
+chrome.storage.local.get('snapshots').then((r) => { snpList = r.snapshots || []; if (data) render(); }).catch(() => {});
 // (the core reloads and redraws on the change by itself)
 chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.snapshots) snpList = c.snapshots.newValue || []; });
 
@@ -19,13 +20,14 @@ const snpWhen = (ms) => { const d = new Date(ms); return d.toLocaleDateString() 
 // what it is a snapshot of: the window's or group's name; a session by when it ended
 function snpName(x) {
   const r = snpRec(x);
-  if (x.kind === 'w') return r.name || '';
+  if (x.kind === 'w') return closedWinLabel(x.key, r.name);
   if (x.kind === 'g') return r.title || tx('panel_no_name_paren');
   return r.endedAt ? snpWhen(r.endedAt) : '';
 }
 const snpTip = (x) => (SNP_KIND_TIP[x.kind] || SNP_KIND_TIP.w)() + '\n' + tx('snap_taken', new Date(x.at).toLocaleString());
-// "Window · Work", "Group · Mail", "Session · 28.11 22:10"
-const snpLabel = (x) => [(SNP_KIND_WORD[x.kind] || SNP_KIND_WORD.w)(), snpName(x)].filter(Boolean).join(' · ');
+// it stands under its own list (Windows, Groups, Sessions): "Win 4", "Mail", "28.11 22:10"; the
+// kind's word only for one with no name
+const snpLabel = (x) => snpName(x) || (SNP_KIND_WORD[x.kind] || SNP_KIND_WORD.w)();
 
 async function snpAskOpen(x) {
   let how = null;
@@ -62,7 +64,9 @@ function snpRow(x, short, shown) {
   head.setAttribute('aria-expanded', String(open));
   head.title = snpTip(x);
   const tabs = snpTabs(x);
-  const name = el('span', 'name', short ? snpWhen(x.at) : snpLabel(x) + ' · ' + snpWhen(x.at));
+  const name = el('span', 'name');
+  if (short) name.append(snpWhen(x.at));
+  else name.append(el('span', 'wn', snpLabel(x)), ' · ' + snpWhen(x.at));
   if (x.kind === 'g' && !short) {
     const dot = el('span', 'dot');
     dot.style.color = groupColor(snpRec(x).color);
@@ -79,6 +83,8 @@ function snpRow(x, short, shown) {
   head.onclick = (e) => { e.stopPropagation(); toggle(); };
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, snpMenu(x));
+  // a window's snapshot: its number and colour, as the window has them (windowMark)
+  if (x.kind === 'w' && !short) callHooks('closedWinHead', x.key, head, box);
   box.append(head);
   if (open) {
     if (shown) {
@@ -109,11 +115,13 @@ function snpItem(list) {
   head.tabIndex = 0;
   head.setAttribute('aria-expanded', String(open));
   head.title = (SNP_KIND_TIP[x.kind] || SNP_KIND_TIP.w)();
-  const name = el('span', 'name', snpLabel(x));
+  const name = el('span', 'name');
+  name.append(el('span', 'wn', snpLabel(x)));
   headLayout(head, open, name, [el('span', 'rowcount', txp('snap_n_snapshots', list.length))]);
   const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
   head.onclick = (e) => { e.stopPropagation(); toggle(); };
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  if (x.kind === 'w') callHooks('closedWinHead', x.key, head, box);
   box.append(head);
   if (open) {
     const inner = el('div', 'inner');
@@ -123,9 +131,11 @@ function snpItem(list) {
   return box;
 }
 
-function snpRender() {
+// the snapshots of one kind ('w' / 'g' / 's'), several of the same one together
+function snpRender(kind) {
   const items = new Map();
   for (const x of snpList) {
+    if (x.kind !== kind) continue;
     const k = x.kind + ':' + x.key;
     if (!items.has(k)) items.set(k, []);
     items.get(k).push(x);
@@ -139,21 +149,35 @@ async function snpClearAll() {
   await send({ type: 'snapDelete', all: true });
   note(tx('snap_cleared'));
 }
-
-const SNP_KIND = withMenu({ key: 'snapshots', apart: true, name: tx('snap_snapshots'), tip: tx('snap_section_tip'),
-  many: (n) => txp('snap_n_snapshots', n), count: () => snpList.length,
-  list: snpRender,
-  found: () => snpList.map((x) => [x, savedFound(snpTabs(x), snpName(x))]).filter(([, f]) => f.length).map(([x, f]) => snpRow(x, false, f)),
-  own: () => [] });
-
-// shown while snapshots are on (or some are kept, to be cleared)
-function snpSync() {
-  const i = CLOSED_KINDS.indexOf(SNP_KIND);
-  const want = settings.snapOn !== false || snpList.length > 0;
-  if (want && i < 0) CLOSED_KINDS.push(SNP_KIND);
-  else if (!want && i >= 0) CLOSED_KINDS.splice(i, 1);
+async function snpClearKind(kind) {
+  const ids = snpList.filter((x) => x.kind === kind).map((x) => x.id);
+  if (!ids.length) { note(tx('snap_none')); return; }
+  if (!(await ask(txp('snap_clear_all_ask', ids.length), { ok: tx('closed_clear'), danger: true }))) return;
+  await send({ type: 'snapDelete', ids });
+  note(tx('snap_cleared'));
 }
-hook('start', snpSync);
-hook('settingsChanged', snpSync);
-hook('refreshed', snpSync);
-hook('closedMenuTail', () => (CLOSED_KINDS.includes(SNP_KIND) ? [[tx('snap_clear_all_snapshots'), snpClearAll, null, 'trash', !snpList.length]] : []));
+
+// 1.5.62: no list of their own. Under Windows, Groups and Sessions of Recently closed, after the
+// closed ones, a thin "Snapshots" heading and the snapshots of that kind (the list's count stays
+// its own). Shown while snapshots are on, or while some are kept, to be cleared.
+const SNP_OF = { windows: 'w', groups: 'g', sessions: 's' };
+const snpShown = () => settings.snapOn !== false || snpList.length > 0;
+const snpOf = (key) => (SNP_OF[key] && snpShown() ? snpList.filter((x) => x.kind === SNP_OF[key]) : []);
+function snpHead() {
+  const h = el('div', 'sechead snphead', tx('snap_snapshots'));
+  h.title = tx('snap_section_tip');
+  return h;
+}
+hook('closedExtra', (key) => snpOf(key).length);
+hook('closedTail', (key) => (snpOf(key).length ? [snpHead(), ...snpRender(SNP_OF[key])] : []));
+hook('closedFoundTail', (key) => {
+  const found = snpOf(key).map((x) => [x, savedFound(snpTabs(x), snpName(x))]).filter(([, f]) => f.length).map(([x, f]) => snpRow(x, false, f));
+  return found.length ? [snpHead(), ...found] : [];
+});
+hook('closedMenuTail', (key) => {
+  if (!snpShown()) return [];
+  const kind = SNP_OF[key];
+  const mine = kind ? snpList.filter((x) => x.kind === kind).length : 0;
+  return [null, ...(kind ? [[tx('snap_clear_these'), () => snpClearKind(kind), null, 'trash', !mine]] : []),
+    [tx('snap_clear_all_snapshots'), snpClearAll, null, 'trash', !snpList.length]];
+});

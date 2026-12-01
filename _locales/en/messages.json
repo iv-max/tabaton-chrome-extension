@@ -3898,6 +3898,9 @@
   "snap_clear_all_snapshots": {
     "message": "Clear all snapshots"
   },
+  "snap_clear_these": {
+    "message": "Clear snapshots in this list"
+  },
   "snap_clear_all_ask_one": {
     "message": "Remove $COUNT$ snapshot? It cannot be brought back.",
     "placeholders": {
