@@ -38,6 +38,9 @@ const HT_TIPS = [
   // @feature favorites
   ['.favbtn', () => [tx('favorites_tip_star')]],
   // @end
+  // @feature snapshots
+  ['.snphead, .snpbox > .whead, .snpitem > .whead', () => [tx('snap_tip_more')]],
+  // @end
   // @feature bookmarks
   ['#bmBtn', () => [tx('bookmarks_b_next_to_the_text_size')]],
   // @end

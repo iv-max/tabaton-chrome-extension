@@ -125,7 +125,12 @@
 
     <!-- @feature snapshots -->
     <h2 class="part" data-i18n="snap_settings_heading"></h2>
-    <label class="opt"><input type="checkbox" id="setSnapOn"> <span data-i18n="snap_enable"></span></label>
+    <!-- the explanation stays hidden until "i" is pressed (1.5.64); a second press hides it -->
+    <style>.snpinfo { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; margin-left: 0.4em; padding: 0;
+      border-radius: 50%; border: 1px solid var(--line, #ccc); background: var(--bg, #fff); color: var(--muted, #666); font: italic 700 0.8em/1 Georgia, serif;
+      vertical-align: 0.1em; cursor: pointer; }
+      .snpinfo[aria-expanded=true] { border-color: var(--accent, #1a73e8); color: var(--accent, #1a73e8); }</style>
+    <div class="opt"><label><input type="checkbox" id="setSnapOn"> <span data-i18n="snap_enable"></span></label><button type="button" class="snpinfo" id="setSnapInfo" aria-expanded="false" aria-controls="setSnapAbout" data-i18n-title="snap_info_title">i</button></div>
     <div class="opt pair sub" id="setSnapCounts">
       <label><span data-i18n="snap_per_window"></span>
         <select id="setSnapWin"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
@@ -134,7 +139,7 @@
       <label><span data-i18n="snap_per_session"></span>
         <select id="setSnapSess"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
     </div>
-    <div class="opt sub sample" data-i18n="snap_about"></div>
+    <div class="opt sub sample" id="setSnapAbout" data-i18n="snap_about" hidden></div>
     <!-- @end -->
 
     <!-- @feature undoRedo -->
