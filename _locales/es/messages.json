@@ -3761,6 +3761,9 @@
   "snap_tip_s": {
     "message": "Instantánea de la sesión antes de restaurarla"
   },
+  "snap_tip_more": {
+    "message": "Una instantánea es la versión guardada de una ventana, grupo o sesión de Cerrado recientemente, tomada en el momento en que se volvió a abrir: tal como estaba antes de abrirse.\nVentanas con sesión iniciada: las direcciones completas de sus pestañas se conservan en la instantánea, mientras que las páginas de la ventana restaurada pueden redirigirse (y perder la sesión)."
+  },
   "snap_taken": {
     "message": "Tomada: $WHEN$",
     "placeholders": {
@@ -3857,6 +3860,9 @@
   "snap_enable": {
     "message": "Activar instantáneas"
   },
+  "snap_info_title": {
+    "message": "Qué son las instantáneas"
+  },
   "snap_per_window": {
     "message": "Por ventana"
   },
@@ -3867,7 +3873,7 @@
     "message": "Por sesión"
   },
   "snap_about": {
-    "message": "Antes de que una ventana, grupo o sesión se abra de nuevo desde Cerradas recientemente, se guarda en Instantáneas tal como estaba. Las pestañas con sesión iniciada pueden perderla al abrirse la ventana: la instantánea guarda sus direcciones de antes. Cada vez que se restaura la misma, llega una instantánea nueva y se va la más antigua por encima de este número."
+    "message": "Una instantánea es la versión guardada de una ventana, grupo o sesión de Cerrado recientemente, tomada en el momento en que se vuelve a abrir: tal como estaba antes de abrirse. Ventanas con sesión iniciada: las direcciones completas de sus pestañas se conservan en las instantáneas, mientras que las páginas de la ventana restaurada pueden redirigirse (y perder la sesión). Cada vez que se restaura la misma, llega una instantánea nueva y la más antigua por encima de este número se va."
   },
   "undo_history": {
     "message": "Historial"

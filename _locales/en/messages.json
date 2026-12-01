@@ -3846,6 +3846,9 @@
   "snap_tip_s": {
     "message": "Pre-restored snapshot of session"
   },
+  "snap_tip_more": {
+    "message": "A snapshot is the saved version of a window, group or session from Recently closed, taken at the moment it was opened again: as it was before it opened.\nSigned-in windows: the full addresses of their tabs are preserved in the snapshot, while the restored window's pages may be redirected (and lose the sign-in)."
+  },
   "snap_taken": {
     "message": "Taken: $WHEN$",
     "placeholders": {
@@ -3942,6 +3945,9 @@
   "snap_enable": {
     "message": "Enable snapshots"
   },
+  "snap_info_title": {
+    "message": "What snapshots are"
+  },
   "snap_per_window": {
     "message": "Per window"
   },
@@ -3952,7 +3958,7 @@
     "message": "Per session"
   },
   "snap_about": {
-    "message": "Before a window, group or session opens again from Recently closed, it is saved under Snapshots as it was. Signed-in tabs can lose the sign-in when a window opens again: the snapshot keeps the addresses they had. Each time the same one is restored, a new snapshot comes in and the oldest above this number goes."
+    "message": "A snapshot is the saved version of a window, group or session from Recently closed, taken at the moment it is opened again: as it was before it opened. Signed-in windows: the full addresses of their tabs are preserved in snapshots, while the restored window's pages may be redirected (and lose the sign-in). Each time the same one is restored, a new snapshot comes in and the oldest above this number goes."
   },
   "undo_history": {
     "message": "History"

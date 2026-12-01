@@ -3764,6 +3764,9 @@
   "snap_tip_s": {
     "message": "Schnappschuss der Sitzung vor der Wiederherstellung"
   },
+  "snap_tip_more": {
+    "message": "Ein Schnappschuss ist die gespeicherte Fassung eines Fensters, einer Gruppe oder Sitzung aus „Kürzlich geschlossen“, aufgenommen in dem Moment, in dem sie wieder geöffnet wurde: so, wie sie vor dem Öffnen war.\nFenster mit Anmeldung: Die vollständigen Adressen ihrer Tabs bleiben im Schnappschuss erhalten, während die Seiten des wiederhergestellten Fensters umgeleitet werden können (und die Anmeldung verlieren)."
+  },
   "snap_taken": {
     "message": "Aufgenommen: $WHEN$",
     "placeholders": {
@@ -3860,6 +3863,9 @@
   "snap_enable": {
     "message": "Schnappschüsse aktivieren"
   },
+  "snap_info_title": {
+    "message": "Was Schnappschüsse sind"
+  },
   "snap_per_window": {
     "message": "Pro Fenster"
   },
@@ -3870,7 +3876,7 @@
     "message": "Pro Sitzung"
   },
   "snap_about": {
-    "message": "Bevor ein Fenster, eine Gruppe oder eine Sitzung aus „Zuletzt geschlossen“ wieder geöffnet wird, wird sie unter Schnappschüsse so gespeichert, wie sie war. Angemeldete Tabs können beim erneuten Öffnen die Anmeldung verlieren: Der Schnappschuss behält ihre früheren Adressen. Jedes Mal, wenn dasselbe wiederhergestellt wird, kommt ein neuer Schnappschuss hinzu, und der älteste über dieser Zahl geht."
+    "message": "Ein Schnappschuss ist die gespeicherte Fassung eines Fensters, einer Gruppe oder Sitzung aus „Kürzlich geschlossen“, aufgenommen in dem Moment, in dem sie wieder geöffnet wird: so, wie sie vor dem Öffnen war. Fenster mit Anmeldung: Die vollständigen Adressen ihrer Tabs bleiben in Schnappschüssen erhalten, während die Seiten des wiederhergestellten Fensters umgeleitet werden können (und die Anmeldung verlieren). Jedes Mal, wenn dasselbe wiederhergestellt wird, kommt ein neuer Schnappschuss hinzu, und der älteste über dieser Zahl fällt weg."
   },
   "undo_history": {
     "message": "Verlauf"
