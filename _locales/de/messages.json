@@ -2280,7 +2280,7 @@
     "message": "Tonmenü"
   },
   "soundplus_music_page_button": {
-    "message": "Schaltfläche der Musikseite"
+    "message": "Farbe der Schaltfläche der Musikseite"
   },
   "soundplus_colour_of_the_sound_button_and": {
     "message": "Farbe der Ton-Schaltfläche und der Tonansicht"
@@ -3905,9 +3905,6 @@
   "soundplus_ducker_about": {
     "message": "Mit Ducker lässt sich ein Tab als wichtiger markieren: Solange er Ton abspielt, werden die anderen Tabs leiser. Die Ente steht in der Ton-Ansicht unter einem spielenden Tab; diese Einstellung zeigt sie immer."
   },
-  "soundplus_music_button_about": {
-    "message": "Das ist die Taste oben im Panel, die die Ton-Ansicht öffnet. Die hier gewählte Farbe ist ihre Farbe und die der Ton-Ansicht."
-  },
   "undo_about": {
     "message": "↶ nimmt zurück, was im Panel getan wurde, ↷ macht es erneut: Tabs, Gruppen und Fenster verschieben, zusammenführen, schließen und wieder öffnen. Die Ton- und die Lesezeichen-Ansicht haben eigene Schritte."
   },
@@ -3937,5 +3934,14 @@
   },
   "funacts_about_thermals": {
     "message": "unten wird das Panel warm (ein schwaches Rot), oben kühl (ein schwaches Blau). Unten erwärmte Tab-Symbole steigen langsam nach oben; dort abgekühlt, sinken sie wieder ab."
+  },
+  "backup_about_every": {
+    "message": "Alle so viele Minuten wie unten eingestellt prüft Tabaton, ob sich an Fenstern, Gruppen und Tabs etwas geändert hat; wenn ja, speichert es eine neue Sicherungsdatei (frühere werden nicht überschrieben). Hat sich nichts geändert, gibt es keine neue Datei."
+  },
+  "backup_about_days": {
+    "message": "Heute bleiben bis zur eingestellten Zahl Dateien; jeder frühere Tag behält so viele wie pro früherem Tag eingestellt, gleichmäßig über den Tag verteilt, die letzte Datei des Tages immer dabei; Dateien, die älter sind als die eingestellten Tage, werden gelöscht."
+  },
+  "backup_about_layer": {
+    "message": "Außerdem zeichnet Tabaton ständig den aktuellen Stand auf: Ein geschlossener Tab, eine Gruppe, ein Fenster oder eine ganze Sitzung landet unter Recently closed. Die Sicherung ist eine zusätzliche Schutzschicht, wenn Sie auch aufbewahren möchten, wie Ihr Browser über die gewählten Tage und Zeiten aussah."
   }
 }

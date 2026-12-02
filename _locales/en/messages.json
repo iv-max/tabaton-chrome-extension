@@ -2362,7 +2362,7 @@
     "message": "Sound menu"
   },
   "soundplus_music_page_button": {
-    "message": "Music page button"
+    "message": "Music page button colour"
   },
   "soundplus_colour_of_the_sound_button_and": {
     "message": "Colour of the sound button and the sound view"
@@ -3987,9 +3987,6 @@
   "soundplus_ducker_about": {
     "message": "With Ducker you can mark one tab as more important: while it plays sound, the sound of the other tabs is turned down. The duck sits under a playing tab in the sound view; this setting keeps it always shown."
   },
-  "soundplus_music_button_about": {
-    "message": "This is the button at the top of the panel that opens the sound view. The colour chosen here is its colour and the colour of the sound view."
-  },
   "undo_about": {
     "message": "↶ takes back what was done in the panel, ↷ does it again: moving tabs, groups and windows, merging them, closing and opening them again. The sound and bookmarks views keep steps of their own."
   },
@@ -4019,5 +4016,14 @@
   },
   "funacts_about_thermals": {
     "message": "the bottom of the panel warms (a faint red), the top cools (a faint blue). Tab icons warmed at the bottom slowly rise to the top; cooled there, they sink back down."
+  },
+  "backup_about_every": {
+    "message": "Every so many minutes as set below, Tabaton checks whether anything has changed in your windows, groups and tabs; if it has, it saves a new backup file (earlier files are not overwritten). Nothing changed: no new file."
+  },
+  "backup_about_days": {
+    "message": "Today keeps up to the number of files set; each earlier day keeps as many as set per earlier day, spread evenly over that day, the day's last file always among them; files older than the days to keep are deleted."
+  },
+  "backup_about_layer": {
+    "message": "Besides this, Tabaton always records the current state: a tab, group, window or whole session that closes goes to Recently closed. Backup is an extra layer of protection, for when you also want to keep how your browser looked over the days and times you choose."
   }
 }

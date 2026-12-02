@@ -473,7 +473,10 @@ $('setWinNumIcon').onchange = (e) => save({ winNumIcon: e.target.checked });
 // @end
 // @end
 // @feature playingTabsPlus
-$('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
+$('setSoundColor').oninput = (e) => {
+  for (const m of document.querySelectorAll('.setpic.music')) m.style.color = e.target.value;
+  save({ soundColor: e.target.value });
+};
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
 $('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
 $('setShowPlayer').onchange = (e) => save({ soundShowPlayer: e.target.checked });

@@ -149,6 +149,8 @@ body.setpage { background: var(--menu); }
   vertical-align: 0.1em; cursor: pointer; }
 .setinfo[aria-expanded=true] { border-color: var(--accent, #1a73e8); color: var(--accent, #1a73e8); }
 h2 .setinfo, h3 .setinfo { font-size: 0.75em; }
+/* an explanation is plain text under its setting, never laid out in columns (1.5.67) */
+.setpage .opt.setabout { display: block; }
 .setabout p { margin: 0.2em 0 0.45em; }
 .setabout .picrow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em; margin-top: 0.3em; color: var(--fg); }
 .setpic { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; box-sizing: border-box; border-radius: 6px;
@@ -164,3 +166,10 @@ h2 .setinfo, h3 .setinfo { font-size: 0.75em; }
 @media (prefers-color-scheme: dark) { .setzoom { background: #1f3a5f; color: #8ab4f8; } }
 .setabout .funlist { margin: 0.2em 0 0.4em; padding-left: 1.2em; }
 .setabout .funlist li { margin: 0.25em 0; }
+/* a button drawn beside its setting, always shown (1.5.67) */
+.setpic.inl { width: 1.6em; height: 1.6em; margin-left: 0.45em; vertical-align: middle; font-size: 0.95rem; font-weight: 700; font-style: normal; }
+.setpic.inl svg { width: 1em; height: 1em; }
+h2 .setpic.inl, h3 .setpic.inl { font-size: 0.8rem; }
+h2 .setpic.inl + .setpic.inl, h3 .setpic.inl + .setpic.inl { margin-left: 0.25em; }
+.setzoom.inl { margin-left: 0.35em; vertical-align: middle; font-size: 0.8rem; }
+.setpage .opt > .setpic.inl, .setpage .opt > .setzoom.inl { flex: none; }
