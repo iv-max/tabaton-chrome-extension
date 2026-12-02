@@ -150,6 +150,7 @@ function fill() {
   // @end
   // @feature playingTabsPlus
   $('setSoundColor').value = hexOr(s.soundColor, '--accent');
+  for (const m of document.querySelectorAll('.setpic.music')) m.style.color = $('setSoundColor').value;   // the ♪ under "i", in its colour
   // @end
   // @feature styles
   $('setFontVal').textContent = String(zoomNow);
@@ -472,7 +473,10 @@ $('setWinNumIcon').onchange = (e) => save({ winNumIcon: e.target.checked });
 // @end
 // @end
 // @feature playingTabsPlus
-$('setSoundColor').oninput = (e) => save({ soundColor: e.target.value });
+$('setSoundColor').oninput = (e) => {
+  for (const m of document.querySelectorAll('.setpic.music')) m.style.color = e.target.value;
+  save({ soundColor: e.target.value });
+};
 $('setSoundReset').onclick = () => save({ soundColor: DEFAULT_SETTINGS.soundColor });
 $('setShowTime').onchange = (e) => save({ showTime: e.target.checked });
 $('setShowPlayer').onchange = (e) => save({ soundShowPlayer: e.target.checked });
@@ -882,3 +886,14 @@ chrome.storage.local.get(['settings', 'styleSlots', 'zoom']).then(({ settings: s
   new ResizeObserver(fit).observe(head);
   fit();
 })();
+
+// "i" by a setting: its explanation (aria-controls) shows, a second press hides it; hidden at every opening
+for (const b of document.querySelectorAll('.setinfo')) {
+  b.onclick = (e) => {
+    e.preventDefault();
+    const box = document.getElementById(b.getAttribute('aria-controls'));
+    if (!box) return;
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+  };
+}

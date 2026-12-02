@@ -1,0 +1,9 @@
+/* Snapshots (Recently restored): a group's snapshot shows its ring before its name (1.5.63) */
+.snpbox .wmain > .dot { flex: none; }
+/* the count and buttons stay on the name's line while they fit; only a long name sends them down */
+.snpbox .wtail { flex: 1 1 3em; }
+.snpbox .wtail .actions { flex: none; }
+/* 1.5.62: the thin "Snapshots" heading under Windows / Groups / Sessions, after the closed ones */
+.sechead.snphead { margin: 0.7em 0 0.25em; padding-top: 0.35em; border-top: 1px solid var(--line); font-weight: 500; font-size: 0.82em;
+  color: var(--muted); letter-spacing: 0.02em; cursor: help; }
+.inner > .sechead.snphead:first-child { margin-top: 0.2em; border-top: 0; padding-top: 0; }

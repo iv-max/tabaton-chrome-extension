@@ -4,7 +4,7 @@ async function load() {
   const [liveGroups, tabs, cur, wins, local, session] = await Promise.all([
     chrome.tabGroups.query({}), chrome.tabs.query({}), chrome.windows.getCurrent(),
     chrome.windows.getAll({ windowTypes: ['normal'] }),
-    chrome.storage.local.get(['groups', 'parents', 'nestAt', 'zoom', 'windows', 'settings', 'closedTabs', 'sessions']),
+    chrome.storage.local.get(['groups', 'parents', 'nestAt', 'zoom', 'windows', 'settings', 'closedTabs', 'sessions', 'winNums']),
     chrome.storage.session.get(['idToUid', 'renames', 'winNames', 'idToWuid', 'winOrder', 'autoReload'])
   ]);
   const idToUid = session.idToUid || {};
@@ -32,8 +32,22 @@ async function load() {
     };
   }
 
+  // 1.5.62: each window's number is its own (winNums, kept by the background for as long as the
+  // window is open, in Recently closed or in a snapshot); a window the background has not numbered
+  // yet takes the smallest number that is free, as the background will give it
+  const winNums = local.winNums || {};
+  const idToWuid = session.idToWuid || {};
+  const numUsed = new Set(Object.values(winNums));
+  const numOf = (w) => {
+    const n = winNums[idToWuid[w.id]];
+    if (n) return n;
+    let k = 1;
+    while (numUsed.has(k)) k++;
+    numUsed.add(k);
+    return k;
+  };
   // each window keeps Chrome's own order: tabs and groups interleaved by tab index
-  const windows = wins.sort((a, b) => a.id - b.id).map((w, i) => {
+  const windows = wins.sort((a, b) => a.id - b.id).map((w) => {
     const own = tabs.filter((t) => t.windowId === w.id).sort((a, b) => a.index - b.index);
     const seq = [];
     const seen = new Set();
@@ -44,7 +58,7 @@ async function load() {
       seq.push({ type: 'group', uid: uidOfGroupId[t.groupId] });
     }
     return {
-      id: w.id, num: i + 1, label: winNames[w.id] || '', current: w.id === cur.id, wuid: (session.idToWuid || {})[w.id] || '',
+      id: w.id, num: numOf(w), label: winNames[w.id] || '', current: w.id === cur.id, wuid: idToWuid[w.id] || '',
       seq, groupCount: seen.size, tabCount: own.length, audible: own.some((t) => t.audible)
     };
   });
@@ -87,7 +101,7 @@ async function load() {
   for (const t of tabs) tabById[t.id] = t;
   const sessions = (local.sessions || []).filter((x) => x && x.sid && Array.isArray(x.windows) && x.windows.length)
     .sort((a, b) => b.endedAt - a.endedAt);
-  return { items, parents, nestAt, windows, closed, closedWindows, closedTabs, sessions, openWuids, renames, tabById,
+  return { items, parents, nestAt, windows, closed, closedWindows, closedTabs, sessions, openWuids, renames, tabById, winNums,
     autoReload: session.autoReload || {},
     currentWindowId: cur.id };
 }
@@ -165,6 +179,9 @@ function pathOf(uid) {
   return names.join(' / ');
 }
 const windowName = (w) => w.label || tx('panel_win_n', w.num);
+// a window that is not open (Recently closed, a snapshot): its own name, else "Win 4" by the
+// number it keeps (none: '')
+const closedWinLabel = (wuid, name) => { const n = (data.winNums || {})[wuid]; return name || (n ? tx('panel_win_n', n) : ''); };
 const tabTitle = (t) => data.renames[t.id] || t.title || t.url;
 
 // where the search text was found in a tab: its title, its address, its page text

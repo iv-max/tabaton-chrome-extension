@@ -2280,7 +2280,7 @@
     "message": "Menú de sonido"
   },
   "soundplus_music_page_button": {
-    "message": "Botón de la página de música"
+    "message": "Color del botón de la página de música"
   },
   "soundplus_colour_of_the_sound_button_and": {
     "message": "Color del botón de sonido y de la vista de sonido"
@@ -3733,5 +3733,230 @@
   },
   "panel_whats_new_bug_fixes": {
     "message": "Corrección de errores y pequeñas mejoras."
+  },
+  "panel_import_session_from_file": {
+    "message": "Importar sesión desde archivo"
+  },
+  "panel_add_to_new_window": {
+    "message": "Añadir a una ventana nueva"
+  },
+  "panel_new_window": {
+    "message": "Ventana nueva"
+  },
+  "snap_snapshots": {
+    "message": "Instantáneas"
+  },
+  "snap_settings_heading": {
+    "message": "Instantáneas (restauradas recientemente)"
+  },
+  "snap_section_tip": {
+    "message": "Instantáneas (restauradas recientemente): una ventana, grupo o sesión que se abre de nuevo desde Cerradas recientemente se guarda aquí primero, tal como estaba antes de restaurarla.\nUna ventana con muchas pestañas con sesión iniciada puede perder la sesión al abrirse de nuevo (las páginas van a otra parte); su instantánea guarda las direcciones de antes."
+  },
+  "snap_tip_w": {
+    "message": "Instantánea de la ventana antes de restaurarla"
+  },
+  "snap_tip_g": {
+    "message": "Instantánea del grupo antes de restaurarlo"
+  },
+  "snap_tip_s": {
+    "message": "Instantánea de la sesión antes de restaurarla"
+  },
+  "snap_tip_more": {
+    "message": "Una instantánea es la versión guardada de una ventana, grupo o sesión de Cerrado recientemente, tomada en el momento en que se volvió a abrir: tal como estaba antes de abrirse.\nVentanas con sesión iniciada: las direcciones completas de sus pestañas se conservan en la instantánea, mientras que las páginas de la ventana restaurada pueden redirigirse (y perder la sesión)."
+  },
+  "snap_taken": {
+    "message": "Tomada: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_window": {
+    "message": "Ventana"
+  },
+  "snap_group": {
+    "message": "Grupo"
+  },
+  "snap_session": {
+    "message": "Sesión"
+  },
+  "snap_window_n": {
+    "message": "Ventana $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_open_this_snapshot": {
+    "message": "Abrir esta instantánea"
+  },
+  "snap_remove_this_snapshot": {
+    "message": "Quitar esta instantánea"
+  },
+  "snap_how_group": {
+    "message": "¿Cómo abrir este grupo?"
+  },
+  "snap_open_here": {
+    "message": "Abrir aquí"
+  },
+  "snap_open_in_new_window": {
+    "message": "Abrir en una ventana nueva"
+  },
+  "snap_how_session": {
+    "message": "¿Cómo abrir esta sesión?"
+  },
+  "snap_all_windows": {
+    "message": "Cada ventana por separado"
+  },
+  "snap_one_window": {
+    "message": "Una ventana con grupos"
+  },
+  "snap_clear_all_snapshots": {
+    "message": "Borrar todas las instantáneas"
+  },
+  "snap_clear_these": {
+    "message": "Borrar las instantáneas de esta lista"
+  },
+  "snap_clear_all_ask_one": {
+    "message": "¿Quitar $COUNT$ instantánea? No se podrá recuperar.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_clear_all_ask_other": {
+    "message": "¿Quitar las $COUNT$ instantáneas? No se podrán recuperar.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_one": {
+    "message": "$COUNT$ instantánea",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_other": {
+    "message": "$COUNT$ instantáneas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_cleared": {
+    "message": "Instantáneas borradas"
+  },
+  "snap_none": {
+    "message": "No hay instantáneas"
+  },
+  "snap_enable": {
+    "message": "Activar instantáneas"
+  },
+  "snap_info_title": {
+    "message": "Qué son las instantáneas"
+  },
+  "snap_per_window": {
+    "message": "Por ventana"
+  },
+  "snap_per_group": {
+    "message": "Por grupo"
+  },
+  "snap_per_session": {
+    "message": "Por sesión"
+  },
+  "snap_about": {
+    "message": "Una instantánea es la versión guardada de una ventana, grupo o sesión de Cerrado recientemente, tomada en el momento en que se vuelve a abrir: tal como estaba antes de abrirse. Ventanas con sesión iniciada: las direcciones completas de sus pestañas se conservan en las instantáneas, mientras que las páginas de la ventana restaurada pueden redirigirse (y perder la sesión). Cada vez que se restaura la misma, llega una instantánea nueva y la más antigua por encima de este número se va."
+  },
+  "undo_history": {
+    "message": "Historial"
+  },
+  "undo_steps_to_undo": {
+    "message": "Pasos que ↶ puede deshacer"
+  },
+  "settings_info_more": {
+    "message": "Qué es (pulse de nuevo para ocultarlo)"
+  },
+  "zoom_about": {
+    "message": "El botón Zoom permite cambiar el zoom de cada pestaña por separado, aunque otras pestañas muestren el mismo sitio. Púlselo y cada pestaña mostrará − 100% + en su fila; manténgalo pulsado para devolver todas las pestañas a lo normal."
+  },
+  "sound_menu_about": {
+    "message": "El botón ♪ de arriba abre la vista de sonido: solo las pestañas que reproducen sonido o tienen audio o vídeo en pausa, cada una con sus controles. Los ajustes de abajo eligen qué se muestra ahí."
+  },
+  "videobtn_about_full": {
+    "message": "El botón Full tab aparece sobre un vídeo bajo el puntero. Estira el vídeo a toda la ventana en lugar del modo de pantalla completa del navegador, así las demás ventanas y pestañas siguen a mano. El vídeo tiene entonces sus propios botones: reproducir / pausa y velocidad."
+  },
+  "videobtn_about_top": {
+    "message": "Este botón lleva el vídeo a la parte superior de la ventana, si la altura lo permite, y debajo queda toda la página. Si se pulsa otra vez, el vídeo vuelve a llenar la ventana."
+  },
+  "videobtn_about_out": {
+    "message": "Y este devuelve el vídeo y la página a como estaban."
+  },
+  "soundplus_ducker_about": {
+    "message": "Con Ducker puede marcar una pestaña como más importante: mientras reproduce sonido, el sonido de las demás pestañas se atenúa. El pato está bajo una pestaña que suena en la vista de sonido; este ajuste lo muestra siempre."
+  },
+  "undo_about": {
+    "message": "↶ deshace lo hecho en el panel, ↷ lo rehace: mover pestañas, grupos y ventanas, unirlos, cerrarlos y volver a abrirlos. Las vistas de sonido y de marcadores guardan sus propios pasos."
+  },
+  "undo_about_not": {
+    "message": "No entran aquí el historial de páginas visitadas (direcciones) ni los cambios de estilo, que tienen sus propias flechas sobre Styles. Los pasos se guardan mientras el panel está abierto."
+  },
+  "idlerun_fun_about": {
+    "message": "Fun mode está hecho solo para divertirse. Pulse la varita mágica de abajo, o deje el panel quieto un rato, y sus pestañas, grupos y botones cobran vida. Arrastre el imán para reunirlos; un clic en una ventana, la varita o Esc los devuelven a casa."
+  },
+  "funacts_about_intro": {
+    "message": "Hay seis formas de jugar; el botón redondo junto al imán pasa de una a otra. Si empiezan solas, cambian cada pocos minutos."
+  },
+  "funacts_about_run": {
+    "message": "pestañas, grupos y botones corren por el borde del panel."
+  },
+  "funacts_about_proteins": {
+    "message": "se unen en cadenas que crecen y se pliegan, y se separan de nuevo al calentarse; un grupo se enrosca en su propio anillo."
+  },
+  "funacts_about_crystal": {
+    "message": "cada uno tiene de dos a cuatro parches pegajosos; solo se pegan los parches, los otros lados se repelen. Al enfriarse se juntan en cadenas, anillos, panales o cuadrados; al calentarse se funden y se dispersan."
+  },
+  "funacts_about_seaweed": {
+    "message": "desde el fondo crecen tallos que atraen cada uno una pestaña o un grupo entero y se mecen en una corriente lenta; luego se sueltan y vuelven a crecer."
+  },
+  "funacts_about_flocks": {
+    "message": "cada ventana es un banco de peces que huye del puntero; toque uno y vuelve a casa. Atrape el siguiente en el tiempo que muestra el botón, o los atrapados se escapan otra vez. Todos atrapados: Fun mode termina."
+  },
+  "funacts_about_thermals": {
+    "message": "abajo el panel se calienta (un rojo tenue) y arriba se enfría (un azul tenue). Los iconos de las pestañas, calentados abajo, suben despacio hasta arriba; enfriados allí, vuelven a bajar."
+  },
+  "backup_about_every": {
+    "message": "Cada tantos minutos como se indica abajo, Tabaton comprueba si algo ha cambiado en sus ventanas, grupos y pestañas; si es así, guarda un nuevo archivo de copia (los anteriores no se sobrescriben). Si nada cambió, no hay archivo nuevo."
+  },
+  "backup_about_days": {
+    "message": "Hoy se guardan hasta los archivos indicados; cada día anterior guarda tantos como se indique por día anterior, repartidos a lo largo de ese día, siempre con el último del día entre ellos; los archivos más antiguos que los días indicados se borran."
+  },
+  "backup_about_layer": {
+    "message": "Además, Tabaton registra siempre el estado actual: una pestaña, grupo, ventana o sesión entera que se cierra va a Recently closed. La copia es una capa extra de protección, para cuando también quiera guardar cómo se veía su navegador durante los días y horas que elija."
+  },
+  "panel_whats_new_in_1_5_2": {
+    "message": "Novedades de la 1.5.2"
+  },
+  "snap_whats_new_snapshots": {
+    "message": "Instantáneas (restauradas recientemente): justo antes de que una ventana, grupo o sesión cerrada se abra de nuevo desde Cerradas recientemente, se guarda tal como estaba, con las direcciones completas de sus pestañas (las páginas con sesión iniciada pueden perderla al abrirse de nuevo). ↺ en una instantánea abre una copia. Configuración › Instantáneas."
+  },
+  "panel_whats_new_picked_to_window": {
+    "message": "Pestañas elegidas: «Añadir a una ventana nueva» las lleva a una ventana nueva (un grupo entero sigue siendo grupo); el menú contextual de una pestaña tiene «Mover a» › cualquier ventana o una ventana nueva."
+  },
+  "winmark_whats_new_number_kept": {
+    "message": "Una ventana conserva su número y color mientras está abierta, en Cerradas recientemente o en una instantánea, y una ventana abierta de nuevo conserva su nombre."
+  },
+  "undo_whats_new_steps": {
+    "message": "Configuración › Historial: Deshacer puede volver atrás de 10 a 50 pasos."
+  },
+  "colors_whats_new_info": {
+    "message": "Configuración: junto a cada ajuste se ven los botones a los que se refiere, y una «i» abre una breve explicación."
   }
 }

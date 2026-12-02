@@ -2362,7 +2362,7 @@
     "message": "Sound menu"
   },
   "soundplus_music_page_button": {
-    "message": "Music page button"
+    "message": "Music page button colour"
   },
   "soundplus_colour_of_the_sound_button_and": {
     "message": "Colour of the sound button and the sound view"
@@ -3818,5 +3818,230 @@
   },
   "panel_whats_new_bug_fixes": {
     "message": "Bug fixes and small improvements."
+  },
+  "panel_import_session_from_file": {
+    "message": "Import session from file"
+  },
+  "panel_add_to_new_window": {
+    "message": "Add to new window"
+  },
+  "panel_new_window": {
+    "message": "New window"
+  },
+  "snap_snapshots": {
+    "message": "Snapshots"
+  },
+  "snap_settings_heading": {
+    "message": "Snapshots (Recently restored)"
+  },
+  "snap_section_tip": {
+    "message": "Snapshots (recently restored): a window, group or session opened again from Recently closed is saved here first, as it was before it was restored.\nA window with many signed-in tabs can lose the sign-ins when it opens again (the pages go elsewhere); its snapshot keeps the addresses it had before."
+  },
+  "snap_tip_w": {
+    "message": "Pre-restored snapshot of window"
+  },
+  "snap_tip_g": {
+    "message": "Pre-restored snapshot of group"
+  },
+  "snap_tip_s": {
+    "message": "Pre-restored snapshot of session"
+  },
+  "snap_tip_more": {
+    "message": "A snapshot is the saved version of a window, group or session from Recently closed, taken at the moment it was opened again: as it was before it opened.\nSigned-in windows: the full addresses of their tabs are preserved in the snapshot, while the restored window's pages may be redirected (and lose the sign-in)."
+  },
+  "snap_taken": {
+    "message": "Taken: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_window": {
+    "message": "Window"
+  },
+  "snap_group": {
+    "message": "Group"
+  },
+  "snap_session": {
+    "message": "Session"
+  },
+  "snap_window_n": {
+    "message": "Window $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_open_this_snapshot": {
+    "message": "Open this snapshot"
+  },
+  "snap_remove_this_snapshot": {
+    "message": "Remove this snapshot"
+  },
+  "snap_how_group": {
+    "message": "How to open this group?"
+  },
+  "snap_open_here": {
+    "message": "Open here"
+  },
+  "snap_open_in_new_window": {
+    "message": "Open in a new window"
+  },
+  "snap_how_session": {
+    "message": "How to open this session?"
+  },
+  "snap_all_windows": {
+    "message": "Every window as a window"
+  },
+  "snap_one_window": {
+    "message": "One window with groups"
+  },
+  "snap_clear_all_snapshots": {
+    "message": "Clear all snapshots"
+  },
+  "snap_clear_these": {
+    "message": "Clear snapshots in this list"
+  },
+  "snap_clear_all_ask_one": {
+    "message": "Remove $COUNT$ snapshot? It cannot be brought back.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_clear_all_ask_other": {
+    "message": "Remove all $COUNT$ snapshots? They cannot be brought back.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_one": {
+    "message": "$COUNT$ snapshot",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_other": {
+    "message": "$COUNT$ snapshots",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_cleared": {
+    "message": "Snapshots cleared"
+  },
+  "snap_none": {
+    "message": "There are no snapshots"
+  },
+  "snap_enable": {
+    "message": "Enable snapshots"
+  },
+  "snap_info_title": {
+    "message": "What snapshots are"
+  },
+  "snap_per_window": {
+    "message": "Per window"
+  },
+  "snap_per_group": {
+    "message": "Per group"
+  },
+  "snap_per_session": {
+    "message": "Per session"
+  },
+  "snap_about": {
+    "message": "A snapshot is the saved version of a window, group or session from Recently closed, taken at the moment it is opened again: as it was before it opened. Signed-in windows: the full addresses of their tabs are preserved in snapshots, while the restored window's pages may be redirected (and lose the sign-in). Each time the same one is restored, a new snapshot comes in and the oldest above this number goes."
+  },
+  "undo_history": {
+    "message": "History"
+  },
+  "undo_steps_to_undo": {
+    "message": "Steps that ↶ can take back"
+  },
+  "settings_info_more": {
+    "message": "What it is (press again to hide)"
+  },
+  "zoom_about": {
+    "message": "The Zoom button lets you change the zoom of each tab on its own, even when other tabs show the same site. Press it, and every tab shows − 100% + on its row; hold it to put every tab back to normal."
+  },
+  "sound_menu_about": {
+    "message": "The ♪ button at the top opens the sound view: only the tabs that play sound or hold paused audio or video, each with its own controls. The settings below choose what is shown there."
+  },
+  "videobtn_about_full": {
+    "message": "The Full tab button shows on a video under the pointer. It stretches the video across the whole window instead of the browser's full screen mode, so the other windows and tabs stay at hand. The video then has its own buttons: play / pause and speed."
+  },
+  "videobtn_about_top": {
+    "message": "This button moves the video to the top part of the window, when the window is tall enough, and the whole page sits below it. Pressed again, the video fills the window."
+  },
+  "videobtn_about_out": {
+    "message": "And this one puts the video and the page back as they were."
+  },
+  "soundplus_ducker_about": {
+    "message": "With Ducker you can mark one tab as more important: while it plays sound, the sound of the other tabs is turned down. The duck sits under a playing tab in the sound view; this setting keeps it always shown."
+  },
+  "undo_about": {
+    "message": "↶ takes back what was done in the panel, ↷ does it again: moving tabs, groups and windows, merging them, closing and opening them again. The sound and bookmarks views keep steps of their own."
+  },
+  "undo_about_not": {
+    "message": "Not part of it: the history of the pages visited (addresses) and changes of style, which have their own arrows above Styles. The steps are kept while the panel is open."
+  },
+  "idlerun_fun_about": {
+    "message": "Fun mode is made just for fun. Press the magic wand at the bottom, or leave the panel alone for a while, and your tabs, groups and buttons come to life. Drag the magnet to gather them; a click on a window, the wand or Esc calls them home."
+  },
+  "funacts_about_intro": {
+    "message": "There are six ways to play; the round button by the magnet steps through them. Started by themselves, they change every few minutes."
+  },
+  "funacts_about_run": {
+    "message": "tabs, groups and buttons run round the panel's edge."
+  },
+  "funacts_about_proteins": {
+    "message": "they bond into chains that grow and fold, and come apart again when warmed; a group curls into a ring of its own."
+  },
+  "funacts_about_crystal": {
+    "message": "each one has two to four sticky patches; only patches stick, the other sides push off. Cooled, they gather into chains, rings, honeycombs or squares; warmed, they melt and fly apart."
+  },
+  "funacts_about_seaweed": {
+    "message": "stalks grow from the bottom, each drawing in a tab or a whole group, and sway in a slow current; then they come loose and grow anew."
+  },
+  "funacts_about_flocks": {
+    "message": "each window is a school of fish fleeing the pointer; touch one and it runs home. Catch the next within the time shown on the button, or the caught ones run out again. All caught: Fun mode is over."
+  },
+  "funacts_about_thermals": {
+    "message": "the bottom of the panel warms (a faint red), the top cools (a faint blue). Tab icons warmed at the bottom slowly rise to the top; cooled there, they sink back down."
+  },
+  "backup_about_every": {
+    "message": "Every so many minutes as set below, Tabaton checks whether anything has changed in your windows, groups and tabs; if it has, it saves a new backup file (earlier files are not overwritten). Nothing changed: no new file."
+  },
+  "backup_about_days": {
+    "message": "Today keeps up to the number of files set; each earlier day keeps as many as set per earlier day, spread evenly over that day, the day's last file always among them; files older than the days to keep are deleted."
+  },
+  "backup_about_layer": {
+    "message": "Besides this, Tabaton always records the current state: a tab, group, window or whole session that closes goes to Recently closed. Backup is an extra layer of protection, for when you also want to keep how your browser looked over the days and times you choose."
+  },
+  "panel_whats_new_in_1_5_2": {
+    "message": "What's new in 1.5.2"
+  },
+  "snap_whats_new_snapshots": {
+    "message": "Snapshots (Recently restored): just before a closed window, group or session opens again from Recently closed, it is saved as it was, with the full addresses of its tabs (signed-in pages may lose the sign-in when they open again). ↺ on a snapshot opens a copy. Settings › Snapshots."
+  },
+  "panel_whats_new_picked_to_window": {
+    "message": "Picked tabs: Add to new window moves them to a new window (a whole group stays a group); a tab's right-click menu has Move to › any window or a new window."
+  },
+  "winmark_whats_new_number_kept": {
+    "message": "A window keeps its number and colour while it is open, in Recently closed or in a snapshot, and a window opened again keeps its name."
+  },
+  "undo_whats_new_steps": {
+    "message": "Settings › History: Undo can take back 10 to 50 steps."
+  },
+  "colors_whats_new_info": {
+    "message": "Settings: the buttons a setting is about are drawn beside it, and an \"i\" opens a short explanation."
   }
 }

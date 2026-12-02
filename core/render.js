@@ -80,7 +80,8 @@ function render() {
   $('bar').hidden = picked === 0;
   $('barText').textContent = own ? own.label : txp('panel_picked_tabs', picked);
   $('barGroup').textContent = own ? own.openLabel : tx('panel_add_to_new_group');
-  $('barClose').textContent = own ? own.delLabel : tx('panel_close');
+  $('barWindow').hidden = !!own;
+  $('barCloseText').textContent = own ? own.delLabel : tx('panel_close');
   $('barClose').classList.toggle('danger', !!(own && own.danger));
 }
 
@@ -699,11 +700,13 @@ function tabMenu(t, ctx, go) {
   items.push(null);
   if (ctx.group) items.push([many ? tx('panel_remove_from_groups') : tx('panel_remove_from_group'), () => chrome.tabs.ungroup(ids)]);
   items.push([many ? txp('panel_put_tabs_in_a_new_group', ids.length) : tx('panel_put_in_a_new_group'), () => groupTabs(ids)]);
-  const others = data.windows.filter((w) => w.id !== t.windowId);
-  if (others.length) {
-    items.push([tx('panel_move_to'), null, others.map((w) =>
-      [windowName(w), () => chrome.tabs.move(ids, { windowId: w.id, index: -1 })])]);
-  }
+  // to another window (a window that holds them all already is left out), or to a new one
+  const inWin = new Set(ids.map((id) => (data.tabById[id] || {}).windowId));
+  const others = data.windows.filter((w) => !(inWin.size === 1 && inWin.has(w.id)));
+  items.push([tx('panel_move_to'), null, [
+    ...others.map((w) => [windowName(w), () => moveTabsToWindow(ids, w.id)]),
+    ...(others.length ? [null] : []),
+    [tx('panel_new_window'), () => moveTabsToWindow(ids, null)]]]);
   items.push(null);
   items.push([many ? txp('panel_delete_tabs', ids.length) : tx('panel_delete_tab'), () => chrome.tabs.remove(ids), null, 'trash']);
   return items;

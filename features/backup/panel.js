@@ -24,7 +24,7 @@ function renderSession(s, found) {
   const askRestore = async () => {
     const how = await ask(tx('backup_how_to_restore_this_session'), { ok: tx('backup_restore_all_windows'), alt: tx('backup_one_window_with_groups') });
     if (how === true) await restoreAll();
-    else if (how === 'alt') await openPartsAsGroups(s.windows, null);
+    else if (how === 'alt') await openPartsAsGroups(s.windows, null, s.sid);
   };
   const forget = () => send({ type: 'deleteSessions', sids: [s.sid] });
   actions.append(
@@ -37,7 +37,7 @@ function renderSession(s, found) {
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
     [tx('backup_restore_all_windows'), restoreAll, null, 'restore'],
-    [tx('backup_one_window_with_groups'), () => openPartsAsGroups(s.windows, null)],
+    [tx('backup_one_window_with_groups'), () => openPartsAsGroups(s.windows, null, s.sid)],
     null,
     [tx('backup_remove_from_this_list'), forget, null, 'trash']
   ]);
@@ -69,7 +69,7 @@ function renderSessionWindow(s, w, i, shown) {
   const actions = el('span', 'actions');
   // ↺ asks how: as a new window, or as a group in this window; × takes it out of the session
   if (!isOpen) actions.append(iconBtn('restore', tx('backup_restore_this_window'), () => askRestoreWindow(
-    () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid }), () => openPartsAsGroups([w], data.currentWindowId))));
+    () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid }), () => openPartsAsGroups([w], data.currentWindowId, s.sid))));
   actions.append(iconBtn('close', tx('backup_remove_from_this_session'), () => send({ type: 'deleteSessionWindow', sid: s.sid, index: i })));
   headLayout(head, open, name, [el('span', 'spacer'), open ? '' : previewBox(w.tabs.map((t) => (t.group ? { group: t.group } : { url: t.url, title: t.title }))), actions]);
   const toggle = () => { open ? ui.expanded.delete(key) : ui.expanded.add(key); render(); };
@@ -77,7 +77,7 @@ function renderSessionWindow(s, w, i, shown) {
   head.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
   head.oncontextmenu = (e) => openMenu(e, [
     ...(isOpen ? [] : [[tx('closed_open_as_new_window'), () => send({ type: 'restoreSession', sid: s.sid, wuid: w.wuid }), null, 'restore'],
-      [tx('closed_open_as_a_group'), () => openPartsAsGroups([w], data.currentWindowId)], null]),
+      [tx('closed_open_as_a_group'), () => openPartsAsGroups([w], data.currentWindowId, s.sid)], null]),
     [tx('backup_remove_from_this_session'), () => send({ type: 'deleteSessionWindow', sid: s.sid, index: i }), null, 'trash']
   ]);
   box.append(head);
@@ -87,8 +87,10 @@ function renderSessionWindow(s, w, i, shown) {
 
 const sessionWindowName = (w, i) => w.name || tx('backup_window_n', i + 1);
 
-function openPartsAsGroups(wins, windowId) {
-  return openRecordsAsGroups(wins.map((w, i) => ({ title: sessionWindowName(w, i), tabs: w.tabs })), windowId);
+// (sid: the session they come from, which gets its snapshot first)
+function openPartsAsGroups(wins, windowId, sid) {
+  return openRecordsAsGroups(wins.map((w, i) => ({ title: sessionWindowName(w, i), tabs: w.tabs })), windowId,
+    sid ? { kind: 's', key: sid } : undefined);
 }
 
 async function clearSessions() {

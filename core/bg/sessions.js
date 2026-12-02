@@ -63,16 +63,18 @@ async function endSession(lastOpen, store, taken) {
 
 // opens the windows of a session that are not open already, or just the one asked for;
 // a window brought back leaves the session and the Closed windows list
-async function restoreSession({ sid, wuid }) {
+async function restoreSession(msg) {
+  const { sid, wuid } = msg;
   const { sessions = [], windows = {} } = await chrome.storage.local.get(['sessions', 'windows']);
   const s = sessions.find((x) => x.sid === sid);
   if (!s) throw new Error(tx('panel_that_session_is_no_longer_in'));
+  await restoring('s', sid, s, msg);
   const { idToWuid = {} } = await chrome.storage.session.get('idToWuid');
   const open = new Set(Object.values(idToWuid));
   const todo = s.windows.filter((w) => (wuid ? w.wuid === wuid : !open.has(w.wuid)));
   let opened = 0;
   for (const w of todo) {
-    await openWindowFromTabs(w.tabs);
+    await tieWindow(await openWindowFromTabs(w.tabs), w.wuid, w.name);
     opened++;
     if (w.wuid) delete windows[w.wuid];
   }
@@ -123,7 +125,15 @@ async function deleteSessionWindow({ sid, index }) {
 // (Chrome cannot nest groups, the panel draws them so). In the given window, or in a new one.
 // parts: [{ title, tabs: [{ url, pinned, group: { title, color } | null }] }]
 const PART_COLORS = ['blue', 'green', 'purple', 'cyan', 'orange', 'pink', 'yellow', 'red', 'grey'];
-async function openAsGroups({ windowId, parts }) {
+async function openAsGroups({ windowId, parts, snap }) {
+  // from a closed window or a session record (snap: { kind, key }): its snapshot first
+  if (snap && snap.kind === 'w') {
+    const { windows = {} } = await chrome.storage.local.get('windows');
+    await restoring('w', snap.key, windows[snap.key]);
+  } else if (snap && snap.kind === 's') {
+    const { sessions = [] } = await chrome.storage.local.get('sessions');
+    await restoring('s', snap.key, sessions.find((x) => x.sid === snap.key));
+  }
   const made = [];
   let winId = windowId || null;
   for (const [pi, part] of (parts || []).entries()) {

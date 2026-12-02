@@ -352,8 +352,16 @@ body.dragsoft .springring { border-color: var(--soft); }
 .bar { position: fixed; left: 0.6em; right: 0.6em; bottom: 2.6em; z-index: 11; display: flex; flex-direction: column; gap: 0.4em;
   padding: 0.6em; border-radius: 8px; background: var(--menu); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 .bartext { color: var(--muted); font-size: .92em; }
-.barbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; }
+.barbtns { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.4em; }
+/* Close: a cross before the word */
+.barx svg { width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin-right: 0.25em; }
 .barbtns button { white-space: normal; line-height: 1.2; min-height: 2.5em; padding: 0.3em 0.4em; text-align: center; }
+/* Close (1.5.62): pale red, between the others; Clear selection, the safe one, is last on the right */
+#barClose:not(.danger) { background: #fbe3e1; border-color: #efb8b3; color: #9b2c24; }
+#barClose:not(.danger):hover { background: #f8d3cf; }
+@media (prefers-color-scheme: dark) { #barClose:not(.danger) { background: #4a2725; border-color: #7a3a35; color: #f3c2bd; } #barClose:not(.danger):hover { background: #5a2d2a; } }
+:root.dark #barClose:not(.danger) { background: #4a2725; border-color: #7a3a35; color: #f3c2bd; }
+:root.dark #barClose:not(.danger):hover { background: #5a2d2a; }
 /* a button that takes things away for good (Delete from list): red */
 .barbtns button.danger { background: var(--alarm); color: var(--bg); font-weight: 600; }
 .toast { position: fixed; left: 0.8em; right: 0.8em; bottom: 2.8em; z-index: 13; padding: 0.6em 0.8em; border-radius: 6px;
@@ -431,6 +439,8 @@ mark.hit { display: inline-block; background: none; color: inherit; transform-or
 .formbox { padding: 0.5em 0.7em 0.6em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55em; }
 .formhead { font-weight: 600; }
 .formsub { color: var(--muted); font-size: .85em; margin-top: -0.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the import question: its line under the heading is read whole */
+.importask .formsub { white-space: normal; }
 .importask { min-width: 15em; }
 .importask .importbtn { width: 100%; text-align: left; padding: 0.45em 0.7em; }
 /* the way back to all tabs from a view of a feature (sound, bookmarks): the Tabaton T in white on

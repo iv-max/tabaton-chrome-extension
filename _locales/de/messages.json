@@ -2280,7 +2280,7 @@
     "message": "Tonmenü"
   },
   "soundplus_music_page_button": {
-    "message": "Schaltfläche der Musikseite"
+    "message": "Farbe der Schaltfläche der Musikseite"
   },
   "soundplus_colour_of_the_sound_button_and": {
     "message": "Farbe der Ton-Schaltfläche und der Tonansicht"
@@ -3736,5 +3736,230 @@
   },
   "panel_whats_new_bug_fixes": {
     "message": "Fehlerbehebungen und kleine Verbesserungen."
+  },
+  "panel_import_session_from_file": {
+    "message": "Sitzung aus Datei importieren"
+  },
+  "panel_add_to_new_window": {
+    "message": "Zu neuem Fenster hinzufügen"
+  },
+  "panel_new_window": {
+    "message": "Neues Fenster"
+  },
+  "snap_snapshots": {
+    "message": "Schnappschüsse"
+  },
+  "snap_settings_heading": {
+    "message": "Schnappschüsse (kürzlich wiederhergestellt)"
+  },
+  "snap_section_tip": {
+    "message": "Schnappschüsse (kürzlich wiederhergestellt): Ein Fenster, eine Gruppe oder eine Sitzung, die aus „Zuletzt geschlossen“ wieder geöffnet wird, wird zuerst hier gespeichert – so, wie sie vor der Wiederherstellung war.\nEin Fenster mit vielen angemeldeten Tabs kann beim erneuten Öffnen die Anmeldungen verlieren (die Seiten leiten weiter); sein Schnappschuss behält die Adressen von vorher."
+  },
+  "snap_tip_w": {
+    "message": "Schnappschuss des Fensters vor der Wiederherstellung"
+  },
+  "snap_tip_g": {
+    "message": "Schnappschuss der Gruppe vor der Wiederherstellung"
+  },
+  "snap_tip_s": {
+    "message": "Schnappschuss der Sitzung vor der Wiederherstellung"
+  },
+  "snap_tip_more": {
+    "message": "Ein Schnappschuss ist die gespeicherte Fassung eines Fensters, einer Gruppe oder Sitzung aus „Kürzlich geschlossen“, aufgenommen in dem Moment, in dem sie wieder geöffnet wurde: so, wie sie vor dem Öffnen war.\nFenster mit Anmeldung: Die vollständigen Adressen ihrer Tabs bleiben im Schnappschuss erhalten, während die Seiten des wiederhergestellten Fensters umgeleitet werden können (und die Anmeldung verlieren)."
+  },
+  "snap_taken": {
+    "message": "Aufgenommen: $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_window": {
+    "message": "Fenster"
+  },
+  "snap_group": {
+    "message": "Gruppe"
+  },
+  "snap_session": {
+    "message": "Sitzung"
+  },
+  "snap_window_n": {
+    "message": "Fenster $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_open_this_snapshot": {
+    "message": "Diesen Schnappschuss öffnen"
+  },
+  "snap_remove_this_snapshot": {
+    "message": "Diesen Schnappschuss entfernen"
+  },
+  "snap_how_group": {
+    "message": "Wie soll diese Gruppe geöffnet werden?"
+  },
+  "snap_open_here": {
+    "message": "Hier öffnen"
+  },
+  "snap_open_in_new_window": {
+    "message": "In neuem Fenster öffnen"
+  },
+  "snap_how_session": {
+    "message": "Wie soll diese Sitzung geöffnet werden?"
+  },
+  "snap_all_windows": {
+    "message": "Jedes Fenster einzeln"
+  },
+  "snap_one_window": {
+    "message": "Ein Fenster mit Gruppen"
+  },
+  "snap_clear_all_snapshots": {
+    "message": "Alle Schnappschüsse löschen"
+  },
+  "snap_clear_these": {
+    "message": "Schnappschüsse dieser Liste löschen"
+  },
+  "snap_clear_all_ask_one": {
+    "message": "$COUNT$ Schnappschuss entfernen? Er lässt sich nicht zurückholen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_clear_all_ask_other": {
+    "message": "Alle $COUNT$ Schnappschüsse entfernen? Sie lassen sich nicht zurückholen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_one": {
+    "message": "$COUNT$ Schnappschuss",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_n_snapshots_other": {
+    "message": "$COUNT$ Schnappschüsse",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "snap_cleared": {
+    "message": "Schnappschüsse gelöscht"
+  },
+  "snap_none": {
+    "message": "Keine Schnappschüsse"
+  },
+  "snap_enable": {
+    "message": "Schnappschüsse aktivieren"
+  },
+  "snap_info_title": {
+    "message": "Was Schnappschüsse sind"
+  },
+  "snap_per_window": {
+    "message": "Pro Fenster"
+  },
+  "snap_per_group": {
+    "message": "Pro Gruppe"
+  },
+  "snap_per_session": {
+    "message": "Pro Sitzung"
+  },
+  "snap_about": {
+    "message": "Ein Schnappschuss ist die gespeicherte Fassung eines Fensters, einer Gruppe oder Sitzung aus „Kürzlich geschlossen“, aufgenommen in dem Moment, in dem sie wieder geöffnet wird: so, wie sie vor dem Öffnen war. Fenster mit Anmeldung: Die vollständigen Adressen ihrer Tabs bleiben in Schnappschüssen erhalten, während die Seiten des wiederhergestellten Fensters umgeleitet werden können (und die Anmeldung verlieren). Jedes Mal, wenn dasselbe wiederhergestellt wird, kommt ein neuer Schnappschuss hinzu, und der älteste über dieser Zahl fällt weg."
+  },
+  "undo_history": {
+    "message": "Verlauf"
+  },
+  "undo_steps_to_undo": {
+    "message": "Schritte, die ↶ zurücknehmen kann"
+  },
+  "settings_info_more": {
+    "message": "Was das ist (erneut drücken zum Ausblenden)"
+  },
+  "zoom_about": {
+    "message": "Mit der Zoom-Taste lässt sich der Zoom jedes Tabs einzeln ändern, auch wenn andere Tabs dieselbe Website zeigen. Drücken: Jeder Tab zeigt − 100% + in seiner Zeile; gedrückt halten: Alle Tabs zurück auf normal."
+  },
+  "sound_menu_about": {
+    "message": "Die Taste ♪ oben öffnet die Ton-Ansicht: nur die Tabs, die Ton abspielen oder pausiertes Audio oder Video haben, jeder mit eigenen Bedienelementen. Die Einstellungen darunter legen fest, was dort zu sehen ist."
+  },
+  "videobtn_about_full": {
+    "message": "Die Full-tab-Taste erscheint auf einem Video unter dem Mauszeiger. Sie zieht das Video über das ganze Fenster statt in den Vollbildmodus des Browsers, so bleiben die anderen Fenster und Tabs griffbereit. Das Video hat dann eigene Tasten: Wiedergabe / Pause und Tempo."
+  },
+  "videobtn_about_top": {
+    "message": "Diese Taste setzt das Video in den oberen Teil des Fensters, wenn es hoch genug ist, und darunter steht die ganze Seite. Noch einmal gedrückt, füllt das Video wieder das Fenster."
+  },
+  "videobtn_about_out": {
+    "message": "Und diese stellt Video und Seite wieder her, wie sie waren."
+  },
+  "soundplus_ducker_about": {
+    "message": "Mit Ducker lässt sich ein Tab als wichtiger markieren: Solange er Ton abspielt, werden die anderen Tabs leiser. Die Ente steht in der Ton-Ansicht unter einem spielenden Tab; diese Einstellung zeigt sie immer."
+  },
+  "undo_about": {
+    "message": "↶ nimmt zurück, was im Panel getan wurde, ↷ macht es erneut: Tabs, Gruppen und Fenster verschieben, zusammenführen, schließen und wieder öffnen. Die Ton- und die Lesezeichen-Ansicht haben eigene Schritte."
+  },
+  "undo_about_not": {
+    "message": "Nicht dazu gehören der Verlauf besuchter Seiten (Adressen) und Stiländerungen, die ihre eigenen Pfeile über Styles haben. Die Schritte bleiben, solange das Panel offen ist."
+  },
+  "idlerun_fun_about": {
+    "message": "Fun mode ist einfach zum Spaß da. Den Zauberstab unten drücken oder das Panel eine Weile in Ruhe lassen, und Tabs, Gruppen und Tasten werden lebendig. Den Magneten ziehen, um sie zu sammeln; ein Klick auf ein Fenster, der Zauberstab oder Esc holt sie heim."
+  },
+  "funacts_about_intro": {
+    "message": "Es gibt sechs Spielarten; die runde Taste neben dem Magneten schaltet weiter. Von selbst gestartet, wechseln sie alle paar Minuten."
+  },
+  "funacts_about_run": {
+    "message": "Tabs, Gruppen und Tasten laufen am Rand des Panels entlang."
+  },
+  "funacts_about_proteins": {
+    "message": "sie verbinden sich zu Ketten, die wachsen und sich falten und bei Wärme wieder zerfallen; eine Gruppe rollt sich zu einem eigenen Ring."
+  },
+  "funacts_about_crystal": {
+    "message": "jedes hat zwei bis vier klebrige Stellen; nur sie haften, die anderen Seiten stoßen sich ab. Abgekühlt sammeln sie sich zu Ketten, Ringen, Waben oder Quadraten; erwärmt schmelzen sie und fliegen auseinander."
+  },
+  "funacts_about_seaweed": {
+    "message": "vom Boden wachsen Stängel, jeder zieht einen Tab oder eine ganze Gruppe an und wiegt sich in einer langsamen Strömung; dann lösen sie sich und wachsen neu."
+  },
+  "funacts_about_flocks": {
+    "message": "jedes Fenster ist ein Fischschwarm, der vor dem Zeiger flieht; einen berühren, und er läuft heim. Den nächsten innerhalb der Zeit auf der Taste fangen, sonst laufen die gefangenen wieder davon. Alle gefangen: Fun mode ist vorbei."
+  },
+  "funacts_about_thermals": {
+    "message": "unten wird das Panel warm (ein schwaches Rot), oben kühl (ein schwaches Blau). Unten erwärmte Tab-Symbole steigen langsam nach oben; dort abgekühlt, sinken sie wieder ab."
+  },
+  "backup_about_every": {
+    "message": "Alle so viele Minuten wie unten eingestellt prüft Tabaton, ob sich an Fenstern, Gruppen und Tabs etwas geändert hat; wenn ja, speichert es eine neue Sicherungsdatei (frühere werden nicht überschrieben). Hat sich nichts geändert, gibt es keine neue Datei."
+  },
+  "backup_about_days": {
+    "message": "Heute bleiben bis zur eingestellten Zahl Dateien; jeder frühere Tag behält so viele wie pro früherem Tag eingestellt, gleichmäßig über den Tag verteilt, die letzte Datei des Tages immer dabei; Dateien, die älter sind als die eingestellten Tage, werden gelöscht."
+  },
+  "backup_about_layer": {
+    "message": "Außerdem zeichnet Tabaton ständig den aktuellen Stand auf: Ein geschlossener Tab, eine Gruppe, ein Fenster oder eine ganze Sitzung landet unter Recently closed. Die Sicherung ist eine zusätzliche Schutzschicht, wenn Sie auch aufbewahren möchten, wie Ihr Browser über die gewählten Tage und Zeiten aussah."
+  },
+  "panel_whats_new_in_1_5_2": {
+    "message": "Neu in 1.5.2"
+  },
+  "snap_whats_new_snapshots": {
+    "message": "Schnappschüsse (kürzlich wiederhergestellt): Kurz bevor ein geschlossenes Fenster, eine Gruppe oder Sitzung aus Zuletzt geschlossen wieder geöffnet wird, wird es so gespeichert, wie es war, mit den vollständigen Adressen seiner Tabs (angemeldete Seiten können die Anmeldung beim erneuten Öffnen verlieren). ↺ an einem Schnappschuss öffnet eine Kopie. Einstellungen › Schnappschüsse."
+  },
+  "panel_whats_new_picked_to_window": {
+    "message": "Ausgewählte Tabs: „Zu neuem Fenster hinzufügen“ verschiebt sie in ein neues Fenster (eine ganze Gruppe bleibt Gruppe); das Rechtsklickmenü eines Tabs hat „Verschieben nach“ › jedes Fenster oder ein neues Fenster."
+  },
+  "winmark_whats_new_number_kept": {
+    "message": "Ein Fenster behält Nummer und Farbe, solange es offen, unter Zuletzt geschlossen oder in einem Schnappschuss ist, und ein wieder geöffnetes Fenster behält seinen Namen."
+  },
+  "undo_whats_new_steps": {
+    "message": "Einstellungen › Verlauf: Rückgängig kann 10 bis 50 Schritte zurücknehmen."
+  },
+  "colors_whats_new_info": {
+    "message": "Einstellungen: Neben einer Einstellung sind die Tasten zu sehen, um die es geht, und ein „i“ öffnet eine kurze Erklärung."
   }
 }

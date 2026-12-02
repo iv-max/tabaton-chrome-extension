@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="features/funActs/style.css">
 <link rel="stylesheet" href="features/favorites/style.css">
 <link rel="stylesheet" href="features/hoverTips/style.css">
+<link rel="stylesheet" href="features/snapshots/style.css">
 </head>
 <body>
   <header>
@@ -137,8 +138,9 @@
   <div id="bar" class="bar" hidden>
     <div id="barText" class="bartext"></div>
     <div class="barbtns">
+      <button id="barWindow" data-i18n="panel_add_to_new_window"></button>
       <button id="barGroup" data-i18n="panel_add_to_new_group"></button>
-      <button id="barClose" data-i18n="panel_close"></button>
+      <button id="barClose"><span class="barx" aria-hidden="true"></span><span id="barCloseText" data-i18n="panel_close"></span></button>
       <button id="barClear" data-i18n="panel_clear_selection"></button>
     </div>
   </div>
@@ -211,6 +213,23 @@
     <div class="sheetbox">
       <div class="sheethead"><h2 id="newsTitle" data-i18n="panel_whats_new"></h2><button id="newsClose" data-i18n-aria="panel_close_whats_new">×</button></div>
       <!-- a heading whose list the build leaves empty is dropped with it (tools/build-store.mjs) -->
+      <h3 data-i18n="panel_whats_new_in_1_5_2"></h3>
+      <ul>
+        <!-- @feature snapshots -->
+        <li data-i18n="snap_whats_new_snapshots"></li>
+        <!-- @end -->
+        <li data-i18n="panel_whats_new_picked_to_window"></li>
+        <!-- @feature windowMark -->
+        <li data-i18n="winmark_whats_new_number_kept"></li>
+        <!-- @end -->
+        <!-- @feature undoRedo -->
+        <li data-i18n="undo_whats_new_steps"></li>
+        <!-- @end -->
+        <!-- @feature colors -->
+        <li data-i18n="colors_whats_new_info"></li>
+        <!-- @end -->
+        <li data-i18n="panel_whats_new_bug_fixes"></li>
+      </ul>
       <h3 data-i18n="panel_whats_new_in_1_5_1"></h3>
       <ul>
         <!-- @feature colors -->
@@ -406,6 +425,7 @@
   <script src="features/funActs/panel.js"></script>
   <script src="features/favorites/panel.js"></script>
   <script src="features/hoverTips/panel.js"></script>
+  <script src="features/snapshots/panel.js"></script>
   <script src="features/undoRedo/panel.js"></script>
   <!-- last: starts everything -->
   <script src="core/main.js"></script>

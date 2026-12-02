@@ -3,6 +3,44 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.67 — store 1.5.2 being prepared (not released)
+- store/release.json → 1.5.2: everything except audio routing; `snapshots` moves from store 1.6.0 to 1.5.2. Same permissions as 1.5.1 (no new install warning).
+- What's new in 1.5.2 (snapshots, moving picked tabs to a new window and Move to, a window keeps its number and colour, Undo 10–50 steps, the "i" explanations in Settings, bug fixes), translated in ru, es, de.
+- Settings: the Zoom pictures and its "i" sit by the Zoom heading; − 100% + is smaller.
+
+## 1.5.67 — quick build (no checks)
+- Settings: the buttons a setting is about are drawn beside it, always (Zoom, Sound menu ♪ in the Music page button colour, Ducker, History ↶ ↷, Fun wand, Bookmarks B); the Full tab buttons only inside its explanation. Explanations are plain text (no more two columns).
+- Music page button colour: no "i". Automatic backup and Snapshots: "i" by the heading; the backup one says what is saved, when, and how earlier days are thinned out.
+- Automatic backup defaults: every 10 minutes, 15 files today, 14 days, 3 per earlier day.
+
+## 1.5.66 — quick build (no checks)
+- Settings: an "i" button by Add Zoom button, the Sound menu heading, Full tab button on videos, Always show Ducker, Music page button, History and Fun mode and button, as by Enable snapshots: the explanation under it is hidden until pressed, a second press hides it. One handler for every "i" (`.setinfo` with `aria-controls`, features/colors/settings-page.js).
+- Where it is about a button, the button is drawn there: the magnifier and − 100% +, the ♪ button (the Music page button in its chosen colour), the Full tab button on a video with "Full tab", play and the speed, the "video on top" and "back" buttons, the Ducker duck, ↶ ↷.
+- The texts: Zoom changes each tab's zoom on its own; the sound view; Full tab instead of the browser's full screen, video on top with the page below; Ducker marks one tab as more important and turns the others down while it plays; what History takes back (moving, merging, closing, opening) and what not (the pages' address history, styles); Fun mode is made just for fun, with the six ways to play each in a line. en, ru, es, de.
+
+## 1.5.65 — quick build (no checks)
+- Snapshots: a group's snapshot no longer shows its sites' icons in its row, as a closed group in Recently closed has none. Window and session snapshots keep theirs.
+
+## 1.5.64 — quick build (no checks)
+- Snapshots: the longer tip (Tip) on a snapshot and on the Snapshots heading now opens: what a snapshot is (the saved version from Recently closed, taken as it is opened again) and that signed-in windows keep their full addresses in it, while the restored window's pages may be redirected.
+- Settings › Snapshots: the explanation is hidden by default; an "i" button by Enable snapshots shows it, a second press hides it. The text says the same as the tip.
+
+## 1.5.63 — quick build (look only, no checks)
+- Snapshots: a group's snapshot looks like a closed group — a ring in its colour before its name and a frame in its colour. A snapshot's tab count sits at the end of its row, before the buttons, and stays on the name's line while it fits.
+
+## 1.5.62 — quick build
+- Picked tabs: the bar's buttons are Add to new window · Add to new group · ✕ Close · Clear selection. Close is pale red and sits between the others; Clear selection, the safe one, is last on the right.
+- Snapshots have no list (or tab) of their own any more: under Recently closed › Windows, Groups and Sessions, after the closed ones, a thin "Snapshots" heading and the snapshots of that kind. Each of those lists' menus has Clear snapshots in this list and Clear all snapshots. A list's count is still its closed ones only.
+- Each window keeps its number ("Win 4") for as long as it is anywhere: open, in Recently closed or in a snapshot. A closed window and its snapshots show "Win 4" with the window's round mark and a frame in its colour, as a closed group does. A new window takes the smallest number that is free; a number and its colour are free again only once the window is gone from all of them.
+
+## 1.5.61 — quick build
+- New feature `snapshots` (store 1.6.0): Snapshots (Recently restored). Just before a closed window, group or session is opened again from Recently closed (↺, as a group, picked several at once, a previous session), a copy of it as it was is kept in a new list, Snapshots, under Recently closed. Signed-in tabs can lose the sign-in when a window opens again; its snapshot keeps the addresses it had. Each snapshot shows the time it was taken; several of one window, group or session sit together under its name. ↺ on a snapshot opens a copy (a new window opens in the middle of the screen, not full size); the snapshot stays. Clear all closed lists leaves the snapshots; each closed list's menu has Clear all snapshots. Settings › Snapshots (Recently restored): Enable snapshots, and how many to keep per window, group and session (1–5, default 1).
+- A window opened again from Recently closed (or from a previous session) stays the same window: it keeps its own id and name, so closed again it is the same record (and its snapshots and star follow it).
+- Settings › History: how many steps Undo can take back — 10, 20 (default), 30, 40 or 50.
+- Picked tabs: the bar's buttons are Add to new window · Add to new group · Clear selection · ✕ Close. Add to new window moves the tabs to a new window; a group whose tabs are all picked moves as the group it is, tabs taken out of a group make a group of the same name and colour.
+- A tab's (or picked tabs') right-click menu: Move to → each window, and New window.
+- ⋯ menu: the import item is a short "Import session from file" (the long line stays in the import question, where it now wraps instead of being cut).
+
 ## 1.5.60 — store 1.5.1 ready
 - store/release.json → 1.5.1: a bug-fix release on top of 1.5.0, the same features and permissions (no new install warning). It brings the core's and features' changes of 1.5.56–1.5.60: styles in Settings (windows, the active window, groups, the active tab, shadow intensity), groups in closed windows, Recently closed folding on a second click, tips that go at once, Full tab opening the way used last, the backup folder fixes.
 - What's new in 1.5.1, translated in ru, es, de.
