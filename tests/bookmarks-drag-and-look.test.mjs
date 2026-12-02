@@ -173,8 +173,10 @@ await wait(300);
 const sp = await run.settingsPage();
 const parts = await sp.evaluate(() => {
   const all = [...document.querySelectorAll('main > *')];
-  const at = all.findIndex((n) => n.matches('h2.part') && n.textContent === 'Bookmarks');
-  return { parts: [...document.querySelectorAll('h2.part')].map((h) => h.textContent), after: all.slice(at + 1).map((n) => n.id || n.querySelector('input')?.id || n.className),
+  // (1.5.66: a heading may carry an "i" and a drawn button after its words)
+  const hName = (h) => (h.dataset.i18n ? h : h.querySelector('[data-i18n]') || h).textContent;
+  const at = all.findIndex((n) => n.matches('h2.part') && hName(n) === 'Bookmarks');
+  return { parts: [...document.querySelectorAll('h2.part')].map(hName), after: all.slice(at + 1).map((n) => n.id || n.querySelector('input')?.id || n.className),
     last: all[all.length - 1].id, version: document.getElementById('setVersion').textContent };
 });
 ok('Settings: a Bookmarks part under the Sound menu (Language after it, 1.5.1), with the B checkbox and Background, opacity, colour', parts.parts.indexOf('Sound menu') < parts.parts.indexOf('Bookmarks') && JSON.stringify(parts.parts.slice(-2)) === '["Language","Fun"]' &&
