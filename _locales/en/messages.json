@@ -3965,5 +3965,59 @@
   },
   "undo_steps_to_undo": {
     "message": "Steps that ↶ can take back"
+  },
+  "settings_info_more": {
+    "message": "What it is (press again to hide)"
+  },
+  "zoom_about": {
+    "message": "The Zoom button lets you change the zoom of each tab on its own, even when other tabs show the same site. Press it, and every tab shows − 100% + on its row; hold it to put every tab back to normal."
+  },
+  "sound_menu_about": {
+    "message": "The ♪ button at the top opens the sound view: only the tabs that play sound or hold paused audio or video, each with its own controls. The settings below choose what is shown there."
+  },
+  "videobtn_about_full": {
+    "message": "The Full tab button shows on a video under the pointer. It stretches the video across the whole window instead of the browser's full screen mode, so the other windows and tabs stay at hand. The video then has its own buttons: play / pause and speed."
+  },
+  "videobtn_about_top": {
+    "message": "This button moves the video to the top part of the window, when the window is tall enough, and the whole page sits below it. Pressed again, the video fills the window."
+  },
+  "videobtn_about_out": {
+    "message": "And this one puts the video and the page back as they were."
+  },
+  "soundplus_ducker_about": {
+    "message": "With Ducker you can mark one tab as more important: while it plays sound, the sound of the other tabs is turned down. The duck sits under a playing tab in the sound view; this setting keeps it always shown."
+  },
+  "soundplus_music_button_about": {
+    "message": "This is the button at the top of the panel that opens the sound view. The colour chosen here is its colour and the colour of the sound view."
+  },
+  "undo_about": {
+    "message": "↶ takes back what was done in the panel, ↷ does it again: moving tabs, groups and windows, merging them, closing and opening them again. The sound and bookmarks views keep steps of their own."
+  },
+  "undo_about_not": {
+    "message": "Not part of it: the history of the pages visited (addresses) and changes of style, which have their own arrows above Styles. The steps are kept while the panel is open."
+  },
+  "idlerun_fun_about": {
+    "message": "Fun mode is made just for fun. Press the magic wand at the bottom, or leave the panel alone for a while, and your tabs, groups and buttons come to life. Drag the magnet to gather them; a click on a window, the wand or Esc calls them home."
+  },
+  "funacts_about_intro": {
+    "message": "There are six ways to play; the round button by the magnet steps through them. Started by themselves, they change every few minutes."
+  },
+  "funacts_about_run": {
+    "message": "tabs, groups and buttons run round the panel's edge."
+  },
+  "funacts_about_proteins": {
+    "message": "they bond into chains that grow and fold, and come apart again when warmed; a group curls into a ring of its own."
+  },
+  "funacts_about_crystal": {
+    "message": "each one has two to four sticky patches; only patches stick, the other sides push off. Cooled, they gather into chains, rings, honeycombs or squares; warmed, they melt and fly apart."
+  },
+  "funacts_about_seaweed": {
+    "message": "stalks grow from the bottom, each drawing in a tab or a whole group, and sway in a slow current; then they come loose and grow anew."
+  },
+  "funacts_about_flocks": {
+    "message": "each window is a school of fish fleeing the pointer; touch one and it runs home. Catch the next within the time shown on the button, or the caught ones run out again. All caught: Fun mode is over."
+  },
+  "funacts_about_thermals": {
+    "message": "the bottom of the panel warms (a faint red), the top cools (a faint blue). Tab icons warmed at the bottom slowly rise to the top; cooled there, they sink back down."
   }
 }

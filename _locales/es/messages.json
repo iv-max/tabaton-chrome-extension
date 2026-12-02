@@ -3880,5 +3880,59 @@
   },
   "undo_steps_to_undo": {
     "message": "Pasos que ↶ puede deshacer"
+  },
+  "settings_info_more": {
+    "message": "Qué es (pulse de nuevo para ocultarlo)"
+  },
+  "zoom_about": {
+    "message": "El botón Zoom permite cambiar el zoom de cada pestaña por separado, aunque otras pestañas muestren el mismo sitio. Púlselo y cada pestaña mostrará − 100% + en su fila; manténgalo pulsado para devolver todas las pestañas a lo normal."
+  },
+  "sound_menu_about": {
+    "message": "El botón ♪ de arriba abre la vista de sonido: solo las pestañas que reproducen sonido o tienen audio o vídeo en pausa, cada una con sus controles. Los ajustes de abajo eligen qué se muestra ahí."
+  },
+  "videobtn_about_full": {
+    "message": "El botón Full tab aparece sobre un vídeo bajo el puntero. Estira el vídeo a toda la ventana en lugar del modo de pantalla completa del navegador, así las demás ventanas y pestañas siguen a mano. El vídeo tiene entonces sus propios botones: reproducir / pausa y velocidad."
+  },
+  "videobtn_about_top": {
+    "message": "Este botón lleva el vídeo a la parte superior de la ventana, si la altura lo permite, y debajo queda toda la página. Si se pulsa otra vez, el vídeo vuelve a llenar la ventana."
+  },
+  "videobtn_about_out": {
+    "message": "Y este devuelve el vídeo y la página a como estaban."
+  },
+  "soundplus_ducker_about": {
+    "message": "Con Ducker puede marcar una pestaña como más importante: mientras reproduce sonido, el sonido de las demás pestañas se atenúa. El pato está bajo una pestaña que suena en la vista de sonido; este ajuste lo muestra siempre."
+  },
+  "soundplus_music_button_about": {
+    "message": "Este es el botón de la parte superior del panel que abre la vista de sonido. El color elegido aquí es su color y el de la vista de sonido."
+  },
+  "undo_about": {
+    "message": "↶ deshace lo hecho en el panel, ↷ lo rehace: mover pestañas, grupos y ventanas, unirlos, cerrarlos y volver a abrirlos. Las vistas de sonido y de marcadores guardan sus propios pasos."
+  },
+  "undo_about_not": {
+    "message": "No entran aquí el historial de páginas visitadas (direcciones) ni los cambios de estilo, que tienen sus propias flechas sobre Styles. Los pasos se guardan mientras el panel está abierto."
+  },
+  "idlerun_fun_about": {
+    "message": "Fun mode está hecho solo para divertirse. Pulse la varita mágica de abajo, o deje el panel quieto un rato, y sus pestañas, grupos y botones cobran vida. Arrastre el imán para reunirlos; un clic en una ventana, la varita o Esc los devuelven a casa."
+  },
+  "funacts_about_intro": {
+    "message": "Hay seis formas de jugar; el botón redondo junto al imán pasa de una a otra. Si empiezan solas, cambian cada pocos minutos."
+  },
+  "funacts_about_run": {
+    "message": "pestañas, grupos y botones corren por el borde del panel."
+  },
+  "funacts_about_proteins": {
+    "message": "se unen en cadenas que crecen y se pliegan, y se separan de nuevo al calentarse; un grupo se enrosca en su propio anillo."
+  },
+  "funacts_about_crystal": {
+    "message": "cada uno tiene de dos a cuatro parches pegajosos; solo se pegan los parches, los otros lados se repelen. Al enfriarse se juntan en cadenas, anillos, panales o cuadrados; al calentarse se funden y se dispersan."
+  },
+  "funacts_about_seaweed": {
+    "message": "desde el fondo crecen tallos que atraen cada uno una pestaña o un grupo entero y se mecen en una corriente lenta; luego se sueltan y vuelven a crecer."
+  },
+  "funacts_about_flocks": {
+    "message": "cada ventana es un banco de peces que huye del puntero; toque uno y vuelve a casa. Atrape el siguiente en el tiempo que muestra el botón, o los atrapados se escapan otra vez. Todos atrapados: Fun mode termina."
+  },
+  "funacts_about_thermals": {
+    "message": "abajo el panel se calienta (un rojo tenue) y arriba se enfría (un azul tenue). Los iconos de las pestañas, calentados abajo, suben despacio hasta arriba; enfriados allí, vuelven a bajar."
   }
 }

@@ -3,6 +3,11 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.66 — quick build (no checks)
+- Settings: an "i" button by Add Zoom button, the Sound menu heading, Full tab button on videos, Always show Ducker, Music page button, History and Fun mode and button, as by Enable snapshots: the explanation under it is hidden until pressed, a second press hides it. One handler for every "i" (`.setinfo` with `aria-controls`, features/colors/settings-page.js).
+- Where it is about a button, the button is drawn there: the magnifier and − 100% +, the ♪ button (the Music page button in its chosen colour), the Full tab button on a video with "Full tab", play and the speed, the "video on top" and "back" buttons, the Ducker duck, ↶ ↷.
+- The texts: Zoom changes each tab's zoom on its own; the sound view; Full tab instead of the browser's full screen, video on top with the page below; Ducker marks one tab as more important and turns the others down while it plays; what History takes back (moving, merging, closing, opening) and what not (the pages' address history, styles); Fun mode is made just for fun, with the six ways to play each in a line. en, ru, es, de.
+
 ## 1.5.65 — quick build (no checks)
 - Snapshots: a group's snapshot no longer shows its sites' icons in its row, as a closed group in Recently closed has none. Window and session snapshots keep theirs.
 

@@ -3883,5 +3883,59 @@
   },
   "undo_steps_to_undo": {
     "message": "Schritte, die ↶ zurücknehmen kann"
+  },
+  "settings_info_more": {
+    "message": "Was das ist (erneut drücken zum Ausblenden)"
+  },
+  "zoom_about": {
+    "message": "Mit der Zoom-Taste lässt sich der Zoom jedes Tabs einzeln ändern, auch wenn andere Tabs dieselbe Website zeigen. Drücken: Jeder Tab zeigt − 100% + in seiner Zeile; gedrückt halten: Alle Tabs zurück auf normal."
+  },
+  "sound_menu_about": {
+    "message": "Die Taste ♪ oben öffnet die Ton-Ansicht: nur die Tabs, die Ton abspielen oder pausiertes Audio oder Video haben, jeder mit eigenen Bedienelementen. Die Einstellungen darunter legen fest, was dort zu sehen ist."
+  },
+  "videobtn_about_full": {
+    "message": "Die Full-tab-Taste erscheint auf einem Video unter dem Mauszeiger. Sie zieht das Video über das ganze Fenster statt in den Vollbildmodus des Browsers, so bleiben die anderen Fenster und Tabs griffbereit. Das Video hat dann eigene Tasten: Wiedergabe / Pause und Tempo."
+  },
+  "videobtn_about_top": {
+    "message": "Diese Taste setzt das Video in den oberen Teil des Fensters, wenn es hoch genug ist, und darunter steht die ganze Seite. Noch einmal gedrückt, füllt das Video wieder das Fenster."
+  },
+  "videobtn_about_out": {
+    "message": "Und diese stellt Video und Seite wieder her, wie sie waren."
+  },
+  "soundplus_ducker_about": {
+    "message": "Mit Ducker lässt sich ein Tab als wichtiger markieren: Solange er Ton abspielt, werden die anderen Tabs leiser. Die Ente steht in der Ton-Ansicht unter einem spielenden Tab; diese Einstellung zeigt sie immer."
+  },
+  "soundplus_music_button_about": {
+    "message": "Das ist die Taste oben im Panel, die die Ton-Ansicht öffnet. Die hier gewählte Farbe ist ihre Farbe und die der Ton-Ansicht."
+  },
+  "undo_about": {
+    "message": "↶ nimmt zurück, was im Panel getan wurde, ↷ macht es erneut: Tabs, Gruppen und Fenster verschieben, zusammenführen, schließen und wieder öffnen. Die Ton- und die Lesezeichen-Ansicht haben eigene Schritte."
+  },
+  "undo_about_not": {
+    "message": "Nicht dazu gehören der Verlauf besuchter Seiten (Adressen) und Stiländerungen, die ihre eigenen Pfeile über Styles haben. Die Schritte bleiben, solange das Panel offen ist."
+  },
+  "idlerun_fun_about": {
+    "message": "Fun mode ist einfach zum Spaß da. Den Zauberstab unten drücken oder das Panel eine Weile in Ruhe lassen, und Tabs, Gruppen und Tasten werden lebendig. Den Magneten ziehen, um sie zu sammeln; ein Klick auf ein Fenster, der Zauberstab oder Esc holt sie heim."
+  },
+  "funacts_about_intro": {
+    "message": "Es gibt sechs Spielarten; die runde Taste neben dem Magneten schaltet weiter. Von selbst gestartet, wechseln sie alle paar Minuten."
+  },
+  "funacts_about_run": {
+    "message": "Tabs, Gruppen und Tasten laufen am Rand des Panels entlang."
+  },
+  "funacts_about_proteins": {
+    "message": "sie verbinden sich zu Ketten, die wachsen und sich falten und bei Wärme wieder zerfallen; eine Gruppe rollt sich zu einem eigenen Ring."
+  },
+  "funacts_about_crystal": {
+    "message": "jedes hat zwei bis vier klebrige Stellen; nur sie haften, die anderen Seiten stoßen sich ab. Abgekühlt sammeln sie sich zu Ketten, Ringen, Waben oder Quadraten; erwärmt schmelzen sie und fliegen auseinander."
+  },
+  "funacts_about_seaweed": {
+    "message": "vom Boden wachsen Stängel, jeder zieht einen Tab oder eine ganze Gruppe an und wiegt sich in einer langsamen Strömung; dann lösen sie sich und wachsen neu."
+  },
+  "funacts_about_flocks": {
+    "message": "jedes Fenster ist ein Fischschwarm, der vor dem Zeiger flieht; einen berühren, und er läuft heim. Den nächsten innerhalb der Zeit auf der Taste fangen, sonst laufen die gefangenen wieder davon. Alle gefangen: Fun mode ist vorbei."
+  },
+  "funacts_about_thermals": {
+    "message": "unten wird das Panel warm (ein schwaches Rot), oben kühl (ein schwaches Blau). Unten erwärmte Tab-Symbole steigen langsam nach oben; dort abgekühlt, sinken sie wieder ab."
   }
 }
