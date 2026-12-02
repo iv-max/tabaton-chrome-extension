@@ -14,8 +14,8 @@
 // downloads it saved itself and that are still in its download list.
 
 const BACKUP_ALARM = 'backup';
-const BACKUP_DEFAULTS = { backupOn: false, backupFolder: 'Tabaton', backupEvery: 5,
-  backupToday: 100, backupDays: 30, backupPerDay: 1 };
+const BACKUP_DEFAULTS = { backupOn: false, backupFolder: 'Tabaton', backupEvery: 10,
+  backupToday: 15, backupDays: 14, backupPerDay: 3 };
 const clampInt = (v, lo, hi, dflt) => {
   const n = Math.round(Number(v));
   return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
@@ -27,10 +27,10 @@ async function backupRules() {
   return {
     on: !!s.backupOn,
     folder: safeFolder(s.backupFolder),
-    every: clampInt(s.backupEvery, 1, 3000, 5),
-    today: clampInt(s.backupToday, 1, 300, 100),
-    days: clampInt(s.backupDays, 1, 999, 30),
-    perDay: clampInt(s.backupPerDay, 1, 300, 1)
+    every: clampInt(s.backupEvery, 1, 3000, 10),
+    today: clampInt(s.backupToday, 1, 300, 15),
+    days: clampInt(s.backupDays, 1, 999, 14),
+    perDay: clampInt(s.backupPerDay, 1, 300, 3)
   };
 }
 

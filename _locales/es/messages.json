@@ -2280,7 +2280,7 @@
     "message": "Menú de sonido"
   },
   "soundplus_music_page_button": {
-    "message": "Botón de la página de música"
+    "message": "Color del botón de la página de música"
   },
   "soundplus_colour_of_the_sound_button_and": {
     "message": "Color del botón de sonido y de la vista de sonido"
@@ -3902,9 +3902,6 @@
   "soundplus_ducker_about": {
     "message": "Con Ducker puede marcar una pestaña como más importante: mientras reproduce sonido, el sonido de las demás pestañas se atenúa. El pato está bajo una pestaña que suena en la vista de sonido; este ajuste lo muestra siempre."
   },
-  "soundplus_music_button_about": {
-    "message": "Este es el botón de la parte superior del panel que abre la vista de sonido. El color elegido aquí es su color y el de la vista de sonido."
-  },
   "undo_about": {
     "message": "↶ deshace lo hecho en el panel, ↷ lo rehace: mover pestañas, grupos y ventanas, unirlos, cerrarlos y volver a abrirlos. Las vistas de sonido y de marcadores guardan sus propios pasos."
   },
@@ -3934,5 +3931,14 @@
   },
   "funacts_about_thermals": {
     "message": "abajo el panel se calienta (un rojo tenue) y arriba se enfría (un azul tenue). Los iconos de las pestañas, calentados abajo, suben despacio hasta arriba; enfriados allí, vuelven a bajar."
+  },
+  "backup_about_every": {
+    "message": "Cada tantos minutos como se indica abajo, Tabaton comprueba si algo ha cambiado en sus ventanas, grupos y pestañas; si es así, guarda un nuevo archivo de copia (los anteriores no se sobrescriben). Si nada cambió, no hay archivo nuevo."
+  },
+  "backup_about_days": {
+    "message": "Hoy se guardan hasta los archivos indicados; cada día anterior guarda tantos como se indique por día anterior, repartidos a lo largo de ese día, siempre con el último del día entre ellos; los archivos más antiguos que los días indicados se borran."
+  },
+  "backup_about_layer": {
+    "message": "Además, Tabaton registra siempre el estado actual: una pestaña, grupo, ventana o sesión entera que se cierra va a Recently closed. La copia es una capa extra de protección, para cuando también quiera guardar cómo se veía su navegador durante los días y horas que elija."
   }
 }

@@ -80,7 +80,7 @@ const DEFAULT_SETTINGS = { previews: true, previewCount: 3, showGroups: true, sh
   snapOn: true, snapWin: 1, snapGroup: 1, snapSess: 1,
   // @end
   // @feature backup
-  backupOn: false, backupFolder: 'Tabaton', backupDirName: '', backupEvery: 5, backupToday: 100, backupDays: 30, backupPerDay: 1,
+  backupOn: false, backupFolder: 'Tabaton', backupDirName: '', backupEvery: 10, backupToday: 15, backupDays: 14, backupPerDay: 3,
   // @end
 };
 let settings = { ...DEFAULT_SETTINGS };
