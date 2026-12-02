@@ -171,5 +171,5 @@ h2 .setinfo, h3 .setinfo { font-size: 0.75em; }
 .setpic.inl svg { width: 1em; height: 1em; }
 h2 .setpic.inl, h3 .setpic.inl { font-size: 0.8rem; }
 h2 .setpic.inl + .setpic.inl, h3 .setpic.inl + .setpic.inl { margin-left: 0.25em; }
-.setzoom.inl { margin-left: 0.35em; vertical-align: middle; font-size: 0.8rem; }
+.setzoom.inl { margin-left: 0.35em; vertical-align: middle; font-size: 0.55rem; padding: 0.1em 0.55em; }
 .setpage .opt > .setpic.inl, .setpage .opt > .setzoom.inl { flex: none; }

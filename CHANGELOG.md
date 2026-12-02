@@ -3,6 +3,16 @@
 The newest version is first. Each version is a short list; the store description is put together from
 these lists before a release. (Older history is in the project notes.)
 
+## 1.5.67 — store 1.5.2 being prepared (not released)
+- store/release.json → 1.5.2: everything except audio routing; `snapshots` moves from store 1.6.0 to 1.5.2. Same permissions as 1.5.1 (no new install warning).
+- What's new in 1.5.2 (snapshots, moving picked tabs to a new window and Move to, a window keeps its number and colour, Undo 10–50 steps, the "i" explanations in Settings, bug fixes), translated in ru, es, de.
+- Settings: the Zoom pictures and its "i" sit by the Zoom heading; − 100% + is smaller.
+
+## 1.5.67 — quick build (no checks)
+- Settings: the buttons a setting is about are drawn beside it, always (Zoom, Sound menu ♪ in the Music page button colour, Ducker, History ↶ ↷, Fun wand, Bookmarks B); the Full tab buttons only inside its explanation. Explanations are plain text (no more two columns).
+- Music page button colour: no "i". Automatic backup and Snapshots: "i" by the heading; the backup one says what is saved, when, and how earlier days are thinned out.
+- Automatic backup defaults: every 10 minutes, 15 files today, 14 days, 3 per earlier day.
+
 ## 1.5.66 — quick build (no checks)
 - Settings: an "i" button by Add Zoom button, the Sound menu heading, Full tab button on videos, Always show Ducker, Music page button, History and Fun mode and button, as by Enable snapshots: the explanation under it is hidden until pressed, a second press hides it. One handler for every "i" (`.setinfo` with `aria-controls`, features/colors/settings-page.js).
 - Where it is about a button, the button is drawn there: the magnifier and − 100% +, the ♪ button (the Music page button in its chosen colour), the Full tab button on a video with "Full tab", play and the speed, the "video on top" and "back" buttons, the Ducker duck, ↶ ↷.
