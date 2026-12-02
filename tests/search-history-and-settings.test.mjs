@@ -132,14 +132,16 @@ ok('a playing tab: the pulsing speaker sits left of its icon and the name stays 
 // ---- Settings: sections, rows, hints ----
 const sp = await run.settingsPage();
 const lay = await sp.evaluate(() => {
-  const parts = [...document.querySelectorAll('h2.part')].map((h) => h.textContent);
-  const styles = [...document.querySelectorAll('h2.part')].find((h) => h.textContent === 'Styles');
+  // (1.5.66: a heading may carry an "i" and a drawn button after its words)
+  const hName = (h) => (h.dataset.i18n ? h : h.querySelector('[data-i18n]') || h).textContent;
+  const parts = [...document.querySelectorAll('h2.part')].map(hName);
+  const styles = [...document.querySelectorAll('h2.part')].find((h) => hName(h) === 'Styles');
   const after = (id) => !!(styles.compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING);
   const sameLine = (a, b) => Math.abs(document.getElementById(a).getBoundingClientRect().top - document.getElementById(b).getBoundingClientRect().top) < 8;
   const every = document.getElementById('setBackupEvery').closest('.opt');
   const rows = [...document.querySelectorAll('.opt')].filter((r) => r.offsetParent);
   const tall = rows.filter((r) => r.getBoundingClientRect().height > 40).map((r) => r.textContent.trim().slice(0, 30));
-  const sm = [...document.querySelectorAll('h2.part')].find((h) => h.textContent === 'Sound menu');
+  const sm = [...document.querySelectorAll('h2.part')].find((h) => hName(h) === 'Sound menu');
   const next = [...document.querySelectorAll('h2.part')].find((h) => sm.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING);
   const inSound = (id) => { const n = document.getElementById(id); return !!(sm.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING) && !(next && next.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING); };
   return { parts, font: after('setFontUp') && !inSound('setFontUp'), soundMenu: inSound('setSoundHints') && inSound('setShowTime') && inSound('setSoundColor') &&
@@ -149,7 +151,7 @@ const lay = await sp.evaluate(() => {
     linkText: document.getElementById('setBtnLink').parentElement.textContent.trim(),
     every: every.title, everyText: every.textContent.replace(/\s+/g, ' ').trim(), tall };
 });
-ok('Settings: Sound menu, Automatic backup, Bookmarks, Styles (Active tab style inside since 1.5.56), Language, Fun at the bottom, each under a line (1.5.13, 1.5.29)', JSON.stringify(lay.parts) === '["Sound menu","Automatic backup","Bookmarks","Styles","Language","Fun"]', JSON.stringify(lay.parts));
+ok('Settings: Sound menu, Automatic backup, Snapshots, Bookmarks, Styles (Active tab style inside since 1.5.56), Language, Fun at the bottom, each under a line (1.5.13, 1.5.29, 1.5.61)', JSON.stringify(lay.parts) === '["Sound menu","Automatic backup","Snapshots (Recently restored)","Bookmarks","Styles","Language","Fun"]', JSON.stringify(lay.parts));
 ok('  ...the text controls under Styles; hints, Show time always and the music button colour in Sound menu', lay.font && lay.soundMenu, JSON.stringify(lay));
 ok('  ..."Same as header" sits on the Frame colour and Buttons background rows', lay.frame && lay.btn && lay.linkText === 'Same as header', JSON.stringify(lay));
 ok('  ..."only if something changed" is a hint on the minutes', lay.every === 'A backup is saved only if something changed' && lay.everyText === 'Every minutes', lay.everyText);

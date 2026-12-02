@@ -115,15 +115,17 @@ const mTabs = await menuOf('Tabs');
 const mWins = await menuOf('Windows');
 const counts = await panel.evaluate(() => ({ tabs: data.closedTabs.length, wins: data.closedWindows.length,
   all: data.closedTabs.length + data.closedWindows.length + data.closed.length + data.sessions.length }));
-const last = (m) => m[m.length - 1];
+// (1.5.61: the snapshot items come after "Clear all closed lists")
+const allItem = (m) => m.find((x) => x[0] === 'Clear all closed lists') || [];
 ok('  ...⋯: clear the picked list (greyed out while empty), then clear all closed lists', mTabs[0][0] === 'Clear closed tabs list' &&
   mTabs[0][1] === (counts.tabs === 0) && mWins[0][0] === 'Clear closed windows list' && mWins[0][1] === (counts.wins === 0) &&
-  last(mTabs)[0] === 'Clear all closed lists' && last(mTabs)[1] === (counts.all === 0), JSON.stringify({ mTabs, mWins, counts }));
+  mTabs[1] && mTabs[1][0] === 'Clear all closed lists' && allItem(mTabs)[1] === (counts.all === 0), JSON.stringify({ mTabs, mWins, counts }));
 await sp.evaluate(() => { const n = document.getElementById('setBackupEvery'); n.value = '0'; n.dispatchEvent(new Event('change')); });
 await sp.waitForTimeout(300);
 const bk = await sp.evaluate(() => ({ every: document.getElementById('setBackupEvery').value, toast: document.getElementById('toast').textContent,
   status: document.getElementById('setBackupStatus').textContent, on: document.getElementById('setBackup').checked }));
-ok('backup: an interval of 0 minutes is refused', bk.every === '5' && /from 1 to 3000/.test(bk.toast), JSON.stringify(bk));
+// (1.5.67: the default interval is 10 minutes)
+ok('backup: an interval of 0 minutes is refused', bk.every === '10' && /from 1 to 3000/.test(bk.toast), JSON.stringify(bk));
 ok('backup: off by default, folder inside Downloads shown', !bk.on && /^Off · Downloads\/Tabaton/.test(bk.status), bk.status);
 
 // a big text size in a narrow panel: Settings follow it, the closed tabs shorten, the colours
