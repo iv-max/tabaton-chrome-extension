@@ -4025,5 +4025,23 @@
   },
   "backup_about_layer": {
     "message": "Besides this, Tabaton always records the current state: a tab, group, window or whole session that closes goes to Recently closed. Backup is an extra layer of protection, for when you also want to keep how your browser looked over the days and times you choose."
+  },
+  "panel_whats_new_in_1_5_2": {
+    "message": "What's new in 1.5.2"
+  },
+  "snap_whats_new_snapshots": {
+    "message": "Snapshots (Recently restored): just before a closed window, group or session opens again from Recently closed, it is saved as it was, with the full addresses of its tabs (signed-in pages may lose the sign-in when they open again). ↺ on a snapshot opens a copy. Settings › Snapshots."
+  },
+  "panel_whats_new_picked_to_window": {
+    "message": "Picked tabs: Add to new window moves them to a new window (a whole group stays a group); a tab's right-click menu has Move to › any window or a new window."
+  },
+  "winmark_whats_new_number_kept": {
+    "message": "A window keeps its number and colour while it is open, in Recently closed or in a snapshot, and a window opened again keeps its name."
+  },
+  "undo_whats_new_steps": {
+    "message": "Settings › History: Undo can take back 10 to 50 steps."
+  },
+  "colors_whats_new_info": {
+    "message": "Settings: the buttons a setting is about are drawn beside it, and an \"i\" opens a short explanation."
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "snapshots",
   "name": "Snapshots (Recently restored): a closed window, group or session opened again is first kept as it was, to open once more",
-  "store": "1.6.0",
+  "store": "1.5.2",
   "permissions": [],
   "optional_permissions": [],
   "host_permissions": [],

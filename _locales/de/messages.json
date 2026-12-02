@@ -3943,5 +3943,23 @@
   },
   "backup_about_layer": {
     "message": "Außerdem zeichnet Tabaton ständig den aktuellen Stand auf: Ein geschlossener Tab, eine Gruppe, ein Fenster oder eine ganze Sitzung landet unter Recently closed. Die Sicherung ist eine zusätzliche Schutzschicht, wenn Sie auch aufbewahren möchten, wie Ihr Browser über die gewählten Tage und Zeiten aussah."
+  },
+  "panel_whats_new_in_1_5_2": {
+    "message": "Neu in 1.5.2"
+  },
+  "snap_whats_new_snapshots": {
+    "message": "Schnappschüsse (kürzlich wiederhergestellt): Kurz bevor ein geschlossenes Fenster, eine Gruppe oder Sitzung aus Zuletzt geschlossen wieder geöffnet wird, wird es so gespeichert, wie es war, mit den vollständigen Adressen seiner Tabs (angemeldete Seiten können die Anmeldung beim erneuten Öffnen verlieren). ↺ an einem Schnappschuss öffnet eine Kopie. Einstellungen › Schnappschüsse."
+  },
+  "panel_whats_new_picked_to_window": {
+    "message": "Ausgewählte Tabs: „Zu neuem Fenster hinzufügen“ verschiebt sie in ein neues Fenster (eine ganze Gruppe bleibt Gruppe); das Rechtsklickmenü eines Tabs hat „Verschieben nach“ › jedes Fenster oder ein neues Fenster."
+  },
+  "winmark_whats_new_number_kept": {
+    "message": "Ein Fenster behält Nummer und Farbe, solange es offen, unter Zuletzt geschlossen oder in einem Schnappschuss ist, und ein wieder geöffnetes Fenster behält seinen Namen."
+  },
+  "undo_whats_new_steps": {
+    "message": "Einstellungen › Verlauf: Rückgängig kann 10 bis 50 Schritte zurücknehmen."
+  },
+  "colors_whats_new_info": {
+    "message": "Einstellungen: Neben einer Einstellung sind die Tasten zu sehen, um die es geht, und ein „i“ öffnet eine kurze Erklärung."
   }
 }

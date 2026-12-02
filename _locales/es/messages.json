@@ -3940,5 +3940,23 @@
   },
   "backup_about_layer": {
     "message": "Además, Tabaton registra siempre el estado actual: una pestaña, grupo, ventana o sesión entera que se cierra va a Recently closed. La copia es una capa extra de protección, para cuando también quiera guardar cómo se veía su navegador durante los días y horas que elija."
+  },
+  "panel_whats_new_in_1_5_2": {
+    "message": "Novedades de la 1.5.2"
+  },
+  "snap_whats_new_snapshots": {
+    "message": "Instantáneas (restauradas recientemente): justo antes de que una ventana, grupo o sesión cerrada se abra de nuevo desde Cerradas recientemente, se guarda tal como estaba, con las direcciones completas de sus pestañas (las páginas con sesión iniciada pueden perderla al abrirse de nuevo). ↺ en una instantánea abre una copia. Configuración › Instantáneas."
+  },
+  "panel_whats_new_picked_to_window": {
+    "message": "Pestañas elegidas: «Añadir a una ventana nueva» las lleva a una ventana nueva (un grupo entero sigue siendo grupo); el menú contextual de una pestaña tiene «Mover a» › cualquier ventana o una ventana nueva."
+  },
+  "winmark_whats_new_number_kept": {
+    "message": "Una ventana conserva su número y color mientras está abierta, en Cerradas recientemente o en una instantánea, y una ventana abierta de nuevo conserva su nombre."
+  },
+  "undo_whats_new_steps": {
+    "message": "Configuración › Historial: Deshacer puede volver atrás de 10 a 50 pasos."
+  },
+  "colors_whats_new_info": {
+    "message": "Configuración: junto a cada ajuste se ven los botones a los que se refiere, y una «i» abre una breve explicación."
   }
 }
