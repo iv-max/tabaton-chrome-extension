@@ -150,6 +150,7 @@ function fill() {
   // @end
   // @feature playingTabsPlus
   $('setSoundColor').value = hexOr(s.soundColor, '--accent');
+  for (const m of document.querySelectorAll('.setpic.music')) m.style.color = $('setSoundColor').value;   // the ♪ under "i", in its colour
   // @end
   // @feature styles
   $('setFontVal').textContent = String(zoomNow);
@@ -882,3 +883,14 @@ chrome.storage.local.get(['settings', 'styleSlots', 'zoom']).then(({ settings: s
   new ResizeObserver(fit).observe(head);
   fit();
 })();
+
+// "i" by a setting: its explanation (aria-controls) shows, a second press hides it; hidden at every opening
+for (const b of document.querySelectorAll('.setinfo')) {
+  b.onclick = (e) => {
+    e.preventDefault();
+    const box = document.getElementById(b.getAttribute('aria-controls'));
+    if (!box) return;
+    box.hidden = !box.hidden;
+    b.setAttribute('aria-expanded', String(!box.hidden));
+  };
+}

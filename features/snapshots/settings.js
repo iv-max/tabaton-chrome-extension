@@ -16,9 +16,3 @@ $('setSnapOn').onchange = (e) => save({ snapOn: e.target.checked });
 for (const [id, key] of Object.entries(SNP_SET)) $(id).onchange = (e) => save({ [key]: Number(e.target.value) });
 chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.settings) snpSetFill(); });
 snpSetFill();
-// "i" by Enable snapshots: the explanation shows, a second press hides it; hidden at every opening
-$('setSnapInfo').onclick = () => {
-  const show = $('setSnapAbout').hidden;
-  $('setSnapAbout').hidden = !show;
-  $('setSnapInfo').setAttribute('aria-expanded', String(show));
-};
